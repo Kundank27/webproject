@@ -25,10 +25,10 @@
 .rkts{position:fixed;left:14px;bottom:14px;z-index:150;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}\
 .rkts *{box-sizing:border-box}\
 .rkts-btn{position:relative;display:flex;align-items:center;gap:.6rem;border:2px solid #2b1b24;cursor:pointer;background:#fff;color:#2b1b24;font:700 15px/1 inherit;padding:.95rem 1.3rem;border-radius:999px;box-shadow:0 10px 32px rgba(0,0,0,.38);transition:transform .2s,box-shadow .2s;animation:rktsPulse 2.4s infinite}\
-.rkts-btn:after{content:'3 designs';position:absolute;top:-11px;right:-6px;background:#e5483f;color:#fff;font:700 10px/1 inherit;padding:.3rem .5rem;border-radius:999px;letter-spacing:.02em;box-shadow:0 3px 8px rgba(0,0,0,.3)}\
+.rkts-btn:after{content:"3 designs";position:absolute;top:-11px;right:-6px;background:#e5483f;color:#fff;font:700 10px/1 inherit;padding:.3rem .5rem;border-radius:999px;letter-spacing:.02em;box-shadow:0 3px 8px rgba(0,0,0,.3)}\
 @keyframes rktsPulse{0%{box-shadow:0 10px 32px rgba(0,0,0,.38),0 0 0 0 rgba(229,72,63,.55)}70%{box-shadow:0 10px 32px rgba(0,0,0,.38),0 0 0 16px rgba(229,72,63,0)}100%{box-shadow:0 10px 32px rgba(0,0,0,.38),0 0 0 0 rgba(229,72,63,0)}}\
 .rkts-tip{position:absolute;left:6px;bottom:calc(100% + 14px);background:#2b1b24;color:#fff;font:500 13px/1.35 inherit;padding:.65rem .9rem;border-radius:12px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;pointer-events:none}\
-.rkts-tip:after{content:'';position:absolute;left:26px;top:100%;border:7px solid transparent;border-top-color:#2b1b24}\
+.rkts-tip:after{content:"";position:absolute;left:26px;top:100%;border:7px solid transparent;border-top-color:#2b1b24}\
 .rkts-tip.show{opacity:1;transform:none}\
 .rkts.open .rkts-tip{opacity:0}\
 .rkts-btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,0,0,.34)}\

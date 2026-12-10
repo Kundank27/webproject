@@ -96,6 +96,7 @@
     var a = document.querySelector('a[href*="wa.me/"]');
     var m = a && a.getAttribute('href').match(/wa\.me\/(\d+)/);
     var msg = 'Hello, I like the "' + me.name + '" website design. Please take it forward.';
+    if (window.rkTrack) window.rkTrack('choose-' + me.id);
     if (m) window.open('https://wa.me/' + m[1] + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   });
 })();

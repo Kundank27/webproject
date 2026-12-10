@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview stats</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#160a10;color:#fff;min-height:100vh;padding:1.5rem 1rem 3rem}
+    .w{max-width:860px;margin:0 auto}
+    h1{font-size:1.4rem;margin-bottom:.2rem}
+    .sub{opacity:.6;font-size:.85rem;margin-bottom:1.4rem}
+    .grid{display:grid;gap:.8rem;grid-template-columns:repeat(2,1fr)}
+    @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+    .card{background:#241420;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1rem}
+    .card.big{background:linear-gradient(135deg,#6b0f1a,#3d0810)}
+    .n{font-size:2.2rem;font-weight:700;line-height:1;transition:transform .3s,color .3s}
+    .n.up{color:#5cf29b;transform:scale(1.25)}
+    .l{font-size:.76rem;opacity:.7;margin-top:.4rem}
+    h2{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:1.6rem 0 .7rem}
+    .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.4rem}
+    button,a.b{background:#fff;color:#241420;border:0;border-radius:999px;padding:.6rem 1.1rem;font:600 .8rem inherit;cursor:pointer;text-decoration:none}
+    .st{font-size:.78rem;opacity:.6}
+    .log{margin-top:1rem;font-size:.8rem;opacity:.85;line-height:1.7}
+  </style>
+</head>
+<body>
+<div class="w">
+  <h1>Preview stats</h1>
+  <p class="sub">Anonymous counts. Updates every 20 seconds while this page is open.</p>
+
+  <div class="grid">
+    <div class="card big"><div class="n" id="views">&ndash;</div><div class="l">Visits (sessions)</div></div>
+    <div class="card big"><div class="n" id="visitors">&ndash;</div><div class="l">New visitors (devices)</div></div>
+    <div class="card"><div class="n" id="whatsapp-clicks">&ndash;</div><div class="l">WhatsApp clicks</div></div>
+    <div class="card"><div class="n" id="form-submits">&ndash;</div><div class="l">Booking form sent</div></div>
+  </div>
+
+  <h2>Theme views</h2>
+  <div class="grid">
+    <div class="card"><div class="n" id="theme-maroon-gold">&ndash;</div><div class="l">Maroon &amp; Gold</div></div>
+    <div class="card"><div class="n" id="theme-emerald">&ndash;</div><div class="l">Emerald &amp; Rose Gold</div></div>
+    <div class="card"><div class="n" id="theme-blush">&ndash;</div><div class="l">Blush Luxury</div></div>
+  </div>
+
+  <h2>"I choose this theme" taps</h2>
+  <div class="grid">
+    <div class="card"><div class="n" id="choose-maroon-gold">&ndash;</div><div class="l">Maroon &amp; Gold</div></div>
+    <div class="card"><div class="n" id="choose-emerald">&ndash;</div><div class="l">Emerald &amp; Rose Gold</div></div>
+    <div class="card"><div class="n" id="choose-blush">&ndash;</div><div class="l">Blush Luxury</div></div>
+  </div>
+
+  <div class="row">
+    <button id="alert">Enable alerts</button>
+    <a class="b" href="./?me=1">Don't count my visits on this device</a>
+    <span class="st" id="st">Loading&hellip;</span>
+  </div>
+  <div class="log" id="log"></div>
+</div>
+
+<script>
+  var NS = 'rkdemo7421x';
+  var KEYS = ['views','visitors','whatsapp-clicks','form-submits','theme-maroon-gold','theme-emerald','theme-blush','choose-maroon-gold','choose-emerald','choose-blush'];
+  var LABEL = { views:'New visit', visitors:'New visitor on a new device', 'whatsapp-clicks':'WhatsApp tapped', 'form-submits':'Booking form sent',
+    'theme-maroon-gold':'Viewed Maroon & Gold', 'theme-emerald':'Viewed Emerald', 'theme-blush':'Viewed Blush',
+    'choose-maroon-gold':'Chose Maroon & Gold', 'choose-emerald':'Chose Emerald', 'choose-blush':'Chose Blush' };
+  var last = {}, first = true, ups = 0;
+  var log = document.getElementById('log'), st = document.getElementById('st');
+
+  function get(k) {
+    return fetch('https://abacus.jasoncameron.dev/get/' + NS + '/' + k, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : { value: 0 }; }).catch(function () { return { value: 0 }; });
+  }
+  function refresh() {
+    Promise.all(KEYS.map(get)).then(function (res) {
+      res.forEach(function (r, i) {
+        var k = KEYS[i], v = +r.value || 0, el = document.getElementById(k);
+        el.textContent = v;
+        if (!first && v > (last[k] || 0)) {
+          el.classList.add('up'); setTimeout(function () { el.classList.remove('up'); }, 1500);
+          var msg = LABEL[k] + ' (' + v + ')';
+          var t = new Date().toLocaleTimeString();
+          log.innerHTML = '<div>' + t + ' &ndash; ' + msg + '</div>' + log.innerHTML;
+          ups++; document.title = '(' + ups + ') Preview stats';
+          if ('Notification' in window && Notification.permission === 'granted') new Notification('Preview update', { body: msg });
+        }
+        last[k] = v;
+      });
+      first = false;
+      st.textContent = 'Updated ' + new Date().toLocaleTimeString();
+    });
+  }
+  document.getElementById('alert').addEventListener('click', function () {
+    if ('Notification' in window) Notification.requestPermission().then(function (p) { st.textContent = p === 'granted' ? 'Alerts on (keep this tab open)' : 'Alerts blocked'; });
+  });
+  refresh(); setInterval(refresh, 20000);
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@
       try { t = localStorage.getItem('rk-theme'); } catch (e) {}
       var h = location.hash.slice(1);
       var pick = themes.indexOf(h) > -1 ? h : (themes.indexOf(t) > -1 ? t : themes[0]);
-      location.replace(pick + '/');
+      location.replace(pick + '/' + location.search);
     })();
   </script>
 </head>

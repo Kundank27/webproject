@@ -1,5 +1,20 @@
-/* Shared "Change Theme" widget. Included by every theme page. */
+/* Shared "Change Theme" widget. Included by every theme page.
+   CLIENT-ONLY: it stays hidden for normal visitors and appears only when the page is
+   opened once with  ?key=CLIENT_KEY  (remembered afterwards in this browser).
+   To remove it for good: delete this file and the <script src="../theme-switcher.js"> tag in each theme. */
 (function () {
+  var CLIENT_KEY = 'rk-demo-7421';
+  var qs = new URLSearchParams(location.search);
+  var k = qs.get('key');
+  try {
+    if (k === CLIENT_KEY) localStorage.setItem('rk-client', '1');
+    if (k === 'off') localStorage.removeItem('rk-client');
+  } catch (e) {}
+  var allowed = k === CLIENT_KEY;
+  try { allowed = allowed || localStorage.getItem('rk-client') === '1'; } catch (e) {}
+  if (k === 'off') allowed = false;
+  if (!allowed) return;
+
   var THEMES = [
     { id: 'maroon-gold', name: 'Maroon & Gold',        note: 'Royal and traditional', a: '#6b0f1a', b: '#c9a24b' },
     { id: 'emerald',     name: 'Emerald & Rose Gold',  note: 'Fresh and modern',      a: '#1f4d3f', b: '#e6b09c' },
@@ -60,7 +75,7 @@
       if (id === me.id) { setOpen(false); return; }
       var t = THEMES.filter(function (x) { return x.id === id; })[0];
       fade.style.background = t.a; fade.classList.add('on');
-      setTimeout(function () { location.href = '../' + id + '/'; }, 450);
+      setTimeout(function () { location.href = '../' + id + '/?key=' + CLIENT_KEY; }, 450);
     });
   });
 

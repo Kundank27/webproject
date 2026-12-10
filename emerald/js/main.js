@@ -223,3 +223,23 @@ document.addEventListener('keydown', e => {
     el('circle', { r: 5, fill: C.hi });
   });
 })();
+
+/* ---- Blossom flowers instead of leaf-shaped petals ---- */
+(function blossoms() {
+  const tones = ["#fde6dc", "#f1b09b", "#ffffff"];
+  const core = '#f0c060';
+  const svgFor = c => {
+    let petals = '';
+    for (let i = 0; i < 5; i++) petals += `<ellipse cx="12" cy="6.2" rx="4.3" ry="5.8" transform="rotate(${i * 72} 12 12)"/>`;
+    const dots = [[12,12],[10.2,11],[13.8,11],[11,13.6],[13,13.6]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r=".7" fill="#b8742a"/>`).join('');
+    return 'url("data:image/svg+xml;utf8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="${c}" stroke="rgba(0,0,0,.12)" stroke-width=".4">${petals}</g><circle cx="12" cy="12" r="2.6" fill="${core}"/>${dots}</svg>`) + '")';
+  };
+  const imgs = tones.map(svgFor);
+  document.querySelectorAll('.petals .petal').forEach((p, i) => {
+    const s = Math.max(parseFloat(p.style.width) || 12, parseFloat(p.style.height) || 12) * 1.35;
+    p.style.width = p.style.height = s + 'px';
+    p.style.background = imgs[i % imgs.length] + ' center/contain no-repeat';
+    p.style.borderRadius = '0';
+  });
+})();

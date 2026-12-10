@@ -1,5 +1,5 @@
 const NS = 'http://www.w3.org/2000/svg';
-const WA_NUMBER = '918955883427';
+const WA_NUMBER = '910000000000';
 
 /* ---- Mobile nav ---- */
 const toggle = document.querySelector('.nav-toggle');

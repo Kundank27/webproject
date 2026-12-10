@@ -1,4 +1,4 @@
-const WA_NUMBER = '918955883427';
+const WA_NUMBER = '910000000000';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 

@@ -14,6 +14,8 @@ wedding/
     viewer.html                              Side-by-side theme viewer
 real-estate/
   aurelle-estates/                           Luxury real estate landing page (GSAP, ScrollTrigger, Lenis)
+restaurant/
+  kesar-koyla/                               Modern Indian fire-kitchen restaurant (GSAP, canvas embers, burn intro)
 ```
 
 ## Adding a new website

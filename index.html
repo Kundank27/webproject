@@ -112,7 +112,7 @@
     .theme span i { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); flex: none; }
 
     /* coming soon */
-    .soon { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .soon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .soon div { position: relative; padding: 34px 26px; border-radius: 16px; border: 1px dashed rgba(243,239,232,.18); min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transition: border-color .4s, background .4s; }
     .soon div:hover { border-color: var(--gold); background: rgba(200,169,120,.05); }
     .soon b { font-family: var(--serif); font-weight: 300; font-size: 34px; line-height: 1.05; }
@@ -153,6 +153,7 @@
   <nav class="nav__links">
     <a href="#wedding">Wedding</a>
     <a href="#real-estate">Real Estate</a>
+    <a href="#restaurant">Restaurant</a>
     <a href="#soon">Coming Soon</a>
   </nav>
   <a href="#contact" class="pill">Get your website</a>
@@ -169,8 +170,8 @@
     <div class="hero__foot">
       <p class="rv" style="--d:.6s">Browse real website designs by industry. Every one has cinematic animation, is mobile-first, and is made to turn visitors into enquiries.</p>
       <div class="counts rv" style="--d:.75s">
-        <div><b>02</b><span>Industries</span></div>
-        <div><b>04</b><span>Designs</span></div>
+        <div><b>03</b><span>Industries</span></div>
+        <div><b>05</b><span>Designs</span></div>
         <div><b>100%</b><span>Mobile ready</span></div>
       </div>
     </div>
@@ -188,7 +189,8 @@
   <div class="tabs" id="tabs">
     <a href="#wedding" class="on">01 · Wedding &amp; Events</a>
     <a href="#real-estate">02 · Real Estate</a>
-    <a href="#soon">03 · Coming Soon</a>
+    <a href="#restaurant">03 · Restaurant</a>
+    <a href="#soon">04 · Coming Soon</a>
   </div>
 
   <!-- ============ WEDDING ============ -->
@@ -245,18 +247,40 @@
     </div>
   </section>
 
+  <!-- ============ RESTAURANT ============ -->
+  <section class="cat" id="restaurant">
+    <div class="cat__head rv">
+      <span class="cat__no">03</span>
+      <h2>Restaurants &amp; <em>Cafés</em></h2>
+      <span class="label">Fine dining showcase</span>
+    </div>
+
+    <div class="proj">
+      <a class="shot rv" href="restaurant/kesar-koyla/">
+        <img src="assets/thumbs/rest-kesar-koyla.jpg" alt="Kesar and Koyla modern Indian restaurant website" loading="lazy" />
+        <span class="shot__cta">Open<br />website</span>
+      </a>
+      <div class="info">
+        <span class="label rv">Modern Indian fire kitchen · Mumbai</span>
+        <h3 class="rv">Kesar &amp; <em>Koyla</em></h3>
+        <p class="rv">A fiery, cinematic site for a fine-dining restaurant. The screen burns open on load, embers follow the cursor, the menu is a turning wheel of plates and the tasting menu runs along a burning fuse.</p>
+        <div class="tags rv"><span>Burn-through intro</span><span>Ember particles</span><span>Spinning menu wheel</span><span>Heat-haze photo</span></div>
+        <a class="btn rv" href="restaurant/kesar-koyla/">View website <i>→</i></a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ COMING SOON ============ -->
   <section class="cat" id="soon">
     <div class="cat__head rv">
-      <span class="cat__no">03</span>
+      <span class="cat__no">04</span>
       <h2>Coming <em>Soon</em></h2>
       <span class="label">New industries</span>
     </div>
     <div class="soon">
-      <div class="rv"><em>03</em><small>Next up</small><b>Restaurants &amp; Cafés</b></div>
-      <div class="rv" style="--d:.1s"><em>04</em><small>Next up</small><b>Salons &amp; Spas</b></div>
-      <div class="rv" style="--d:.2s"><em>05</em><small>Next up</small><b>Clinics &amp; Doctors</b></div>
-      <div class="rv" style="--d:.3s"><em>06</em><small>Next up</small><b>Gyms &amp; Fitness</b></div>
+      <div class="rv"><em>04</em><small>Next up</small><b>Salons &amp; Spas</b></div>
+      <div class="rv" style="--d:.1s"><em>05</em><small>Next up</small><b>Clinics &amp; Doctors</b></div>
+      <div class="rv" style="--d:.2s"><em>06</em><small>Next up</small><b>Gyms &amp; Fitness</b></div>
     </div>
   </section>
 </main>
@@ -266,7 +290,7 @@
   <h2 class="rv">Let's build <em>yours.</em></h2>
   <p class="rv">Tell us your business. We'll design a website that looks this good and brings in enquiries.</p>
   <a class="btn rv" href="#">DM on Instagram <i>→</i></a>
-  <div class="foot"><span>© 2026 Portfolio</span><span>Weddings · Real Estate · More soon</span><span>Made with care in India</span></div>
+  <div class="foot"><span>© 2026 Portfolio</span><span>Weddings · Real Estate · Restaurants · More soon</span><span>Made with care in India</span></div>
 </section>
 
 <script>

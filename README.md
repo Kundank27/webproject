@@ -1,0 +1,24 @@
+# Website Portfolio
+
+Demo websites grouped by industry. The root `index.html` is the portfolio page that links to each one.
+
+```
+index.html                                   Portfolio home (categories)
+assets/thumbs/                               Screenshots used on the portfolio page
+wedding/
+  radhakrishnam-event-planner/               Wedding planner site, 3 themes
+    maroon-gold/  emerald/  blush/           One folder per theme
+    index.html                               Opens the last-used theme
+    theme-switcher.js                        "Change Theme" button shown on every theme
+    track.js, stats.html                     Anonymous visit counter (see stats.html)
+    viewer.html                              Side-by-side theme viewer
+real-estate/
+  aurelle-estates/                           Luxury real estate landing page (GSAP, ScrollTrigger, Lenis)
+```
+
+## Adding a new website
+1. Put it in `<category>/<website-name>/` with its own `index.html`.
+2. Save a 1200×750 screenshot in `assets/thumbs/`.
+3. Add a card for it in the root `index.html` (copy an existing `.proj` block).
+
+All brand names, prices and contact details are demo content.

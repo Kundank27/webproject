@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelle Estates · Where Extraordinary Living Begins</title>
+  <meta name="description" content="Aurelle Estates: a visual showcase of luxury residences, architecture and lifestyle." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ================= PRELOADER ================= -->
+<div class="loader" id="loader">
+  <div class="loader__top">
+    <span>Aurelle Estates</span>
+    <span>Est. 2009</span>
+  </div>
+  <div class="loader__center">
+    <div class="loader__word"><span>A</span><span>u</span><span>r</span><span>e</span><span>l</span><span>l</span><span>e</span></div>
+    <div class="loader__line"><i></i></div>
+  </div>
+  <div class="loader__bottom">
+    <span>Extraordinary living</span>
+    <span class="loader__count"><b id="loadNum">000</b></span>
+  </div>
+</div>
+
+<!-- cursor -->
+<div class="cursor" id="cursor"><span>View</span></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a href="#home" class="nav__logo" data-magnetic>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 34 L20 6 L34 34" /><path d="M12 24 H28" /></svg>
+    <span>Aurelle</span>
+  </a>
+  <nav class="nav__links">
+    <a href="#home"><span data-text="Home">Home</span></a>
+    <a href="#properties"><span data-text="Properties">Properties</span></a>
+    <a href="#architecture"><span data-text="Architecture">Architecture</span></a>
+    <a href="#about"><span data-text="About">About</span></a>
+    <a href="#contact"><span data-text="Contact">Contact</span></a>
+  </nav>
+  <a href="#contact" class="nav__cta" data-magnetic>Private Viewing</a>
+</header>
+
+<main id="main">
+
+<!-- ================= 1. HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero__media">
+    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=2400&q=85" alt="Contemporary luxury mansion at dusk" />
+  </div>
+  <div class="hero__shade"></div>
+
+  <div class="hero__inner">
+    <p class="hero__kicker"><span class="rule"></span>Luxury Residences · Collection 2026</p>
+    <h1 class="hero__title">
+      <span class="line"><span>Where Extraordinary</span></span>
+      <span class="line"><span><em>Living</em> Begins.</span></span>
+    </h1>
+    <div class="hero__foot">
+      <p class="hero__sub">Discover a world where architecture, elegance, and lifestyle exist in perfect harmony.</p>
+      <div class="hero__btns">
+        <a href="#properties" class="btn btn--light" data-magnetic><span>Explore Our World</span></a>
+        <a href="#about" class="btn btn--ghost" data-magnetic><span>Discover More</span><i class="arrow"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__meta">
+    <span>Mumbai</span><span>Alibaug</span><span>Goa</span><span>Dubai</span>
+  </div>
+  <a href="#about" class="scroll-ind" aria-label="Scroll down">
+    <span class="scroll-ind__text">Scroll</span>
+    <span class="scroll-ind__track"><i></i></span>
+  </a>
+</section>
+
+<!-- ================= 2. INTRO ================= -->
+<section class="intro light" id="about">
+  <div class="wrap">
+    <p class="label" data-fade>(01) The House of Aurelle</p>
+    <h2 class="intro__title" data-lines>
+      <span class="line"><span>Not Just Spaces.</span></span>
+      <span class="line"><span>A Way <span class="pill-img"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="" /></span> of <em>Living.</em></span></span>
+    </h2>
+
+    <div class="intro__grid">
+      <div class="intro__img clip-reveal" data-cursor="view">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&q=85" alt="Sunlit minimalist living room" data-parallax-img />
+      </div>
+      <div class="intro__text">
+        <p class="intro__lead" data-words>For over fifteen years, Aurelle has shaped homes that are felt before they are seen: rare addresses where light, material and silence are composed with the precision of fine art.</p>
+        <p class="intro__body" data-fade>Each residence is a dialogue between architecture and nature. Each one is made for the few who know that true luxury lies in detail, privacy and timeless design.</p>
+        <div class="signature" data-fade>
+          <span class="signature__name">Aurelle</span>
+          <span class="signature__role">Founder's note · Since 2009</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. PROPERTIES ================= -->
+<section class="props light" id="properties">
+  <div class="wrap">
+    <div class="props__head">
+      <p class="label" data-fade>(02) Signature Properties</p>
+      <h2 class="big-title" data-lines>
+        <span class="line"><span>The Signature</span></span>
+        <span class="line"><span><em>Collection</em></span></span>
+      </h2>
+    </div>
+
+    <article class="prop prop--a">
+      <div class="prop__img clip-reveal" data-cursor="view">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=2000&q=85" alt="Villa Solenne exterior" data-parallax-img />
+      </div>
+      <div class="prop__info">
+        <span class="prop__no">01</span>
+        <h3 class="prop__name" data-lines><span class="line"><span>Villa <em>Solenne</em></span></span></h3>
+        <p class="prop__loc" data-fade>Alibaug, Maharashtra</p>
+        <p class="prop__desc" data-fade>A sculpted retreat in stone and glass, opening onto three acres of coastal gardens and a 30-metre reflecting pool.</p>
+        <div class="prop__meta" data-fade><span>6 Suites</span><span>12,400 sq.ft</span><span class="price">₹ 42 Cr</span></div>
+      </div>
+    </article>
+
+    <article class="prop prop--b">
+      <div class="prop__img clip-reveal" data-cursor="view">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=2000&q=85" alt="The Azure Residence with pool" data-parallax-img />
+      </div>
+      <div class="prop__info">
+        <span class="prop__no">02</span>
+        <h3 class="prop__name" data-lines><span class="line"><span>The <em>Azure</em></span></span><span class="line"><span>Residence</span></span></h3>
+        <p class="prop__loc" data-fade>Assagao, North Goa</p>
+        <p class="prop__desc" data-fade>Indoor and outdoor living merge under cantilevered roofs, framed by an infinity edge that seems to pour into the palms.</p>
+        <div class="prop__meta" data-fade><span>5 Suites</span><span>9,800 sq.ft</span><span class="price">₹ 28 Cr</span></div>
+      </div>
+    </article>
+
+    <article class="prop prop--c">
+      <div class="prop__img clip-reveal" data-cursor="view">
+        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=2000&q=85" alt="Maison Lumière facade" data-parallax-img />
+      </div>
+      <div class="prop__info">
+        <span class="prop__no">03</span>
+        <h3 class="prop__name" data-lines><span class="line"><span>Maison <em>Lumière</em></span></span></h3>
+        <p class="prop__loc" data-fade>Jubilee Hills, Hyderabad</p>
+        <p class="prop__desc" data-fade>Quiet geometry in warm timber and travertine, designed around a central courtyard of light.</p>
+        <div class="prop__meta" data-fade><span>7 Suites</span><span>14,200 sq.ft</span><span class="price">₹ 36 Cr</span></div>
+      </div>
+    </article>
+
+    <article class="prop prop--d">
+      <div class="prop__img clip-reveal" data-cursor="view">
+        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=2000&q=85" alt="Sky Pavilion residence" data-parallax-img />
+      </div>
+      <div class="prop__info">
+        <span class="prop__no">04</span>
+        <h3 class="prop__name" data-lines><span class="line"><span>The Sky</span></span><span class="line"><span><em>Pavilion</em></span></span></h3>
+        <p class="prop__loc" data-fade>Worli Sea Face, Mumbai</p>
+        <p class="prop__desc" data-fade>A full-floor sanctuary suspended above the Arabian Sea, with 270° horizons and a private sky garden.</p>
+        <div class="prop__meta" data-fade><span>4 Suites</span><span>8,600 sq.ft</span><span class="price">₹ 65 Cr</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 4. ARCHITECTURE ================= -->
+<section class="arch dark" id="architecture">
+  <div class="arch__pin">
+    <div class="arch__frame">
+      <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=2400&q=85" alt="Contemporary white architecture" />
+    </div>
+    <div class="arch__title">
+      <p class="label label--light">(03) Architectural Excellence</p>
+      <h2>
+        <span class="line"><span>Architecture</span></span>
+        <span class="line"><span>That <em>Inspires.</em></span></span>
+        <span class="line"><span>Spaces That</span></span>
+        <span class="line"><span><em>Belong.</em></span></span>
+      </h2>
+    </div>
+  </div>
+
+  <div class="arch__layers wrap">
+    <div class="arch__col">
+      <p class="arch__text" data-words>Every line drawn with intention. Every material chosen for how it ages, how it catches the light, and how it feels under bare feet.</p>
+      <ul class="arch__list">
+        <li data-fade><span>i.</span>Light as a building material</li>
+        <li data-fade><span>ii.</span>Honest, enduring materials</li>
+        <li data-fade><span>iii.</span>Landscape as architecture</li>
+      </ul>
+    </div>
+    <div class="arch__stack">
+      <div class="arch__s1 clip-reveal" data-speed="-12" data-cursor="view"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1200&q=85" alt="Architectural detail" /></div>
+      <div class="arch__s2 clip-reveal" data-speed="18" data-cursor="view"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1000&q=85" alt="Modern villa facade" /></div>
+    </div>
+  </div>
+  <div class="arch__marquee" aria-hidden="true">
+    <div class="arch__marquee-track">
+      <span>Form</span><b>✦</b><span>Light</span><b>✦</b><span>Material</span><b>✦</b><span>Silence</span><b>✦</b><span>Form</span><b>✦</b><span>Light</span><b>✦</b><span>Material</span><b>✦</b><span>Silence</span><b>✦</b>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. LIFESTYLE ================= -->
+<section class="life light">
+  <div class="wrap">
+    <div class="life__head">
+      <p class="label" data-fade>(04) The Lifestyle</p>
+      <h2 class="big-title" data-lines>
+        <span class="line"><span>A Life <em>Composed</em></span></span>
+        <span class="line"><span>in Every Detail</span></span>
+      </h2>
+    </div>
+    <div class="collage">
+      <figure class="tile tile--1 clip-reveal" data-cursor="view"><img src="https://images.unsplash.com/photo-1613545325278-f24b0cae1224?w=1400&q=85" alt="Luxury interior" /><figcaption><span>01</span>Luxury Interiors</figcaption></figure>
+      <figure class="tile tile--2 clip-reveal" data-cursor="view"><img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=1400&q=85" alt="Infinity pool" /><figcaption><span>02</span>Infinity Pools</figcaption></figure>
+      <figure class="tile tile--3 clip-reveal" data-cursor="view"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1400&q=85" alt="Contemporary villa" /><figcaption><span>03</span>Contemporary Villas</figcaption></figure>
+      <div class="tile tile--quote" data-fade>
+        <p>“Space, light and order. Those are the things that men need just as much as they need bread or a place to sleep.”</p>
+        <span>Le Corbusier</span>
+      </div>
+      <figure class="tile tile--4 clip-reveal" data-cursor="view"><img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1400&q=85" alt="Minimalist living space" /><figcaption><span>04</span>Minimalist Living</figcaption></figure>
+      <figure class="tile tile--5 clip-reveal" data-cursor="view"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=85" alt="Mountain landscape" /><figcaption><span>05</span>Beautiful Landscapes</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. PHILOSOPHY ================= -->
+<section class="philo" id="philosophy">
+  <div class="wrap philo__wrap">
+    <p class="label label--auto" data-fade>(05) Our Philosophy</p>
+    <h2 class="philo__statement" id="philoText">True Luxury Is an Experience, Not a Possession.</h2>
+    <div class="philo__row">
+      <div class="philo__img clip-reveal" data-cursor="view">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=85" alt="Serene architectural interior" data-parallax-img />
+      </div>
+      <p class="philo__note" data-fade>We believe a home should hold you the way a great piece of music does: quietly and completely, and for a lifetime.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. STATS ================= -->
+<section class="stats dark">
+  <div class="wrap stats__grid">
+    <div class="stat"><span class="stat__num"><b data-count="250">0</b>+</span><span class="stat__lbl">Exclusive Residences</span></div>
+    <div class="stat"><span class="stat__num"><b data-count="18">0</b>+</span><span class="stat__lbl">Premium Locations</span></div>
+    <div class="stat"><span class="stat__num"><b data-count="15">0</b>+</span><span class="stat__lbl">Years of Excellence</span></div>
+    <div class="stat"><span class="stat__num"><b data-count="500">0</b>+</span><span class="stat__lbl">Happy Families</span></div>
+  </div>
+</section>
+
+<!-- ================= 8. CLOSING ================= -->
+<section class="closing dark" id="contact">
+  <div class="closing__media">
+    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=2400&q=85" alt="Luxury residence interior at golden hour" />
+  </div>
+  <div class="closing__shade"></div>
+  <div class="closing__inner">
+    <p class="label label--light" data-fade>(06) Begin Your Journey</p>
+    <h2 class="closing__title" data-lines>
+      <span class="line"><span>Your Vision of</span></span>
+      <span class="line"><span><em>Exceptional Living</em></span></span>
+      <span class="line"><span>Starts Here.</span></span>
+    </h2>
+    <a href="#contact" class="circle-btn" data-magnetic data-fade>
+      <span class="circle-btn__fill"></span>
+      <span class="circle-btn__txt">Contact<br />Us</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= 9. FOOTER ================= -->
+<footer class="footer dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__claim">Let's create something <em>timeless</em> together.</p>
+      <a href="#home" class="footer__up" data-magnetic aria-label="Back to top">↑</a>
+    </div>
+    <div class="footer__grid">
+      <div>
+        <h5>Navigate</h5>
+        <a href="#home">Home</a><a href="#properties">Properties</a><a href="#architecture">Architecture</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h5>Studio</h5>
+        <p>Aurelle House, 14 Marine Drive<br />Mumbai 400020, India</p>
+      </div>
+      <div>
+        <h5>Enquiries</h5>
+        <p>+91 98765 43210<br />private@aurelle-estates.com</p>
+      </div>
+      <div>
+        <h5>Follow</h5>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2"/><path d="M11 21V9h4v2a4 4 0 0 1 6 3v7h-4v-6a2 2 0 0 0-4 0v6z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__brand" aria-hidden="true">Aurelle</div>
+    <div class="footer__bottom">
+      <span>© 2026 Aurelle Estates. All rights reserved.</span>
+      <span>Privacy · Terms</span>
+      <span>Crafted with intention</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Radhakrishnam Event Planner | Website Preview</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>html,body{margin:0;height:100%;background:#3d0810;color:#f4cdbd;font-family:system-ui,sans-serif;display:grid;place-items:center}</style>
+  <noscript><meta http-equiv="refresh" content="0; url=maroon-gold/"></noscript>
+  <script>
+    (function () {
+      var themes = ['maroon-gold', 'emerald', 'blush'], t = null;
+      try { t = localStorage.getItem('rk-theme'); } catch (e) {}
+      var h = location.hash.slice(1);
+      var pick = themes.indexOf(h) > -1 ? h : (themes.indexOf(t) > -1 ? t : themes[0]);
+      location.replace(pick + '/' + location.search);
+    })();
+  </script>
+</head>
+<body><p>Loading preview&hellip; <a href="maroon-gold/" style="color:inherit">Click here if it does not open</a></p></body>
+</html>

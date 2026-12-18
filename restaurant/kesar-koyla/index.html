@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kesar &amp; Koyla · Modern Indian Fire Kitchen</title>
-  <meta name="description" content="Kesar & Koyla: a visual showcase for a modern Indian fire kitchen. Live coal, slow dum and saffron." />
+  <title>Kesar &amp; Koyla · Fire Kitchen, India to the World</title>
+  <meta name="description" content="Kesar & Koyla: a visual showcase for a fire kitchen that cooks every cuisine that ever met a flame. Tandoor, robata, wood oven, asado." />
   <meta name="theme-color" content="#0c0907" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1626074353765-517a681e40be?w=2600&q=88&auto=format" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="is-loading">
@@ -44,12 +46,12 @@
   </a>
   <nav class="nav__links">
     <a href="#story"><span data-t="Story">Story</span></a>
-    <a href="#menu"><span data-t="Menu">Menu</span></a>
+    <a href="#menu"><span data-t="Signatures">Signatures</span></a>
+    <a href="#cuisines"><span data-t="Cuisines">Cuisines</span></a>
     <a href="#journey"><span data-t="Tasting">Tasting</span></a>
-    <a href="#chef"><span data-t="Chef">Chef</span></a>
-    <a href="#reserve"><span data-t="Visit">Visit</span></a>
+    <a href="#reserve"><span data-t="Reserve">Reserve</span></a>
   </nav>
-  <a href="#reserve" class="nav__cta" data-magnetic><span>Reserve a table</span></a>
+  <a href="#reserve" class="nav__cta" data-magnetic><span>Book a table</span></a>
 </header>
 
 <main>
@@ -60,26 +62,26 @@
 
   <!-- a full-screen photo, clipped to a plate. Scrolling opens the circle -->
   <div class="hero__reveal" id="reveal">
-    <div class="hero__spin" id="spin">
-      <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=2000&q=85" alt="Dum biryani served in a brass handi" />
+    <div class="hero__photo" id="heroPhoto">
+      <img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?w=2600&q=88&auto=format" alt="Tandoori chicken charred over live coal" fetchpriority="high" />
     </div>
     <div class="hero__revealShade"></div>
   </div>
 
   <div class="hero__ring" id="ring"><svg viewBox="0 0 400 400" aria-hidden="true">
     <defs><path id="ringPath" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0" /></defs>
-    <text><textPath href="#ringPath">LIVE COAL · SLOW DUM · WILD SAFFRON · SMOKED GHEE · LIVE COAL · SLOW DUM · WILD SAFFRON · SMOKED GHEE ·</textPath></text>
+    <text><textPath href="#ringPath">TANDOOR · ROBATA · WOOD OVEN · ASADO · MANGAL · WOK · TANDOOR · ROBATA · WOOD OVEN · ASADO · MANGAL · WOK ·</textPath></text>
   </svg></div>
 
   <h1 class="hero__title" aria-label="Kesar and Koyla">
-    <span class="hero__word hero__word--a" data-split>Kesar</span>
+    <span class="hero__word hero__word--a">Kesar</span>
     <span class="hero__amp">&amp;</span>
-    <span class="hero__word hero__word--b" data-split>Koyla</span>
+    <span class="hero__word hero__word--b">Koyla</span>
   </h1>
 
   <div class="hero__meta hero__meta--l">
     <span class="dev">आग · धुआँ · स्वाद</span>
-    <p>A modern Indian fire kitchen.<br />Everything here meets a flame.</p>
+    <p>A fire kitchen, from India to the world.<br />Nine cuisines. One flame.</p>
   </div>
   <div class="hero__meta hero__meta--r">
     <p>Lower Parel, Mumbai<br />Dinner · 7 pm till late</p>
@@ -88,7 +90,7 @@
 
   <!-- shown once the plate has filled the screen -->
   <div class="hero__inside" id="inside">
-    <p class="kicker">Fourteen hours under dough</p>
+    <p class="kicker">Every cuisine that ever met a flame</p>
     <h2 class="hero__insideTitle"><span class="line"><span>Cooked over</span></span><span class="line"><span><em>485°</em> of live coal</span></span></h2>
   </div>
 </section>
@@ -97,85 +99,85 @@
 <section class="story" id="story">
   <div class="wrap">
     <p class="kicker kicker--c"><span class="dot"></span>Our story</p>
-    <p class="story__text" id="ignite">We don't just cook with fire. We listen to it: the crackle of coal, the hiss of ghee, the long patience of dum. Every plate at Kesar &amp; Koyla begins with a flame lit at dawn and reaches your table still breathing smoke.</p>
+    <p class="story__text" id="ignite">We follow the fire wherever it cooks: the tandoors of Lucknow, the robata grills of Tokyo, the wood ovens of Naples and the asado pits of Buenos Aires. Every plate at Kesar &amp; Koyla begins with a flame lit at dawn and reaches your table still breathing smoke.</p>
     <div class="stats">
       <div><b data-count="485">0</b><span>°C · live coal tandoor</span></div>
-      <div><b data-count="14">0</b><span>hours · overnight dum</span></div>
-      <div><b data-count="36">0</b><span>spices · ground in house</span></div>
+      <div><b data-count="9">0</b><span>cuisines · one kitchen</span></div>
+      <div><b data-count="64">0</b><span>dishes · cooked on fire</span></div>
       <div><b data-count="4.9" data-dec="1">0</b><span>rating · 2,400 guests</span></div>
     </div>
   </div>
 </section>
 
-<!-- ================= 3. MENU: the spice wheel ================= -->
+<!-- ================= 3. SIGNATURES: the wheel, one dish from every fire ================= -->
 <section class="dial" id="menu">
   <div class="dial__pin">
     <div class="dial__head">
-      <p class="kicker"><span class="dot"></span>The menu</p>
+      <p class="kicker"><span class="dot"></span>Signatures · eight countries</p>
       <h2 class="h2">Turn the <em>wheel</em></h2>
     </div>
 
     <div class="dial__wheel" id="wheel">
       <div class="dial__track"></div>
       <!-- plates are placed around the circle by script.js -->
-      <figure class="plate"><img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=700&h=700&fit=crop&q=80" alt="Dum gosht biryani" /></figure>
-      <figure class="plate"><img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=700&h=700&fit=crop&q=80" alt="Seekh kebabs on the grill" /></figure>
-      <figure class="plate"><img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=700&h=700&fit=crop&q=80" alt="Paneer makhani with rice" /></figure>
-      <figure class="plate"><img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=700&h=700&fit=crop&q=80" alt="Prawn curry" /></figure>
-      <figure class="plate"><img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=700&h=700&fit=crop&q=80" alt="Goan fish curry" /></figure>
-      <figure class="plate"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700&h=700&fit=crop&q=80" alt="Samosas with green chilli" /></figure>
-      <figure class="plate"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=700&h=700&fit=crop&q=80" alt="Nihari with naan" /></figure>
-      <figure class="plate"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=700&h=700&fit=crop&q=80" alt="Butter chicken" /></figure>
+      <figure class="plate"><img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=700&h=700&fit=crop&q=85" alt="Butter chicken" /></figure>
+      <figure class="plate"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=700&h=700&fit=crop&q=85" alt="Wood-fired margherita pizza" /></figure>
+      <figure class="plate"><img src="https://images.unsplash.com/photo-1611599537845-1c7aca0091c0?w=700&h=700&fit=crop&q=85" alt="Grilled black cod" /></figure>
+      <figure class="plate"><img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=700&h=700&fit=crop&q=85" alt="Al pastor tacos" /></figure>
+      <figure class="plate"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700&h=700&fit=crop&q=85" alt="Mixed grill skewers" /></figure>
+      <figure class="plate"><img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?w=700&h=700&fit=crop&q=85" alt="Bibimbap with banchan" /></figure>
+      <figure class="plate"><img src="https://images.unsplash.com/photo-1558030006-450675393462?w=700&h=700&fit=crop&q=85" alt="Sliced picanha steak" /></figure>
+      <figure class="plate"><img src="https://images.unsplash.com/photo-1607330289024-1535c6b4e1c1?w=700&h=700&fit=crop&q=85" alt="Khao soi curry noodles" /></figure>
     </div>
 
     <div class="dial__info" id="dishInfo">
-      <article class="dish" data-heat="3">
-        <span class="dish__no">01 / 08 · Dum</span>
-        <h3 class="dish__name">Dum Gosht Biryani</h3>
-        <p class="dish__desc">Kid goat and aged basmati, sealed under dough and slow-cooked on coal for fourteen hours. Opened at your table.</p>
-        <div class="dish__foot"><span class="dish__price">₹ 845</span><span class="chilli"></span></div>
-      </article>
-      <article class="dish" data-heat="4">
-        <span class="dish__no">02 / 08 · Fire</span>
-        <h3 class="dish__name">Angaar Seekh</h3>
-        <p class="dish__desc">Hand-minced lamb with burnt garlic and bird's eye chilli, pressed on iron skewers and kissed by open flame.</p>
-        <div class="dish__foot"><span class="dish__price">₹ 695</span><span class="chilli"></span></div>
-      </article>
       <article class="dish" data-heat="2">
-        <span class="dish__no">03 / 08 · Tandoor</span>
-        <h3 class="dish__name">Paneer Makhani</h3>
-        <p class="dish__desc">Charred malai paneer in a tomato and cashew gravy, finished with smoked butter and fenugreek.</p>
-        <div class="dish__foot"><span class="dish__price">₹ 625</span><span class="chilli"></span></div>
-      </article>
-      <article class="dish" data-heat="2">
-        <span class="dish__no">04 / 08 · Coast</span>
-        <h3 class="dish__name">Malabar Prawn Moilee</h3>
-        <p class="dish__desc">Tiger prawns in coconut milk, curry leaf and green chilli. Gentle, fragrant, served with appam.</p>
-        <div class="dish__foot"><span class="dish__price">₹ 925</span><span class="chilli"></span></div>
-      </article>
-      <article class="dish" data-heat="4">
-        <span class="dish__no">05 / 08 · Coast</span>
-        <h3 class="dish__name">Goan Fish Recheado</h3>
-        <p class="dish__desc">Kingfish rubbed with red recheado masala, seared in a cast-iron pan and served with lemon and pickled onion.</p>
-        <div class="dish__foot"><span class="dish__price">₹ 875</span><span class="chilli"></span></div>
-      </article>
-      <article class="dish" data-heat="1">
-        <span class="dish__no">06 / 08 · Small plate</span>
-        <h3 class="dish__name">Truffle Samosa</h3>
-        <p class="dish__desc">Crisp hand-folded pastry with spiced potato, peas and black truffle. Tamarind and mint on the side.</p>
-        <div class="dish__foot"><span class="dish__price">₹ 395</span><span class="chilli"></span></div>
-      </article>
-      <article class="dish" data-heat="3">
-        <span class="dish__no">07 / 08 · Overnight</span>
-        <h3 class="dish__name">Koyla Nihari</h3>
-        <p class="dish__desc">Shank simmered overnight in bone broth and twenty-two spices, with khameeri naan straight from the tandoor.</p>
-        <div class="dish__foot"><span class="dish__price">₹ 795</span><span class="chilli"></span></div>
-      </article>
-      <article class="dish" data-heat="2">
-        <span class="dish__no">08 / 08 · Signature</span>
+        <span class="dish__no">01 / 08 · India · Tandoor</span>
         <h3 class="dish__name">Smoked Butter Chicken</h3>
         <p class="dish__desc">Tandoori chicken in a velvet makhani, smoked under a dome of burning coal right before it is served.</p>
         <div class="dish__foot"><span class="dish__price">₹ 745</span><span class="chilli"></span></div>
+      </article>
+      <article class="dish" data-heat="1">
+        <span class="dish__no">02 / 08 · Italy · Wood oven</span>
+        <h3 class="dish__name">Margherita di Bufala</h3>
+        <p class="dish__desc">Forty-eight-hour dough, San Marzano tomato and buffalo mozzarella, blistered for ninety seconds at 450°.</p>
+        <div class="dish__foot"><span class="dish__price">₹ 795</span><span class="chilli"></span></div>
+      </article>
+      <article class="dish" data-heat="1">
+        <span class="dish__no">03 / 08 · Japan · Robata</span>
+        <h3 class="dish__name">Miso Black Cod</h3>
+        <p class="dish__desc">Cod cured in sweet miso for three days, then grilled over binchotan charcoal until the edges caramelise.</p>
+        <div class="dish__foot"><span class="dish__price">₹ 1,450</span><span class="chilli"></span></div>
+      </article>
+      <article class="dish" data-heat="4">
+        <span class="dish__no">04 / 08 · Mexico · Trompo</span>
+        <h3 class="dish__name">Tacos al Pastor</h3>
+        <p class="dish__desc">Chilli-marinated pork shaved from the spit onto blue-corn tortillas, with charred pineapple and salsa roja.</p>
+        <div class="dish__foot"><span class="dish__price">₹ 695</span><span class="chilli"></span></div>
+      </article>
+      <article class="dish" data-heat="3">
+        <span class="dish__no">05 / 08 · Turkey · Mangal</span>
+        <h3 class="dish__name">Mangal Mixed Grill</h3>
+        <p class="dish__desc">Adana lamb, chicken shish and smoky aubergine from the open mangal, with flatbread and sumac onions.</p>
+        <div class="dish__foot"><span class="dish__price">₹ 1,195</span><span class="chilli"></span></div>
+      </article>
+      <article class="dish" data-heat="3">
+        <span class="dish__no">06 / 08 · Korea · Stone pot</span>
+        <h3 class="dish__name">Dolsot Bibimbap</h3>
+        <p class="dish__desc">Rice crisped in a scorching stone bowl, topped with seasoned vegetables, gochujang and a soft egg.</p>
+        <div class="dish__foot"><span class="dish__price">₹ 725</span><span class="chilli"></span></div>
+      </article>
+      <article class="dish" data-heat="1">
+        <span class="dish__no">07 / 08 · Argentina · Asado</span>
+        <h3 class="dish__name">Ember Picanha</h3>
+        <p class="dish__desc">Fat-capped rump, salted and slow-roasted over hardwood embers. Served with chimichurri.</p>
+        <div class="dish__foot"><span class="dish__price">₹ 1,650</span><span class="chilli"></span></div>
+      </article>
+      <article class="dish" data-heat="3">
+        <span class="dish__no">08 / 08 · Thailand · Wok</span>
+        <h3 class="dish__name">Khao Soi</h3>
+        <p class="dish__desc">Northern Thai coconut curry with egg noodles two ways, soft and fried crisp, with pickled mustard greens.</p>
+        <div class="dish__foot"><span class="dish__price">₹ 765</span><span class="chilli"></span></div>
       </article>
     </div>
 
@@ -185,47 +187,150 @@
 
 <!-- ================= 4. MARQUEE ================= -->
 <section class="marquee" aria-hidden="true">
-  <div class="marquee__row" data-dir="1"><span>Tandoor <i>✦</i> Dum <i>✦</i> Tadka <i>✦</i> Bhuna <i>✦</i> Smoke <i>✦</i> Tandoor <i>✦</i> Dum <i>✦</i> Tadka <i>✦</i> Bhuna <i>✦</i> Smoke <i>✦</i> </span></div>
+  <div class="marquee__row" data-dir="1"><span>Tandoor <i>✦</i> Robata <i>✦</i> Wood oven <i>✦</i> Asado <i>✦</i> Mangal <i>✦</i> Wok <i>✦</i> </span></div>
   <div class="marquee__row marquee__row--out" data-dir="-1"><span>केसर <i>✦</i> कोयला <i>✦</i> आग <i>✦</i> धुआँ <i>✦</i> केसर <i>✦</i> कोयला <i>✦</i> आग <i>✦</i> धुआँ <i>✦</i> </span></div>
 </section>
 
-<!-- ================= 5. TASTING JOURNEY: horizontal, with a burning fuse ================= -->
+<!-- ================= 5. CUISINES: pick a country ================= -->
+<section class="cuis" id="cuisines">
+  <div class="wrap">
+    <div class="cuis__head">
+      <p class="kicker"><span class="dot"></span>The full menu</p>
+      <h2 class="h2">Nine kitchens,<br /><em>one fire</em></h2>
+    </div>
+
+    <div class="cuis__grid">
+      <ul class="cuis__list" id="cuisList" role="tablist">
+        <li role="tab" aria-selected="true" class="is-on" data-i="0"><span class="cuis__n">01</span><b>India</b><small>Tandoor &amp; dum</small></li>
+        <li role="tab" aria-selected="false" data-i="1"><span class="cuis__n">02</span><b>Italy</b><small>Wood oven</small></li>
+        <li role="tab" aria-selected="false" data-i="2"><span class="cuis__n">03</span><b>Japan</b><small>Robata &amp; raw</small></li>
+        <li role="tab" aria-selected="false" data-i="3"><span class="cuis__n">04</span><b>Mexico</b><small>Comal &amp; trompo</small></li>
+        <li role="tab" aria-selected="false" data-i="4"><span class="cuis__n">05</span><b>Middle East</b><small>Mangal</small></li>
+        <li role="tab" aria-selected="false" data-i="5"><span class="cuis__n">06</span><b>China &amp; Thailand</b><small>Wok hei</small></li>
+        <li role="tab" aria-selected="false" data-i="6"><span class="cuis__n">07</span><b>American</b><small>Smokehouse</small></li>
+        <li role="tab" aria-selected="false" data-i="7"><span class="cuis__n">08</span><b>Desserts</b><small>Sweet fire</small></li>
+        <li role="tab" aria-selected="false" data-i="8"><span class="cuis__n">09</span><b>Bar</b><small>Smoke &amp; spirit</small></li>
+      </ul>
+
+      <div class="cuis__stage" data-cursor>
+        <div class="cuis__imgs" id="cuisImgs">
+          <img class="is-on" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=1400&q=85" alt="Biryani in a brass handi" />
+          <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=1400&q=85" alt="Prawn linguine in a pan" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1615361200141-f45040f367be?w=1400&q=85" alt="Salmon nigiri held with chopsticks" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=1400&q=85" alt="Plate of tacos" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=1400&q=85" alt="Shawarma with fries" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=1400&q=85" alt="Noodles with chopsticks" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400&q=85" alt="Double cheeseburger" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1400&q=85" alt="Ice cream with caramel" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?w=1400&q=85" alt="Dark cocktail with dried citrus" loading="lazy" />
+        </div>
+        <div class="cuis__menu" id="cuisMenu">
+          <ol class="is-on">
+            <li><span>Dum Gosht Biryani</span><i></i><b>845</b></li>
+            <li><span>Angaar Seekh Kebab</span><i></i><b>695</b></li>
+            <li><span>Tandoori Paneer Tikka</span><i></i><b>545</b></li>
+            <li><span>Dal Koyla</span><i></i><b>425</b></li>
+            <li><span>Garlic Butter Naan</span><i></i><b>145</b></li>
+          </ol>
+          <ol>
+            <li><span>Diavola Pizza</span><i></i><b>845</b></li>
+            <li><span>Gamberi Linguine</span><i></i><b>925</b></li>
+            <li><span>Truffle Tagliatelle</span><i></i><b>895</b></li>
+            <li><span>Burrata &amp; Heirloom Tomato</span><i></i><b>675</b></li>
+            <li><span>Wood-fired Focaccia</span><i></i><b>295</b></li>
+          </ol>
+          <ol>
+            <li><span>Salmon Nigiri</span><i></i><b>795</b></li>
+            <li><span>Tonkotsu Ramen</span><i></i><b>745</b></li>
+            <li><span>Chicken Yakitori</span><i></i><b>595</b></li>
+            <li><span>Pan-fried Gyoza</span><i></i><b>495</b></li>
+            <li><span>Spicy Tuna Roll</span><i></i><b>845</b></li>
+          </ol>
+          <ol>
+            <li><span>Birria Tacos</span><i></i><b>745</b></li>
+            <li><span>Street Elote</span><i></i><b>345</b></li>
+            <li><span>Tableside Guacamole</span><i></i><b>495</b></li>
+            <li><span>Chipotle Quesadilla</span><i></i><b>545</b></li>
+            <li><span>Smoked Mezcal Salsa</span><i></i><b>195</b></li>
+          </ol>
+          <ol>
+            <li><span>Chicken Shawarma</span><i></i><b>545</b></li>
+            <li><span>Hummus with Lamb</span><i></i><b>595</b></li>
+            <li><span>Crisp Falafel</span><i></i><b>445</b></li>
+            <li><span>Lamb Adana Kebab</span><i></i><b>895</b></li>
+            <li><span>Charred Pita &amp; Muhammara</span><i></i><b>345</b></li>
+          </ol>
+          <ol>
+            <li><span>Wok-hei Hakka Noodles</span><i></i><b>545</b></li>
+            <li><span>Dim Sum Basket</span><i></i><b>645</b></li>
+            <li><span>Pad Thai</span><i></i><b>595</b></li>
+            <li><span>Kung Pao Chicken</span><i></i><b>675</b></li>
+            <li><span>Thai Green Curry</span><i></i><b>695</b></li>
+          </ol>
+          <ol>
+            <li><span>Smash Cheeseburger</span><i></i><b>695</b></li>
+            <li><span>12-hour Smoked Brisket</span><i></i><b>1,295</b></li>
+            <li><span>Hickory Pork Ribs</span><i></i><b>1,145</b></li>
+            <li><span>Mac &amp; Cheese Skillet</span><i></i><b>495</b></li>
+            <li><span>Truffle Fries</span><i></i><b>345</b></li>
+          </ol>
+          <ol>
+            <li><span>Kesar Pista Kulfi</span><i></i><b>345</b></li>
+            <li><span>Classic Tiramisu</span><i></i><b>445</b></li>
+            <li><span>Churros &amp; Chocolate</span><i></i><b>395</b></li>
+            <li><span>Matcha Cheesecake</span><i></i><b>475</b></li>
+            <li><span>Burnt Basque Cheesecake</span><i></i><b>495</b></li>
+          </ol>
+          <ol>
+            <li><span>Smoked Old Fashioned</span><i></i><b>795</b></li>
+            <li><span>Masala Chai Martini</span><i></i><b>745</b></li>
+            <li><span>Mezcal Paloma</span><i></i><b>725</b></li>
+            <li><span>Yuzu Highball</span><i></i><b>695</b></li>
+            <li><span>Kokum Cooler (no alcohol)</span><i></i><b>295</b></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. TASTING JOURNEY: horizontal, with a burning fuse ================= -->
 <section class="journey" id="journey">
   <div class="journey__pin">
     <div class="journey__head">
-      <p class="kicker"><span class="dot"></span>Chef's tasting · six courses</p>
+      <p class="kicker"><span class="dot"></span>Chef's tasting · six courses · six countries</p>
       <h2 class="h2">One evening, <em>six fires</em></h2>
     </div>
     <div class="journey__track" id="track">
       <article class="course">
         <span class="course__no">I</span>
-        <div class="course__img"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=1000&q=80" alt="Samosa" /></div>
-        <p class="course__tag">Spark</p><h3>Truffle Samosa</h3><p>Tamarind glass, mint snow</p>
+        <div class="course__img"><img src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?w=1000&q=82" alt="Nigiri on a black slate" /></div>
+        <p class="course__tag">Japan · Spark</p><h3>Torched Nigiri</h3><p>Salmon, yuzu kosho, a flash of flame</p>
       </article>
       <article class="course">
         <span class="course__no">II</span>
-        <div class="course__img"><img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=1000&q=80" alt="Kebabs on the grill" /></div>
-        <p class="course__tag">Flame</p><h3>Angaar Seekh</h3><p>Burnt garlic, ember chutney</p>
+        <div class="course__img"><img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=1000&q=82" alt="Kebabs on the grill" /></div>
+        <p class="course__tag">India · Flame</p><h3>Angaar Seekh</h3><p>Burnt garlic, ember chutney</p>
       </article>
       <article class="course">
         <span class="course__no">III</span>
-        <div class="course__img"><img src="https://images.unsplash.com/photo-1625398407796-82650a8c135f?w=1000&q=80" alt="Meal served on a banana leaf" /></div>
-        <p class="course__tag">Leaf</p><h3>Coastal Sadhya</h3><p>Eleven small things on a banana leaf</p>
+        <div class="course__img"><img src="https://images.unsplash.com/photo-1625398407796-82650a8c135f?w=1000&q=82" alt="Meal served on a banana leaf" /></div>
+        <p class="course__tag">Kerala · Leaf</p><h3>Coastal Sadhya</h3><p>Eleven small things on a banana leaf</p>
       </article>
       <article class="course">
         <span class="course__no">IV</span>
-        <div class="course__img"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=1000&q=80" alt="Biryani" /></div>
-        <p class="course__tag">Dum</p><h3>The Sealed Handi</h3><p>Fourteen hours, opened at the table</p>
+        <div class="course__img"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=1000&q=82" alt="Hand-cut pasta" /></div>
+        <p class="course__tag">Italy · Wood</p><h3>Hand-cut Tagliatelle</h3><p>Brown butter, sage, smoked parmesan</p>
       </article>
       <article class="course">
         <span class="course__no">V</span>
-        <div class="course__img"><img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=1000&q=80" alt="Fish curry" /></div>
-        <p class="course__tag">Tide</p><h3>Kingfish Recheado</h3><p>Cast iron, red masala, lime</p>
+        <div class="course__img"><img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=1000&q=82" alt="Ribeye steak" /></div>
+        <p class="course__tag">Argentina · Ember</p><h3>Ember Ribeye</h3><p>Chimichurri, ash-roasted potato</p>
       </article>
       <article class="course">
         <span class="course__no">VI</span>
-        <div class="course__img"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1000&q=80" alt="Smoked cocktail" /></div>
-        <p class="course__tag">Ash</p><h3>Smoked Old Fashioned</h3><p>Jaggery, clove, a wisp of coal</p>
+        <div class="course__img"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1000&q=82" alt="Smoked cocktail" /></div>
+        <p class="course__tag">The bar · Ash</p><h3>Smoked Old Fashioned</h3><p>Jaggery, clove, a wisp of coal</p>
       </article>
       <div class="course course--end">
         <p>₹ 4,200 <small>per guest</small></p>
@@ -237,7 +342,7 @@
   </div>
 </section>
 
-<!-- ================= 6. CHEF: heat haze over the photo ================= -->
+<!-- ================= 7. CHEF: heat haze over the photo ================= -->
 <section class="chef" id="chef">
   <div class="wrap chef__grid">
     <div class="chef__photo" data-cursor>
@@ -246,74 +351,160 @@
     </div>
     <div class="chef__copy">
       <p class="kicker"><span class="dot"></span>The hands behind the fire</p>
-      <blockquote class="chef__quote" data-lines>
+      <blockquote class="chef__quote">
         "My grandmother cooked on coal. She never measured, she listened. I am still learning to listen."
       </blockquote>
       <p class="chef__name">Arjun Malhotra <span>Head chef &amp; founder</span></p>
-      <p class="chef__body">Trained in Lucknow's old kitchens and in Copenhagen, Arjun brings regional Indian recipes back to the open fire: charcoal from tamarind wood, spices toasted on iron, and nothing that a flame cannot improve.</p>
+      <p class="chef__body">Trained in Lucknow's old kitchens, in Tokyo and in Copenhagen, Arjun brings every fire he has cooked over under one roof: tamarind-wood charcoal, binchotan for the robata, oak for the pizza oven and nothing that a flame cannot improve.</p>
     </div>
   </div>
 </section>
 
-<!-- ================= 7. THE TABLE: dishes follow your cursor ================= -->
+<!-- ================= 8. THE TABLE: dishes follow your cursor ================= -->
 <section class="table" id="table">
   <div class="table__text">
     <p class="kicker kicker--c"><span class="dot"></span>Move across the table</p>
     <h2 class="table__title">Everything <em>arrives</em><br />still smoking</h2>
   </div>
   <div class="table__trail" id="trail">
-    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=75" alt="" />
-    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=75" alt="" />
-    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=75" alt="" />
-    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=75" alt="" />
-    <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600&q=75" alt="" />
-    <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=600&q=75" alt="" />
-    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&q=75" alt="" />
-    <img src="https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?w=600&q=75" alt="" />
-    <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=600&q=75" alt="" />
-    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=75" alt="" />
-    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=75" alt="" />
-    <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=75" alt="" />
+    <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1601924582970-9238bcb495d9?w=600&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1557872943-16a5ac26437e?w=600&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=600&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1593001874117-c99c800e3eb8?w=600&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=600&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=600&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80" alt="" />
   </div>
 </section>
 
-<!-- ================= 8. REVIEWS ================= -->
+<!-- ================= 9. REVIEWS ================= -->
 <section class="words">
   <div class="wrap">
     <div class="words__grid">
       <figure><blockquote>"The biryani arrives sealed. The waiter breaks the crust and the whole room turns around."</blockquote><figcaption>Food critic · Mumbai</figcaption></figure>
-      <figure><blockquote>"I have never been this happy to smell like smoke."</blockquote><figcaption>Guest · Google review</figcaption></figure>
-      <figure><blockquote>"Indian food that is confident enough to be quiet. Then it sets your mouth on fire."</blockquote><figcaption>Travel journal</figcaption></figure>
+      <figure><blockquote>"Ramen, tacos and butter chicken at one table, and every one of them tastes like the real thing."</blockquote><figcaption>Guest · Google review</figcaption></figure>
+      <figure><blockquote>"A kitchen confident enough to be quiet. Then it sets your mouth on fire."</blockquote><figcaption>Travel journal</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- ================= 9. RESERVE ================= -->
+<!-- ================= 10. RESERVE: the form fills in the ticket as you type ================= -->
 <section class="reserve" id="reserve">
-  <div class="reserve__bg"><img src="https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=2000&q=80" alt="Dim, warm restaurant dining room" /></div>
-  <div class="wrap reserve__grid">
-    <div class="reserve__copy">
-      <p class="kicker"><span class="dot"></span>Visit us</p>
+  <div class="reserve__bg"><img src="https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=2000&q=80" alt="Dim, warm restaurant dining room" loading="lazy" /></div>
+  <div class="wrap">
+    <div class="reserve__head">
+      <p class="kicker"><span class="dot"></span>Reservations</p>
       <h2 class="h2 h2--big">Come hungry.<br /><em>Leave warm.</em></h2>
-      <div class="reserve__info">
-        <div><small>Where</small><p>Mill Compound 7, Lower Parel<br />Mumbai 400013</p></div>
-        <div><small>When</small><p>Tue to Sun · 7 pm to 1 am<br />Closed on Mondays</p></div>
-        <div><small>Call</small><p>+91 98000 00000<br />hello@kesarkoyla.in</p></div>
-      </div>
     </div>
-    <div class="ticket" data-tilt>
-      <div class="ticket__top">
-        <span>Table reservation</span><span>No. 0485</span>
-      </div>
-      <div class="ticket__rows">
-        <div><small>Date</small><b>Fri, 24 Dec</b></div>
-        <div><small>Time</small><b>8:30 pm</b></div>
-        <div><small>Guests</small><b>2 people</b></div>
-        <div><small>Seating</small><b>By the tandoor</b></div>
-      </div>
-      <div class="ticket__tear"></div>
-      <a href="#reserve" class="btn btn--full"><span>Reserve this table</span></a>
-      <p class="ticket__note">Demo website · no booking is made</p>
+
+    <div class="reserve__grid">
+      <form class="book" id="book" novalidate>
+        <div class="book__row">
+          <label class="field">
+            <input type="text" name="name" id="fName" autocomplete="name" placeholder=" " required />
+            <span>Your name</span><i></i>
+          </label>
+          <label class="field">
+            <input type="tel" name="phone" id="fPhone" autocomplete="tel" inputmode="numeric" maxlength="10" placeholder=" " required />
+            <span>Phone number</span><i></i>
+          </label>
+        </div>
+
+        <fieldset class="group">
+          <legend>Date</legend>
+          <div class="chips chips--date" id="dates"></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Time</legend>
+          <div class="chips" id="times">
+            <button type="button" class="chip">7:00 pm</button>
+            <button type="button" class="chip">7:30 pm</button>
+            <button type="button" class="chip">8:00 pm</button>
+            <button type="button" class="chip is-on">8:30 pm</button>
+            <button type="button" class="chip">9:00 pm</button>
+            <button type="button" class="chip">9:30 pm</button>
+            <button type="button" class="chip">10:00 pm</button>
+            <button type="button" class="chip">10:30 pm</button>
+          </div>
+        </fieldset>
+
+        <div class="book__row book__row--mid">
+          <fieldset class="group">
+            <legend>Guests</legend>
+            <div class="stepper">
+              <button type="button" id="gMinus" aria-label="Fewer guests">−</button>
+              <output id="gCount">2</output>
+              <button type="button" id="gPlus" aria-label="More guests">+</button>
+            </div>
+          </fieldset>
+          <fieldset class="group">
+            <legend>Occasion</legend>
+            <div class="chips" id="occasion">
+              <button type="button" class="chip is-on">Just dinner</button>
+              <button type="button" class="chip">Birthday</button>
+              <button type="button" class="chip">Anniversary</button>
+              <button type="button" class="chip">Date night</button>
+              <button type="button" class="chip">Business</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <fieldset class="group">
+          <legend>Where would you like to sit?</legend>
+          <div class="seats" id="seats">
+            <button type="button" class="seat is-on"><b>By the tandoor</b><small>Watch the fire up close</small></button>
+            <button type="button" class="seat"><b>Chef's counter</b><small>Eight seats, open kitchen</small></button>
+            <button type="button" class="seat"><b>Courtyard</b><small>Under the lanterns</small></button>
+            <button type="button" class="seat"><b>Private room</b><small>Up to 14 guests</small></button>
+          </div>
+        </fieldset>
+
+        <label class="field field--area">
+          <textarea name="notes" id="fNotes" rows="2" placeholder=" "></textarea>
+          <span>Allergies or special requests (optional)</span><i></i>
+        </label>
+
+        <button type="submit" class="btn btn--full btn--book" id="bookBtn"><span>Confirm reservation</span></button>
+        <p class="book__note">Demo website · no real booking is made and nothing is sent anywhere</p>
+      </form>
+
+      <aside class="ticket-wrap">
+        <div class="ticket" id="ticket">
+          <div class="ticket__top">
+            <span>Table reservation</span><span id="tNo">No. 0485</span>
+          </div>
+          <div class="ticket__guest">
+            <small>Reserved for</small>
+            <b id="tName">Your name</b>
+          </div>
+          <div class="ticket__rows">
+            <div><small>Date</small><b id="tDate">—</b></div>
+            <div><small>Time</small><b id="tTime">8:30 pm</b></div>
+            <div><small>Guests</small><b id="tGuests">2 people</b></div>
+            <div><small>Seating</small><b id="tSeat">By the tandoor</b></div>
+          </div>
+          <div class="ticket__occ"><small>Occasion</small><b id="tOcc">Just dinner</b></div>
+          <div class="ticket__tear"></div>
+          <div class="ticket__stub">
+            <div class="ticket__code" aria-hidden="true"></div>
+            <p>Kesar &amp; Koyla · Mill Compound 7, Lower Parel</p>
+          </div>
+          <div class="stamp" id="stamp"><span>Confirmed</span><small>See you by the fire</small></div>
+        </div>
+        <div class="reserve__info">
+          <div><small>Where</small><p>Mill Compound 7, Lower Parel, Mumbai 400013</p></div>
+          <div><small>When</small><p>Tue to Sun · 7 pm to 1 am</p></div>
+          <div><small>Call</small><p>+91 98000 00000</p></div>
+        </div>
+      </aside>
     </div>
   </div>
 </section>

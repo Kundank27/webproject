@@ -293,8 +293,8 @@
       .add(heroScroll);
   }
 
-  // the plate turns slowly the whole time
-  gsap.to('#spin', { rotation: 360, duration: 90, repeat: -1, ease: 'none' });
+  // the photo breathes very slightly (kept small so it stays sharp)
+  gsap.fromTo('#heroPhoto', { scale: 1 }, { scale: 1.045, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
   const r0 = () => Math.min(innerWidth, innerHeight) * (mobile() ? .28 : .21);
   const rMax = () => Math.hypot(innerWidth, innerHeight) * .62;
@@ -314,7 +314,7 @@
     }
   })
     .fromTo('#reveal', { '--r': () => r0() + 'px' }, { '--r': () => rMax() + 'px', ease: 'power2.in', duration: 1 }, 0)
-    .fromTo('#reveal', { '--zoom': 1.25 }, { '--zoom': 1, duration: 1 }, 0)
+    .fromTo('#reveal', { '--zoom': 1.1 }, { '--zoom': 1, duration: 1 }, 0)
     .to(heroA, { xPercent: -160, opacity: 0, stagger: .02, duration: .5, ease: 'power2.in' }, 0)
     .to(heroB, { xPercent: 160, opacity: 0, stagger: { each: .02, from: 'end' }, duration: .5, ease: 'power2.in' }, 0)
     .to('.hero__amp', { scale: 4, opacity: 0, duration: .5 }, 0)
@@ -457,6 +457,48 @@
   });
 
   /* =====================================================
+     5b. CUISINES: pick a country, the photo burns in from where you clicked
+     ===================================================== */
+  const cuisTabs = $$('#cuisList li');
+  const cuisImgs = $$('#cuisImgs img');
+  const cuisMenus = $$('#cuisMenu ol');
+  const stage = $('.cuis__stage');
+  let cuisOn = 0;
+  function showCuisine(i, ev) {
+    if (i === cuisOn) return;
+    const prevImg = cuisImgs[cuisOn];
+    cuisOn = i;
+    cuisTabs.forEach((t, k) => { t.classList.toggle('is-on', k === i); t.setAttribute('aria-selected', k === i); });
+    // where the new photo starts burning in from
+    let ox = 50, oy = 50;
+    if (ev && ev.clientX) {
+      const r = stage.getBoundingClientRect();
+      ox = gsap.utils.clamp(0, 100, (ev.clientX - r.left) / r.width * 100);
+      oy = gsap.utils.clamp(0, 100, (ev.clientY - r.top) / r.height * 100);
+    }
+    const img = cuisImgs[i];
+    cuisImgs.forEach(im => { gsap.killTweensOf(im); im.style.zIndex = 0; });
+    prevImg.style.zIndex = 1;
+    img.style.zIndex = 2;
+    img.classList.add('is-on');
+    gsap.fromTo(img, { opacity: 1, clipPath: `circle(0% at ${ox}% ${oy}%)`, scale: 1.18 }, {
+      clipPath: `circle(150% at ${ox}% ${oy}%)`, scale: 1, duration: 1.1, ease: 'power3.inOut',
+      onComplete: () => cuisImgs.forEach(im => { if (im !== img) im.classList.toggle('is-on', false); })
+    });
+    const r = stage.getBoundingClientRect();
+    for (let k = 0; k < 8; k++) spark(r.left + r.width * ox / 100, r.top + r.height * oy / 100, 2);
+    cuisMenus.forEach((m, k) => m.classList.toggle('is-on', k === i));
+    gsap.fromTo($$('li', cuisMenus[i]), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7, stagger: .06, ease: EXPO, delay: .2 });
+  }
+  cuisTabs.forEach((t, i) => {
+    t.addEventListener('click', e => showCuisine(i, e));
+    if (!isTouch) t.addEventListener('mouseenter', e => showCuisine(i, e));
+  });
+  gsap.from('.cuis__head > *', { y: 50, opacity: 0, duration: 1.2, stagger: .1, ease: EXPO, scrollTrigger: { trigger: '.cuis', start: 'top 70%' } });
+  gsap.from(cuisTabs, { x: -40, opacity: 0, duration: 1, stagger: .05, ease: EXPO, scrollTrigger: { trigger: '.cuis__grid', start: 'top 75%' } });
+  gsap.fromTo(stage, { clipPath: 'inset(12% 12% 12% 12% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: '.cuis__grid', start: 'top 75%' } });
+
+  /* =====================================================
      6. TASTING JOURNEY: horizontal with a burning fuse
      ===================================================== */
   const track = $('#track');
@@ -572,7 +614,118 @@
   const resTitle = split($('.reserve .h2'));
   gsap.from(resTitle, { yPercent: 110, opacity: 0, rotate: 6, duration: 1.2, stagger: .02, ease: EXPO, scrollTrigger: { trigger: '.reserve', start: 'top 65%' } });
   gsap.from('.reserve .kicker, .reserve__info > div', { y: 40, opacity: 0, duration: 1, stagger: .1, ease: EXPO, scrollTrigger: { trigger: '.reserve', start: 'top 60%' } });
+  gsap.from('.book > *', { y: 50, opacity: 0, duration: 1.1, stagger: .07, ease: EXPO, scrollTrigger: { trigger: '.book', start: 'top 80%' } });
   gsap.from('.ticket', { y: 120, rotate: -6, opacity: 0, duration: 1.6, ease: EXPO, scrollTrigger: { trigger: '.ticket', start: 'top 85%' } });
+
+  /* ---------- Booking form: every choice is written onto the ticket ---------- */
+  const form = $('#book');
+  const T = id => $('#' + id);
+  function writeTicket(id, text) {
+    const el = T(id);
+    if (el.textContent === text) return;
+    el.textContent = text;
+    el.classList.toggle('flash', false); void el.offsetWidth; el.classList.add('flash');
+  }
+  // the next 10 days as date chips
+  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const datesEl = $('#dates');
+  for (let k = 0; k < 10; k++) {
+    const d = new Date(); d.setDate(d.getDate() + k);
+    const closed = d.getDay() === 1;   // closed on Mondays
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip';
+    b.innerHTML = `<small>${k === 0 ? 'Today' : k === 1 ? 'Tmrw' : days[d.getDay()]}</small><b>${d.getDate()}</b><em>${closed ? 'Closed' : months[d.getMonth()]}</em>`;
+    b.dataset.label = `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
+    if (closed) { b.disabled = true; b.style.opacity = .35; b.style.cursor = 'not-allowed'; }
+    datesEl.appendChild(b);
+  }
+  const firstOpen = $$('.chip', datesEl).find(b => !b.disabled);
+  firstOpen.classList.add('is-on');
+  T('tDate').textContent = firstOpen.dataset.label;
+
+  function chipGroup(wrap, sel, onPick) {
+    $$(sel, wrap).forEach(b => b.addEventListener('click', () => {
+      if (b.disabled) return;
+      $$(sel, wrap).forEach(x => x.classList.toggle('is-on', false));
+      b.classList.add('is-on');
+      gsap.fromTo(b, { scale: .9 }, { scale: 1, duration: .5, ease: 'back.out(3)' });
+      onPick(b);
+    }));
+  }
+  chipGroup(datesEl, '.chip', b => writeTicket('tDate', b.dataset.label));
+  chipGroup($('#times'), '.chip', b => writeTicket('tTime', b.textContent));
+  chipGroup($('#occasion'), '.chip', b => writeTicket('tOcc', b.textContent));
+  chipGroup($('#seats'), '.seat', b => writeTicket('tSeat', $('b', b).textContent));
+
+  let guests = 2;
+  const gOut = $('#gCount');
+  function setGuests(n) {
+    guests = gsap.utils.clamp(1, 14, n);
+    gOut.textContent = guests;
+    gsap.fromTo(gOut, { y: -10, opacity: .3 }, { y: 0, opacity: 1, duration: .4, ease: 'back.out(3)' });
+    writeTicket('tGuests', guests === 1 ? '1 person' : guests + ' people');
+  }
+  $('#gMinus').addEventListener('click', () => setGuests(guests - 1));
+  $('#gPlus').addEventListener('click', () => setGuests(guests + 1));
+
+  const fName = $('#fName'), fPhone = $('#fPhone');
+  const tName = T('tName');
+  const phoneLabel = $('span', fPhone.closest('.field'));
+  function nameOnTicket() {
+    const v = fName.value.trim();
+    tName.textContent = v || 'Your name';
+    tName.classList.toggle('is-empty', !v);
+  }
+  nameOnTicket();
+  fName.addEventListener('input', () => { nameOnTicket(); fName.closest('.field').classList.toggle('is-bad', false); });
+  fPhone.addEventListener('input', () => {
+    fPhone.value = fPhone.value.replace(/\D/g, '').slice(0, 10);
+    fPhone.closest('.field').classList.toggle('is-bad', false);
+    phoneLabel.textContent = 'Phone number';
+  });
+
+  const stamp = $('#stamp');
+  const btn = $('#bookBtn');
+  let booked = false;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (booked) { resetBooking(); return; }
+    const bad = [];
+    if (fName.value.trim().length < 2) bad.push(fName);
+    if (!/^[6-9]\d{9}$/.test(fPhone.value)) bad.push(fPhone);
+    $$('.field', form).forEach(f => f.classList.toggle('is-bad', false));
+    if (bad.length) {
+      bad.forEach(i => { const f = i.closest('.field'); void f.offsetWidth; f.classList.add('is-bad'); });
+      if (bad.includes(fPhone)) phoneLabel.textContent = 'Enter a 10-digit mobile number';
+      bad[0].focus();
+      return;
+    }
+    btn.classList.add('is-busy');
+    $('span', btn).textContent = 'Lighting your table';
+    setTimeout(() => {
+      booked = true;
+      btn.classList.toggle('is-busy', false);
+      $('span', btn).textContent = 'Make another booking';
+      writeTicket('tNo', 'No. ' + String(Math.floor(1000 + Math.random() * 8999)));
+      // the stamp slams onto the ticket
+      const tk = $('#ticket');
+      gsap.timeline()
+        .fromTo(stamp, { opacity: 0, scale: 3, rotate: -30 }, { opacity: 1, scale: 1, rotate: -12, duration: .45, ease: 'power4.in' })
+        .fromTo(tk, { y: 0 }, { y: 6, duration: .08, yoyo: true, repeat: 1 }, '-=.02');
+      const r = stamp.getBoundingClientRect();
+      for (let k = 0; k < 24; k++) spark(r.left + Math.random() * r.width, r.top + Math.random() * r.height, 2.4);
+      if (innerWidth <= 1000) tk.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 1300);
+  });
+  function resetBooking() {
+    booked = false;
+    gsap.to(stamp, { opacity: 0, scale: 1.4, duration: .4 });
+    form.reset();
+    nameOnTicket();
+    $('span', btn).textContent = 'Confirm reservation';
+    fName.focus();
+  }
 
   const ticket = $('.ticket');
   if (!isTouch) {

@@ -16,6 +16,8 @@ real-estate/
   aurelle-estates/                           Luxury real estate landing page (GSAP, ScrollTrigger, Lenis)
 restaurant/
   kesar-koyla/                               Modern Indian fire-kitchen restaurant (GSAP, canvas embers, burn intro)
+salon/
+  velour/                                    Luxury hair, skin & bridal salon (comb intro, vanity mirror, colour fan)
 ```
 
 ## Adding a new website

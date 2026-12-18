@@ -112,7 +112,7 @@
     .theme span i { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); flex: none; }
 
     /* coming soon */
-    .soon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .soon { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .soon div { position: relative; padding: 34px 26px; border-radius: 16px; border: 1px dashed rgba(243,239,232,.18); min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transition: border-color .4s, background .4s; }
     .soon div:hover { border-color: var(--gold); background: rgba(200,169,120,.05); }
     .soon b { font-family: var(--serif); font-weight: 300; font-size: 34px; line-height: 1.05; }
@@ -154,6 +154,7 @@
     <a href="#wedding">Wedding</a>
     <a href="#real-estate">Real Estate</a>
     <a href="#restaurant">Restaurant</a>
+    <a href="#salon">Salon</a>
     <a href="#soon">Coming Soon</a>
   </nav>
   <a href="#contact" class="pill">Get your website</a>
@@ -170,8 +171,8 @@
     <div class="hero__foot">
       <p class="rv" style="--d:.6s">Browse real website designs by industry. Every one has cinematic animation, is mobile-first, and is made to turn visitors into enquiries.</p>
       <div class="counts rv" style="--d:.75s">
-        <div><b>03</b><span>Industries</span></div>
-        <div><b>05</b><span>Designs</span></div>
+        <div><b>04</b><span>Industries</span></div>
+        <div><b>06</b><span>Designs</span></div>
         <div><b>100%</b><span>Mobile ready</span></div>
       </div>
     </div>
@@ -190,7 +191,8 @@
     <a href="#wedding" class="on">01 · Wedding &amp; Events</a>
     <a href="#real-estate">02 · Real Estate</a>
     <a href="#restaurant">03 · Restaurant</a>
-    <a href="#soon">04 · Coming Soon</a>
+    <a href="#salon">04 · Salon</a>
+    <a href="#soon">05 · Coming Soon</a>
   </div>
 
   <!-- ============ WEDDING ============ -->
@@ -270,17 +272,39 @@
     </div>
   </section>
 
+  <!-- ============ SALON ============ -->
+  <section class="cat" id="salon">
+    <div class="cat__head rv">
+      <span class="cat__no">04</span>
+      <h2>Salons &amp; <em>Spas</em></h2>
+      <span class="label">Luxury beauty studio</span>
+    </div>
+
+    <div class="proj proj--flip">
+      <a class="shot rv" href="salon/velour/">
+        <img src="assets/thumbs/salon-velour.jpg" alt="Velour luxury hair, skin and bridal salon website" loading="lazy" />
+        <span class="shot__cta">Open<br />website</span>
+      </a>
+      <div class="info">
+        <span class="label rv">Hair · Skin · Bridal · Bandra, Mumbai</span>
+        <h3 class="rv">Velour <em>Studio</em></h3>
+        <p class="rv">A soft, editorial site for a luxury salon. A comb parts a curtain of hair on load, silk strands move with the cursor, services light up a vanity mirror, hair colour swatches fan open, and the booking form fills an appointment card.</p>
+        <div class="tags rv"><span>Comb-parting intro</span><span>Vanity mirror</span><span>Scissor before/after</span><span>Live appointment card</span></div>
+        <a class="btn rv" href="salon/velour/">View website <i>→</i></a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ COMING SOON ============ -->
   <section class="cat" id="soon">
     <div class="cat__head rv">
-      <span class="cat__no">04</span>
+      <span class="cat__no">05</span>
       <h2>Coming <em>Soon</em></h2>
       <span class="label">New industries</span>
     </div>
     <div class="soon">
-      <div class="rv"><em>04</em><small>Next up</small><b>Salons &amp; Spas</b></div>
-      <div class="rv" style="--d:.1s"><em>05</em><small>Next up</small><b>Clinics &amp; Doctors</b></div>
-      <div class="rv" style="--d:.2s"><em>06</em><small>Next up</small><b>Gyms &amp; Fitness</b></div>
+      <div class="rv"><em>05</em><small>Next up</small><b>Clinics &amp; Doctors</b></div>
+      <div class="rv" style="--d:.1s"><em>06</em><small>Next up</small><b>Gyms &amp; Fitness</b></div>
     </div>
   </section>
 </main>
@@ -290,7 +314,7 @@
   <h2 class="rv">Let's build <em>yours.</em></h2>
   <p class="rv">Tell us your business. We'll design a website that looks this good and brings in enquiries.</p>
   <a class="btn rv" href="#">DM on Instagram <i>→</i></a>
-  <div class="foot"><span>© 2026 Portfolio</span><span>Weddings · Real Estate · Restaurants · More soon</span><span>Made with care in India</span></div>
+  <div class="foot"><span>© 2026 Portfolio</span><span>Weddings · Real Estate · Restaurants · Salons · More soon</span><span>Made with care in India</span></div>
 </section>
 
 <script>

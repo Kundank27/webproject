@@ -3,142 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Velour · Hair, Skin &amp; Bridal Studio</title>
-  <meta name="description" content="Velour: a visual showcase for a luxury hair, skin and bridal salon in Bandra, Mumbai." />
-  <meta name="theme-color" content="#f6efe9" />
+  <title>Velour · The Beauty House</title>
+  <meta name="description" content="Velour: a visual showcase for a luxury hair, skin and bridal house in Bandra, Mumbai." />
+  <meta name="theme-color" content="#0d090b" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://images.unsplash.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=1600&q=88&auto=format" />
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=2000&q=90&auto=format" crossorigin />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="is-loading">
 
-<!-- SVG filters: water ripple for reflections, grain for the lipstick stamp -->
-<svg class="defs" aria-hidden="true" width="0" height="0" style="position:absolute">
-  <filter id="ripple" x="-5%" y="-5%" width="110%" height="110%">
-    <feTurbulence id="rippleNoise" type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="1" seed="2" result="n" />
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" />
-  </filter>
-  <filter id="lipTexture">
-    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n" />
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 0 0 1.6" result="m" />
-    <feComposite in="SourceGraphic" in2="m" operator="in" />
-  </filter>
-</svg>
-
-<!-- ================= LOADER: a comb parts the hair ================= -->
+<!-- ================= LOADER: a camera iris clicks open ================= -->
 <div class="loader" id="loader">
-  <canvas id="combCanvas"></canvas>
-  <div class="loader__word" id="loaderWord">
-    <span class="script">Velour</span>
-    <small>Hair · Skin · Bridal</small>
+  <canvas id="iris"></canvas>
+  <div class="loader__ui" id="loaderUi">
+    <span class="loader__issue">The Beauty Issue · Nº 01</span>
+    <span class="loader__count" id="shot">Focusing</span>
   </div>
+  <div class="flash" id="flash"></div>
 </div>
 
-<div class="cursor" id="cursor"><span>Drag</span></div>
+<div class="cursor" id="cursor"><span id="cursorTxt">Drag</span></div>
 
-<!-- ================= NAV ================= -->
+<!-- ================= NAV + FULL-SCREEN MENU ================= -->
 <header class="nav" id="nav">
-  <a href="#top" class="nav__logo" data-magnetic>Velour<i>.</i></a>
-  <nav class="nav__links">
-    <a href="#services">Services</a>
-    <a href="#colour">Colour bar</a>
-    <a href="#bridal">Bridal</a>
-    <a href="#team">Stylists</a>
-    <a href="#book">Book</a>
-  </nav>
-  <a href="#book" class="nav__cta" data-magnetic><span>Book appointment</span></a>
+  <button class="nav__menu" id="menuBtn" aria-expanded="false" aria-controls="menu"><i></i><i></i><span>Menu</span></button>
+  <a href="#top" class="nav__logo">Velour</a>
+  <a href="#book" class="nav__book" data-magnetic>Book</a>
 </header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__preview" id="menuPreview">
+    <img class="is-on" src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=900&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1554519934-e32b1629d9ee?w=900&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=900&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&q=80" alt="" />
+    <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=900&q=80" alt="" />
+  </div>
+  <nav class="menu__links">
+    <a href="#services" data-i="0"><small>01</small>Services</a>
+    <a href="#lookbook" data-i="1"><small>02</small>Lookbook</a>
+    <a href="#bridal" data-i="2"><small>03</small>Bridal</a>
+    <a href="#artists" data-i="3"><small>04</small>Artists</a>
+    <a href="#book" data-i="4"><small>05</small>Book a visit</a>
+  </nav>
+  <div class="menu__foot"><span>14 Pali Hill, Bandra West, Mumbai</span><span>Every day · 10 am to 9 pm</span><span>+91 98000 00000</span></div>
+</div>
 
 <main>
 
-<!-- ================= 1. HERO: silk strands you can comb ================= -->
+<!-- ================= 1. HERO: a liquid portrait (WebGL) ================= -->
 <section class="hero" id="top">
-  <canvas class="hero__silk" id="silk" aria-hidden="true"></canvas>
+  <canvas class="hero__gl" id="gl" aria-hidden="true"></canvas>
+  <img class="hero__fallback" id="heroImg" src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=2000&q=90&auto=format" crossorigin="anonymous" alt="Portrait of a woman with glossy copper hair and red lips" />
+  <div class="hero__shade"></div>
 
-  <div class="hero__copy">
-    <p class="kicker"><span class="line-mark"></span>Luxury salon · Bandra West, Mumbai</p>
-    <h1 class="hero__title">
-      <span class="ln"><span>Your hair,</span></span>
-      <span class="ln"><span><em>reimagined</em></span></span>
-    </h1>
-    <p class="hero__lead">Precision cuts, couture colour, skin rituals and bridal artistry, in one sunlit studio. Move your cursor through the silk.</p>
-    <div class="hero__btns">
-      <a href="#book" class="btn" data-magnetic><span>Book appointment</span></a>
-      <a href="#services" class="link">Explore services <i>↓</i></a>
-    </div>
+  <h1 class="masthead" aria-label="Velour"><span>V</span><span>E</span><span>L</span><span>O</span><span>U</span><span>R</span></h1>
+
+  <div class="hero__side hero__side--l">
+    <p>The Beauty<br />House</p>
+    <span>Hair · Skin · Bridal<br />Bandra, Mumbai</span>
   </div>
-
-  <div class="hero__arch" data-cursor="View">
-    <div class="arch__frame"></div>
-    <div class="arch__img"><img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?w=1600&q=88&auto=format" alt="Portrait of a woman with glossy copper hair and red lips" fetchpriority="high" /></div>
-    <div class="arch__tag"><b>4.9</b><span>★★★★★<br />1,800+ reviews</span></div>
+  <div class="hero__side hero__side--r">
+    <p class="hero__cover">Couture colour,<br /><em>glass-skin</em> facials<br />&amp; bridal artistry</p>
+    <a href="#book" class="pill-btn" data-magnetic><span>Book your chair</span></a>
   </div>
+  <p class="hero__hint" id="hint"><i></i>Touch the portrait</p>
+</section>
 
-  <div class="hero__ticker" aria-hidden="true">
-    <div class="ticker__t"><span>Haircut</span><i>✧</i><span>Balayage</span><i>✧</i><span>Keratin</span><i>✧</i><span>HydraFacial</span><i>✧</i><span>Bridal</span><i>✧</i><span>Nail art</span><i>✧</i><span>Spa</span><i>✧</i></div>
+<!-- ================= 2. MANIFESTO ================= -->
+<section class="manifesto">
+  <p class="manifesto__text" id="manifesto">We don't do <em>makeovers.</em> We find the version of you that was always there, then we make it <em>shine.</em></p>
+  <div class="manifesto__nums">
+    <div><b data-count="12">0</b><span>years in Bandra</span></div>
+    <div><b data-count="38000" data-fmt="k">0</b><span>happy clients</span></div>
+    <div><b data-count="1200">0</b><span>brides styled</span></div>
+    <div><b data-count="4.9" data-dec="1">0</b><span>average rating</span></div>
   </div>
 </section>
 
-<!-- ================= 2. STATEMENT with a mirror reflection ================= -->
-<section class="mirror-text">
-  <div class="wrap">
-    <h2 class="mt__line" id="mtLine">Beauty is a <em>feeling</em></h2>
-    <h2 class="mt__line mt__line--ref" aria-hidden="true">Beauty is a <em>feeling</em></h2>
-    <p class="mt__sub">We start every appointment with a conversation, not a chair. Twelve senior stylists, skin therapists and bridal artists who listen first, then create something that feels entirely like you.</p>
-  </div>
-</section>
-
-<!-- ================= 3. SERVICES: the vanity mirror ================= -->
-<section class="vanity" id="services">
-  <div class="wrap vanity__grid">
-    <div class="vanity__list">
-      <p class="kicker"><span class="line-mark"></span>Services</p>
-      <h2 class="h2">The <em>menu</em></h2>
-      <ul id="svcList">
-        <li class="is-on"><span class="svc__n">01</span><b>Cut &amp; Style</b><small>from ₹ 1,200</small></li>
-        <li><span class="svc__n">02</span><b>Colour &amp; Balayage</b><small>from ₹ 4,500</small></li>
-        <li><span class="svc__n">03</span><b>Bridal &amp; Makeup</b><small>from ₹ 18,000</small></li>
-        <li><span class="svc__n">04</span><b>Skin &amp; Facials</b><small>from ₹ 2,800</small></li>
-        <li><span class="svc__n">05</span><b>Spa &amp; Massage</b><small>from ₹ 3,200</small></li>
-        <li><span class="svc__n">06</span><b>Nails &amp; Art</b><small>from ₹ 900</small></li>
-        <li><span class="svc__n">07</span><b>Men's Grooming</b><small>from ₹ 700</small></li>
-      </ul>
-    </div>
-
-    <div class="vanity__mirror">
-      <div class="mirror" id="mirror">
-        <div class="mirror__glass">
-          <img class="is-on" src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=1100&q=85" alt="Stylist curling long brown hair" />
-          <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=1100&q=85" alt="Woman with lavender wavy hair" loading="lazy" />
-          <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1100&q=85" alt="Woman in a purple silk saree with bridal jewellery" loading="lazy" />
-          <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=1100&q=85" alt="Facial treatment" loading="lazy" />
-          <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1100&q=85" alt="Hot stone massage" loading="lazy" />
-          <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=1100&q=85" alt="Red nail art" loading="lazy" />
-          <img src="https://images.unsplash.com/photo-1635273051937-a0ddef9573b6?w=1100&q=85" alt="Barber styling a man's hair" loading="lazy" />
-          <div class="mirror__fog" id="fog"></div>
-          <div class="mirror__shine"></div>
-        </div>
-        <!-- bulbs are added by script.js -->
-        <div class="mirror__bulbs" id="bulbs"></div>
-      </div>
-      <div class="vanity__caption" id="svcCaption">
-        <p>Consultation, wash, precision cut and a blow-dry finish. Includes a scalp massage.</p>
-        <span>45 to 75 min</span>
+<!-- ================= 3. SERVICES: full-screen slides, photos fall in like strands ================= -->
+<section class="svc" id="services">
+  <div class="svc__pin">
+    <div class="svc__stage" id="svcStage"></div>
+    <div class="svc__shade"></div>
+    <div class="svc__ui">
+      <p class="svc__label">Services <b id="svcNo">01</b> / 07</p>
+      <h2 class="svc__name" id="svcName">Cut &amp; Style</h2>
+      <div class="svc__info">
+        <p id="svcDesc">Consultation, wash, precision cut and a blow-dry finish, with a scalp massage.</p>
+        <span id="svcPrice">from ₹ 1,200</span>
       </div>
     </div>
+    <ol class="svc__dots" id="svcDots"></ol>
   </div>
 </section>
 
-<!-- ================= 4. COLOUR BAR: swatches fan open ================= -->
+<!-- ================= 4. COLOUR: swatches fan open ================= -->
 <section class="colour" id="colour">
   <div class="colour__pin">
-    <div class="colour__head">
-      <p class="kicker kicker--c"><span class="line-mark"></span>The colour bar</p>
-      <h2 class="h2">Find your <em>shade</em></h2>
-    </div>
+    <h2 class="big-title">Find your <em>shade</em></h2>
     <div class="fan" id="fan">
       <div class="tress" style="--a:#1f1512;--b:#3b2a22;--c:#5a4031"><span>Espresso</span></div>
       <div class="tress" style="--a:#3a2418;--b:#6b4128;--c:#94603d"><span>Chestnut</span></div>
@@ -154,227 +120,149 @@
   </div>
 </section>
 
-<!-- ================= 5. TRANSFORMATION: scissors slider ================= -->
-<section class="trans">
-  <div class="wrap trans__grid">
-    <div class="trans__copy">
-      <p class="kicker"><span class="line-mark"></span>Transformation</p>
-      <h2 class="h2">Before. <em>After.</em></h2>
-      <p>A gloss, tone and treatment ritual brings dull, brassy lengths back to soft, light-catching colour. Drag the scissors to see the difference.</p>
-      <ul class="trans__facts">
-        <li><b>3 hrs</b><span>in the chair</span></li>
-        <li><b>+68%</b><span>shine</span></li>
-        <li><b>0</b><span>damage, bond-protected</span></li>
-      </ul>
-    </div>
-    <div class="ba" id="ba" data-cursor="Drag">
-      <div class="ba__after"><img src="https://images.unsplash.com/photo-1554519934-e32b1629d9ee?w=1200&q=85" alt="Glossy, toned blonde hair after treatment" /></div>
-      <div class="ba__before" id="baBefore"><img src="https://images.unsplash.com/photo-1554519934-e32b1629d9ee?w=1200&q=85" alt="The same hair before treatment, dull and brassy" /></div>
-      <span class="ba__label ba__label--l">Before</span>
-      <span class="ba__label ba__label--r">After</span>
-      <div class="ba__handle" id="baHandle">
-        <svg class="scissors" viewBox="0 0 64 64" aria-hidden="true">
-          <g class="blade blade--a"><circle cx="16" cy="46" r="8" /><path d="M21 40 L52 10" /></g>
-          <g class="blade blade--b"><circle cx="16" cy="18" r="8" /><path d="M21 24 L52 54" /></g>
-          <circle class="pin" cx="32" cy="32" r="2.4" />
-        </svg>
+<!-- ================= 5. LOOKBOOK: a 3D ring you can spin ================= -->
+<section class="look" id="lookbook">
+  <div class="look__pin">
+    <h2 class="big-title look__title">The <em>lookbook</em></h2>
+    <div class="look__scene" id="lookScene" data-cursor="Drag">
+      <div class="ring" id="ring">
+        <figure><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="" /><figcaption>Beach waves</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80" alt="" /><figcaption>Soft glam</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1526510747491-58f928ec870f?w=600&q=80" alt="" /><figcaption>Copper melt</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="" /><figcaption>Noir nails</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80" alt="" /><figcaption>Natural curls</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1614644147724-2d4785d69962?w=600&q=80" alt="" /><figcaption>Fresh fringe</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80" alt="" /><figcaption>Blow-dry bar</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=80" alt="" /><figcaption>The kit</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?w=600&q=80" alt="" /><figcaption>Sleek bob</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=600&q=80" alt="" /><figcaption>Red carpet</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=600&q=80" alt="" /><figcaption>Skin ritual</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1554519934-e32b1629d9ee?w=600&q=80" alt="" /><figcaption>Icy blonde</figcaption></figure>
       </div>
     </div>
+    <p class="look__hint">Scroll or drag to spin</p>
   </div>
 </section>
 
-<!-- ================= 6. BRIDAL: the veil lifts ================= -->
+<!-- ================= 6. BRIDAL: full-bleed, the veil lifts ================= -->
 <section class="bridal" id="bridal">
   <div class="bridal__media">
-    <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=1800&q=86" alt="Bride in a red and gold silk saree with temple jewellery" />
+    <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=2000&q=86" alt="Bride in a red and gold silk saree with temple jewellery" />
     <div class="veil" id="veil"></div>
   </div>
   <div class="bridal__copy">
-    <p class="kicker"><span class="line-mark"></span>Bridal studio</p>
-    <h2 class="h2">For the day you'll <em>remember</em></h2>
-    <p>Trial sessions, skin prep from four weeks out, and a dedicated artist for every function. HD and airbrush makeup, hair styling, draping and on-location teams across India.</p>
+    <p class="eyebrow">The bridal studio</p>
+    <h2 class="big-title">For the day<br />you'll <em>remember</em></h2>
     <ol class="bridal__list">
       <li><span>Engagement</span><b>₹ 18,000</b></li>
       <li><span>Haldi &amp; Mehendi</span><b>₹ 14,000</b></li>
       <li><span>Wedding day</span><b>₹ 45,000</b></li>
       <li><span>Reception</span><b>₹ 28,000</b></li>
     </ol>
-    <a href="#book" class="btn btn--dark" data-magnetic><span>Book a bridal trial</span></a>
   </div>
 </section>
 
-<!-- ================= 7. STYLISTS ================= -->
-<section class="team" id="team">
-  <div class="wrap">
-    <div class="team__head">
-      <p class="kicker"><span class="line-mark"></span>The artists</p>
-      <h2 class="h2">Meet your <em>stylist</em></h2>
-    </div>
-    <div class="team__grid">
-      <figure class="artist" data-cursor="Book">
-        <div class="artist__img"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&q=82" alt="Portrait of stylist Meera" loading="lazy" /></div>
-        <figcaption><b>Meera Kapoor</b><span>Creative director · Colour</span><i class="sig">Meera</i></figcaption>
-      </figure>
-      <figure class="artist" data-cursor="Book">
-        <div class="artist__img"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=82" alt="Portrait of artist Aisha" loading="lazy" /></div>
-        <figcaption><b>Aisha Rao</b><span>Bridal &amp; makeup</span><i class="sig">Aisha</i></figcaption>
-      </figure>
-      <figure class="artist" data-cursor="Book">
-        <div class="artist__img"><img src="https://images.unsplash.com/photo-1595152452543-e5fc28ebc2b8?w=800&q=82" alt="Portrait of stylist Kabir" loading="lazy" /></div>
-        <figcaption><b>Kabir Sethi</b><span>Cuts &amp; men's grooming</span><i class="sig">Kabir</i></figcaption>
-      </figure>
-      <figure class="artist" data-cursor="Book">
-        <div class="artist__img"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=82" alt="Portrait of therapist Tara" loading="lazy" /></div>
-        <figcaption><b>Tara Fernandes</b><span>Skin &amp; spa therapist</span><i class="sig">Tara</i></figcaption>
-      </figure>
-    </div>
-  </div>
+<!-- ================= 7. ARTISTS ================= -->
+<section class="artists" id="artists">
+  <h2 class="big-title artists__title">The <em>artists</em></h2>
+  <ul class="artists__list" id="artistList">
+    <li data-img="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700&q=82"><b>Meera Kapoor</b><span>Creative director · Colour</span><em>12 yrs</em></li>
+    <li data-img="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=700&q=82"><b>Aisha Rao</b><span>Bridal &amp; makeup</span><em>9 yrs</em></li>
+    <li data-img="https://images.unsplash.com/photo-1595152452543-e5fc28ebc2b8?w=700&q=82"><b>Kabir Sethi</b><span>Cuts &amp; men's grooming</span><em>8 yrs</em></li>
+    <li data-img="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700&q=82"><b>Tara Fernandes</b><span>Skin &amp; spa</span><em>10 yrs</em></li>
+  </ul>
+  <div class="artists__float" id="artistFloat"><img alt="" /></div>
 </section>
 
-<!-- ================= 8. GALLERY: three columns drift ================= -->
-<section class="gallery" aria-label="Gallery">
-  <div class="gallery__cols">
-    <div class="gcol" data-speed="-18">
-      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700&q=80" alt="" loading="lazy" />
-      <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700&q=80" alt="" loading="lazy" />
-      <img src="https://images.unsplash.com/photo-1526510747491-58f928ec870f?w=700&q=80" alt="" loading="lazy" />
-      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700&q=80" alt="" loading="lazy" />
-    </div>
-    <div class="gcol" data-speed="14">
-      <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=700&q=80" alt="" loading="lazy" />
-      <img src="https://images.unsplash.com/photo-1614644147724-2d4785d69962?w=700&q=80" alt="" loading="lazy" />
-      <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=700&q=80" alt="" loading="lazy" />
-      <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=700&q=80" alt="" loading="lazy" />
-    </div>
-    <div class="gcol" data-speed="-10">
-      <img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?w=700&q=80" alt="" loading="lazy" />
-      <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=700&q=80" alt="" loading="lazy" />
-      <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=700&q=80" alt="" loading="lazy" />
-      <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=700&q=80" alt="" loading="lazy" />
-    </div>
-  </div>
-  <div class="gallery__overlay">
-    <p class="script">made at Velour</p>
-    <a href="#book" class="link">@velour.studio</a>
-  </div>
-</section>
-
-<!-- ================= 9. REVIEWS ================= -->
-<section class="reviews">
-  <div class="rev__track" id="revTrack">
-    <figure><blockquote>"Meera understood exactly what I meant by 'expensive brunette'. I've never had so many compliments."</blockquote><figcaption>Priya · Bandra</figcaption></figure>
-    <figure><blockquote>"My bridal makeup lasted through a 14-hour day and every photo looks like me, only glowing."</blockquote><figcaption>Sneha · Bride, 2026</figcaption></figure>
-    <figure><blockquote>"The HydraFacial plus head massage is my monthly reset. The whole place smells like a holiday."</blockquote><figcaption>Rhea · Khar</figcaption></figure>
-    <figure><blockquote>"Best fade in Mumbai, and they actually listen. Booked my next one before leaving."</blockquote><figcaption>Arjun · Juhu</figcaption></figure>
-  </div>
-</section>
-
-<!-- ================= 10. BOOKING: the form writes the appointment card ================= -->
+<!-- ================= 8. BOOKING CONCIERGE: one question per screen ================= -->
 <section class="book" id="book">
-  <div class="wrap">
-    <div class="book__head">
-      <p class="kicker"><span class="line-mark"></span>Appointments</p>
-      <h2 class="h2 h2--big">Your chair is <em>waiting</em></h2>
+  <div class="book__inner">
+    <div class="book__top">
+      <p class="eyebrow">The concierge</p>
+      <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
     </div>
 
-    <div class="book__grid">
-      <form class="form" id="form" novalidate>
-        <div class="form__row">
-          <label class="field">
-            <input type="text" id="fName" autocomplete="name" placeholder=" " required />
-            <span>Your name</span><i></i>
-          </label>
-          <label class="field">
-            <input type="tel" id="fPhone" autocomplete="tel" inputmode="numeric" maxlength="10" placeholder=" " required />
-            <span>Mobile number</span><i></i>
-          </label>
+    <form class="wizard" id="wizard" novalidate>
+      <!-- step 1 -->
+      <fieldset class="step is-on" data-step="0">
+        <legend class="q">What are we doing <em>today?</em></legend>
+        <p class="q__sub">Pick one or more</p>
+        <div class="tiles" id="tiles">
+          <button type="button" class="tile" data-price="1200" data-min="60"><img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=500&q=70" alt="" /><b>Cut &amp; style</b><small>₹ 1,200</small></button>
+          <button type="button" class="tile" data-price="4500" data-min="150"><img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=500&q=70" alt="" /><b>Colour</b><small>₹ 4,500</small></button>
+          <button type="button" class="tile" data-price="3800" data-min="60"><img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=500&q=70" alt="" /><b>HydraFacial</b><small>₹ 3,800</small></button>
+          <button type="button" class="tile" data-price="3200" data-min="75"><img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=500&q=70" alt="" /><b>Spa massage</b><small>₹ 3,200</small></button>
+          <button type="button" class="tile" data-price="1400" data-min="60"><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=500&q=70" alt="" /><b>Nail art</b><small>₹ 1,400</small></button>
+          <button type="button" class="tile" data-price="2500" data-min="60"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&q=70" alt="" /><b>Party makeup</b><small>₹ 2,500</small></button>
         </div>
-
-        <fieldset class="group">
-          <legend>Services <em id="svcHint">pick one or more</em></legend>
-          <div class="pills" id="fServices">
-            <button type="button" class="pill" data-price="1200" data-min="60">Cut &amp; style <small>₹1,200</small></button>
-            <button type="button" class="pill" data-price="4500" data-min="150">Global colour <small>₹4,500</small></button>
-            <button type="button" class="pill" data-price="7500" data-min="210">Balayage <small>₹7,500</small></button>
-            <button type="button" class="pill" data-price="5500" data-min="180">Keratin <small>₹5,500</small></button>
-            <button type="button" class="pill" data-price="3800" data-min="60">HydraFacial <small>₹3,800</small></button>
-            <button type="button" class="pill" data-price="3200" data-min="75">Spa massage <small>₹3,200</small></button>
-            <button type="button" class="pill" data-price="1400" data-min="60">Gel nails <small>₹1,400</small></button>
-            <button type="button" class="pill" data-price="2500" data-min="60">Party makeup <small>₹2,500</small></button>
-          </div>
-        </fieldset>
-
-        <fieldset class="group">
-          <legend>Stylist</legend>
-          <div class="who" id="fWho">
-            <button type="button" class="who__b is-on" data-name="Any available"><span class="who__any">✦</span><small>Any</small></button>
-            <button type="button" class="who__b" data-name="Meera Kapoor"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=160&h=160&fit=crop&q=70" alt="" /><small>Meera</small></button>
-            <button type="button" class="who__b" data-name="Aisha Rao"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=160&h=160&fit=crop&q=70" alt="" /><small>Aisha</small></button>
-            <button type="button" class="who__b" data-name="Kabir Sethi"><img src="https://images.unsplash.com/photo-1595152452543-e5fc28ebc2b8?w=160&h=160&fit=crop&q=70" alt="" /><small>Kabir</small></button>
-            <button type="button" class="who__b" data-name="Tara Fernandes"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&h=160&fit=crop&q=70" alt="" /><small>Tara</small></button>
-          </div>
-        </fieldset>
-
-        <fieldset class="group">
-          <legend>Date</legend>
-          <div class="pills pills--date" id="fDates"></div>
-        </fieldset>
-
-        <fieldset class="group">
-          <legend>Time</legend>
-          <div class="pills" id="fTimes">
-            <button type="button" class="pill">10:00 am</button>
-            <button type="button" class="pill">11:30 am</button>
-            <button type="button" class="pill is-on">1:00 pm</button>
-            <button type="button" class="pill">2:30 pm</button>
-            <button type="button" class="pill">4:00 pm</button>
-            <button type="button" class="pill">5:30 pm</button>
-            <button type="button" class="pill">7:00 pm</button>
-          </div>
-        </fieldset>
-
-        <button type="submit" class="btn btn--dark btn--full" id="formBtn"><span>Confirm appointment</span></button>
-        <p class="form__note">Demo website · no real appointment is made and nothing is sent anywhere</p>
-      </form>
-
-      <aside class="card-wrap">
-        <div class="appt" id="appt">
-          <div class="appt__top"><span class="script">Velour</span><small id="aNo">Appointment card</small></div>
-          <p class="appt__for">Reserved for</p>
-          <p class="appt__name is-empty" id="aName">Your name</p>
-          <div class="appt__rows">
-            <div><small>Date</small><b id="aDate">—</b></div>
-            <div><small>Time</small><b id="aTime">1:00 pm</b></div>
-            <div class="wide"><small>With</small><b id="aWho">Any available</b></div>
-          </div>
-          <ul class="appt__svc" id="aSvc"><li class="empty">Choose a service</li></ul>
-          <div class="appt__total"><span>Total · <em id="aDur">0 min</em></span><b id="aTotal">₹ 0</b></div>
-          <svg class="kiss" id="kiss" viewBox="0 0 120 80" aria-hidden="true">
-            <path d="M8 40 C 22 18, 44 14, 60 28 C 76 14, 98 18, 112 40 C 96 44, 80 46, 60 44 C 40 46, 24 44, 8 40 Z" />
-            <path d="M12 42 C 30 48, 44 70, 60 70 C 76 70, 90 48, 108 42 C 92 52, 78 56, 60 56 C 42 56, 28 52, 12 42 Z" />
-          </svg>
-          <p class="appt__thanks" id="aThanks">See you soon ✧</p>
+      </fieldset>
+      <!-- step 2 -->
+      <fieldset class="step" data-step="1">
+        <legend class="q">Who would you like <em>to see?</em></legend>
+        <p class="q__sub">Or leave it to us</p>
+        <div class="faces" id="faces">
+          <button type="button" class="face is-on" data-name="Any available"><span class="face__any">✦</span><b>Any artist</b></button>
+          <button type="button" class="face" data-name="Meera Kapoor"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&h=380&fit=crop&q=70" alt="" /><b>Meera</b></button>
+          <button type="button" class="face" data-name="Aisha Rao"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=300&h=380&fit=crop&q=70" alt="" /><b>Aisha</b></button>
+          <button type="button" class="face" data-name="Kabir Sethi"><img src="https://images.unsplash.com/photo-1595152452543-e5fc28ebc2b8?w=300&h=380&fit=crop&q=70" alt="" /><b>Kabir</b></button>
+          <button type="button" class="face" data-name="Tara Fernandes"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&h=380&fit=crop&q=70" alt="" /><b>Tara</b></button>
         </div>
-        <div class="book__info">
-          <div><small>Studio</small><p>14 Pali Hill Road, Bandra West, Mumbai 400050</p></div>
-          <div><small>Hours</small><p>Every day · 10 am to 9 pm</p></div>
-          <div><small>Call</small><p>+91 98000 00000</p></div>
+      </fieldset>
+      <!-- step 3 -->
+      <fieldset class="step" data-step="2">
+        <legend class="q">When suits <em>you?</em></legend>
+        <div class="chips chips--date" id="dates"></div>
+        <div class="chips" id="times">
+          <button type="button" class="chip">10:00 am</button>
+          <button type="button" class="chip">11:30 am</button>
+          <button type="button" class="chip is-on">1:00 pm</button>
+          <button type="button" class="chip">2:30 pm</button>
+          <button type="button" class="chip">4:00 pm</button>
+          <button type="button" class="chip">5:30 pm</button>
+          <button type="button" class="chip">7:00 pm</button>
         </div>
-      </aside>
-    </div>
+      </fieldset>
+      <!-- step 4 -->
+      <fieldset class="step" data-step="3">
+        <legend class="q">And who should we <em>expect?</em></legend>
+        <div class="fields">
+          <label class="field"><input type="text" id="fName" autocomplete="name" placeholder=" " /><span>Your name</span><i></i></label>
+          <label class="field"><input type="tel" id="fPhone" autocomplete="tel" inputmode="numeric" maxlength="10" placeholder=" " /><span>Mobile number</span><i></i></label>
+        </div>
+      </fieldset>
+      <!-- done -->
+      <div class="step step--done" data-step="4">
+        <div class="invite" id="invite">
+          <div class="invite__face invite__front"><span class="masthead-sm">VELOUR</span><small>You're invited</small></div>
+          <div class="invite__face invite__back">
+            <small class="invite__no" id="iNo">Nº 0001</small>
+            <p class="invite__name" id="iName">—</p>
+            <p class="invite__when" id="iWhen">—</p>
+            <p class="invite__with" id="iWith">—</p>
+            <ul id="iSvc"></ul>
+            <p class="invite__total"><span id="iDur">—</span><b id="iTotal">—</b></p>
+          </div>
+        </div>
+        <p class="done__msg">Your chair is reserved. <em>See you soon.</em></p>
+      </div>
+
+      <div class="wizard__nav" id="wizNav">
+        <button type="button" class="ghost" id="back">← Back</button>
+        <p class="wizard__sum" id="sum">Nothing selected yet</p>
+        <button type="button" class="pill-btn" id="next"><span>Continue</span></button>
+      </div>
+    </form>
+    <p class="book__note">Demo website · no real appointment is made and nothing is sent anywhere</p>
   </div>
 </section>
 
 </main>
 
 <footer class="foot">
-  <div class="foot__word">
-    <span class="fw">Velour</span>
-    <span class="fw fw--ref" aria-hidden="true">Velour</span>
-  </div>
-  <div class="wrap foot__row">
-    <span>© 2026 Velour Studio · Demo website</span>
-    <span class="script">with love, from Bandra</span>
+  <div class="foot__mast" id="footMast"><span>V</span><span>E</span><span>L</span><span>O</span><span>U</span><span>R</span></div>
+  <div class="foot__row">
+    <span>© 2026 Velour · Demo website</span>
+    <span>14 Pali Hill, Bandra West, Mumbai</span>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>

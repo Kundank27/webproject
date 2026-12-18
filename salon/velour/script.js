@@ -1,15 +1,15 @@
 /* =====================================================
    VELOUR: motion layer
-   GSAP + ScrollTrigger + Lenis (all loaded from CDN)
+   GSAP + ScrollTrigger + Lenis (CDN) and plain WebGL
    Signature pieces:
-     1. Loader: a comb runs down a curtain of hair and parts it
-     2. Hero: silk strands you can comb with the cursor or a finger
-     3. Statement: text with a rippling mirror reflection
-     4. Services: a vanity mirror; bulbs chase, the fog wipes clear
-     5. Colour bar: hair swatches fan open with the scroll
-     6. Before / after: the handle is a pair of scissors that snip
-     7. Bridal: the veil lifts as you scroll
-     8. Booking: the form writes an appointment card, sealed with a kiss
+     1. Loader: a camera iris focuses, the shutter clicks, a flash fires
+     2. Hero: a liquid portrait (WebGL). Your cursor leaves ripples,
+        colours split along them and a gold glint runs over the hair
+     3. Services: full-screen slides; each new photo falls in strand by strand
+     4. Colour bar: hair swatches fan open
+     5. Lookbook: a 3D ring of looks, turned by scroll or drag
+     6. Bridal: the veil lifts
+     7. Concierge: one question per screen, ending in a gold card that flips over
    ===================================================== */
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
@@ -19,6 +19,7 @@
   if (!window.gsap || !window.ScrollTrigger) {
     loader.remove();
     document.body.classList.remove('is-loading');
+    $('.hero').classList.add('no-gl');
     return;
   }
 
@@ -27,12 +28,11 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = () => innerWidth <= 640;
   const EXPO = 'expo.out';
-  const dpr = Math.min(devicePixelRatio || 1, 1.75);
+  const dpr = Math.min(devicePixelRatio || 1, 1.5);
 
   history.scrollRestoration = 'manual';
   window.scrollTo(0, 0);
 
-  /* ---------- Split text into words and characters (keeps <em> and <br>) ---------- */
   function split(el) {
     const chars = [];
     const walk = node => {
@@ -70,28 +70,30 @@
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
+  const goTo = target => lenis ? lenis.scrollTo(target, { duration: 2 }) : target.scrollIntoView({ behavior: 'smooth' });
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href');
     const target = id.length > 1 ? $(id) : null;
     if (!target) return;
     e.preventDefault();
-    lenis ? lenis.scrollTo(target, { duration: 2 }) : target.scrollIntoView({ behavior: 'smooth' });
+    if (document.body.classList.contains('menu-open')) { closeMenu(); setTimeout(() => goTo(target), 500); }
+    else goTo(target);
   }));
 
-  /* ---------- Cursor + magnetic buttons ---------- */
+  /* ---------- Cursor ---------- */
   const cursor = $('#cursor');
-  const mouse = { x: -999, y: -999 };
-  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+  const pointer = { x: innerWidth / 2, y: innerHeight / 2, moved: 0 };
+  addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.moved = performance.now(); }, { passive: true });
   if (!isTouch) {
-    const xTo = gsap.quickTo(cursor, 'x', { duration: .3, ease: 'power3' });
-    const yTo = gsap.quickTo(cursor, 'y', { duration: .3, ease: 'power3' });
+    const xTo = gsap.quickTo(cursor, 'x', { duration: .25, ease: 'power3' });
+    const yTo = gsap.quickTo(cursor, 'y', { duration: .25, ease: 'power3' });
     addEventListener('mousemove', e => { xTo(e.clientX); yTo(e.clientY); });
-    $$('a, button, .vanity__list li, .tress').forEach(el => {
+    $$('a, button, .tress').forEach(el => {
       el.addEventListener('mouseenter', () => cursor.classList.add('is-link'));
       el.addEventListener('mouseleave', () => cursor.classList.remove('is-link'));
     });
     $$('[data-cursor]').forEach(el => {
-      el.addEventListener('mouseenter', () => { $('span', cursor).textContent = el.dataset.cursor; cursor.classList.add('is-view'); });
+      el.addEventListener('mouseenter', () => { $('#cursorTxt').textContent = el.dataset.cursor; cursor.classList.add('is-view'); });
       el.addEventListener('mouseleave', () => cursor.classList.remove('is-view'));
     });
     $$('[data-magnetic]').forEach(el => {
@@ -106,312 +108,423 @@
     });
   }
 
-  /* ---------- Nav ---------- */
-  const nav = $('#nav');
-  let lastY = 0;
-  ScrollTrigger.create({
-    start: 0, end: 'max',
-    onUpdate: self => {
-      const y = self.scroll();
-      nav.classList.toggle('is-scrolled', y > 40);
-      nav.classList.toggle('is-hidden', y > lastY && y > innerHeight * .6);
-      lastY = y;
-    }
-  });
+  /* ---------- Full-screen menu ---------- */
+  const menu = $('#menu');
+  const menuBtn = $('#menuBtn');
+  const prevImgs = $$('#menuPreview img');
+  function openMenu() {
+    document.body.classList.add('menu-open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    menu.setAttribute('aria-hidden', 'false');
+    lenis && lenis.stop();
+    gsap.killTweensOf(menu);
+    gsap.set(menu, { visibility: 'visible' });
+    gsap.to(menu, { clipPath: 'circle(150% at 50px 44px)', duration: 1, ease: 'power3.inOut' });
+    gsap.fromTo('.menu__links a', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, stagger: .06, ease: EXPO, delay: .3 });
+    gsap.fromTo('.menu__preview', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.2, ease: 'expo.inOut', delay: .2 });
+  }
+  function closeMenu() {
+    document.body.classList.remove('menu-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-hidden', 'true');
+    lenis && lenis.start();
+    gsap.to(menu, { clipPath: 'circle(0% at 50px 44px)', duration: .8, ease: 'power3.inOut', onComplete: () => gsap.set(menu, { visibility: 'hidden' }) });
+  }
+  menuBtn.addEventListener('click', () => document.body.classList.contains('menu-open') ? closeMenu() : openMenu());
+  addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) closeMenu(); });
+  $$('.menu__links a').forEach(a => a.addEventListener('mouseenter', () => prevImgs.forEach((im, k) => im.classList.toggle('is-on', k === +a.dataset.i))));
 
   /* =====================================================
-     1. LOADER: a curtain of hair, parted by a comb
+     1. LOADER: camera iris
      ===================================================== */
-  const cc = $('#combCanvas');
-  const cx2 = cc.getContext('2d');
-  const shades = ['#2a1912', '#3a2318', '#4b2e1e', '#5e3a24', '#71472b', '#865634', '#9c6a40', '#b5824f'];
-  let strands = [];
-  function buildHair() {
-    cc.width = innerWidth * dpr;
-    cc.height = innerHeight * dpr;
-    const gap = small() ? 3.2 : 4;
-    strands = [];
-    for (let x = -10; x < innerWidth + 10; x += gap) {
-      strands.push({
-        x,
-        w: 3 + Math.random() * 4,
-        c: shades[Math.floor(Math.random() * shades.length)],
-        ph: Math.random() * 6.28,
-        hl: Math.random() < .3
-      });
+  const ic = $('#iris');
+  const ix = ic.getContext('2d');
+  const BLADES = 7;
+  const iris = { r: 0, spin: 0 };
+  function sizeIris() { ic.width = innerWidth * dpr; ic.height = innerHeight * dpr; }
+  sizeIris();
+  function drawIris() {
+    const W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2;
+    const R = Math.hypot(W, H) * .62 * iris.r;
+    const rot = iris.spin + (1 - iris.r) * 1.3;
+    const L = Math.hypot(W, H) * 2;
+    ix.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ix.globalCompositeOperation = 'source-over';
+    ix.fillStyle = '#0d090b';
+    ix.fillRect(0, 0, W, H);
+    const v = [], d = [];
+    for (let k = 0; k < BLADES; k++) {
+      const a = rot + k / BLADES * Math.PI * 2;
+      v.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R]);
+    }
+    for (let k = 0; k < BLADES; k++) {
+      const p = v[k], q = v[(k + BLADES - 1) % BLADES];
+      let dx = p[0] - q[0], dy = p[1] - q[1];
+      const len = Math.hypot(dx, dy) || 1;
+      if (R < .5) { const a = rot + k / BLADES * Math.PI * 2 + Math.PI / 2; dx = Math.cos(a); dy = Math.sin(a); }
+      else { dx /= len; dy /= len; }
+      d.push([dx, dy]);
+    }
+    // blades: alternating dark metal shades with a gold seam
+    for (let k = 0; k < BLADES; k++) {
+      const n = (k + 1) % BLADES;
+      ix.beginPath();
+      ix.moveTo(v[k][0], v[k][1]);
+      ix.lineTo(v[k][0] + d[k][0] * L, v[k][1] + d[k][1] * L);
+      ix.lineTo(v[n][0] + d[n][0] * L, v[n][1] + d[n][1] * L);
+      ix.lineTo(v[n][0], v[n][1]);
+      ix.closePath();
+      const g = ix.createLinearGradient(cx, cy, cx + d[k][0] * 600, cy + d[k][1] * 600);
+      g.addColorStop(0, k % 2 ? '#1d141a' : '#171015');
+      g.addColorStop(1, '#0d090b');
+      ix.fillStyle = g;
+      ix.fill();
+      ix.strokeStyle = 'rgba(214,180,126,.32)';
+      ix.lineWidth = 1;
+      ix.beginPath();
+      ix.moveTo(v[k][0], v[k][1]);
+      ix.lineTo(v[k][0] + d[k][0] * L, v[k][1] + d[k][1] * L);
+      ix.stroke();
+    }
+    if (R > .5) {
+      ix.globalCompositeOperation = 'destination-out';
+      ix.beginPath();
+      v.forEach((p, k) => (k ? ix.lineTo(p[0], p[1]) : ix.moveTo(p[0], p[1])));
+      ix.closePath();
+      ix.fill();
+      ix.globalCompositeOperation = 'source-over';
+      ix.strokeStyle = 'rgba(241,220,184,.7)';
+      ix.lineWidth = 1.5;
+      ix.stroke();
     }
   }
-  buildHair();
-  const comb = { y: -.3, word: 1 };
-  let combT = 0, combRun = true;
-
-  function drawHair() {
-    if (!combRun) return;
-    combT += .016;
-    const W = innerWidth, H = innerHeight, mid = W / 2;
-    cx2.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cx2.clearRect(0, 0, W, H);
-    const combY = comb.y * H;
-    const sheenY = (Math.sin(combT * .8) * .5 + .5) * H;
-    const sheen = cx2.createLinearGradient(0, sheenY - 160, 0, sheenY + 160);
-    sheen.addColorStop(0, 'rgba(255,225,190,0)');
-    sheen.addColorStop(.5, 'rgba(255,225,190,.55)');
-    sheen.addColorStop(1, 'rgba(255,225,190,0)');
-    cx2.lineCap = 'round';
-
-    for (let pass = 0; pass < 2; pass++) {
-      for (const s of strands) {
-        if (pass === 1 && !s.hl) continue;
-        const dir = s.x < mid ? -1 : 1;
-        const target = dir < 0 ? -60 - (mid - s.x) * .25 : W + 60 + (s.x - mid) * .25;
-        cx2.beginPath();
-        for (let y = -20; y <= H + 30; y += 26) {
-          // how far the comb has passed this point (0 = untouched, 1 = fully parted)
-          const k = Math.max(0, Math.min(1, (combY - y) / (H * .45)));
-          const part = k * k * (3 - 2 * k);
-          const wave = Math.sin(y * .006 + s.ph + combT * 1.4) * 5 * (1 - part);
-          const x = s.x + wave + (target - s.x) * part + dir * Math.sin(part * 3.14) * 30;
-          y === -20 ? cx2.moveTo(x, y) : cx2.lineTo(x, y);
-        }
-        if (pass === 0) { cx2.strokeStyle = s.c; cx2.lineWidth = s.w; }
-        else { cx2.strokeStyle = sheen; cx2.lineWidth = 1.2; }
-        cx2.stroke();
-      }
-    }
-    requestAnimationFrame(drawHair);
-  }
-  requestAnimationFrame(drawHair);
+  drawIris();
+  addEventListener('resize', () => { if (ic.isConnected) { sizeIris(); drawIris(); } });
 
   const pageLoaded = new Promise(res => {
     if (document.readyState === 'complete') res();
     else addEventListener('load', res, { once: true });
     setTimeout(res, 4500);
   });
-  const word = $('#loaderWord');
-  gsap.from(word.children, { opacity: 0, y: 40, filter: 'blur(10px)', duration: 1.4, stagger: .15, ease: EXPO, delay: .2 });
+  const shot = $('#shot');
+  gsap.from('#loaderUi > *', { opacity: 0, y: 20, duration: 1, stagger: .15, ease: EXPO });
+  // focusing: the iris breathes open and shut while the page loads
+  const focus = gsap.timeline({ repeat: -1, onUpdate: drawIris })
+    .to(iris, { r: .16, spin: .25, duration: .9, ease: 'sine.inOut' })
+    .to(iris, { r: .07, spin: .1, duration: .7, ease: 'sine.inOut' });
 
-  Promise.all([pageLoaded, new Promise(r => setTimeout(r, 1900))]).then(() => {
+  Promise.all([pageLoaded, new Promise(r => setTimeout(r, 2000))]).then(() => {
+    focus.kill();
     gsap.timeline({
+      onUpdate: drawIris,
       onComplete: () => {
-        combRun = false;
         loader.remove();
         document.body.classList.remove('is-loading');
         lenis && lenis.start();
         ScrollTrigger.refresh();
       }
     })
-      .to(word, { opacity: 0, y: -30, filter: 'blur(8px)', duration: .6, ease: 'power2.in' })
-      .to(comb, { y: 1.75, duration: reduce ? .5 : 2.1, ease: 'power2.inOut' }, '-=.2')
-      .add(heroIntro, '-=1.1');
+      .add(() => { shot.textContent = 'Hold still'; })
+      .to(iris, { r: .2, duration: .5, ease: 'power2.out' })
+      .to(iris, { r: 0, duration: .16, ease: 'power4.in' })                     // the shutter clicks
+      .set('#loaderUi', { opacity: 0 })
+      .fromTo('#flash', { opacity: 0 }, { opacity: .95, duration: .06 })
+      .add(heroIntro)
+      .to(iris, { r: 1.15, spin: -.6, duration: 1.5, ease: 'expo.out' }, '<')
+      .to('#flash', { opacity: 0, duration: .9, ease: 'power2.out' }, '<');
   });
 
   /* =====================================================
-     2. HERO: silk you can comb
+     2. HERO: liquid portrait in WebGL
      ===================================================== */
-  const sc = $('#silk');
-  const sx = sc.getContext('2d');
   const hero = $('.hero');
-  let silk = [], silkOn = true, sT = 0;
-  function buildSilk() {
-    const r = hero.getBoundingClientRect();
-    sc.width = r.width * dpr;
-    sc.height = r.height * dpr;
-    const S = small() ? 16 : 26, P = small() ? 40 : 70;
-    silk = Array.from({ length: S }, (_, i) => ({
-      i,
-      pts: Array.from({ length: P }, () => ({ o: 0, v: 0 }))
-    }));
-  }
-  buildSilk();
-  addEventListener('resize', () => { buildSilk(); if (combRun) buildHair(); });
+  const glCanvas = $('#gl');
+  const heroImg = $('#heroImg');
+  const uni = { reveal: 0, scroll: 0 };
+  let glOk = false, glVisible = true, gl, prog, U = {}, texImg, texTrail;
+  const trail = document.createElement('canvas');
+  const tctx = trail.getContext('2d');
+  const tp = { x: .5, y: .5, px: .5, py: .5 };
 
-  function drawSilk() {
-    if (!silkOn) return;
-    sT += .016;
-    const W = sc.width / dpr, H = sc.height / dpr;
-    const r = hero.getBoundingClientRect();
-    const mx = mouse.x - r.left, my = mouse.y - r.top;
-    sx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    sx.clearRect(0, 0, W, H);
-    const grad = sx.createLinearGradient(0, 0, W, H);
-    grad.addColorStop(0, 'rgba(180,115,95,.05)');
-    grad.addColorStop(.45, 'rgba(195,154,100,.55)');
-    grad.addColorStop(1, 'rgba(180,115,95,.12)');
-    sx.strokeStyle = grad;
-
-    for (const s of silk) {
-      const n = s.pts.length;
-      const base = H * (.12 + .78 * s.i / silk.length);
-      sx.beginPath();
-      for (let j = 0; j < n; j++) {
-        const p = s.pts[j];
-        const x = j / (n - 1) * (W + 80) - 40;
-        const y0 = base + Math.sin(x * .0035 + s.i * .35 + sT * .5) * 46 + Math.sin(x * .011 - sT * .9 + s.i) * 9 - (x / W) * 80;
-        // the cursor pushes strands away, they spring back
-        const dx = x - mx, dy = y0 + p.o - my;
-        const d = Math.hypot(dx, dy);
-        if (d < 130) p.v += (dy >= 0 ? 1 : -1) * (130 - d) * .045;
-        p.v += -p.o * .03;
-        p.v *= .9;
-        p.o += p.v;
-        const y = y0 + p.o;
-        j ? sx.lineTo(x, y) : sx.moveTo(x, y);
-      }
-      sx.lineWidth = s.i % 5 === 0 ? 1.6 : .8;
-      sx.stroke();
+  const VS = `attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
+  const FS = `
+    precision highp float;
+    varying vec2 v;
+    uniform sampler2D uImg, uTrail;
+    uniform vec2 uRes, uImgRes;
+    uniform float uTime, uReveal, uScroll;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+      return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }
+    vec2 cover(vec2 uv){
+      float rs = uRes.x / uRes.y, ri = uImgRes.x / uImgRes.y;
+      vec2 s = rs > ri ? vec2(1., ri / rs) : vec2(rs / ri, 1.);
+      vec2 c = vec2(.5, clamp(.62, s.y * .5, 1. - s.y * .5));
+      return (uv - .5) * s + c;
     }
-    requestAnimationFrame(drawSilk);
+    void main(){
+      vec2 uv = v;
+      float zoom = 1. + (1. - uReveal) * .18 + uScroll * .12;
+      uv = (uv - .5) / zoom + .5;
+      float e = 1. / 96.;
+      float h  = texture2D(uTrail, v).r;
+      float hx = texture2D(uTrail, v + vec2(e, 0.)).r - texture2D(uTrail, v - vec2(e, 0.)).r;
+      float hy = texture2D(uTrail, v + vec2(0., e)).r - texture2D(uTrail, v - vec2(0., e)).r;
+      vec2 off = vec2(hx, hy) * (.09 + uScroll * .1) + vec2(sin(v.y * 40. + uTime * 3.), cos(v.x * 40. + uTime * 2.)) * .004 * h;
+      off.x += sin(v.y * 6. + uTime * .8) * uScroll * .02;
+      vec2 c = cover(uv);
+      vec3 col;
+      col.r = texture2D(uImg, cover(uv + off * 1.5)).r;
+      col.g = texture2D(uImg, cover(uv + off)).g;
+      col.b = texture2D(uImg, cover(uv + off * .55)).b;
+      // a gold glint that travels over the bright parts (hair and skin highlights)
+      float d = fract(v.x * .45 + v.y * .9 - uTime * .055);
+      float band = exp(-pow((d - .5) * 12., 2.));
+      float lum = dot(col, vec3(.299, .587, .114));
+      col += vec3(1., .8, .52) * band * smoothstep(.22, .75, lum) * .32;
+      col += vec3(.84, .68, .45) * h * .07;
+      // the photo develops in from noise
+      float n = noise(v * vec2(9., 6.)) * .7 + noise(v * 30.) * .3;
+      float rv = smoothstep(n - .12, n + .12, uReveal * 1.25 - .1);
+      col *= rv;
+      col += vec3(.84, .68, .45) * (1. - rv) * step(.01, rv + .01) * smoothstep(.0, .2, rv) * .0;
+      gl_FragColor = vec4(col, 1.);
+    }`;
+
+  function initGL() {
+    gl = glCanvas.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+    if (!gl) return false;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; } return s; };
+    const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
+    if (!vs || !fs) return false;
+    prog = gl.createProgram();
+    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ['uImg', 'uTrail', 'uRes', 'uImgRes', 'uTime', 'uReveal', 'uScroll'].forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
+    const mk = unit => {
+      const t = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      return t;
+    };
+    texImg = mk(0);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, heroImg);
+    texTrail = mk(1);
+    gl.uniform1i(U.uImg, 0);
+    gl.uniform1i(U.uTrail, 1);
+    gl.uniform2f(U.uImgRes, heroImg.naturalWidth, heroImg.naturalHeight);
+    return gl.getError() === gl.NO_ERROR;
   }
-  requestAnimationFrame(drawSilk);
+  function sizeGL() {
+    const r = hero.getBoundingClientRect();
+    glCanvas.width = r.width * dpr;
+    glCanvas.height = r.height * dpr;
+    trail.width = 128;
+    trail.height = Math.round(128 * r.height / r.width);
+    if (glOk) { gl.viewport(0, 0, glCanvas.width, glCanvas.height); gl.uniform2f(U.uRes, glCanvas.width, glCanvas.height); }
+  }
+
+  let t0 = performance.now();
+  function frameGL() {
+    if (!glOk || !glVisible) return;
+    const now = performance.now();
+    const r = hero.getBoundingClientRect();
+    // when nobody is touching, an invisible finger drifts across the portrait
+    let mx = (pointer.x - r.left) / r.width, my = (pointer.y - r.top) / r.height;
+    if (now - pointer.moved > 2500) {
+      const t = now / 1000;
+      mx = .5 + Math.sin(t * .7) * .3;
+      my = .45 + Math.sin(t * 1.1) * .22;
+    }
+    tp.x += (mx - tp.x) * .25;
+    tp.y += (my - tp.y) * .25;
+    const vel = Math.min(1, Math.hypot(tp.x - tp.px, tp.y - tp.py) * 25);
+    tp.px = tp.x; tp.py = tp.y;
+    // fade the old trail, paint the new spot
+    const W = trail.width, H = trail.height;
+    tctx.globalCompositeOperation = 'source-over';
+    tctx.fillStyle = 'rgba(0,0,0,.05)';
+    tctx.fillRect(0, 0, W, H);
+    const rad = W * (.07 + vel * .1);
+    const g = tctx.createRadialGradient(tp.x * W, tp.y * H, 0, tp.x * W, tp.y * H, rad);
+    g.addColorStop(0, `rgba(255,255,255,${.25 + vel * .55})`);
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    tctx.globalCompositeOperation = 'lighter';
+    tctx.fillStyle = g;
+    tctx.beginPath(); tctx.arc(tp.x * W, tp.y * H, rad, 0, 6.283); tctx.fill();
+
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, texTrail);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, trail);
+    gl.uniform1f(U.uTime, (now - t0) / 1000);
+    gl.uniform1f(U.uReveal, uni.reveal);
+    gl.uniform1f(U.uScroll, uni.scroll);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(frameGL);
+  }
+  function startGL() {
+    try { glOk = initGL(); } catch (e) { glOk = false; }
+    if (!glOk) { hero.classList.add('no-gl'); return; }
+    sizeGL();
+    requestAnimationFrame(frameGL);
+  }
+  if (heroImg.complete && heroImg.naturalWidth) startGL();
+  else { heroImg.addEventListener('load', startGL, { once: true }); heroImg.addEventListener('error', () => hero.classList.add('no-gl'), { once: true }); }
+  addEventListener('resize', () => { if (glOk) sizeGL(); });
   ScrollTrigger.create({
     trigger: hero, start: 'top bottom', end: 'bottom top',
-    onToggle: s => { silkOn = s.isActive && !reduce; if (silkOn) requestAnimationFrame(drawSilk); }
+    onToggle: s => { glVisible = s.isActive; if (glVisible && glOk) requestAnimationFrame(frameGL); }
   });
 
-  const heroLines = $$('.hero__title .ln > span');
-  gsap.set(heroLines, { yPercent: 115 });
-  gsap.set('.hero__copy .kicker, .hero__lead, .hero__btns, .hero__ticker', { opacity: 0, y: 30 });
-  gsap.set('.arch__img', { clipPath: 'inset(100% 0% 0% 0%)' });
-  gsap.set('.arch__frame', { opacity: 0, scale: .92 });
-  gsap.set('.arch__tag', { opacity: 0, x: -30 });
-
+  const mast = $$('.masthead span');
+  gsap.set(mast, { yPercent: 110, opacity: 0 });
+  gsap.set('.hero__side, .hero__hint', { opacity: 0, y: 30 });
   function heroIntro() {
     gsap.timeline()
-      .to(heroLines, { yPercent: 0, duration: 1.5, stagger: .12, ease: EXPO })
-      .to('.arch__img', { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut' }, 0)
-      .fromTo('.arch__img img', { scale: 1.35 }, { scale: 1, duration: 2.2, ease: EXPO }, .2)
-      .to('.arch__frame', { opacity: 1, scale: 1, duration: 1.6, ease: EXPO }, .7)
-      .to('.hero__copy .kicker, .hero__lead, .hero__btns', { opacity: 1, y: 0, duration: 1.1, stagger: .1, ease: EXPO }, .5)
-      .to('.arch__tag', { opacity: 1, x: 0, duration: 1.1, ease: 'back.out(1.6)' }, 1.1)
-      .to('.hero__ticker', { opacity: 1, y: 0, duration: 1, ease: EXPO }, 1);
+      .to(uni, { reveal: 1, duration: 2.4, ease: 'power2.out' }, 0)
+      .to(mast, { yPercent: 0, opacity: 1, duration: 1.8, stagger: .08, ease: EXPO }, .3)
+      .to('.hero__side, .hero__hint', { opacity: 1, y: 0, duration: 1.2, stagger: .12, ease: EXPO }, 1)
+      .add(() => { if (!glOk) gsap.fromTo('.hero__fallback', { scale: 1.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 2, ease: EXPO }); }, 0);
   }
-  gsap.to('.arch__img img', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero__copy', { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+  // scrolling away bends the portrait and spreads the masthead
+  gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
+    .to(uni, { scroll: 1, ease: 'none' }, 0)
+    .to(mast, { x: i => (i - 2.5) * (small() ? 18 : 60), opacity: 0, ease: 'none' }, 0)
+    .to('.hero__side, .hero__hint', { y: -60, opacity: 0, ease: 'none' }, 0);
 
   /* =====================================================
-     3. MIRROR STATEMENT
+     MANIFESTO
      ===================================================== */
-  const mtChars = split($('#mtLine'));
-  const mtRef = split($('.mt__line--ref'));
-  gsap.from(mtChars, { yPercent: 100, opacity: 0, rotateX: -80, duration: 1.4, stagger: .035, ease: EXPO, scrollTrigger: { trigger: '.mirror-text', start: 'top 70%' } });
-  gsap.from(mtRef, { yPercent: -100, opacity: 0, duration: 1.4, stagger: .035, ease: EXPO, delay: .15, scrollTrigger: { trigger: '.mirror-text', start: 'top 70%' } });
-  gsap.from('.mt__sub', { y: 40, opacity: 0, duration: 1.2, ease: EXPO, scrollTrigger: { trigger: '.mt__sub', start: 'top 85%' } });
-
-  // the reflections ripple gently while visible
-  const rippleNoise = $('#rippleNoise');
-  let rippleOn = 0, rT = 0;
-  function ripple() {
-    if (rippleOn <= 0) return;
-    rT += .02;
-    rippleNoise.setAttribute('baseFrequency', `${(.006 + Math.sin(rT) * .002).toFixed(4)} ${(.09 + Math.sin(rT * 1.6) * .025).toFixed(4)}`);
-    requestAnimationFrame(ripple);
-  }
-  ['.mirror-text', '.foot'].forEach(sel => ScrollTrigger.create({
-    trigger: sel, start: 'top bottom', end: 'bottom top',
-    onToggle: s => { rippleOn += s.isActive ? 1 : -1; if (s.isActive && rippleOn === 1 && !reduce) ripple(); }
-  }));
-
-  /* =====================================================
-     4. VANITY MIRROR
-     ===================================================== */
-  const mirror = $('#mirror');
-  const bulbsEl = $('#bulbs');
-  function placeBulbs() {
-    bulbsEl.innerHTML = '';
-    const r = mirror.getBoundingClientRect();
-    const W = r.width, H = r.height;
-    const inset = parseFloat(getComputedStyle(mirror).paddingLeft) / 2;
-    const pts = [];
-    const per = small() ? 4 : 5;
-    const side = Math.round(per * H / W);
-    for (let i = 0; i < per; i++) pts.push([inset + (W - 2 * inset) * (i + .5) / per, inset]);                 // top, left to right
-    for (let i = 0; i < side; i++) pts.push([W - inset, inset + (H - 2 * inset) * (i + .5) / side]);          // right, down
-    for (let i = per - 1; i >= 0; i--) pts.push([inset + (W - 2 * inset) * (i + .5) / per, H - inset]);       // bottom, right to left
-    for (let i = side - 1; i >= 0; i--) pts.push([inset, inset + (H - 2 * inset) * (i + .5) / side]);         // left, up
-    pts.forEach(([x, y]) => {
-      const b = document.createElement('i');
-      b.className = 'bulb on';
-      b.style.left = x + 'px';
-      b.style.top = y + 'px';
-      bulbsEl.appendChild(b);
+  const manChars = split($('#manifesto'));
+  gsap.to(manChars, { opacity: 1, stagger: .02, ease: 'none', scrollTrigger: { trigger: '#manifesto', start: 'top 80%', end: 'bottom 50%', scrub: true } });
+  $$('[data-count]').forEach(el => {
+    const end = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, k = el.dataset.fmt === 'k';
+    const o = { v: 0 };
+    gsap.to(o, {
+      v: end, duration: 2.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' },
+      onUpdate: () => { el.textContent = k ? Math.round(o.v / 1000) + 'k' : o.v.toFixed(dec); }
     });
-  }
-  placeBulbs();
-  addEventListener('resize', placeBulbs);
-
-  const svcItems = $$('#svcList li');
-  const svcImgs = $$('.mirror__glass img');
-  const fog = $('#fog');
-  const caption = $('#svcCaption');
-  const svcInfo = [
-    ['Consultation, wash, precision cut and a blow-dry finish. Includes a scalp massage.', '45 to 75 min'],
-    ['Hand-painted balayage, global colour, toners and glosses, all with bond protection.', '2 to 4 hrs'],
-    ['Trials, HD and airbrush makeup, hair styling and saree draping for every function.', 'Half or full day'],
-    ['HydraFacial, peels and glow rituals planned around your skin, not a menu.', '60 to 90 min'],
-    ['Hot stone, deep tissue and aromatherapy in our candlelit spa rooms.', '60 to 120 min'],
-    ['Gel, chrome, extensions and hand-painted nail art with a 2-week shine promise.', '45 to 90 min'],
-    ['Fades, beard design, hot-towel shaves and grooming facials.', '30 to 60 min']
-  ];
-  let svcOn = 0, svcUser = false, svcTimer = null;
-
-  function showService(i) {
-    if (i === svcOn) return;
-    svcOn = i;
-    svcItems.forEach((li, k) => li.classList.toggle('is-on', k === i));
-    const bulbs = $$('.bulb', bulbsEl);
-    // bulbs go out, then chase back on around the frame
-    gsap.killTweensOf(bulbs);
-    bulbs.forEach(b => b.classList.toggle('on', false));
-    bulbs.forEach((b, k) => gsap.delayedCall(.25 + k * .035, () => b.classList.add('on')));
-    // the mirror fogs up, the photo changes, then a wipe clears it from a random spot
-    gsap.killTweensOf(fog);
-    gsap.timeline()
-      .set(fog, { '--fr': '0%', '--fx': gsap.utils.random(25, 75) + '%', '--fy': gsap.utils.random(25, 75) + '%' })
-      .to(fog, { opacity: 1, duration: .35, ease: 'power2.out' })
-      .add(() => svcImgs.forEach((im, k) => im.classList.toggle('is-on', k === i)))
-      .to(fog, { '--fr': '120%', duration: 1.3, ease: 'power2.inOut' }, '+=.1')
-      .set(fog, { opacity: 0, '--fr': '0%' });
-    gsap.timeline()
-      .to(caption, { opacity: 0, y: 10, duration: .25 })
-      .add(() => { $('p', caption).textContent = svcInfo[i][0]; $('span', caption).textContent = svcInfo[i][1]; })
-      .to(caption, { opacity: 1, y: 0, duration: .6, ease: EXPO });
-  }
-  svcItems.forEach((li, i) => {
-    li.addEventListener('click', () => { svcUser = true; showService(i); });
-    if (!isTouch) li.addEventListener('mouseenter', () => { svcUser = true; showService(i); });
   });
-  ScrollTrigger.create({
-    trigger: '.vanity', start: 'top 60%', end: 'bottom 30%',
-    onToggle: s => {
-      clearInterval(svcTimer);
-      if (s.isActive) svcTimer = setInterval(() => { if (!svcUser) showService((svcOn + 1) % svcItems.length); }, 3400);
-    }
-  });
-  gsap.from('.vanity__list > *, .vanity__list li', { y: 40, opacity: 0, duration: 1.1, stagger: .06, ease: EXPO, scrollTrigger: { trigger: '.vanity', start: 'top 70%' } });
-  gsap.from(mirror, { y: 100, rotate: 3, opacity: 0, duration: 1.6, ease: EXPO, scrollTrigger: { trigger: mirror, start: 'top 85%' } });
 
   /* =====================================================
-     5. COLOUR BAR: swatches fan open
+     3. SERVICES: photos fall in strand by strand
+     ===================================================== */
+  const SVC = [
+    ['https://images.unsplash.com/photo-1560869713-7d0a29430803?w=2000&q=85', 'Cut & Style', 'Consultation, wash, precision cut and a blow-dry finish, with a scalp massage.', 'from ₹ 1,200'],
+    ['https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=2000&q=85', 'Colour', 'Hand-painted balayage, global colour, toners and glosses, all bond-protected.', 'from ₹ 4,500'],
+    ['https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=2000&q=85', 'Bridal', 'Trials, HD and airbrush makeup, hair styling and saree draping for every function.', 'from ₹ 18,000'],
+    ['https://images.unsplash.com/photo-1552693673-1bf958298935?w=2000&q=85', 'Skin', 'HydraFacial, peels and glass-skin rituals planned around your skin.', 'from ₹ 2,800'],
+    ['https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=2000&q=85', 'Spa', 'Hot stone, deep tissue and aromatherapy in candlelit rooms.', 'from ₹ 3,200'],
+    ['https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=2000&q=85', 'Nails', 'Gel, chrome, extensions and hand-painted nail art.', 'from ₹ 900'],
+    ['https://images.unsplash.com/photo-1635273051937-a0ddef9573b6?w=2000&q=85', 'Grooming', 'Fades, beard design, hot-towel shaves and grooming facials.', 'from ₹ 700']
+  ];
+  const stage = $('#svcStage');
+  const dotsEl = $('#svcDots');
+  const STRIPS = () => (small() ? 7 : 12);
+  const slides = SVC.map(([src], i) => {
+    const s = document.createElement('div');
+    s.className = 'slide';
+    s.style.zIndex = i === 0 ? 2 : 0;
+    s.style.visibility = i === 0 ? 'visible' : 'hidden';
+    for (let k = 0; k < STRIPS(); k++) {
+      const st = document.createElement('div');
+      st.className = 'strip';
+      const im = document.createElement('img');
+      im.src = src; im.alt = ''; im.loading = i ? 'lazy' : 'eager';
+      st.appendChild(im);
+      s.appendChild(st);
+    }
+    stage.appendChild(s);
+    const li = document.createElement('li');
+    if (!i) li.className = 'is-on';
+    dotsEl.appendChild(li);
+    return s;
+  });
+  // each strip shows its own slice of one full-width photo
+  function layoutStrips() {
+    const W = stage.offsetWidth;
+    slides.forEach(s => $$('.strip', s).forEach((st, k, all) => {
+      const im = $('img', st);
+      im.style.width = W + 'px';
+      im.style.left = -(W / all.length) * k + 'px';
+    }));
+  }
+  layoutStrips();
+  addEventListener('resize', layoutStrips);
+
+  const nameEl = $('#svcName');
+  let svcOn = 0, svcZ = 3;
+  nameEl.textContent = SVC[0][1];
+  split(nameEl);
+  function showSvc(i) {
+    if (i === svcOn) return;
+    const dir = i > svcOn ? 1 : -1;
+    const prev = slides[svcOn];
+    svcOn = i;
+    const s = slides[i];
+    s.style.zIndex = svcZ++;
+    s.style.visibility = 'visible';
+    const strips = $$('.strip', s);
+    gsap.killTweensOf(strips);
+    gsap.fromTo(strips, { yPercent: -102 * dir, skewY: 4 * dir }, {
+      yPercent: 0, skewY: 0, duration: 1.15, ease: 'expo.out',
+      stagger: { each: .045, from: dir > 0 ? 'start' : 'end' },
+      onComplete: () => slides.forEach(o => { if (o !== s) o.style.visibility = 'hidden'; })
+    });
+    gsap.fromTo($$('img', s), { scale: 1.2 }, { scale: 1, duration: 1.6, ease: EXPO });
+    gsap.to($$('img', prev), { scale: .92, duration: 1.2, ease: EXPO });
+
+    $('#svcNo').textContent = String(i + 1).padStart(2, '0');
+    $$('li', dotsEl).forEach((d, k) => d.classList.toggle('is-on', k === i));
+    const old = $$('.ch', nameEl);
+    gsap.killTweensOf(old);
+    gsap.to(old, {
+      yPercent: -110 * dir, opacity: 0, duration: .35, stagger: .015, ease: 'power3.in',
+      onComplete: () => {
+        nameEl.textContent = SVC[i][1];
+        gsap.fromTo(split(nameEl), { yPercent: 110 * dir, rotateX: -70 * dir, opacity: 0 }, { yPercent: 0, rotateX: 0, opacity: 1, duration: 1, stagger: .03, ease: EXPO });
+      }
+    });
+    gsap.timeline()
+      .to('.svc__info', { opacity: 0, y: 12, duration: .25 })
+      .add(() => { $('#svcDesc').textContent = SVC[i][2]; $('#svcPrice').textContent = SVC[i][3]; })
+      .to('.svc__info', { opacity: 1, y: 0, duration: .6, ease: EXPO });
+  }
+  ScrollTrigger.create({
+    trigger: '.svc', start: 'top top', end: () => '+=' + innerHeight * SVC.length * .75,
+    pin: '.svc__pin',
+    onUpdate: s => showSvc(Math.min(SVC.length - 1, Math.floor(s.progress * SVC.length * .999)))
+  });
+
+  /* =====================================================
+     4. COLOUR BAR
      ===================================================== */
   const tresses = $$('.tress');
   const mid = (tresses.length - 1) / 2;
   const note = $('#shadeNote');
   const noteDefault = note.innerHTML;
-  const fanStep = () => (small() ? 9.5 : 13.5);
   tresses.forEach((t, i) => gsap.set(t, { rotation: (i - mid) * .6, zIndex: i }));
-  gsap.timeline({
-    scrollTrigger: { trigger: '.colour', start: 'top top', end: '+=130%', pin: '.colour__pin', scrub: 1, invalidateOnRefresh: true }
-  })
-    .to(tresses, { rotation: i => (i - mid) * fanStep(), duration: 1, ease: 'power2.inOut', stagger: { each: .02, from: 'center' } }, .1);
-  // fade-ins are separate (not scrubbed) so the section is never empty when you arrive
+  gsap.to(tresses, {
+    rotation: i => (i - mid) * (small() ? 9.5 : 13.5), ease: 'power2.inOut', stagger: { each: .02, from: 'center' },
+    scrollTrigger: { trigger: '.colour', start: 'top top', end: '+=120%', pin: '.colour__pin', scrub: 1, invalidateOnRefresh: true }
+  });
   gsap.fromTo('#fan', { y: -80, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4, ease: EXPO, scrollTrigger: { trigger: '.colour', start: 'top 60%' } });
-  gsap.fromTo('.colour__head', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: EXPO, scrollTrigger: { trigger: '.colour', start: 'top 70%' } });
-
+  gsap.fromTo('.colour .big-title', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: EXPO, scrollTrigger: { trigger: '.colour', start: 'top 70%' } });
   tresses.forEach(t => {
-    const show = () => {
-      gsap.to(t, { scale: 1.1, duration: .5, ease: 'back.out(2)' });
-      note.innerHTML = `<b>${$('span', t).textContent}</b> · global colour from ₹ 4,500 · balayage from ₹ 7,500`;
-    };
+    const show = () => { gsap.to(t, { scale: 1.1, duration: .5, ease: 'back.out(2)' }); note.innerHTML = `<b>${$('span', t).textContent}</b> · global colour from ₹ 4,500 · balayage from ₹ 7,500`; };
     const hide = () => { gsap.to(t, { scale: 1, duration: .5, ease: EXPO }); note.innerHTML = noteDefault; };
     t.addEventListener('mouseenter', show);
     t.addEventListener('mouseleave', hide);
@@ -419,192 +532,201 @@
   });
 
   /* =====================================================
-     6. BEFORE / AFTER with snipping scissors
+     5. LOOKBOOK: a 3D ring
      ===================================================== */
-  const ba = $('#ba');
-  const bladeA = $('.blade--a'), bladeB = $('.blade--b');
-  const st = { p: 50, snip: 0 };
-  let lastP = 50;
-  function renderBA() {
-    ba.style.setProperty('--p', st.p + '%');
-    const moved = Math.abs(st.p - lastP);
-    lastP = st.p;
-    st.snip = Math.min(24, st.snip * .82 + moved * 9);
-    // the blades open and close as you move
-    const a = Math.abs(Math.sin(performance.now() / 70)) * st.snip;
-    bladeA.style.transform = `rotate(${-a}deg)`;
-    bladeB.style.transform = `rotate(${a}deg)`;
+  const ring = $('#ring');
+  const cards = $$('figure', ring);
+  const STEP = 360 / cards.length;
+  let radius = 0;
+  function layoutRing() {
+    const w = ring.offsetWidth;
+    radius = (w / 2) / Math.tan(Math.PI / cards.length) * 1.5;
+    cards.forEach((c, i) => { c.style.transform = `rotateY(${i * STEP}deg) translateZ(${radius}px)`; });
   }
-  gsap.ticker.add(renderBA);
-  let dragging = false;
-  const setFrom = e => {
-    const r = ba.getBoundingClientRect();
-    st.p = gsap.utils.clamp(2, 98, (e.clientX - r.left) / r.width * 100);
-  };
-  ba.addEventListener('pointerdown', e => { dragging = true; gsap.killTweensOf(st); ba.setPointerCapture(e.pointerId); setFrom(e); });
-  ba.addEventListener('pointermove', e => { if (dragging) setFrom(e); });
-  ['pointerup', 'pointercancel'].forEach(ev => ba.addEventListener(ev, () => { dragging = false; }));
+  layoutRing();
+  addEventListener('resize', layoutRing);
+  const spin = { scroll: 0, drag: 0, vel: 0 };
+  let lookOn = false;
+  function drawRing() {
+    if (!dragging) { spin.drag += spin.vel; spin.vel *= .94; }
+    const rot = spin.scroll + spin.drag;
+    ring.style.transform = `translateZ(${-radius}px) rotateX(-6deg) rotateY(${rot}deg)`;
+    cards.forEach((c, i) => {
+      const a = ((i * STEP + rot) % 360 + 360) % 360;
+      const facing = Math.cos(a * Math.PI / 180);           // 1 = facing you
+      c.style.filter = `brightness(${(.25 + .75 * Math.max(0, facing)).toFixed(2)})`;
+    });
+    if (lookOn) requestAnimationFrame(drawRing);
+  }
+  let dragging = false, lastX = 0;
+  const scene = $('#lookScene');
+  scene.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; spin.vel = 0; scene.setPointerCapture(e.pointerId); scene.style.cursor = 'grabbing'; });
+  scene.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX; lastX = e.clientX; spin.drag += dx * .25; spin.vel = dx * .25; });
+  ['pointerup', 'pointercancel'].forEach(ev => scene.addEventListener(ev, () => { dragging = false; scene.style.cursor = ''; }));
   ScrollTrigger.create({
-    trigger: ba, start: 'top 65%', once: true,
-    onEnter: () => gsap.timeline().to(st, { p: 18, duration: 1.1, ease: 'power2.inOut' }).to(st, { p: 82, duration: 1.6, ease: 'power2.inOut' }).to(st, { p: 50, duration: 1, ease: 'power2.inOut' })
+    trigger: '.look', start: 'top top', end: '+=150%', pin: '.look__pin', scrub: 1,
+    onUpdate: s => { spin.scroll = -s.progress * 300; }
   });
-  gsap.from('.trans__copy > *', { y: 50, opacity: 0, duration: 1.2, stagger: .1, ease: EXPO, scrollTrigger: { trigger: '.trans', start: 'top 70%' } });
-  gsap.from(ba, { clipPath: 'inset(20% 20% 20% 20% round 22px)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: ba, start: 'top 85%' } });
+  ScrollTrigger.create({
+    trigger: '.look', start: 'top bottom', end: 'bottom top',
+    onToggle: s => { lookOn = s.isActive; if (lookOn) requestAnimationFrame(drawRing); }
+  });
+  drawRing();
+  gsap.fromTo('.look__title', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: EXPO, scrollTrigger: { trigger: '.look', start: 'top 70%' } });
+  gsap.fromTo(ring, { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.8, ease: EXPO, scrollTrigger: { trigger: '.look', start: 'top 60%' } });
 
   /* =====================================================
-     7. BRIDAL: the veil lifts
+     6. BRIDAL: the veil lifts
      ===================================================== */
-  gsap.timeline({ scrollTrigger: { trigger: '.bridal', start: 'top 75%', end: 'center 45%', scrub: 1 } })
+  gsap.timeline({ scrollTrigger: { trigger: '.bridal', start: 'top 70%', end: 'center 50%', scrub: 1 } })
     .to('#veil', { yPercent: -118, rotate: -4, borderBottomLeftRadius: '50% 40%', borderBottomRightRadius: '50% 40%', ease: 'power2.in' }, 0)
-    .fromTo('.bridal__media img', { scale: 1.18 }, { scale: 1, ease: 'none' }, 0);
-  gsap.to('.bridal__media img', { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.bridal', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.from('.bridal__copy > *, .bridal__list li', { y: 40, opacity: 0, duration: 1.1, stagger: .07, ease: EXPO, scrollTrigger: { trigger: '.bridal__copy', start: 'top 70%' } });
+    .fromTo('.bridal__media img', { scale: 1.2 }, { scale: 1, ease: 'none' }, 0);
+  gsap.to('.bridal__media img', { yPercent: 7, ease: 'none', scrollTrigger: { trigger: '.bridal', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from(split($('.bridal .big-title')), { yPercent: 100, opacity: 0, duration: 1.3, stagger: .03, ease: EXPO, scrollTrigger: { trigger: '.bridal__copy', start: 'top 75%' } });
+  gsap.from('.bridal .eyebrow, .bridal__list li', { y: 30, opacity: 0, duration: 1, stagger: .08, ease: EXPO, scrollTrigger: { trigger: '.bridal__copy', start: 'top 70%' } });
 
   /* =====================================================
-     8. TEAM + GALLERY + REVIEWS
+     7. ARTISTS: a portrait follows the cursor
      ===================================================== */
-  gsap.from('.team__head > *', { y: 50, opacity: 0, duration: 1.2, stagger: .1, ease: EXPO, scrollTrigger: { trigger: '.team', start: 'top 70%' } });
-  gsap.from('.artist', { y: 120, opacity: 0, duration: 1.4, stagger: .12, ease: EXPO, scrollTrigger: { trigger: '.team__grid', start: 'top 80%' } });
-  $$('.gcol').forEach(col => {
-    const sp = +col.dataset.speed;
-    gsap.fromTo(col, { yPercent: -sp }, { yPercent: sp, ease: 'none', scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: true } });
+  const floatEl = $('#artistFloat');
+  const floatImg = $('img', floatEl);
+  const rows = $$('#artistList li');
+  rows.forEach(li => {
+    const m = document.createElement('img');
+    m.className = 'artists__img-m'; m.src = li.dataset.img; m.alt = ''; m.loading = 'lazy';
+    li.prepend(m);
   });
-  gsap.from('.gallery__overlay > *', { scale: .8, opacity: 0, duration: 1.4, stagger: .15, ease: EXPO, scrollTrigger: { trigger: '.gallery', start: 'top 50%' } });
-  const rev = $('#revTrack');
-  rev.innerHTML += rev.innerHTML;     // doubled so the marquee loops
+  if (!isTouch) {
+    const fx = gsap.quickTo(floatEl, 'x', { duration: .6, ease: 'power3' });
+    const fy = gsap.quickTo(floatEl, 'y', { duration: .6, ease: 'power3' });
+    const fr = gsap.quickTo(floatEl, 'rotation', { duration: .8, ease: 'power3' });
+    let lx = 0;
+    $('#artistList').addEventListener('mousemove', e => { fx(e.clientX - 130); fy(e.clientY - 170); fr(gsap.utils.clamp(-12, 12, (e.clientX - lx) * .6)); lx = e.clientX; });
+    rows.forEach(li => li.addEventListener('mouseenter', () => {
+      floatImg.src = li.dataset.img;
+      gsap.fromTo(floatImg, { scale: 1.3 }, { scale: 1, duration: .8, ease: EXPO });
+    }));
+    $('#artistList').addEventListener('mouseenter', () => gsap.to(floatEl, { opacity: 1, scale: 1, duration: .5, ease: EXPO }));
+    $('#artistList').addEventListener('mouseleave', () => gsap.to(floatEl, { opacity: 0, scale: .6, duration: .4 }));
+    gsap.set(floatEl, { scale: .6 });
+  }
+  gsap.from(split($('.artists__title')), { yPercent: 100, opacity: 0, duration: 1.2, stagger: .04, ease: EXPO, scrollTrigger: { trigger: '.artists', start: 'top 70%' } });
+  gsap.from(rows, { y: 60, opacity: 0, duration: 1.2, stagger: .1, ease: EXPO, scrollTrigger: { trigger: '#artistList', start: 'top 80%' } });
 
   /* =====================================================
-     9. BOOKING: the form writes the appointment card
+     8. BOOKING CONCIERGE
      ===================================================== */
-  const form = $('#form');
-  const A = id => $('#' + id);
-  function write(id, text) {
-    const el = A(id);
-    if (el.textContent === text) return;
-    el.textContent = text;
-    el.classList.toggle('flash', false); void el.offsetWidth; el.classList.add('flash');
+  const steps = $$('.step');
+  const bars = $$('#steps i');
+  const back = $('#back'), next = $('#next'), sum = $('#sum');
+  let cur = 0;
+  const tiles = $$('#tiles .tile');
+  const fmt = n => '₹ ' + n.toLocaleString('en-IN');
+  const picked = () => tiles.filter(t => t.classList.contains('is-on'));
+  const minsText = m => (m >= 60 ? `${Math.floor(m / 60)} hr${m % 60 ? ' ' + (m % 60) + ' min' : ''}` : m + ' min');
+  function updateSum() {
+    const p = picked();
+    if (!p.length) { sum.textContent = 'Nothing selected yet'; return; }
+    const total = p.reduce((s, t) => s + +t.dataset.price, 0);
+    const mins = p.reduce((s, t) => s + +t.dataset.min, 0);
+    sum.textContent = `${p.length} service${p.length > 1 ? 's' : ''} · ${fmt(total)} · ${minsText(mins)}`;
   }
+  tiles.forEach(t => t.addEventListener('click', () => { t.classList.toggle('is-on'); steps[0].classList.toggle('is-bad', false); updateSum(); }));
+  const pickOne = (wrap, sel) => $$(sel, wrap).forEach(b => b.addEventListener('click', () => {
+    $$(sel, wrap).forEach(x => x.classList.toggle('is-on', false));
+    b.classList.add('is-on');
+  }));
+  pickOne($('#faces'), '.face');
+  pickOne($('#times'), '.chip');
   const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const dEl = $('#fDates');
+  const dEl = $('#dates');
   for (let k = 0; k < 12; k++) {
     const d = new Date(); d.setDate(d.getDate() + k);
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'pill' + (k === 0 ? ' is-on' : '');
+    b.type = 'button'; b.className = 'chip' + (k === 0 ? ' is-on' : '');
     b.innerHTML = `<small>${k === 0 ? 'Today' : days[d.getDay()]}</small><b>${d.getDate()}</b><small>${months[d.getMonth()]}</small>`;
     b.dataset.label = `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
     dEl.appendChild(b);
   }
-  A('aDate').textContent = $('.pill', dEl).dataset.label;
-
-  function single(wrap, sel, onPick) {
-    $$(sel, wrap).forEach(b => b.addEventListener('click', () => {
-      $$(sel, wrap).forEach(x => x.classList.toggle('is-on', false));
-      b.classList.add('is-on');
-      gsap.fromTo(b, { scale: .9 }, { scale: 1, duration: .5, ease: 'back.out(3)' });
-      onPick(b);
-    }));
-  }
-  single(dEl, '.pill', b => write('aDate', b.dataset.label));
-  single($('#fTimes'), '.pill', b => write('aTime', b.textContent));
-  single($('#fWho'), '.who__b', b => write('aWho', b.dataset.name));
-
-  const svcPills = $$('#fServices .pill');
-  const aSvc = A('aSvc');
-  const fmt = n => '₹ ' + n.toLocaleString('en-IN');
-  const total = { v: 0 };
-  function renderServices() {
-    const on = svcPills.filter(p => p.classList.contains('is-on'));
-    aSvc.innerHTML = on.length
-      ? on.map(p => `<li><span>${p.childNodes[0].textContent.trim()}</span><span>${fmt(+p.dataset.price)}</span></li>`).join('')
-      : '<li class="empty">Choose a service</li>';
-    gsap.from($$('li', aSvc), { opacity: 0, x: 14, duration: .5, stagger: .04, ease: EXPO });
-    const sum = on.reduce((s, p) => s + +p.dataset.price, 0);
-    const mins = on.reduce((s, p) => s + +p.dataset.min, 0);
-    A('aDur').textContent = mins ? (mins >= 60 ? `${Math.floor(mins / 60)} hr${mins % 60 ? ' ' + (mins % 60) + ' min' : ''}` : mins + ' min') : '0 min';
-    gsap.to(total, { v: sum, duration: .8, ease: 'power3.out', onUpdate: () => { A('aTotal').textContent = fmt(Math.round(total.v)); } });
-  }
-  svcPills.forEach(p => p.addEventListener('click', () => {
-    p.classList.toggle('is-on');
-    gsap.fromTo(p, { scale: .9 }, { scale: 1, duration: .5, ease: 'back.out(3)' });
-    p.closest('.group').classList.toggle('is-bad', false);
-    renderServices();
-  }));
+  pickOne(dEl, '.chip');
 
   const fName = $('#fName'), fPhone = $('#fPhone');
   const phoneLabel = $('span', fPhone.closest('.field'));
-  const aName = A('aName');
-  fName.addEventListener('input', () => {
-    const v = fName.value.trim();
-    aName.textContent = v || 'Your name';
-    aName.classList.toggle('is-empty', !v);
-    fName.closest('.field').classList.toggle('is-bad', false);
-  });
+  fName.addEventListener('input', () => fName.closest('.field').classList.toggle('is-bad', false));
   fPhone.addEventListener('input', () => {
     fPhone.value = fPhone.value.replace(/\D/g, '').slice(0, 10);
     fPhone.closest('.field').classList.toggle('is-bad', false);
     phoneLabel.textContent = 'Mobile number';
   });
 
-  const kiss = A('kiss'), thanks = A('aThanks'), btn = A('formBtn');
-  let done = false;
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    if (done) { resetForm(); return; }
-    const bad = [];
-    if (fName.value.trim().length < 2) bad.push(fName.closest('.field'));
-    if (!/^[6-9]\d{9}$/.test(fPhone.value)) { bad.push(fPhone.closest('.field')); phoneLabel.textContent = 'Enter a 10-digit mobile number'; }
-    if (!svcPills.some(p => p.classList.contains('is-on'))) bad.push($('#fServices').closest('.group'));
-    $$('.is-bad', form).forEach(f => f.classList.toggle('is-bad', false));
-    if (bad.length) {
-      bad.forEach(f => { void f.offsetWidth; f.classList.add('is-bad'); });
-      const first = bad[0].querySelector('input');
-      first ? first.focus() : bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  function go(n) {
+    const dir = n > cur ? 1 : -1;
+    const from = steps[cur], to = steps[n];
+    cur = n;
+    gsap.to(from, {
+      x: -60 * dir, opacity: 0, duration: .35, ease: 'power2.in',
+      onComplete: () => {
+        from.classList.toggle('is-on', false);
+        gsap.set(from, { x: 0, opacity: 1 });
+        to.classList.add('is-on');
+        gsap.fromTo(to, { x: 60 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: .7, ease: EXPO });
+        gsap.from($$('.tile, .face, .chip, .field', to), { y: 30, opacity: 0, duration: .7, stagger: .03, ease: EXPO, delay: .1 });
+        if (n === 4) flipInvite();
+      }
+    });
+    bars.forEach((b, k) => b.classList.toggle('done', k < Math.min(n + 1, 4)));
+    back.disabled = n === 0 || n === 4;
+    $('span', next).textContent = n === 3 ? 'Confirm' : n === 4 ? 'Book again' : 'Continue';
+  }
+  bars[0].classList.add('done');
+  back.disabled = true;
+
+  back.addEventListener('click', () => { if (cur > 0 && cur < 4) go(cur - 1); });
+  next.addEventListener('click', () => {
+    if (cur === 4) { resetWizard(); return; }
+    if (cur === 0 && !picked().length) { const s = steps[0]; s.classList.toggle('is-bad', false); void s.offsetWidth; s.classList.add('is-bad'); $('.q__sub', s).textContent = 'Choose at least one service'; return; }
+    if (cur === 3) {
+      const bad = [];
+      if (fName.value.trim().length < 2) bad.push(fName);
+      if (!/^[6-9]\d{9}$/.test(fPhone.value)) { bad.push(fPhone); phoneLabel.textContent = 'Enter a 10-digit mobile number'; }
+      bad.forEach(i => { const f = i.closest('.field'); f.classList.toggle('is-bad', false); void f.offsetWidth; f.classList.add('is-bad'); });
+      if (bad.length) { bad[0].focus(); return; }
+      next.classList.add('is-busy');
+      setTimeout(() => { next.classList.toggle('is-busy', false); fillInvite(); go(4); }, 1100);
       return;
     }
-    btn.classList.add('is-busy');
-    $('span', btn).textContent = 'Saving your chair';
-    setTimeout(() => {
-      done = true;
-      btn.classList.toggle('is-busy', false);
-      $('span', btn).textContent = 'Book another appointment';
-      write('aNo', 'No. V-' + Math.floor(1000 + Math.random() * 8999));
-      gsap.timeline()
-        .fromTo(kiss, { opacity: 0, scale: 2.6, rotate: -40 }, { opacity: .9, scale: 1, rotate: -14, duration: .5, ease: 'power4.in' })
-        .fromTo('#appt', { y: 0 }, { y: 5, duration: .08, yoyo: true, repeat: 1 }, '-=.02')
-        .fromTo(thanks, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .8, ease: EXPO });
-      if (innerWidth <= 1000) A('appt').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 1200);
+    go(cur + 1);
   });
-  function resetForm() {
-    done = false;
-    gsap.to([kiss, thanks], { opacity: 0, duration: .4 });
-    form.reset();
-    svcPills.forEach(p => p.classList.toggle('is-on', false));
-    renderServices();
-    aName.textContent = 'Your name';
-    aName.classList.add('is-empty');
-    write('aNo', 'Appointment card');
-    $('span', btn).textContent = 'Confirm appointment';
-    fName.focus();
-  }
 
-  const appt = A('appt');
-  if (!isTouch) {
-    const rx = gsap.quickTo(appt, 'rotationX', { duration: .6, ease: 'power3' });
-    const ry = gsap.quickTo(appt, 'rotationY', { duration: .6, ease: 'power3' });
-    gsap.set(appt, { transformPerspective: 1000 });
-    appt.addEventListener('mousemove', e => {
-      const r = appt.getBoundingClientRect();
-      rx((.5 - (e.clientY - r.top) / r.height) * 10);
-      ry(((e.clientX - r.left) / r.width - .5) * 10);
-    });
-    appt.addEventListener('mouseleave', () => { rx(0); ry(0); });
+  function fillInvite() {
+    const p = picked();
+    $('#iNo').textContent = 'Nº ' + Math.floor(1000 + Math.random() * 8999);
+    $('#iName').textContent = fName.value.trim();
+    $('#iWhen').textContent = `${$('.chip.is-on', dEl).dataset.label} · ${$('#times .chip.is-on').textContent}`;
+    $('#iWith').textContent = 'With ' + $('#faces .face.is-on').dataset.name;
+    $('#iSvc').innerHTML = p.map(t => `<li><span>${$('b', t).textContent}</span><span>${fmt(+t.dataset.price)}</span></li>`).join('');
+    $('#iDur').textContent = minsText(p.reduce((s, t) => s + +t.dataset.min, 0));
+    $('#iTotal').textContent = fmt(p.reduce((s, t) => s + +t.dataset.price, 0));
   }
-  gsap.from(split($('.book .h2')), { yPercent: 100, opacity: 0, duration: 1.2, stagger: .025, ease: EXPO, scrollTrigger: { trigger: '.book', start: 'top 65%' } });
-  gsap.from('.form > *', { y: 40, opacity: 0, duration: 1, stagger: .06, ease: EXPO, scrollTrigger: { trigger: '.form', start: 'top 80%' } });
-  gsap.from(appt, { y: 120, rotate: 5, opacity: 0, duration: 1.6, ease: EXPO, scrollTrigger: { trigger: appt, start: 'top 90%' } });
+  function flipInvite() {
+    gsap.timeline()
+      .fromTo('#invite', { rotateY: 0, y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: EXPO })
+      .to('#invite', { rotateY: 180, duration: 1.4, ease: 'power3.inOut' }, '+=.35')
+      .from('.done__msg', { opacity: 0, y: 20, duration: .8, ease: EXPO }, '-=.4');
+    if (innerWidth <= 1000) setTimeout(() => $('#invite').scrollIntoView({ behavior: 'smooth', block: 'center' }), 400);
+  }
+  function resetWizard() {
+    tiles.forEach(t => t.classList.toggle('is-on', false));
+    fName.value = ''; fPhone.value = '';
+    $('.q__sub', steps[0]).textContent = 'Pick one or more';
+    gsap.set('#invite', { rotateY: 0 });
+    updateSum();
+    go(0);
+  }
+  gsap.from('.book__top > *, .step.is-on .q, .step.is-on .q__sub', { y: 40, opacity: 0, duration: 1.2, stagger: .1, ease: EXPO, scrollTrigger: { trigger: '.book', start: 'top 70%' } });
+  gsap.from('#tiles .tile', { y: 80, opacity: 0, duration: 1.2, stagger: .07, ease: EXPO, scrollTrigger: { trigger: '#tiles', start: 'top 85%' } });
 
-  /* ---------- Footer word ---------- */
-  gsap.from('.fw', { yPercent: 40, opacity: 0, duration: 1.6, stagger: .15, ease: EXPO, scrollTrigger: { trigger: '.foot', start: 'top 85%' } });
+  /* ---------- Footer ---------- */
+  gsap.from('#footMast span', { yPercent: 80, opacity: 0, duration: 1.6, stagger: .07, ease: EXPO, scrollTrigger: { trigger: '.foot', start: 'top 85%' } });
 })();

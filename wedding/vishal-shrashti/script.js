@@ -100,8 +100,52 @@
         ctx.fill(); ctx.restore();
         return !p.burst || (p.life > 0 && p.y < PH + 40);
       });
+      drawTrail();
     }
     requestAnimationFrame(drawPetals);
+  }
+
+  /* ---------- cursor trail: petals and leaves fall wherever the mouse goes ---------- */
+  let trail = [];
+  const LEAVES = ['#7FA36B', '#5E8A55', '#9DBB86'];
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (finePointer && !reduce) {
+    document.documentElement.classList.add('flower-cursor');
+    let lx = null, ly = null;
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      if (lx == null) { lx = e.clientX; ly = e.clientY; return; }
+      const d = Math.hypot(e.clientX - lx, e.clientY - ly);
+      if (d < 12) return;
+      const n = Math.min(3, Math.floor(d / 12));
+      for (let i = 0; i < n && trail.length < 90; i++) {
+        const k = Math.random(), leaf = k < .32, bloom = k > .8;
+        trail.push({ x: e.clientX + rand(-7, 7), y: e.clientY + rand(-7, 7), s: leaf ? rand(7, 11) : bloom ? rand(4, 6) : rand(6, 10), bloom, r: rand(0, 6.28), vr: rand(-.06, .06),
+          vx: (e.clientX - lx) * .02 + rand(-.6, .6), vy: rand(-.4, .4), sway: rand(0, 6.28), life: 1, leaf,
+          c: leaf ? LEAVES[(Math.random() * 3) | 0] : COLORS[(Math.random() * COLORS.length) | 0] });
+      }
+      lx = e.clientX; ly = e.clientY;
+    }, { passive: true });
+  }
+  function drawTrail() {
+    if (!trail.length) return;
+    trail = trail.filter(p => {
+      p.sway += .05; p.r += p.vr; p.vy += .03; p.vx *= .97; p.life -= .011;
+      p.x += p.vx + Math.sin(p.sway) * .35; p.y += p.vy;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.max(p.life, 0) * .95; ctx.fillStyle = p.c;
+      ctx.beginPath();
+      if (p.leaf) {
+        ctx.moveTo(0, -p.s); ctx.quadraticCurveTo(p.s * .75, 0, 0, p.s); ctx.quadraticCurveTo(-p.s * .75, 0, 0, -p.s); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(0, -p.s * .8); ctx.lineTo(0, p.s * .8); ctx.stroke();
+      } else if (p.bloom) {
+        for (let i = 0; i < 5; i++) { const a = i * 1.2566; ctx.moveTo(Math.cos(a) * p.s + p.s * .7, Math.sin(a) * p.s); ctx.arc(Math.cos(a) * p.s, Math.sin(a) * p.s, p.s * .7, 0, 6.2832); }
+        ctx.fill(); ctx.fillStyle = '#F2C94C'; ctx.beginPath(); ctx.arc(0, 0, p.s * .45, 0, 6.2832); ctx.fill();
+      } else {
+        ctx.moveTo(0, -p.s); ctx.bezierCurveTo(p.s * .9, -p.s * .5, p.s * .6, p.s * .6, 0, p.s); ctx.bezierCurveTo(-p.s * .6, p.s * .6, -p.s * .9, -p.s * .5, 0, -p.s); ctx.fill();
+      }
+      ctx.restore();
+      return p.life > 0;
+    });
   }
   if (!reduce) drawPetals();
   document.addEventListener('visibilitychange', () => { petalsOn = !document.hidden; });

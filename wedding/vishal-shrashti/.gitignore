@@ -1,0 +1,4 @@
+# Copyrighted film song: kept local, not published in the public repo
+music/*.mp3
+# test clip with other initials
+video/Golden_envelope_*

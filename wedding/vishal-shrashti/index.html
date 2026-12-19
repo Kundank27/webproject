@@ -5,104 +5,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Vishal &amp; Shrashti · Wedding Invitation</title>
   <meta name="description" content="You are invited to the wedding of Vishal & Shrashti, 10 & 11 February 2027, Udaipur." />
-  <meta name="theme-color" content="#0B1220" />
+  <meta name="theme-color" content="#F3DDE0" />
   <meta property="og:title" content="Vishal & Shrashti · Wedding Invitation" />
   <meta property="og:description" content="10 · 11 February 2027 · Udaipur. Open your invitation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Pinyon+Script&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/decor/envelope-paper.jpg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="is-sealed">
 
 <canvas id="petals" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
 
-<!-- ================= FULL-SCREEN ENVELOPE ================= -->
-<section class="intro" id="intro" aria-label="Your invitation">
-  <div class="env" id="env">
-    <!-- inside of the envelope -->
-    <div class="env__inside"><img data-asset="liner" alt="" /></div>
-    <div class="env__card" id="envCard">
-      <div class="ecard">
-        <img class="ecard__paper" data-asset="card" alt="" />
-        <p class="ecard__om">ॐ</p>
-        <p class="ecard__k">Together with their families</p>
-        <p class="ecard__names"><span data-c="groom"></span><i>&amp;</i><span data-c="bride"></span></p>
-        <p class="ecard__k">invite you to celebrate their wedding</p>
-        <p class="ecard__date" data-c="dateText"></p>
-      </div>
+<!-- ================= ENVELOPE ================= -->
+<section class="env" id="intro" aria-label="Your invitation">
+  <div class="env__back"><img data-asset="liner" alt="" /></div>
+
+  <div class="env__card" id="envCard">
+    <div class="ecard">
+      <p class="ecard__k">Together with their families</p>
+      <p class="ecard__n" data-c="groom"></p>
+      <p class="ecard__amp">&amp;</p>
+      <p class="ecard__n" data-c="bride"></p>
+      <p class="ecard__d" data-c="dateText"></p>
     </div>
-
-    <!-- four flaps: each has an outside (paper) and inside (liner) face -->
-    <svg class="env__shade env__shade--b" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="sb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9" /></filter></defs><polygon points="0,1000 500,452 1000,1000" filter="url(#sb)" /></svg>
-    <svg class="env__shade env__shade--t" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 1000,0 500,585" filter="url(#sb)" /></svg>
-    <div class="flap flap--l" id="flapL"><div class="face face--out"><img data-asset="paper" alt="" /></div><div class="face face--in"><img data-asset="liner" alt="" /></div></div>
-    <div class="flap flap--r" id="flapR"><div class="face face--out"><img data-asset="paper" alt="" /></div><div class="face face--in"><img data-asset="liner" alt="" /></div></div>
-    <div class="flap flap--b" id="flapB"><div class="face face--out"><img data-asset="paper" alt="" /></div><div class="face face--in"><img data-asset="liner" alt="" /></div></div>
-    <div class="flap flap--t" id="flapT"><div class="face face--out"><img data-asset="paper" alt="" /></div><div class="face face--in"><img data-asset="liner" alt="" /></div></div>
-
-    <div class="env__flowers env__flowers--1" id="fl1"><img data-asset="flowers1" alt="" /></div>
-    <div class="env__flowers env__flowers--2" id="fl2"><img data-asset="flowers2" alt="" /></div>
-
-    <div class="env__front" id="envFront">
-      <p class="env__to">You are cordially invited</p>
-      <p class="env__names"><span data-c="groom"></span> <i>&amp;</i> <span data-c="bride"></span></p>
-    </div>
-
-    <button class="seal" id="seal" type="button" aria-label="Break the seal and open the invitation">
-      <span class="seal__half seal__half--l"><span class="seal__wax"><img data-asset="seal" alt="" /><b class="seal__ini"><span data-ini="0"></span><i>&amp;</i><span data-ini="1"></span></b></span></span>
-      <span class="seal__half seal__half--r"><span class="seal__wax"><img data-asset="seal" alt="" /><b class="seal__ini"><span data-ini="0"></span><i>&amp;</i><span data-ini="1"></span></b></span></span>
-      <span class="seal__ring"></span>
-    </button>
-    <p class="env__hint" id="hint"><span>Tap the seal to open</span><small>best with sound on ♪</small></p>
   </div>
+
+  <div class="env__pocket" id="pocket"><img data-asset="paper" alt="" /></div>
+  <svg class="env__shadow" id="flapShadow" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <defs><filter id="fs" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7" /></filter></defs>
+    <polyline id="shadowLine" points="0,375 500,595 1000,375" fill="none" stroke="#6E3946" stroke-width="16" filter="url(#fs)" />
+  </svg>
+
+  <div class="env__flap" id="flap">
+    <div class="flap__face flap__out">
+      <img data-asset="paper" alt="" />
+      <svg class="flap__edge" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><polyline id="edgeLine" points="0,360 500,580 1000,360" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3" vector-effect="non-scaling-stroke" /></svg>
+      <p class="flap__names"><span data-c="groom"></span> <i>&amp;</i> <span data-c="bride"></span></p>
+    </div>
+    <div class="flap__face flap__in"><img data-asset="liner" alt="" /></div>
+  </div>
+
+  <!-- Wax seal: replace with your own artwork at assets/seal.png -->
+  <button class="seal" id="seal" type="button" aria-label="Open the invitation">
+    <span class="seal__half seal__half--l"><span class="seal__wax"><img data-asset="seal" alt="" /><b class="seal__ini"><span data-ini="0"></span><i>&amp;</i><span data-ini="1"></span></b></span></span>
+    <span class="seal__half seal__half--r"><span class="seal__wax"><img data-asset="seal" alt="" /><b class="seal__ini"><span data-ini="0"></span><i>&amp;</i><span data-ini="1"></span></b></span></span>
+  </button>
+  <!-- Opening film (video/intro.mp4). When it loads, it replaces the CSS envelope above. -->
+  <div class="env__vid" id="envVid" aria-hidden="true">
+    <img class="env__vidbg" data-asset="paper" alt="" />
+    <video id="introVideo" muted playsinline preload="auto"></video>
+    <p class="env__vidnames"><span data-c="groom"></span> <i>&amp;</i> <span data-c="bride"></span></p>
+  </div>
+  <button class="env__btn" id="openBtn" type="button">Tap to open</button>
 </section>
 
 <button class="music" id="music" type="button" aria-label="Pause music" hidden><i></i><i></i><i></i><i></i></button>
 <audio id="song" preload="auto" loop></audio>
 
-<!-- ================= MAIN ================= -->
 <main id="main">
 
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="hero__media">
-      <img data-photo="hero" alt="Vishal and Shrashti" />
+  <!-- ================= SAVE THE DATE ================= -->
+  <section class="std" id="top">
+    <div class="std__bg">
+      <img data-photo="hero" alt="" />
       <video data-video="hero" muted loop playsinline autoplay preload="none" aria-hidden="true"></video>
     </div>
-    <div class="hero__shade"></div>
-    <div class="bars"><i></i><i></i></div>
-    <div class="hero__c">
-      <p class="hero__k"><span>The wedding of</span></p>
-      <h1 class="hero__names">
-        <span class="hn" data-c="groom"></span>
-        <span class="hero__amp">&amp;</span>
-        <span class="hn" data-c="bride"></span>
+    <div class="std__wash"></div>
+    <img class="fl fl--tl" src="assets/decor/rose-a.webp" alt="" />
+    <img class="fl fl--tr" src="assets/decor/peony.webp" alt="" />
+    <div class="std__c">
+      <p class="std__k">Save the date</p>
+      <span class="divider"></span>
+      <h1 class="std__names">
+        <span class="sn" data-c="groom"></span>
+        <span class="std__amp">&amp;</span>
+        <span class="sn" data-c="bride"></span>
       </h1>
-      <p class="hero__date"><span data-c="dateText"></span><i>·</i><span data-c="city"></span></p>
-    </div>
-    <a class="hero__cue" href="#invite"><span>Scroll</span><i></i></a>
-  </section>
+      <p class="std__sub">are getting married</p>
 
-  <!-- INVITATION + SCRATCH DATE + COUNTDOWN -->
-  <section class="invite" id="invite">
-    <div class="invite__bg"><img data-photo="invite" alt="" /><video data-video="invite" muted loop playsinline autoplay preload="none" aria-hidden="true"></video></div>
-    <div class="invite__in">
-      <p class="invite__ganesh rv" data-c="invocation.title"></p>
-      <p class="invite__shloka rv" data-c="invocation.shloka"></p>
-      <span class="orn rv"></span>
-      <p class="invite__bless rv" data-c="families.blessings"></p>
-      <div class="invite__parents rv">
-        <div><small data-c="families.groom.label"></small><p data-c="families.groom.parents"></p></div>
-        <i>&amp;</i>
-        <div><small data-c="families.bride.label"></small><p data-c="families.bride.parents"></p></div>
-      </div>
-      <p class="invite__req rv">request the pleasure of your company to celebrate the wedding of their children</p>
-      <h2 class="invite__names rv"><span data-c="groom"></span><i>&amp;</i><span data-c="bride"></span></h2>
-
-      <div class="scratch rv" id="scratch">
-        <p class="scratch__k">Save the date</p>
+      <div class="scratch" id="scratch">
         <div class="scratch__box">
           <div class="scratch__under">
             <small data-c="dateDays"></small>
@@ -111,60 +94,103 @@
           </div>
           <canvas id="scratchCv" aria-label="Scratch to reveal the wedding date"></canvas>
         </div>
-        <p class="scratch__hint" id="scratchHint">Scratch the gold to reveal the date</p>
+        <p class="scratch__hint">Scratch the gold to reveal our date</p>
       </div>
 
-      <div class="count rv" id="count">
+      <div class="count" id="count">
         <div><b data-u="d">00</b><span>Days</span></div>
         <div><b data-u="h">00</b><span>Hours</span></div>
         <div><b data-u="m">00</b><span>Minutes</span></div>
         <div><b data-u="s">00</b><span>Seconds</span></div>
       </div>
-      <p class="count__note rv">until we say <em>forever</em></p>
     </div>
   </section>
 
-  <!-- EVENTS -->
-  <section class="events" id="events">
-    <div class="events__pin">
-      <div class="events__head">
-        <p class="kick">Join us for</p>
-        <h2 class="sh">The <em>celebrations</em></h2>
+  <!-- ================= INVITATION PAGE ================= -->
+  <section class="inv" id="invite">
+    <div class="sheet" id="sheet">
+      <div class="sheet__frame" aria-hidden="true">
+        <img class="sheet__custom" data-asset="frame" alt="" />
+        <div class="sheet__built">
+          <svg class="arch" viewBox="0 0 1000 1400" preserveAspectRatio="none">
+            <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9BE85" /><stop offset=".5" stop-color="#B8924A" /><stop offset="1" stop-color="#E4CC94" /></linearGradient></defs>
+            <path d="M110 1400 V520 C110 330 260 250 360 210 C430 180 470 150 500 70 C530 150 570 180 640 210 C740 250 890 330 890 520 V1400" fill="none" stroke="url(#gold)" stroke-width="5" vector-effect="non-scaling-stroke" />
+            <path d="M140 1400 V530 C140 355 280 278 372 240 C440 212 478 186 500 120 C522 186 560 212 628 240 C720 278 860 355 860 530 V1400" fill="none" stroke="url(#gold)" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+          </svg>
+          <img class="sfl sfl--1" src="assets/decor/rose-a.webp" alt="" />
+          <img class="sfl sfl--2" src="assets/decor/rose-c.webp" alt="" />
+          <img class="sfl sfl--3" src="assets/decor/peony.webp" alt="" />
+          <img class="sfl sfl--4" src="assets/decor/rose-b.webp" alt="" />
+          <img class="sfl sfl--5" src="assets/decor/rose-a.webp" alt="" />
+          <img class="sfl sfl--6" src="assets/decor/peony.webp" alt="" />
+        </div>
       </div>
-      <div class="events__track" id="eventsTrack"></div>
-      <div class="events__bar"><i id="eventsBar"></i></div>
+
+      <div class="sheet__in">
+        <div class="ganesha"><img data-asset="ganesha" alt="Shree Ganesh" /><span class="ganesha__om">ॐ</span></div>
+        <p class="pill rv" data-c="invocation.title"></p>
+        <div class="shloka rv">
+          <p class="shloka__hi" data-c="invocation.shloka"></p>
+          <p class="shloka__en" data-c="invocation.roman"></p>
+        </div>
+        <p class="inv__line rv" data-c="inviteLine"></p>
+
+        <h2 class="inv__name rv" data-c="groom"></h2>
+        <p class="inv__rel rv"><span data-c="families.groom.relation"></span> <span data-c="families.groom.parents"></span></p>
+        <p class="inv__elders rv" data-c="families.groom.elders"></p>
+
+        <p class="inv__weds rv">weds</p>
+
+        <h2 class="inv__name rv" data-c="bride"></h2>
+        <p class="inv__rel rv"><span data-c="families.bride.relation"></span> <span data-c="families.bride.parents"></span></p>
+        <p class="inv__elders rv" data-c="families.bride.elders"></p>
+
+        <span class="divider rv"></span>
+        <p class="inv__when rv"><span data-c="dateDays"></span><b data-c="dateText"></b><span data-c="venue.name"></span> · <span data-c="city"></span></p>
+      </div>
     </div>
   </section>
 
-  <!-- PRE-WEDDING ZOOM -->
+  <!-- ================= EVENTS ================= -->
+  <section class="evs" id="events">
+    <img class="fl fl--evl" src="assets/decor/rose-b.webp" alt="" />
+    <img class="fl fl--evr" src="assets/decor/rose-c.webp" alt="" />
+    <div class="head">
+      <p class="kick">Join us for</p>
+      <h2 class="title">Wedding <em>festivities</em></h2>
+    </div>
+    <div class="evs__grid" id="eventsGrid"></div>
+  </section>
+
+  <!-- ================= PRE-WEDDING ================= -->
   <section class="pre" id="prewedding">
     <div class="pre__pin">
       <div class="pre__stage" id="preStage"></div>
       <div class="pre__title">
-        <p class="kick">Pre-wedding diaries</p>
-        <h2 class="sh">Frames from <em>our forever</em></h2>
+        <p class="kick kick--light">Pre-wedding diaries</p>
+        <h2 class="title title--light">Frames from <em>our forever</em></h2>
       </div>
     </div>
   </section>
 
   <!-- FILM (shown only if video/film.mp4 exists) -->
   <section class="film" id="film" hidden>
+    <div class="head"><p class="kick">A short film</p><h2 class="title">Our story, <em>in motion</em></h2></div>
     <div class="film__frame">
       <img data-photo="filmPoster" alt="" />
       <video id="filmVideo" playsinline preload="none" controls></video>
       <button class="film__play" id="filmPlay" type="button" aria-label="Play our film"><i></i></button>
-      <p class="film__t"><span class="kick">A short film</span><em>Our story, in motion</em></p>
     </div>
   </section>
 
-  <!-- MEMORIES: HIS & HER -->
+  <!-- ================= MEMORIES ================= -->
   <section class="mem" id="memories">
-    <div class="mem__head">
+    <div class="head">
       <p class="kick">Memories</p>
-      <h2 class="sh">His world, <em>her world</em></h2>
+      <h2 class="title">His world, <em>her world</em></h2>
     </div>
     <div class="mem__cols">
-      <div class="mem__side mem__side--his">
+      <div class="mem__side">
         <p class="mem__name" data-c="groom"></p>
         <div class="mem__col"><div class="mem__run" id="memHis"></div></div>
       </div>
@@ -175,34 +201,28 @@
     </div>
   </section>
 
-  <!-- GALLERY -->
+  <!-- ================= GALLERY ================= -->
   <section class="gal" id="gallery">
-    <div class="gal__head">
-      <p class="kick">Captured with love</p>
-      <h2 class="sh">The <em>gallery</em></h2>
-    </div>
+    <div class="head"><p class="kick">Captured with love</p><h2 class="title">The <em>gallery</em></h2></div>
     <div class="gal__grid" id="galGrid"></div>
   </section>
 
-  <!-- BLESSINGS -->
+  <!-- ================= BLESSINGS ================= -->
   <section class="bless" id="bless">
-    <div class="bless__head">
-      <p class="kick">Light a diya for them</p>
-      <h2 class="sh">Bless <em>the couple</em></h2>
-    </div>
+    <div class="head"><p class="kick">Light a diya for them</p><h2 class="title">Bless <em>the couple</em></h2></div>
     <form class="bless__form" id="blessForm" autocomplete="off">
       <input id="bName" maxlength="40" placeholder="Your name" required />
       <textarea id="bText" maxlength="180" rows="2" placeholder="Write your blessing for Vishal & Shrashti…" required></textarea>
-      <button class="btn" type="submit">Light a diya <span>✦</span></button>
+      <button class="btn" type="submit">Light a diya ✦</button>
     </form>
     <div class="bless__wall" id="blessWall"></div>
   </section>
 
-  <!-- RSVP -->
+  <!-- ================= RSVP ================= -->
   <section class="rsvp" id="rsvp">
     <div class="rsvp__card">
       <p class="kick"><span>Kindly respond by <b data-c="rsvpBy"></b></span></p>
-      <h2 class="sh"><em>R.S.V.P.</em></h2>
+      <h2 class="title"><em>R.S.V.P.</em></h2>
       <form id="rsvpForm" autocomplete="on">
         <label class="fld"><span>Your name</span><input id="rName" name="name" required maxlength="60" /></label>
         <label class="fld"><span>Phone or email</span><input id="rContact" name="contact" maxlength="80" /></label>
@@ -228,21 +248,25 @@
     </div>
   </section>
 
-  <!-- VENUE -->
+  <!-- ================= VENUE ================= -->
   <section class="venue" id="venue">
-    <div class="venue__bg"><img data-photo="venue" alt="Wedding venue" /></div>
-    <div class="venue__card">
-      <p class="kick">Where we celebrate</p>
-      <h2 class="venue__name" data-c="venue.name"></h2>
-      <p class="venue__addr" data-c="venue.address"></p>
-      <div class="venue__map"><iframe id="map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-      <a class="btn" id="dirBtn" target="_blank" rel="noopener">Get directions →</a>
+    <div class="head"><p class="kick">Where we celebrate</p><h2 class="title">The <em>venue</em></h2></div>
+    <div class="venue__wrap">
+      <figure class="venue__art"><img data-photo="venue" alt="The wedding venue" /></figure>
+      <div class="venue__info">
+        <h3 class="venue__name" data-c="venue.name"></h3>
+        <p class="venue__addr" data-c="venue.address"></p>
+        <div class="venue__map"><iframe id="map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <a class="btn" id="dirBtn" target="_blank" rel="noopener">Get directions →</a>
+      </div>
     </div>
   </section>
 
-  <!-- CLOSING -->
+  <!-- ================= CLOSING ================= -->
   <section class="close" id="closing">
-    <div class="close__bg"><img data-photo="closing" alt="" /><video data-video="closing" muted loop playsinline autoplay preload="none" aria-hidden="true"></video></div>
+    <video data-video="closing" muted loop playsinline autoplay preload="none" aria-hidden="true"></video>
+    <img class="fl fl--cl" src="assets/decor/rose-c.webp" alt="" />
+    <img class="fl fl--cr" src="assets/decor/rose-a.webp" alt="" />
     <div class="close__c">
       <p class="kick">Thank you</p>
       <p class="close__names"><span data-c="groom"></span> <i>&amp;</i> <span data-c="bride"></span></p>
@@ -250,6 +274,7 @@
       <p class="close__from" data-c="closing.from"></p>
       <p class="close__tag" data-c="couple.hashtag"></p>
     </div>
+    <p class="credits">Udaipur photo: Jakub Hałun, CC BY-SA 4.0 · Botanical art: P.-J. Redouté (public domain) · Jag Mandir: Mewar painting (public domain)</p>
   </section>
 </main>
 

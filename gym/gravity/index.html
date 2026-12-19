@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRAVITY · Strength &amp; Conditioning · Indiranagar, Bengaluru</title>
+  <meta name="description" content="GRAVITY is a 12,000 sq ft strength and conditioning gym in Indiranagar, Bengaluru. Barbell strength, conditioning, boxing, mobility and personal coaching. First week free." />
+  <meta name="theme-color" content="#E8E6E0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+
+<!-- ============ LOADER : load the bar, roll up the shutter ============ -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-slats"></div>
+  <div class="ld-in">
+    <div class="ld-kg"><b id="ldKg">000</b><span>KG</span></div>
+    <div class="ld-bar">
+      <div class="ld-side ld-side--l">
+        <i class="pl pl--25"></i><i class="pl pl--20"></i><i class="pl pl--15"></i><i class="pl pl--10"></i>
+      </div>
+      <div class="ld-shaft"><span></span></div>
+      <div class="ld-side ld-side--r">
+        <i class="pl pl--25"></i><i class="pl pl--20"></i><i class="pl pl--15"></i><i class="pl pl--10"></i>
+      </div>
+    </div>
+    <p class="ld-cue" id="ldCue">LOADING THE BAR</p>
+  </div>
+  <div class="ld-foot"><span>GRAVITY ® STRENGTH CLUB</span><span>EST. 2019 · BLR</span></div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <a href="#top" class="logo" aria-label="Gravity home">
+    <span class="logo__mark"><i></i></span>GRAVITY
+  </a>
+  <nav class="nav__links" id="navLinks">
+    <a href="#programs">Programs</a>
+    <a href="#timetable">Timetable</a>
+    <a href="#coaches">Coaches</a>
+    <a href="#plans">Plans</a>
+  </nav>
+  <span class="nav__status"><i></i><b id="crowd">31</b> lifting now</span>
+  <a href="#join" class="nav__cta">Free week</a>
+  <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO : physics pit ============ -->
+<section class="hero" id="hero">
+  <div class="hero__top">
+    <p class="tag-line">Strength &amp; Conditioning<br />Indiranagar, Bengaluru</p>
+    <p class="hero__lede">12,000 sq ft of iron, chalk and good coaching.<br />Open 5 am – 11 pm. <b>Everything here falls, except your standards.</b></p>
+    <div class="hero__ctas">
+      <a href="#join" class="btn btn--volt">Claim free week <i>↘</i></a>
+      <button type="button" class="btn btn--ghost" id="shake">Shake the floor</button>
+    </div>
+  </div>
+
+  <div class="pit" id="pit">
+    <!-- letters -->
+    <span class="pb pb--letter" data-k="letter">G</span>
+    <span class="pb pb--letter" data-k="letter">R</span>
+    <span class="pb pb--letter" data-k="letter">A</span>
+    <span class="pb pb--letter" data-k="letter">V</span>
+    <span class="pb pb--letter" data-k="letter">I</span>
+    <span class="pb pb--letter" data-k="letter">T</span>
+    <span class="pb pb--letter" data-k="letter">Y</span>
+    <!-- photo cards -->
+    <figure class="pb pb--card" data-k="card"><img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=500&q=75&auto=format&fit=crop" alt="Lifter at the squat rack" draggable="false" /><figcaption>SQUAT · 140</figcaption></figure>
+    <figure class="pb pb--card" data-k="card"><img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=500&q=75&auto=format&fit=crop" alt="Athlete training" draggable="false" /><figcaption>ROW · 5×5</figcaption></figure>
+    <figure class="pb pb--card" data-k="card"><img src="https://images.unsplash.com/photo-1595078475328-1ab05d0a6a0e?w=500&q=75&auto=format&fit=crop" alt="Chalking up hands" draggable="false" /><figcaption>CHALK UP</figcaption></figure>
+    <figure class="pb pb--card" data-k="card"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&q=75&auto=format&fit=crop" alt="Deadlift setup" draggable="false" /><figcaption>DEADLIFT · 180</figcaption></figure>
+    <!-- stickers -->
+    <span class="pb pb--sticker s-volt" data-k="pill">No ego lifting</span>
+    <span class="pb pb--sticker s-orange" data-k="pill">Open 5 AM</span>
+    <span class="pb pb--sticker s-ink" data-k="pill">★ 4.9 · 2,100 reviews</span>
+    <span class="pb pb--sticker s-white" data-k="pill">First week free</span>
+    <!-- plates -->
+    <span class="pb pb--plate" data-k="plate"><b>20</b><small>KG</small></span>
+    <span class="pb pb--plate pb--plate-s" data-k="plate"><b>10</b><small>KG</small></span>
+  </div>
+  <p class="pit__hint"><i></i>Grab anything. Throw it.</p>
+</section>
+
+<!-- ============ VELOCITY MARQUEE ============ -->
+<div class="vm" aria-hidden="true">
+  <div class="vm__row" data-dir="1"><div class="vm__t">LIFT HEAVY <i>●</i> SLEEP WELL <i>●</i> EAT REAL FOOD <i>●</i> SHOW UP <i>●</i> LIFT HEAVY <i>●</i> SLEEP WELL <i>●</i> EAT REAL FOOD <i>●</i> SHOW UP <i>●</i></div></div>
+  <div class="vm__row vm__row--o" data-dir="-1"><div class="vm__t">5 AM CLUB <i>✕</i> CHALK IS FREE <i>✕</i> RE-RACK YOUR WEIGHTS <i>✕</i> PR BELL RINGS DAILY <i>✕</i> 5 AM CLUB <i>✕</i> CHALK IS FREE <i>✕</i> RE-RACK YOUR WEIGHTS <i>✕</i> PR BELL RINGS DAILY <i>✕</i></div></div>
+</div>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="mani">
+  <p class="kicker rv">[ 01 ] The floor</p>
+  <p class="mani__text" id="mani">No mirrors to pose in. No loud machines that do the work for you. Just <mark>14 racks</mark>, <mark>6 deadlift platforms</mark>, a turf lane for sled pushes, and coaches who will fix your squat before it turns into a back problem.</p>
+  <div class="mani__stats">
+    <div class="rv"><b data-to="12000">0</b><span>sq ft of training floor</span></div>
+    <div class="rv"><b data-to="4.2">0</b><span>tonnes of calibrated plates</span></div>
+    <div class="rv"><b data-to="18">0</b><span>hours open, every day</span></div>
+    <div class="rv"><b data-to="16">0</b><span>max people per class</span></div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMS : intensity dial ============ -->
+<section class="prog" id="programs">
+  <div class="prog__head">
+    <p class="kicker rv">[ 02 ] Programs</p>
+    <h2 class="rv">Turn the dial.<br /><span>Pick your fight.</span></h2>
+  </div>
+  <div class="prog__grid">
+    <div class="prog__stage">
+      <div class="prog__imgs" id="progImgs"></div>
+      <div class="prog__info">
+        <span class="prog__no" id="progNo">01</span>
+        <h3 id="progName">Barbell Strength</h3>
+        <p id="progDesc"></p>
+        <dl class="prog__meta">
+          <div><dt>Session</dt><dd id="progTime"></dd></div>
+          <div><dt>Burn</dt><dd id="progKcal"></dd></div>
+          <div><dt>Best for</dt><dd id="progFor"></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="dial-wrap">
+      <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Program intensity" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+        <svg class="dial__ring" viewBox="0 0 400 400" aria-hidden="true">
+          <g id="dialTicks"></g>
+          <g id="dialLeds"></g>
+        </svg>
+        <div class="dial__labels" id="dialLabels"></div>
+        <div class="dial__knob" id="knob">
+          <div class="dial__grip"></div>
+          <span class="dial__pointer"></span>
+          <div class="dial__cap"><small>INTENSITY</small><b id="dialLvl">1</b></div>
+        </div>
+      </div>
+      <p class="dial__hint">Drag the knob, scroll on it, or use ← →</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMETABLE : split-flap ============ -->
+<section class="tt" id="timetable">
+  <div class="tt__head">
+    <div>
+      <p class="kicker kicker--light rv">[ 03 ] Timetable</p>
+      <h2 class="rv">Classes<br />today.</h2>
+    </div>
+    <div class="tt__days" id="ttDays"></div>
+  </div>
+  <div class="board" id="board">
+    <div class="board__cols" id="boardCols"></div>
+    <div class="board__rows" id="boardRows"></div>
+  </div>
+  <p class="tt__note">Class sizes are capped at 16. Book from the app up to 7 days ahead.</p>
+</section>
+
+<!-- ============ COACHES : holo trading cards ============ -->
+<section class="coach" id="coaches">
+  <div class="coach__head">
+    <p class="kicker rv">[ 04 ] Coaches</p>
+    <h2 class="rv">Collect<br />all four.</h2>
+    <p class="coach__lede rv">Certified, competitive, and annoyingly good at spotting bad form. Hover over a card to see the foil.</p>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- ============ PLANS : lockers ============ -->
+<section class="plans" id="plans">
+  <div class="plans__head">
+    <p class="kicker rv">[ 05 ] Membership</p>
+    <h2 class="rv">Pick a locker.</h2>
+    <p class="rv">Tap a door to open it. No joining fee, and you can pause any time.</p>
+  </div>
+  <div class="lockers" id="lockers">
+
+    <div class="locker" data-i="0">
+      <div class="locker__inside">
+        <span class="locker__hook"></span>
+        <small>Drop-in</small>
+        <b class="price">₹699<em>/day</em></b>
+        <ul>
+          <li>Full floor access</li>
+          <li>One class of your choice</li>
+          <li>Towel &amp; locker</li>
+        </ul>
+        <a href="#join" class="btn btn--ink">Get a day pass</a>
+      </div>
+      <button class="locker__door" type="button" aria-label="Open Drop-in plan locker">
+        <span class="locker__vents"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="locker__no">07</span>
+        <span class="locker__name">DROP-IN</span>
+        <span class="locker__handle"></span>
+        <span class="locker__lock"></span>
+      </button>
+    </div>
+
+    <div class="locker locker--best" data-i="1">
+      <div class="locker__inside">
+        <span class="locker__hook"></span>
+        <span class="locker__flag">Most picked</span>
+        <small>Annual</small>
+        <b class="price">₹29,999<em>/year</em></b>
+        <ul>
+          <li>Unlimited floor &amp; classes</li>
+          <li>Quarterly body-comp scans</li>
+          <li>4 PT sessions included</li>
+          <li>Freeze up to 60 days</li>
+        </ul>
+        <a href="#join" class="btn btn--volt">Go annual</a>
+      </div>
+      <button class="locker__door" type="button" aria-label="Open Annual plan locker">
+        <span class="locker__vents"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="locker__no">14</span>
+        <span class="locker__name">ANNUAL</span>
+        <span class="locker__handle"></span>
+        <span class="locker__lock"></span>
+      </button>
+    </div>
+
+    <div class="locker" data-i="2">
+      <div class="locker__inside">
+        <span class="locker__hook"></span>
+        <small>Monthly</small>
+        <b class="price">₹3,499<em>/month</em></b>
+        <ul>
+          <li>Unlimited floor access</li>
+          <li>8 classes a month</li>
+          <li>Program on the app</li>
+        </ul>
+        <a href="#join" class="btn btn--ink">Start monthly</a>
+      </div>
+      <button class="locker__door" type="button" aria-label="Open Monthly plan locker">
+        <span class="locker__vents"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="locker__no">21</span>
+        <span class="locker__name">MONTHLY</span>
+        <span class="locker__handle"></span>
+        <span class="locker__lock"></span>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ JOIN : hold to lift ============ -->
+<section class="join" id="join">
+  <div class="join__bg"><img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=1800&q=75&auto=format&fit=crop" alt="" loading="lazy" /></div>
+  <canvas id="chalk"></canvas>
+  <div class="join__in">
+    <p class="kicker kicker--light">[ 06 ] Your first week</p>
+    <h2 id="joinTitle">Your first week<br />is on <span>us.</span></h2>
+    <p class="join__sub" id="joinSub">Press and hold the button to lift the bar and claim your guest pass.</p>
+
+    <div class="lift">
+      <div class="lift__bar" id="liftBar">
+        <i class="pl pl--25"></i><i class="pl pl--20"></i><span class="lift__shaft"></span><i class="pl pl--20"></i><i class="pl pl--25"></i>
+      </div>
+      <button class="hold" id="hold" type="button">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="hold__track" /><circle cx="60" cy="60" r="54" class="hold__fill" id="holdFill" /></svg>
+        <span id="holdTxt">HOLD<br />TO LIFT</span>
+      </button>
+    </div>
+
+    <div class="pass" id="pass">
+      <div class="pass__l">
+        <small>GUEST PASS</small>
+        <b>7 DAYS</b>
+        <span>Valid at Gravity, Indiranagar · Show at the front desk</span>
+      </div>
+      <div class="pass__r"><i class="pass__code"></i><span id="passId">GRV-0000</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot" id="foot">
+  <canvas id="dust"></canvas>
+  <div class="foot__big" aria-hidden="true">GRAVITY</div>
+  <div class="foot__cols">
+    <div><small>Find us</small><p>100 Ft Road, HAL 2nd Stage<br />Indiranagar, Bengaluru 560038</p></div>
+    <div><small>Hours</small><p>Mon – Sat · 5 am – 11 pm<br />Sun · 6 am – 2 pm</p></div>
+    <div><small>Talk to us</small><p>+91 80 4000 2121<br />hello@gravity.demo</p></div>
+    <div><small>Follow</small><p>Instagram · YouTube<br />Strava club</p></div>
+  </div>
+  <div class="foot__base"><span>© 2026 Gravity Strength Club</span><span>Demo website · portfolio piece</span><span>Re-rack your weights.</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

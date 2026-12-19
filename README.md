@@ -20,6 +20,8 @@ salon/
   velour/                                    Luxury hair, skin & bridal salon (comb intro, vanity mirror, colour fan)
 clinic/
   ayana/                                     Multispeciality clinic (ECG intro, X-ray lens, 3D point-cloud body, lanyard badges, Rx pad)
+gym/
+  gravity/                                   Strength gym (barbell loader, Matter.js physics hero, intensity dial, split-flap timetable, lockers)
 ```
 
 ## Adding a new website

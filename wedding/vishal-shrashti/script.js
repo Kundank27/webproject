@@ -1,393 +1,430 @@
 /* =========================================================
    Vishal & Shrashti · invitation logic
-   Everything is rendered from window.WEDDING (config.js)
+   Everything you may want to change lives in config.js
    ========================================================= */
 (() => {
-  'use strict';
   const W = window.WEDDING;
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const rand = (a, b) => a + Math.random() * (b - a);
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const get = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), W);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const get = (path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), W);
-  const HAS_GSAP = !!(window.gsap && window.ScrollTrigger);
-  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const MOBILE = () => innerWidth <= 900;
-  if (HAS_GSAP) gsap.registerPlugin(ScrollTrigger); else document.body.classList.add('no-gsap');
-
-  /* ---------- photos: your file first, placeholder if it is missing ---------- */
-  function setPhoto(img, ph) {
-    if (!img || !ph) return;
-    img.dataset.fb = ph.fallback || '';
-    img.addEventListener('error', function onErr() {
-      if (img.dataset.fb && img.src !== img.dataset.fb) img.src = img.dataset.fb;
-      else img.removeEventListener('error', onErr);
-    });
-    img.src = ph.src || ph.fallback;
-  }
-  const photoTag = (ph, alt = '', cls = '', lazy = true) =>
-    `<img ${cls ? `class="${cls}" ` : ''}data-src="${esc(ph.src || '')}" data-fallback="${esc(ph.fallback || '')}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''} />`;
-  function hydrate(root = document) {
-    $$('img[data-src]', root).forEach(img => { setPhoto(img, { src: img.dataset.src, fallback: img.dataset.fallback }); img.removeAttribute('data-src'); });
-  }
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGsap = !!window.gsap;
+  if (hasGsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
   /* ---------- text bindings ---------- */
   $$('[data-c]').forEach(el => {
-    const key = el.dataset.c;
-    const v = key === 'bride' || key === 'groom' ? W.couple[key] : get(key);
+    const k = el.dataset.c;
+    const v = k === 'groom' || k === 'bride' ? W.couple[k] : get(k);
     if (v != null) el.textContent = v;
   });
   $$('[data-ini]').forEach(el => el.textContent = W.couple.initials[+el.dataset.ini]);
-  $$('[data-photo]').forEach(img => setPhoto(img, W.photos[img.dataset.photo]));
   document.title = `${W.couple.groom} & ${W.couple.bride} · Wedding Invitation`;
 
-  /* =========================================================
-     PETALS
-     ========================================================= */
-  const pc = $('#petals'), pctx = pc.getContext('2d');
-  let PW = 0, PH = 0;
-  const petals = [];
-  const PETAL_COLORS = ['#FFFDF8', '#F3E6D6', '#EAD3C3', '#E2C6B5', '#F6EEDF'];
-  function fitPetals() { const d = Math.min(devicePixelRatio || 1, 2); PW = innerWidth; PH = innerHeight; pc.width = PW * d; pc.height = PH * d; pctx.setTransform(d, 0, 0, d, 0, 0); }
-  fitPetals(); addEventListener('resize', fitPetals);
-  function addPetal(burst) {
-    const leaf = Math.random() < .22;
-    petals.push({
-      x: burst ? PW / 2 + rand(-80, 80) : rand(0, PW), y: burst ? PH * .45 + rand(-40, 40) : rand(-PH * .2, -20),
-      vx: burst ? rand(-5, 5) : rand(-.3, .3), vy: burst ? rand(-7, -2) : rand(.5, 1.2),
-      r: rand(0, 6.28), vr: rand(-.03, .03), s: rand(6, 13) * (leaf ? .9 : 1), ph: rand(0, 6.28), leaf,
-      c: leaf ? (Math.random() < .5 ? '#7D8A5E' : '#65734A') : PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
-      burst
+  /* ---------- images: your file first, placeholder if missing ---------- */
+  function setImg(img, slot, onFallback) {
+    if (!slot) { img.remove(); return; }
+    let triedFallback = false;
+    img.decoding = 'async';
+    img.addEventListener('error', () => {
+      if (!triedFallback && slot.fallback) { triedFallback = true; onFallback && onFallback(); img.src = slot.fallback; }
+      else img.remove();
     });
+    img.src = slot.src;
   }
-  let ambient = REDUCED ? 0 : (innerWidth < 600 ? 12 : 22);
-  for (let i = 0; i < ambient; i++) { addPetal(false); petals[i].y = rand(0, PH); }
-  function drawPetals(t) {
-    pctx.clearRect(0, 0, PW, PH);
-    for (let i = petals.length - 1; i >= 0; i--) {
-      const p = petals[i];
-      if (p.burst) { p.vy += .12; p.vx *= .985; } else { p.vx += Math.sin(t * .001 + p.ph) * .004; }
-      p.x += p.vx + (p.burst ? 0 : Math.sin(t * .0012 + p.ph) * .35); p.y += p.vy; p.r += p.vr;
-      if (p.y > PH + 30) { if (p.burst) { petals.splice(i, 1); continue; } p.y = -20; p.x = rand(0, PW); }
-      const flip = Math.cos(t * .002 + p.ph);
-      pctx.save(); pctx.translate(p.x, p.y); pctx.rotate(p.r); pctx.scale(1, .35 + Math.abs(flip) * .65);
-      pctx.fillStyle = p.c; pctx.globalAlpha = .92;
-      pctx.beginPath();
-      if (p.leaf) { pctx.ellipse(0, 0, p.s * .35, p.s, 0, 0, 6.28); }
-      else { pctx.moveTo(0, -p.s); pctx.bezierCurveTo(p.s * .9, -p.s * .6, p.s * .7, p.s * .7, 0, p.s); pctx.bezierCurveTo(-p.s * .7, p.s * .7, -p.s * .9, -p.s * .6, 0, -p.s); }
-      pctx.fill();
-      if (!p.leaf) { pctx.strokeStyle = 'rgba(183,165,139,.45)'; pctx.lineWidth = .6; pctx.stroke(); }
-      pctx.restore();
-    }
+  const photoTag = (slot, alt = '', lazy = true) => {
+    const img = document.createElement('img');
+    img.alt = alt; if (lazy) img.loading = 'lazy';
+    setImg(img, slot);
+    return img;
+  };
+  $$('[data-photo]').forEach(img => setImg(img, W.photos[img.dataset.photo]));
+  $$('[data-asset]').forEach(img => {
+    const key = img.dataset.asset;
+    setImg(img, W.assets[key], () => img.parentElement.classList.add('is-fallback'));
+    if (key === 'seal') img.addEventListener('load', () => $('#seal').classList.add('has-img'), { once: true });
+  });
+
+  /* ---------- background videos (shown only if the file exists) ---------- */
+  function initVideo(v) {
+    const src = W.video && W.video[v.dataset.video];
+    if (!src) { v.remove(); return; }
+    v.addEventListener('error', () => v.remove(), { once: true });
+    v.addEventListener('loadeddata', () => { v.classList.add('is-on'); v.play().catch(() => {}); }, { once: true });
+    v.preload = 'auto'; v.src = src;
   }
-  function burstPetals(n = 70) { if (REDUCED) return; for (let i = 0; i < n; i++) addPetal(true); }
+
+  /* ---------- petals (pink + blue) ---------- */
+  const cv = $('#petals'), ctx = cv.getContext('2d');
+  let petals = [], PW = 0, PH = 0, DPR = 1;
+  const COLORS = ['#F2C4CD', '#E9A9B7', '#F7DDE2', '#B9CFE8', '#9DB9DC', '#FFFFFF'];
+  function sizeCanvas() { DPR = Math.min(devicePixelRatio || 1, 2); PW = innerWidth; PH = innerHeight; cv.width = PW * DPR; cv.height = PH * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+  sizeCanvas(); addEventListener('resize', sizeCanvas);
+  const makePetal = (burst, x, y) => ({
+    x: x ?? rand(0, PW), y: y ?? rand(-PH, -10), s: rand(6, 13), r: rand(0, 6.28), vr: rand(-.04, .04),
+    vx: burst ? rand(-7, 7) : rand(-.4, .5), vy: burst ? rand(-11, -3) : rand(.5, 1.3), sway: rand(0, 6.28),
+    c: COLORS[(Math.random() * COLORS.length) | 0], life: burst ? 1 : -1, burst
+  });
+  for (let i = 0; i < (innerWidth < 600 ? 14 : 24); i++) petals.push(makePetal(false, undefined, rand(0, innerHeight)));
+  function burstPetals(n = 90, x = PW / 2, y = PH / 2) { for (let i = 0; i < n; i++) petals.push(makePetal(true, x + rand(-60, 60), y + rand(-30, 30))); }
+  function drawPetals() {
+    ctx.clearRect(0, 0, PW, PH);
+    petals = petals.filter(p => {
+      p.sway += .02; p.r += p.vr;
+      if (p.burst) { p.vy += .18; p.vx *= .985; p.life -= .006; }
+      p.x += p.vx + Math.sin(p.sway) * .5; p.y += p.vy;
+      if (!p.burst && p.y > PH + 20) { p.y = -20; p.x = rand(0, PW); }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = p.burst ? Math.max(p.life, 0) : .8;
+      ctx.fillStyle = p.c; ctx.beginPath();
+      ctx.moveTo(0, -p.s); ctx.bezierCurveTo(p.s * .9, -p.s * .5, p.s * .6, p.s * .6, 0, p.s); ctx.bezierCurveTo(-p.s * .6, p.s * .6, -p.s * .9, -p.s * .5, 0, -p.s);
+      ctx.fill(); ctx.restore();
+      return !p.burst || (p.life > 0 && p.y < PH + 40);
+    });
+    requestAnimationFrame(drawPetals);
+  }
+  if (!reduce) drawPetals();
+
+  /* ---------- music ---------- */
+  const song = $('#song'), musicBtn = $('#music');
+  let wantMusic = true;
+  song.src = W.music;
+  song.addEventListener('error', () => { musicBtn.hidden = true; wantMusic = false; });
+  function playSong() {
+    if (!wantMusic) return;
+    song.volume = 0;
+    song.play().then(() => {
+      musicBtn.hidden = false; musicBtn.classList.remove('is-off');
+      hasGsap ? gsap.to(song, { volume: .7, duration: 3 }) : (song.volume = .7);
+    }).catch(err => { if (err && err.name === 'NotAllowedError') { musicBtn.hidden = false; musicBtn.classList.add('is-off'); } });
+  }
+  musicBtn.addEventListener('click', () => {
+    if (song.paused) { wantMusic = true; playSong(); }
+    else { song.pause(); musicBtn.classList.add('is-off'); }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) song.pause();
+    else if (wantMusic && !musicBtn.classList.contains('is-off') && !musicBtn.hidden) song.play().catch(() => {});
+  });
 
   /* =========================================================
-     MUSIC
+     ENVELOPE
      ========================================================= */
-  const audio = $('#song'), musicBtn = $('#music');
-  let musicOk = !!(W.music && W.music.src);
-  if (musicOk) audio.src = W.music.src;
-  audio.addEventListener('error', () => { musicOk = false; musicBtn.hidden = true; });
-  const syncMusic = () => musicBtn.classList.toggle('is-on', !audio.paused);
-  audio.addEventListener('play', syncMusic); audio.addEventListener('pause', syncMusic);
-  function startMusic() {
-    if (!musicOk) return;
-    audio.volume = 0;
-    const p = audio.play();
-    if (p && p.then) p.then(() => {
-      musicBtn.hidden = false;
-      if (HAS_GSAP) gsap.to(audio, { volume: .7, duration: 3 }); else audio.volume = .7;
-    }).catch(err => { musicBtn.hidden = !(err && err.name === 'NotAllowedError'); });
-  }
-  musicBtn.addEventListener('click', () => { audio.paused ? audio.play() : audio.pause(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) { audio.pause(); audio._auto = true; } else if (!document.hidden && audio._auto) { audio.play(); audio._auto = false; } });
-
-  /* =========================================================
-     ENVELOPE OPENING
-     ========================================================= */
-  const intro = $('#intro'), env = $('#env'), main = $('#main');
+  const intro = $('#intro');
   let opened = false;
   function openInvite() {
     if (opened) return; opened = true;
-    env.classList.add('is-opening');
-    startMusic();
-    if (!HAS_GSAP || REDUCED) { reveal(); return; }
-    gsap.set(env, { clearProps: 'transform' });
-    const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
-    tl.to(['#openBtn', '.intro__hint'], { opacity: 0, y: 10, duration: .4, ease: 'power2.out' })
-      // seal: a press, then it cracks and falls away
-      .to('#seal', { scale: .92, duration: .12, ease: 'power2.in' }, 0)
-      .to('#seal', { scale: 1.06, duration: .18, ease: 'back.out(3)' })
-      .to('.seal__half--l', { xPercent: -45, yPercent: 70, rotate: -38, opacity: 0, duration: 1, ease: 'power2.in' })
-      .to('.seal__half--r', { xPercent: 45, yPercent: 80, rotate: 32, opacity: 0, duration: 1, ease: 'power2.in' }, '<')
-      .to('#ribbon i', { scaleX: 0, opacity: 0, duration: .8, ease: 'power3.in', transformOrigin: '100% 50%' }, '<.1')
-      // flap swings open in 3D
-      .to('#flap', { rotateX: 180, duration: 1.2 }, '-=.45')
-      .set('#flap', { zIndex: 1 }, '-=.62')
-      // card rises out of the pocket
-      .to('#envCard', { yPercent: -70, duration: 1.3, ease: 'power3.inOut' }, '-=.15')
-      .to(['.intro__top', '.intro__names'], { opacity: 0, y: -10, duration: .7 }, '<')
-      .set('#envCard', { zIndex: 9 })
-      // envelope drops away, card comes forward
-      .to(['.env__back', '.env__front', '#flap', '.env__flora'], { y: '60vh', opacity: 0, duration: 1, ease: 'power2.in' })
-      .to('#envCard', { yPercent: -20, scale: MOBILE() ? 1.08 : 1.22, duration: 1.1, ease: 'power2.inOut' }, '<')
-      .add(reveal, '-=.35');
+    playSong();
+    if (!hasGsap || reduce) { reveal(); return; }
+    const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' } });
+    tl.to('#hint', { opacity: 0, y: 10, duration: .4, ease: 'power2.out' })
+      .to('.seal__ring', { opacity: 0, duration: .3 }, 0)
+      .to('.env__shade', { opacity: 0, duration: .8 }, .9)
+      .to('#seal', { scale: .9, duration: .18, ease: 'power2.in' }, .05)
+      .to('#seal', { scale: 1, duration: .3, ease: 'back.out(3)' })
+      .add(() => $('#seal').classList.add('is-broken'))
+      .to('.seal__half--l', { xPercent: -28, rotate: -26, duration: .5, ease: 'power2.out' }, '-=.05')
+      .to('.seal__half--r', { xPercent: 28, rotate: 24, duration: .5, ease: 'power2.out' }, '<')
+      .to('.seal__half', { y: () => innerHeight * .7, opacity: 0, duration: 1.1, ease: 'power2.in' }, '-=.15')
+      .to('#envFront', { opacity: 0, y: 30, duration: .8, ease: 'power2.inOut' }, '<')
+      .to('#fl1', { xPercent: -40, yPercent: -40, opacity: 0, duration: 1.6 }, '<')
+      .to('#fl2', { xPercent: 40, yPercent: 40, opacity: 0, duration: 1.6 }, '<')
+      .add(() => burstPetals(70, innerWidth / 2, innerHeight * .45), '-=1.2')
+      .to('#flapT', { rotateX: 180, duration: 1.6 }, '-=1.3')
+      .to('#flapL', { rotateY: -180, duration: 1.5 }, '-=.95')
+      .to('#flapR', { rotateY: 180, duration: 1.5 }, '<.08')
+      .to('#flapB', { rotateX: -180, duration: 1.5 }, '-=1.15')
+      .fromTo('#envCard', { scale: .88, y: 40 }, { scale: 1, y: 0, duration: 1.6, ease: 'expo.out' }, '-=1.2')
+      .to('.flap', { opacity: 0, duration: .5 }, '-=.4')
+      .to('#envCard', { scale: () => Math.max(innerWidth / $('#envCard').offsetWidth, innerHeight / $('#envCard').offsetHeight) * 1.15, duration: 1.5, ease: 'power3.in' }, '+=.5')
+      .to('.env__inside', { opacity: 0, duration: .4 }, '<1.1')
+      .add(reveal, '-=.35')
+      .to('#envCard', { opacity: 0, duration: .5 }, '-=.35');
   }
   function reveal() {
     document.body.classList.remove('is-sealed');
-    main.removeAttribute('aria-hidden');
-    scrollTo(0, 0);
-    burstPetals(80);
-    if (HAS_GSAP) {
-      gsap.to(intro, { opacity: 0, duration: 1.2, ease: 'power2.out', onComplete: () => intro.remove() });
+    window.scrollTo(0, 0);
+    $$('[data-video]').forEach(initVideo);
+    if (hasGsap && !reduce) {
+      gsap.to(intro, { opacity: 0, duration: 1, delay: .25, ease: 'power2.out', onComplete: () => intro.remove() });
       heroIn();
-      setTimeout(() => ScrollTrigger.refresh(), 300);
-    } else intro.remove();
+    } else { intro.remove(); }
+    if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 300);
   }
-  $('#openBtn').addEventListener('click', openInvite);
   $('#seal').addEventListener('click', openInvite);
-  // a swipe up on the envelope also opens it
-  let ty0 = null;
-  $('#stage').addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; }, { passive: true });
-  $('#stage').addEventListener('touchend', e => { if (ty0 != null && ty0 - e.changedTouches[0].clientY > 50) openInvite(); ty0 = null; });
+  let ty = null;
+  intro.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+  intro.addEventListener('touchend', e => { if (ty != null && ty - e.changedTouches[0].clientY > 60) openInvite(); ty = null; });
+  addEventListener('keydown', e => { if (!opened && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openInvite(); } });
 
-  if (HAS_GSAP && !REDUCED) {
-    gsap.from('.env', { y: 80, rotate: -6, opacity: 0, duration: 1.6, ease: 'expo.out', delay: .2, clearProps: 'transform,opacity' });
-    gsap.from(['.intro__top > *', '.intro__bottom > *'], { y: 20, opacity: 0, duration: 1.2, stagger: .12, ease: 'expo.out', delay: .5, clearProps: 'transform' });
-    gsap.from('.fw', { scale: 0, rotate: -90, duration: 1.4, stagger: .1, ease: 'back.out(1.6)', delay: .9 });
+  if (hasGsap && !reduce) {
+    gsap.from('.env__front > *', { y: 30, opacity: 0, duration: 1.4, stagger: .15, ease: 'expo.out', delay: .4 });
+    gsap.from('#seal', { scale: 0, rotate: -40, duration: 1.2, ease: 'back.out(1.6)', delay: .7 });
+    gsap.from('#hint', { opacity: 0, duration: 1, delay: 1.5 });
+    gsap.from('#fl1', { xPercent: -30, yPercent: -30, opacity: 0, duration: 2, ease: 'expo.out', delay: .2 });
+    gsap.from('#fl2', { xPercent: 30, yPercent: 30, opacity: 0, duration: 2, ease: 'expo.out', delay: .35 });
   }
 
   function heroIn() {
-    gsap.timeline()
-      .fromTo('.hero__arch img', { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.15 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.6, ease: 'expo.out' })
-      .from('.hero__archline', { opacity: 0, duration: 1 }, .5)
-      .from('.hero__card', { y: 50, opacity: 0, duration: 1.2, ease: 'expo.out' }, .2)
-      .from('.hero__card > *:not(.corner)', { y: 18, opacity: 0, duration: .9, stagger: .07, ease: 'expo.out' }, .5)
-      .fromTo('.hero__names .nm', { filter: 'blur(10px)' }, { filter: 'blur(0px)', duration: 1.4, stagger: .2, clearProps: 'filter' }, .8);
+    const tl = gsap.timeline({ delay: .1 });
+    tl.fromTo('.hero__media', { scale: 1.25 }, { scale: 1, duration: 3.2, ease: 'expo.out' })
+      .fromTo('.bars i:first-child', { scaleY: 7.5 }, { scaleY: 1, transformOrigin: '50% 0', duration: 1.8, ease: 'expo.inOut' }, 0)
+      .fromTo('.bars i:last-child', { scaleY: 7.5 }, { scaleY: 1, transformOrigin: '50% 100%', duration: 1.8, ease: 'expo.inOut' }, 0)
+      .from('.hero__k span', { yPercent: 110, duration: 1.2, ease: 'expo.out' }, .9)
+      .fromTo('.hn', { clipPath: 'inset(-30% 100% -30% -15%)' }, { clipPath: 'inset(-30% -15% -30% -15%)', duration: 2, stagger: .55, ease: 'power2.inOut' }, 1.1)
+      .from('.hero__amp', { opacity: 0, scale: .4, duration: 1, ease: 'back.out(2)' }, 1.9)
+      .from('.hero__date', { opacity: 0, y: 20, letterSpacing: '.6em', duration: 1.6, ease: 'expo.out' }, 2.6)
+      .from('.hero__cue', { opacity: 0, duration: 1 }, 3.1);
   }
 
   /* =========================================================
-     COUNTDOWN
+     SCRATCH TO REVEAL THE DATE
      ========================================================= */
-  const cd = $$('#count b'), target = new Date(W.weddingDate).getTime();
+  (function scratch() {
+    const box = $('.scratch__box'), c = $('#scratchCv'), g = c.getContext('2d', { willReadFrequently: true });
+    let w, h, dpr, down = false, last = null, moves = 0, done = false;
+    function paint() {
+      dpr = Math.min(devicePixelRatio || 1, 2); w = box.clientWidth; h = box.clientHeight;
+      c.width = w * dpr; c.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.globalCompositeOperation = 'source-over';
+      const gr = g.createLinearGradient(0, 0, w, h);
+      gr.addColorStop(0, '#A9824A'); gr.addColorStop(.25, '#E9D2A0'); gr.addColorStop(.5, '#BF9A5E'); gr.addColorStop(.75, '#F3E3B9'); gr.addColorStop(1, '#9E7841');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < w * h / 60; i++) { g.fillStyle = `rgba(255,255,255,${rand(0, .35)})`; g.fillRect(rand(0, w), rand(0, h), 1, 1); }
+      g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 1; g.strokeRect(10.5, 10.5, w - 21, h - 21);
+      g.fillStyle = 'rgba(28,43,69,.85)'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = 'italic 500 26px "Cormorant Garamond", serif'; g.fillText('Scratch here', w / 2, h / 2 - 8);
+      g.font = '500 10px Montserrat, sans-serif'; g.fillText('✦  THE BIG DAY  ✦', w / 2, h / 2 + 22);
+    }
+    const pos = e => { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    function scratchTo(p) {
+      g.globalCompositeOperation = 'destination-out'; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 44;
+      g.beginPath(); g.moveTo((last || p).x, (last || p).y); g.lineTo(p.x, p.y); g.stroke();
+      g.beginPath(); g.arc(p.x, p.y, 22, 0, 6.29); g.fill();
+      last = p;
+      if (++moves % 6 === 0) check();
+    }
+    function check() {
+      const d = g.getImageData(0, 0, c.width, c.height).data; let clear = 0, n = 0;
+      for (let i = 3; i < d.length; i += 4 * 24) { n++; if (d[i] < 40) clear++; }
+      if (clear / n > .5) finish();
+    }
+    function finish() {
+      if (done) return; done = true;
+      $('#scratch').classList.add('is-done');
+      const r = box.getBoundingClientRect();
+      burstPetals(80, r.left + r.width / 2, r.top + r.height / 2);
+      if (hasGsap) {
+        gsap.to(c, { opacity: 0, duration: .8, onComplete: () => c.remove() });
+        gsap.fromTo('.scratch__under strong', { scale: .85 }, { scale: 1, duration: 1.2, ease: 'elastic.out(1, .5)' });
+        gsap.fromTo('.count div', { y: 20, scale: .9 }, { y: 0, scale: 1, duration: 1, stagger: .08, ease: 'back.out(2)' });
+      } else c.remove();
+    }
+    c.addEventListener('pointerdown', e => { down = true; last = null; c.setPointerCapture(e.pointerId); scratchTo(pos(e)); });
+    c.addEventListener('pointermove', e => { if (down) scratchTo(pos(e)); });
+    const up = () => { down = false; last = null; if (!done) check(); };
+    c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+    paint();
+    if (document.fonts) document.fonts.ready.then(() => { if (!done) paint(); });
+    let rw = innerWidth; addEventListener('resize', () => { if (!done && innerWidth !== rw) { rw = innerWidth; paint(); } });
+  })();
+
+  /* ---------- live countdown ---------- */
+  const target = new Date(W.weddingDate).getTime();
+  const units = { d: $('[data-u=d]'), h: $('[data-u=h]'), m: $('[data-u=m]'), s: $('[data-u=s]') };
   function tick() {
-    let d = Math.max(0, target - Date.now());
-    const v = [Math.floor(d / 864e5), Math.floor(d / 36e5) % 24, Math.floor(d / 6e4) % 60, Math.floor(d / 1e3) % 60];
-    v.forEach((n, i) => { const s = String(n).padStart(2, '0'); if (cd[i].textContent !== s) cd[i].textContent = s; });
+    let t = Math.max(0, target - Date.now());
+    const d = Math.floor(t / 864e5); t -= d * 864e5;
+    const h = Math.floor(t / 36e5); t -= h * 36e5;
+    const m = Math.floor(t / 6e4); t -= m * 6e4;
+    const s = Math.floor(t / 1e3);
+    units.d.textContent = String(d).padStart(2, '0');
+    units.h.textContent = String(h).padStart(2, '0');
+    units.m.textContent = String(m).padStart(2, '0');
+    units.s.textContent = String(s).padStart(2, '0');
   }
   tick(); setInterval(tick, 1000);
 
   /* =========================================================
-     FAMILIES
+     RENDER SECTIONS
      ========================================================= */
-  const famCard = (side, who) => {
-    const f = W.families[side];
-    return `<article class="fam__card rv">
-      <div class="fam__photo">${photoTag(W.photos[side], who)}</div>
-      <p class="fam__side">${esc(f.side)}</p>
-      <p class="fam__name">${esc(who)}</p>
-      <p class="fam__note">${esc(f.note)}</p>
-      <p class="fam__parents">${esc(f.parents)}</p>
-      <p class="fam__gp"><small>Grandchild of</small>${esc(f.grandparents)}</p>
-    </article>`;
-  };
-  $('#famGrid').innerHTML = famCard('groom', W.couple.groom) + `<div class="fam__mid rv"><i></i><span>&amp;</span><i></i></div>` + famCard('bride', W.couple.bride);
+  // events
+  const track = $('#eventsTrack');
+  W.events.forEach((ev, i) => {
+    const el = document.createElement('article');
+    el.className = 'ev';
+    el.innerHTML = `<div class="ev__img"></div>
+      <div class="ev__c">
+        <p class="ev__no">${String(i + 1).padStart(2, '0')} / ${String(W.events.length).padStart(2, '0')}</p>
+        <p class="ev__tag">${esc(ev.tag)}</p>
+        <h3 class="ev__name">${esc(ev.name)}</h3>
+        <div class="ev__meta">
+          <p><small>Date</small><span>${esc(ev.date)}</span></p>
+          <p><small>Time</small><span>${esc(ev.time)}</span></p>
+          <p><small>Venue</small><span>${esc(ev.venue)}</span></p>
+          <p><small>Dress</small><span class="ev__dress">${esc(ev.dress)} ${(ev.swatch || []).map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span></p>
+        </div>
+      </div>`;
+    $('.ev__img', el).appendChild(photoTag(ev.photo, ev.name));
+    track.appendChild(el);
+  });
 
-  /* =========================================================
-     LOVE STORY
-     ========================================================= */
-  $('#storyList').innerHTML = W.story.map((s, i) => `
-    <div class="st-item">
-      <figure class="polaroid" style="--r:${i % 2 ? 3 : -3}deg">${photoTag(s.photo, s.title)}<figcaption>${esc(s.year)}</figcaption></figure>
-      <span class="st-dot"></span>
-      <div class="st-txt"><p class="st-year">${esc(s.year)}</p><h3 class="st-title">${esc(s.title)}</h3><p>${esc(s.text)}</p></div>
-    </div>`).join('');
+  // pre-wedding zoom frames
+  const stage = $('#preStage');
+  W.preWedding.slice(0, 7).forEach((p, i) => {
+    const f = document.createElement('div'); f.className = 'zf';
+    const inner = document.createElement('div'); inner.className = 'zf__in';
+    inner.appendChild(photoTag(p, 'Pre-wedding photo ' + (i + 1), i > 0));
+    f.appendChild(inner); stage.appendChild(f);
+  });
 
-  /* =========================================================
-     PRE-WEDDING REEL
-     ========================================================= */
-  const track = $('#reelTrack');
-  track.innerHTML = W.preWedding.map((p, i) => `
-    <figure class="frame"><div class="frame__img">${photoTag(p.photo, p.caption)}</div>
-    <span class="frame__no">${String(i + 1).padStart(2, '0')} / ${String(W.preWedding.length).padStart(2, '0')}</span>
-    <figcaption>${esc(p.caption)}</figcaption></figure>`).join('');
-
-  /* =========================================================
-     EVENTS
-     ========================================================= */
-  const ICONS = {
-    haldi: '<path d="M5 15h22c0 6-5 10-11 10S5 21 5 15z"/><path d="M16 4v5M8 7l2.5 3.5M24 7l-2.5 3.5M3 11l3 1.5M29 11l-3 1.5"/>',
-    mehendi: '<path d="M16 28c-7-3-11-9-9-15 2-6 9-9 13-6 5 3 4 9 0 10-3 1-6-1-5-4"/><circle cx="16" cy="14" r="1.2"/>',
-    sangeet: '<path d="M12 24V8l14-3v16"/><circle cx="9" cy="24" r="3"/><circle cx="23" cy="21" r="3"/>',
-    wedding: '<path d="M16 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z"/><path d="M4 19h24c-1 5-6 9-12 9S5 24 4 19z"/>',
-    reception: '<path d="M8 4h7l-1 8a2.6 2.6 0 0 1-5 0zM17 4h7l-1 8a2.6 2.6 0 0 1-5 0zM11.5 15v10M20.5 15v10M8 25h7M17 25h7"/>'
-  };
-  $('#eventsGrid').innerHTML = W.events.map(e => `
-    <article class="ev rv">
-      <div class="ev__ic"><svg viewBox="0 0 32 32">${ICONS[e.key] || ICONS.wedding}</svg></div>
-      <p class="ev__tag">${esc(e.tag)}</p>
-      <h3 class="ev__name">${esc(e.name)}</h3>
-      <div class="ev__row"><small>Date</small><b>${esc(e.date)}</b></div>
-      <div class="ev__row"><small>Time</small><b>${esc(e.time)}</b></div>
-      <div class="ev__row"><small>Venue</small><b>${esc(e.venue)}</b></div>
-      <p class="ev__txt">${esc(e.text)}</p>
-      <p class="ev__dress">Dress code · ${esc(e.dress)} ${(e.swatch || []).map(c => `<i style="background:${esc(c)}"></i>`).join('')}</p>
-    </article>`).join('');
-
-  /* =========================================================
-     MEMORIES
-     ========================================================= */
-  const board = $('#memBoard'), pill = $('#memPill');
-  const TAPES = ['rgba(101,115,74,.35)', 'rgba(217,203,182,.8)', 'rgba(183,165,139,.55)', 'rgba(232,201,185,.7)'];
-  let memSide = 'her', memBusy = false;
-  const memHTML = side => W.memories[side].map((m, i) => `
-    <figure class="memo" style="--r:${[-4, 3, -2, 5][i % 4]}deg;--tape:${TAPES[i % 4]};--tr:${[3, -4, 6, -2][i % 4]}deg">${photoTag(m.photo, m.caption)}<figcaption>${esc(m.caption)}</figcaption></figure>`).join('');
-  function placePill() {
-    const b = $(`.mem__tabs button[data-side="${memSide}"]`);
-    pill.style.width = b.offsetWidth + 'px';
-    pill.style.transform = `translateX(${b.offsetLeft - 5}px)`;
+  // memories: two endless columns
+  const lbList = [];
+  function lbButton(slot, alt) {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Open photo');
+    b.appendChild(photoTag(slot, alt));
+    const idx = lbList.length; lbList.push(slot);
+    b.addEventListener('click', () => openLb(idx));
+    return b;
   }
-  board.innerHTML = memHTML('her'); hydrate(board);
-  placePill(); addEventListener('resize', placePill);
-  document.fonts && document.fonts.ready.then(placePill);
-  $$('.mem__tabs button').forEach(b => b.addEventListener('click', () => {
-    const side = b.dataset.side;
-    if (side === memSide || memBusy) return;
-    memSide = side;
-    $$('.mem__tabs button').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', x === b); });
-    placePill();
-    if (!HAS_GSAP || REDUCED) { board.innerHTML = memHTML(side); hydrate(board); return; }
-    memBusy = true;
-    gsap.to($$('.memo', board), {
-      y: () => rand(40, 90), x: () => rand(-60, 60), rotate: () => rand(-25, 25), opacity: 0, duration: .45, stagger: .05, ease: 'power2.in',
-      onComplete: () => {
-        board.innerHTML = memHTML(side); hydrate(board);
-        gsap.from($$('.memo', board), { y: -120, x: () => rand(-40, 40), rotate: () => rand(-30, 30), opacity: 0, duration: .9, stagger: .08, ease: 'back.out(1.4)', onComplete: () => { memBusy = false; } });
-      }
-    });
-  }));
+  [['memHis', W.memories.his, W.couple.groom], ['memHer', W.memories.her, W.couple.bride]].forEach(([id, list, who]) => {
+    const run = $('#' + id);
+    const btns = list.map((s, i) => lbButton(s, `${who} memory ${i + 1}`));
+    btns.forEach(b => run.appendChild(b));
+    btns.forEach((b, i) => { const c = document.createElement('button'); c.type = 'button'; c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); c.appendChild(photoTag(list[i], '')); c.addEventListener('click', () => b.click()); run.appendChild(c); });
+  });
 
-  /* =========================================================
-     GALLERY + LIGHTBOX
-     ========================================================= */
-  $('#galGrid').innerHTML = W.gallery.map((g, i) => `<figure class="gal__item rv" data-i="${i}">${photoTag(g, 'Gallery photo ' + (i + 1))}</figure>`).join('');
-  const lb = $('#lb'), lbImg = $('#lbImg');
-  let lbI = 0;
-  const lbShow = i => { lbI = (i + W.gallery.length) % W.gallery.length; const src = $(`.gal__item[data-i="${lbI}"] img`).currentSrc || $(`.gal__item[data-i="${lbI}"] img`).src; lbImg.src = src; };
-  $$('.gal__item').forEach(f => f.addEventListener('click', () => { lbShow(+f.dataset.i); lb.hidden = false; document.body.style.overflow = 'hidden'; if (HAS_GSAP) gsap.from(lbImg, { scale: .9, opacity: 0, duration: .5, ease: 'expo.out' }); }));
-  const lbClose = () => { lb.hidden = true; document.body.style.overflow = ''; };
-  $('#lbX').addEventListener('click', lbClose);
-  lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
-  $('#lbPrev').addEventListener('click', () => lbShow(lbI - 1));
-  $('#lbNext').addEventListener('click', () => lbShow(lbI + 1));
-  addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') lbShow(lbI - 1); if (e.key === 'ArrowRight') lbShow(lbI + 1); });
+  // gallery
+  const gal = $('#galGrid');
+  W.gallery.forEach((s, i) => { const b = lbButton(s, 'Gallery photo ' + (i + 1)); b.classList.add('rv'); gal.appendChild(b); });
+
+  // lightbox
+  const lb = $('#lb'), lbImg = $('#lbImg'); let lbI = 0;
+  function showLb() { const s = lbList[lbI]; lbImg.onerror = () => { lbImg.onerror = null; lbImg.src = s.fallback; }; lbImg.src = s.src; }
+  function openLb(i) { lbI = i; showLb(); lb.hidden = false; if (hasGsap) gsap.fromTo(lbImg, { scale: .92, opacity: 0 }, { scale: 1, opacity: 1, duration: .6, ease: 'expo.out' }); }
+  const closeLb = () => { lb.hidden = true; };
+  const step = d => { lbI = (lbI + d + lbList.length) % lbList.length; showLb(); };
+  $('#lbX').addEventListener('click', closeLb);
+  $('#lbPrev').addEventListener('click', () => step(-1));
+  $('#lbNext').addEventListener('click', () => step(1));
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
   let lx = null;
-  lb.addEventListener('touchstart', e => lx = e.touches[0].clientX, { passive: true });
-  lb.addEventListener('touchend', e => { if (lx == null) return; const d = e.changedTouches[0].clientX - lx; if (Math.abs(d) > 40) lbShow(lbI + (d < 0 ? 1 : -1)); lx = null; });
+  lb.addEventListener('touchstart', e => { lx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => { if (lx == null) return; const dx = e.changedTouches[0].clientX - lx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); lx = null; });
 
-  /* =========================================================
-     BLESSINGS WALL
-     ========================================================= */
+  // film (only if video/film.mp4 exists)
+  (function film() {
+    const sec = $('#film'), v = $('#filmVideo');
+    if (!W.video || !W.video.film) return;
+    v.preload = 'metadata';
+    v.addEventListener('loadedmetadata', () => { sec.hidden = false; if (window.ScrollTrigger) ScrollTrigger.refresh(); }, { once: true });
+    v.addEventListener('error', () => sec.remove(), { once: true });
+    v.src = W.video.film;
+    let songWasOn = false;
+    $('#filmPlay').addEventListener('click', () => {
+      sec.classList.add('is-playing');
+      songWasOn = !song.paused; if (songWasOn) song.pause();
+      v.play();
+    });
+    v.addEventListener('ended', () => { sec.classList.remove('is-playing'); if (songWasOn) song.play().catch(() => {}); });
+    v.addEventListener('pause', () => { if (songWasOn && !v.ended) song.play().catch(() => {}); });
+    v.addEventListener('play', () => { if (!song.paused) { songWasOn = true; song.pause(); } });
+  })();
+
+  // blessings
   const KEY = 'blessings:' + W.couple.hashtag;
   const wall = $('#blessWall');
-  const stored = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
-  const bcard = (b, isNew) => `<blockquote class="bcard${isNew ? ' is-new' : ''}"><span class="diya"><i class="diya__flame"></i><i class="diya__bowl"></i></span><p>“${esc(b.text)}”</p><cite>— ${esc(b.name)}</cite></blockquote>`;
-  wall.innerHTML = [...stored(), ...W.blessings].map(b => bcard(b)).join('');
+  const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  const bcard = b => `<div class="bcard"><span class="diya"></span><p>“${esc(b.text)}”</p><small>${esc(b.name)}</small></div>`;
+  wall.innerHTML = [...saved(), ...W.blessings].map(bcard).join('');
   $('#blessForm').addEventListener('submit', e => {
     e.preventDefault();
-    const name = $('#bName').value.trim(), text = $('#bText').value.trim();
-    if (!name || !text) return;
-    const list = stored(); list.unshift({ name, text }); try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 30))); } catch (err) {}
-    wall.insertAdjacentHTML('afterbegin', bcard({ name, text }, true));
-    $('#bText').value = '';
-    const r = $('#blessForm button').getBoundingClientRect();
-    for (let i = 0; i < 26; i++) { addPetal(true); const p = petals[petals.length - 1]; p.x = r.left + r.width / 2; p.y = r.top; }
+    const b = { name: $('#bName').value.trim(), text: $('#bText').value.trim() };
+    if (!b.name || !b.text) return;
+    const list = saved(); list.unshift(b);
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 30))); } catch (err) {}
+    wall.insertAdjacentHTML('afterbegin', bcard(b));
+    const r = wall.firstElementChild.getBoundingClientRect();
+    burstPetals(40, r.left + 40, r.top);
+    if (hasGsap) gsap.from(wall.firstElementChild, { y: 30, opacity: 0, scale: .95, duration: .9, ease: 'expo.out' });
+    e.target.reset();
   });
 
-  /* =========================================================
-     RSVP
-     ========================================================= */
-  $('#rEvents').innerHTML = W.events.map(e => `<label><input type="checkbox" value="${esc(e.name)}" checked /><span>${esc(e.name)}</span></label>`).join('');
+  // RSVP
   let guests = 2;
-  const gNum = $('#gNum');
-  $('#gMinus').addEventListener('click', () => { guests = clamp(guests - 1, 1, 10); gNum.textContent = guests; });
-  $('#gPlus').addEventListener('click', () => { guests = clamp(guests + 1, 1, 10); gNum.textContent = guests; });
+  $('#rEvents').innerHTML = W.events.map(ev => `<label><input type="checkbox" value="${esc(ev.name)}" checked /><b>${esc(ev.name)}</b></label>`).join('');
+  $('#gMinus').addEventListener('click', () => { guests = Math.max(1, guests - 1); $('#gNum').textContent = guests; });
+  $('#gPlus').addEventListener('click', () => { guests = Math.min(10, guests + 1); $('#gNum').textContent = guests; });
+  $$('input[name=att]').forEach(r => r.addEventListener('change', () => {
+    const yes = $('input[name=att]:checked').value === 'yes';
+    $('#guestsRow').style.display = yes ? '' : 'none';
+    $('#eventsRow').style.display = yes ? '' : 'none';
+  }));
   $('#rsvpForm').addEventListener('submit', e => {
     e.preventDefault();
-    const name = $('#rName'), n = name.value.trim();
-    if (!n) { name.classList.add('is-bad'); name.focus(); return; }
-    name.classList.remove('is-bad');
-    const yes = $('input[name="att"]:checked').value === 'yes';
+    const n = $('#rName').value.trim(); if (!n) return;
+    const yes = $('input[name=att]:checked').value === 'yes';
     const evs = $$('#rEvents input:checked').map(i => i.value);
-    const msg = $('#rMsg').value.trim();
-    $('#doneTitle').textContent = yes ? 'See you there!' : 'We will miss you';
+    const names = `${W.couple.groom} & ${W.couple.bride}`;
+    $('#doneTitle').textContent = yes ? 'See you there!' : 'You will be missed';
     $('#doneText').textContent = yes
-      ? `Thank you, ${n}. We have saved ${guests} seat${guests > 1 ? 's' : ''} for you${evs.length ? ' at the ' + evs.join(', ') : ''}. ${W.couple.groom} & ${W.couple.bride} can’t wait to celebrate with you.`
-      : `Thank you for letting us know, ${n}. You will be in our hearts on the day.`;
-    const wa = [`RSVP for ${W.couple.groom} & ${W.couple.bride}'s wedding`, `Name: ${n}`, `Attending: ${yes ? 'Yes' : 'No'}`];
-    if (yes) wa.push(`Guests: ${guests}`, `Events: ${evs.join(', ') || '-'}`);
-    if ($('#rContact').value.trim()) wa.push(`Contact: ${$('#rContact').value.trim()}`);
-    if (msg) wa.push(`Message: ${msg}`);
-    $('#doneWa').href = `https://wa.me/${W.rsvpWhatsApp}?text=${encodeURIComponent(wa.join('\n'))}`;
-    $('#rsvpForm').hidden = true; $('#rsvpDone').hidden = false;
-    $('#rsvpDone').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    if (yes) burstPetals(50);
+      ? `Thank you, ${n}. We have saved ${guests} seat${guests > 1 ? 's' : ''} for you${evs.length ? ' at the ' + evs.join(', ') : ''}. ${names} cannot wait to celebrate with you.`
+      : `Thank you for letting us know, ${n}. Your blessings mean the world to ${names}.`;
+    const msg = [`RSVP for ${names}'s wedding`, `Name: ${n}`, `Contact: ${$('#rContact').value.trim() || '-'}`, `Attending: ${yes ? 'Yes' : 'No'}`];
+    if (yes) msg.push(`Guests: ${guests}`, `Events: ${evs.join(', ') || '-'}`);
+    const m = $('#rMsg').value.trim(); if (m) msg.push(`Message: ${m}`);
+    $('#doneWa').href = `https://wa.me/${W.rsvpWhatsApp}?text=${encodeURIComponent(msg.join('\n'))}`;
+    e.target.hidden = true;
+    const done = $('#rsvpDone'); done.hidden = false; requestAnimationFrame(() => done.classList.add('is-on'));
+    if (yes) burstPetals(90, innerWidth / 2, innerHeight / 2);
   });
 
-  /* =========================================================
-     VENUE
-     ========================================================= */
-  $('#map').src = `https://maps.google.com/maps?q=${encodeURIComponent(W.venue.mapQuery || W.venue.address)}&z=14&output=embed`;
+  // venue
+  $('#map').src = `https://maps.google.com/maps?q=${encodeURIComponent(W.venue.mapQuery)}&z=14&output=embed`;
   $('#dirBtn').href = W.venue.directions;
-
-  hydrate();
 
   /* =========================================================
      SCROLL ANIMATIONS
      ========================================================= */
-  if (HAS_GSAP && !REDUCED) {
-    $$('.sh').forEach(h => gsap.from(h.children, { y: 30, opacity: 0, duration: 1.1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%', once: true } }));
-    ScrollTrigger.batch('.rv', { start: 'top 88%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, stagger: .1, ease: 'expo.out' }) });
-    // story: ink line + polaroids
-    gsap.to('#storyInk', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#storyList', start: 'top 60%', end: 'bottom 60%', scrub: true } });
-    $$('.st-item').forEach((it, i) => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: it, start: 'top 80%', once: true } });
-      tl.from($('.polaroid', it), { y: 80, rotate: i % 2 ? 14 : -14, opacity: 0, duration: 1.2, ease: 'expo.out' })
-        .from($('.st-dot', it), { scale: 0, duration: .6, ease: 'back.out(3)' }, .2)
-        .from($$('.st-txt > *', it), { x: i % 2 ? -30 : 30, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out' }, .25);
-    });
-    // families portraits
-    $$('.fam__photo img').forEach(img => gsap.fromTo(img, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: img, start: 'top 85%', once: true } }));
-    // memories board first entrance
-    gsap.from('#memBoard .memo', { y: 80, rotate: () => rand(-20, 20), opacity: 0, duration: 1.1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '#memBoard', start: 'top 85%', once: true } });
-    // gallery stagger handled by .rv; blessings cards
-    gsap.from('.bcard', { y: 40, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '#blessWall', start: 'top 88%', once: true } });
-    // parallax
-    gsap.fromTo('.venue__img img', { yPercent: -8 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.venue__img', scrub: true } });
-    gsap.fromTo('.close__bg', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.close', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.from('.close__in > *', { y: 40, opacity: 0, duration: 1.4, stagger: .15, ease: 'expo.out', scrollTrigger: { trigger: '.close', start: 'top 60%', once: true }, onStart: () => burstPetals(40) });
+  if (!hasGsap || !window.ScrollTrigger || reduce) { $$('.rv').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; }); return; }
 
-    // pre-wedding reel: pinned horizontal film on desktop, swipe on mobile
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 901px)', () => {
-      const dist = () => track.scrollWidth - innerWidth;
-      const tween = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.reel', pin: '.reel__pin', start: 'top top', end: () => '+=' + dist(), scrub: 1, invalidateOnRefresh: true, onUpdate: s => { $('#reelBar').style.width = (s.progress * 100) + '%'; } } });
-      $$('.frame__img img', track).forEach(img => gsap.fromTo(img, { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: img.closest('.frame'), containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } }));
-    });
-    mm.add('(max-width: 900px)', () => {
-      const onS = () => { $('#reelBar').style.width = (track.scrollLeft / Math.max(1, track.scrollWidth - track.clientWidth) * 100) + '%'; };
-      track.addEventListener('scroll', onS, { passive: true });
-      return () => track.removeEventListener('scroll', onS);
-    });
-  } else {
-    $$('.rv').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
-  }
+  ScrollTrigger.batch('.rv', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1.2, stagger: .1, ease: 'expo.out' }) });
 
-  /* =========================================================
-     LOOP
-     ========================================================= */
-  function frame(t) { drawPetals(t); requestAnimationFrame(frame); }
-  requestAnimationFrame(frame);
+  gsap.to('.hero__c', { yPercent: 30, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero__media', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.invite__bg img', { yPercent: -8 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.invite', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.venue__bg img', { yPercent: -12 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.venue', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.close__bg img', { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.close', start: 'top bottom', end: 'top top', scrub: true } });
+  gsap.from('.close__c > *', { y: 40, opacity: 0, duration: 1.4, stagger: .15, ease: 'expo.out', scrollTrigger: { trigger: '.close', start: 'top 60%' } });
+  gsap.from('.venue__card > *', { y: 40, opacity: 0, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.venue', start: 'top 60%' } });
+  gsap.from('.mem__name', { opacity: 0, scale: .7, duration: 1.4, stagger: .2, ease: 'expo.out', scrollTrigger: { trigger: '.mem__cols', start: 'top 70%' } });
+  gsap.from('.mem__side', { y: 120, opacity: 0, duration: 1.6, stagger: .15, ease: 'expo.out', scrollTrigger: { trigger: '.mem__cols', start: 'top 85%' } });
+  ['.events__head', '.mem__head', '.gal__head', '.bless__head'].forEach(s =>
+    gsap.from(`${s} > *`, { y: 50, opacity: 0, duration: 1.3, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 85%' } }));
+  gsap.from('.bcard', { y: 40, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '#blessWall', start: 'top 88%' } });
+  gsap.from('.rsvp__card', { y: 80, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.rsvp', start: 'top 75%' } });
+  gsap.from('.film__frame', { scale: .85, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.film', start: 'top 75%' } });
+
+  // events: pinned horizontal scroll on wide screens
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    const dist = () => track.scrollWidth - innerWidth;
+    const move = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.events', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+    gsap.to('#eventsBar', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.events', start: 'top top', end: () => '+=' + dist(), scrub: true } });
+    $$('.ev__img img').forEach(img => gsap.fromTo(img, { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: img.closest('.ev'), containerAnimation: move, start: 'left right', end: 'right left', scrub: true } }));
+    $$('.ev__c').forEach((c, i) => i && gsap.from(c.children, { y: 40, opacity: 0, stagger: .08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: c.closest('.ev'), containerAnimation: move, start: 'left 70%' } }));
+  });
+  mm.add('(max-width: 900px)', () => {
+    $$('.ev').forEach(ev => {
+      gsap.from(ev, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: ev, start: 'top 88%' } });
+      gsap.fromTo($('.ev__img img', ev), { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: ev, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+  });
+  // pre-wedding zoom-through
+  const scales = [4, 5, 6, 5, 6, 8, 9];
+  const ztl = gsap.timeline({ scrollTrigger: { trigger: '.pre', start: 'top top', end: 'bottom bottom', scrub: true } });
+  $$('.zf').forEach((f, i) => ztl.to(f, { scale: scales[i] || 6, ease: 'none', duration: 1 }, 0));
+  ztl.to('.pre__title', { opacity: 1, ease: 'none', duration: .25 }, .72);
+
 })();

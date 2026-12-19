@@ -1,94 +1,71 @@
-# Image prompts: Vishal & Shrashti invitation
+# Vishal & Shrashti: image, video & song guide
 
-Save each image in `images/` with **exactly** the filename shown. The site uses the file automatically. Until a file exists, a stock placeholder shows instead.
+Drop each file into the folder shown, with **exactly** this name. The site picks it up automatically. Until a file is there, a placeholder shows.
 
-**Real photos first:** for anything showing the couple (pre-wedding, memories, hero), real photos of Vishal & Shrashti are best. If you generate them, upload their real photos as a face/character reference in the tool (Midjourney `--cref`, Ideogram/Leonardo character reference, ChatGPT image with photo upload). Otherwise the faces will belong to strangers.
+| What | Folder / file |
+|---|---|
+| Background song | `music/song.mp3` |
+| Videos | `video/hero.mp4`, `video/invite.mp4`, `video/closing.mp4`, `video/film.mp4` |
+| Envelope artwork | `assets/` (envelope-paper.jpg, envelope-liner.jpg, seal.png, flowers-1.png, flowers-2.png, card-paper.jpg) |
+| Photos | `images/` (hero.jpg, event-haldi.jpg …) |
 
-## Rules for sharp, non-blurry images
-- Generate at the **largest size** the tool allows, then upscale 2× (Topaz / Upscayl / Canva "Enhance"). Do not stretch a small image.
-- Export as **JPG, quality 85–90**. Aim for **300–700 KB** per image (use squoosh.app if larger).
-- Add this **style suffix** to every prompt:
+## Rules so nothing looks blurry
+1. Generate at the **largest size** the tool offers, then **upscale 2×** (Canva "Enhance", Upscayl or Topaz). Never stretch a small image.
+2. Photos: **JPG, quality 85**, about 300–800 KB each (compress at squoosh.app).
+3. Envelope pieces marked **PNG** need a **transparent background**. Generate them on a plain white background, then use Canva **BG Remover** or remove.bg.
+4. Add this to the end of every **photo** prompt:
 
-> `, shot on Canon EOS R5 with 85mm f/1.4 lens, tack-sharp focus on faces and eyes, ultra-detailed 8K, natural skin texture, soft golden-hour light, elegant editorial wedding photography, muted sage green, ivory and champagne-gold colour grade, Indian royal aesthetic, no text, no watermark, no blur, no distortion, anatomically correct hands`
+> `, shot on Canon EOS R5, 85mm f/1.4, tack-sharp focus on faces and eyes, ultra-detailed 8K, natural skin texture, cinematic soft light, colour grade in blush pink, powder blue, ivory and soft gold, luxury Indian wedding aesthetic, no text, no watermark, no blur, anatomically correct hands`
 
-- **Negative prompt** (if the tool supports it): `blurry, out of focus, low resolution, jpeg artifacts, extra fingers, deformed hands, distorted face, plastic skin, oversaturated, text, watermark, logo, cartoon`
-
----
-
-## 1. Envelope & hero
-
-| File | Size / ratio | Prompt |
-|---|---|---|
-| `envelope-heart.jpg` | 1200×1200 · 1:1 | Close, romantic portrait of an Indian couple: the groom in an ivory sherwani with a sage-green safa, the bride in a blush-pink lehenga with a gold dupatta over her head. Foreheads touching, eyes closed, smiling softly. Background is blurred white jasmine and marigold garlands. Faces centred (the photo is cropped into a heart). |
-| `hero-couple.jpg` | 1600×2200 · 8:11 portrait | Full-length portrait of an Indian bride and groom standing under a carved white marble arch in a Udaipur palace courtyard. Bride in an ivory and sage-green lehenga with gold zardozi, the groom in an ivory sherwani with an emerald necklace. Lake Pichola softly visible behind. Hanging white flower strings. Couple centred with headroom (cropped into an arch). |
-
-## 2. Families
-
-| File | Size / ratio | Prompt |
-|---|---|---|
-| `groom-portrait.jpg` | 1000×1300 · 10:13 | Regal portrait of an Indian groom in an ivory silk sherwani with a sage-green dupatta and pearl mala. Warm smile, standing beside a jharokha window in a heritage haveli. Soft window light from the left. Waist-up, centred. |
-| `bride-portrait.jpg` | 1000×1300 · 10:13 | Regal portrait of an Indian bride in a blush-pink and sage-green lehenga with a gold kundan necklace, maang tikka and a sheer dupatta on her head. Gentle smile, standing by a jharokha window with jasmine strings. Soft window light. Waist-up, centred. |
-
-## 3. Love story (square Polaroids)
-
-| File | Size | Prompt |
-|---|---|---|
-| `story-1.jpg` | 1200×1200 | A young Indian couple sharing one umbrella in light rain outside an old stone college library in Pune. Candid laughter, monsoon evening, warm street lamps. |
-| `story-2.jpg` | 1200×1200 | Split-feel scene: a cutting-chai glass held up to a phone video call at night, with fairy lights and a cosy desk. The partner's face glows on the screen (long-distance love). |
-| `story-3.jpg` | 1200×1200 | Sunrise at the Varanasi ghats. An Indian man on one knee holds an open ring box beside a box of kaju katli, and the woman covers her mouth in surprise. Diyas floating on the Ganga, golden mist. |
-| `story-4.jpg` | 1200×1200 | Close-up of the couple's hands with fresh bridal mehendi and gold bangles, holding each other over a brass thali with rose petals. |
-
-## 4. Pre-wedding shoot (film frames, 4:5 portrait)
-
-| File | Size | Prompt |
-|---|---|---|
-| `prewed-1.jpg` | 1600×2000 | Indian couple walking hand in hand along the ghats of Lake Pichola at golden hour. Udaipur City Palace in the background, wide cinematic frame, couple small in the lower third. |
-| `prewed-2.jpg` | 1600×2000 | Silhouette of the couple dancing (twirl) on a palace rooftop against an orange-pink sunset sky over the lake, reflections on wet marble. |
-| `prewed-3.jpg` | 1600×2000 | Macro of the couple's fingers intertwined. Her hand has a delicate gold ring and a sage-green silk sleeve; the background is soft green foliage bokeh. |
-| `prewed-4.jpg` | 1600×2000 | The groom tucks a white rose behind the bride's ear in a mustard field. Both laugh, she wears a flowing ivory anarkali, golden backlight. |
-| `prewed-5.jpg` | 1600×2000 | The couple on top of an Aravalli hill fort, wind in her sage-green saree pallu, vast hazy landscape below, editorial wide shot. |
-| `prewed-6.jpg` | 1600×2000 | The couple forms a heart with their hands against the setting sun over a lake, faces softly visible behind it. |
-
-## 5. Memories (Polaroids, 4:5 portrait)
-
-Best with **real childhood photos**. Scan them at 600 dpi or photograph them in daylight. If you generate them, use the face reference and a slightly vintage look (add `, 1990s film photo, Kodak Gold 200 grain, slightly faded but sharp`).
-
-| File | Caption | Prompt |
-|---|---|---|
-| `her-1.jpg` | Age 4, first Diwali saree | Little Indian girl aged 4 in a tiny silk saree holding a lit diya, rangoli on the floor, warm Diwali lights. |
-| `her-2.jpg` | School annual day star | Indian schoolgirl aged 10 on stage in a dance costume, mid-pose, stage lights. |
-| `her-3.jpg` | Graduation, finally! | Young Indian woman in a graduation gown and cap, throwing the cap in the air, campus lawn. |
-| `her-4.jpg` | Her happy place | Young Indian woman reading a book by a window seat with chai and potted plants, soft morning light. |
-| `him-1.jpg` | Cricket-obsessed since 6 | Indian boy aged 6 in whites holding a cricket bat taller than him, gully cricket street. |
-| `him-2.jpg` | The awkward teenage years | Indian teenage boy with a bad haircut and braces, grinning, school uniform, 2000s film photo. |
-| `him-3.jpg` | First job, first suit | Young Indian man in a navy suit adjusting his tie in an office lobby, proud smile. |
-| `him-4.jpg` | Road trips forever | Young Indian man leaning on a car on a winding Himalayan road, mountains behind. |
-| `us-1.jpg` | Our first photo together | The couple's first selfie at a college café, slightly awkward smiles. |
-| `us-2.jpg` | Holi, chaos, love | The couple covered in pink and green gulal, laughing, colour cloud in the air. |
-| `us-3.jpg` | The ring! | The bride-to-be's hand with a solitaire ring resting on the groom's hand, marigold petals around. |
-| `us-4.jpg` | Roka day | The couple in festive wear with families blurred behind, a red chunri on her head, tilak on his forehead. |
-
-## 6. Gallery (masonry; mix of shapes)
-
-| File | Size | Prompt |
-|---|---|---|
-| `gallery-1.jpg` | 1600×1067 · 3:2 | Varmala moment: the bride places the garland on the groom, friends cheering, rose petals in the air. |
-| `gallery-2.jpg` | 1600×2000 · 4:5 | Groom on a decorated white horse in the baraat, dhol players, marigold arches. |
-| `gallery-3.jpg` | 1600×1600 · 1:1 | Overhead flat-lay of bridal mehendi hands holding a sage-green bouquet of white roses and eucalyptus. |
-| `gallery-4.jpg` | 1600×2000 · 4:5 | Haldi ceremony: the bride laughing as family smear turmeric, yellow marigold canopy. |
-| `gallery-5.jpg` | 1600×1067 · 3:2 | A wedding mandap at night by a lake, white flowers and hundreds of diyas, sacred fire in the centre. |
-| `gallery-6.jpg` | 1600×2000 · 4:5 | Bride's portrait close-up with a nath (nose ring) and red-gold dupatta, kohl-lined eyes looking at the camera. |
-| `gallery-7.jpg` | 1600×1067 · 3:2 | Sangeet night: the couple dancing under fairy lights, confetti, motion but faces sharp. |
-| `gallery-8.jpg` | 1600×1600 · 1:1 | Pheras: the couple's tied gathbandhan cloth in sharp focus, the fire glowing behind. |
-
-## 7. Venue & closing
-
-| File | Size / ratio | Prompt |
-|---|---|---|
-| `venue.jpg` | 1600×2000 · 4:5 | A heritage Udaipur palace garden lit for a wedding at dusk: an ivory marble pavilion, white floral chandeliers, lake reflections, warm lanterns lining the path. No people. Shown inside an arch. |
-| `closing.jpg` | 2400×1350 · 16:9 | Cinematic wide shot: silhouette of the couple holding hands on a palace terrace overlooking Lake Pichola at blue hour. Calm dark sky in the **upper-middle area (text sits there)**, distant city lights. Moody, elegant. |
+5. **Negative prompt** (if your tool has one): `blurry, out of focus, low resolution, jpeg artifacts, extra fingers, deformed hands, distorted face, plastic skin, oversaturated, text, watermark, logo, cartoon`
+6. **Couple photos:** upload Vishal and Shrashti's real photos as a face/character reference (Midjourney `--cref`, Leonardo/Ideogram character reference, ChatGPT image upload). Otherwise the faces will belong to strangers.
 
 ---
 
-### Canva tip
-In Canva use **Magic Media → Photo**. Paste the prompt plus the style suffix and pick the same aspect ratio. Download as JPG at the largest size, then run **Enhance/Upscale** before saving into `images/`.
+## A. Envelope opening (`assets/`)
+
+The whole screen is the envelope. Four paper flaps fold open from the centre, then the card zooms into the screen.
+
+| File | Size | Prompt |
+|---|---|---|
+| `envelope-paper.jpg` | 2400×2400, seamless | Flat top-down scan of luxurious handmade cotton paper in **soft powder blue** (#B4C8E2). Subtle fibre texture, faint deckled grain, even lighting, no shadows, no folds, no objects, seamless tileable texture, ultra-high resolution macro detail. |
+| `envelope-liner.jpg` | 2400×2400 | Luxury envelope liner print: a dense, elegant floral pattern of **blush-pink peonies, pink garden roses and powder-blue hydrangeas** with soft eucalyptus leaves on an ivory background. Watercolour-meets-photographic realism, evenly lit, flat print, high detail, no text. |
+| `seal.png` (PNG) | 1200×1200 | Top-down product photo of a single round **wax seal in dusty rose-pink wax** with a soft pearlescent sheen. Irregular hand-poured edges, embossed elegant script monogram **"V & S"** in the centre, a small pressed dried flower at one edge. Isolated on pure white, soft studio light, ultra-sharp macro. *(Check the letters. If the AI spells them wrong, generate it without letters; the site writes V&S on it for you.)* |
+| `flowers-1.png` (PNG) | 2000×2000 | Lush corner floral arrangement for the top-left corner of a wedding invitation: **blush-pink garden roses, pale pink peonies, powder-blue hydrangea clusters**, white baby's breath and trailing eucalyptus. The arrangement flows diagonally from the top-left corner towards the centre. Photorealistic, soft daylight, isolated on pure white, ultra-detailed petals. |
+| `flowers-2.png` (PNG) | 2000×2000 | Same style as flowers-1 but a smaller, airier spray, with fewer roses and more hydrangea and trailing greenery, for the opposite corner. Isolated on pure white. *(The site rotates it 180° automatically for the bottom-right corner.)* |
+| `card-paper.jpg` | 1400×1960 (5:7) | Flat scan of thick ivory cotton paper card stock with a soft deckled edge texture and a very faint gold-foil floral border pattern around the edges. Plain centre (text goes there), even lighting, ultra-high resolution. |
+
+## B. Photos (`images/`)
+
+| File | Size / shape | Prompt |
+|---|---|---|
+| `hero.jpg` | 2400×1350 (16:9), couple **in the upper half**, names go at the bottom | Cinematic wide portrait of the Indian couple on a white marble palace terrace in Udaipur at golden hour. **Groom in an ivory sherwani with a powder-blue safa and pearl mala; bride in a blush-pink lehenga with silver-gold zardozi and a sheer dupatta.** Soft lake and palace behind, pink bougainvillea, gentle wind in the dupatta. |
+| `invite-bg.jpg` | 2400×1600, dark & moody | Dark, moody still life of **blush roses and powder-blue hydrangeas** with candles on a deep navy background. Chiaroscuro lighting, lots of dark negative space in the centre (text sits on top). |
+| `event-haldi.jpg` | 2000×1250 | Haldi ceremony: the bride laughing as family smear turmeric on her cheeks. Yellow marigold canopy, white and yellow outfits, sunlight, joyful, candid. |
+| `event-mehendi.jpg` | 2000×1250 | Mehendi: close-up of the bride's hands with intricate fresh henna, pink and blue florals around, the mehendi artist's cone in frame, pastel decor. |
+| `event-sangeet.jpg` | 2000×1250 | Sangeet night: the couple dancing on a stage of fairy lights and pink and blue floral arches, family cheering, warm bokeh lights. |
+| `event-wedding.jpg` | 2000×1250 | Shubh Vivah: a lakeside mandap of **blush roses, white orchids and blue hydrangea**, sacred fire, couple taking pheras at dusk, lanterns reflecting in the water. |
+| `event-reception.jpg` | 2000×1250 | Reception: an elegant palace terrace at night with long dinner tables, candles, crystal chandeliers, blush and ivory florals, the couple entering. |
+| `prewed-1.jpg` | 2400×1350 (16:9) **big centre frame** | The couple walking hand in hand along the ghats of Lake Pichola at golden hour, the City Palace behind, wide cinematic shot. |
+| `prewed-2.jpg` … `prewed-7.jpg` | 1200×900 | Six pre-wedding moments: (2) silhouette twirl at sunset on a rooftop; (3) fingers intertwined with engagement ring, macro; (4) laughing under a pink bougainvillea arch; (5) forehead kiss in a mustard field; (6) sitting on old haveli steps sharing chai; (7) the couple framed in a jharokha window. |
+| `film-poster.jpg` | 2400×1350 | A frame from the pre-wedding film: the couple silhouetted against a blush-pink sky over the lake. |
+| `his-1.jpg` … `his-6.jpg` | 1200×1500 (4:5) | **Vishal's real photos**: childhood, school, college, friends, travel, recent portrait. No captions needed. |
+| `her-1.jpg` … `her-6.jpg` | 1200×1500 (4:5) | **Shrashti's real photos**: same idea. |
+| `gallery-1.jpg` … `gallery-8.jpg` | any (mix of portrait, square, wide) | Your best couple / family / decor photos. |
+| `venue.jpg` | 2400×1600 | The venue lit for the wedding at dusk: an ivory marble pavilion, floral chandeliers, lake reflections, warm lanterns lining the path. No people. |
+| `closing.jpg` | 2400×1350 (16:9), dark centre | Silhouette of the couple holding hands on a palace terrace at blue hour over Lake Pichola, calm dark sky in the middle, distant city lights. |
+
+## C. Videos (`video/`)
+- **hero.mp4**: 10–20 s silent loop behind the names (couple walking, dupatta in the wind, slow motion). 1920×1080, H.264, under 15 MB.
+- **invite.mp4**: optional slow loop behind the invitation text (flowers swaying, diyas flickering). Under 10 MB.
+- **closing.mp4**: optional slow loop behind the thank-you (sunset, couple silhouette). Under 10 MB.
+- **film.mp4**: the pre-wedding film **with sound**. A play button appears automatically. When it plays, the background song pauses, and it resumes after. 1080p, under 60 MB (compress with HandBrake, "Fast 1080p30").
+
+Tip: for mobile data, keep the background loops short and small.
+
+## D. Song (`music/`)
+- **song.mp3**: MP3, 128–192 kbps, ideally under 6 MB. It fades in when the guest breaks the seal. A music button (bottom right) lets guests pause it.
+
+---
+### Canva steps
+**Apps → Magic Media → Photo**. Paste the prompt plus the suffix and choose the matching shape. Download as JPG/PNG at the largest size. Then use **Edit photo → BG Remover** for the PNG pieces, and **Enhance** to upscale.

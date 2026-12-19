@@ -12,8 +12,8 @@ wedding/
     theme-switcher.js                        "Change Theme" button shown on every theme
     track.js, stats.html                     Anonymous visit counter (see stats.html)
     viewer.html                              Side-by-side theme viewer
-  vishal-shrashti/                           Luxury digital wedding invitation (3D envelope opening, wax seal, song, memories, blessings, RSVP)
-                                             Edit everything in config.js; image prompts in IMAGE-PROMPTS.md
+  vishal-shrashti/                           Cinematic wedding invitation (full-screen envelope, scratch-to-reveal date, countdown, videos, song, RSVP)
+                                             Edit everything in config.js; image/video/song guide in IMAGE-PROMPTS.md
 real-estate/
   aurelle-estates/                           Luxury real estate landing page (GSAP, ScrollTrigger, Lenis)
 restaurant/

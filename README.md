@@ -18,6 +18,8 @@ restaurant/
   kesar-koyla/                               Modern Indian fire-kitchen restaurant (GSAP, canvas embers, burn intro)
 salon/
   velour/                                    Luxury hair, skin & bridal salon (comb intro, vanity mirror, colour fan)
+clinic/
+  ayana/                                     Multispeciality clinic (ECG intro, X-ray lens, 3D point-cloud body, lanyard badges, Rx pad)
 ```
 
 ## Adding a new website

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FORMA · Private Fitness &amp; Wellness Club, Gurugram</title>
+  <meta name="description" content="FORMA is a private fitness and wellness club in Gurugram: coached strength training, studio classes, recovery and spa." />
+  <meta name="theme-color" content="#0e110f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,900;1,6..96,400;1,6..96,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="img/hero-mask.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+
+<!-- breath loader -->
+<div id="loader" aria-hidden="true">
+  <div class="breath"><span class="breath__ring"></span><span class="breath__word" id="breathWord">Inhale</span></div>
+  <p class="loader__brand">FORMA</p>
+</div>
+
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo">FORMA<small>Private Club</small></a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#hour">The Hour</a><a href="#club">The Club</a><a href="#coaches">Coaches</a><a href="#membership">Membership</a>
+  </nav>
+  <a href="#trial" class="nav__cta">Book a free trial</a>
+  <button class="nav__menu" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="drawer" id="drawer"><a href="#hour">The Hour</a><a href="#club">The Club</a><a href="#coaches">Coaches</a><a href="#membership">Membership</a><a href="#trial">Free trial</a></div>
+
+<main id="top">
+
+<!-- ============ HERO: zoom through the letters ============ -->
+<section class="hero" id="hero">
+  <div class="hero__img"><img src="img/hero-mask.jpg" alt="The strength floor at FORMA, Gurugram" /></div>
+  <div class="hero__shade"></div>
+  <svg class="hero__mask" id="heroMask" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <mask id="knock">
+        <rect width="1600" height="900" fill="#fff" />
+        <text id="knockText" x="800" y="560" text-anchor="middle" fill="#000">FORMA</text>
+      </mask>
+    </defs>
+    <rect width="1600" height="900" fill="#0e110f" mask="url(#knock)" />
+  </svg>
+  <div class="hero__pre">
+    <span class="tag">Private fitness &amp; wellness club</span>
+    <span class="tag">Golf Course Road · Gurugram</span>
+  </div>
+  <div class="hero__hint"><span>Scroll to enter</span><i></i></div>
+  <div class="hero__copy">
+    <span class="eyebrow">Est. 2019 · Members only</span>
+    <h1>Strength,<br /><em>refined.</em></h1>
+    <p>Coached training, calm spaces and real recovery, in a club that keeps its numbers small on purpose.</p>
+    <div class="btns"><a class="btn btn--solid" href="#trial">Book a free trial</a><a class="btn btn--line" href="#club">Explore the club</a></div>
+  </div>
+</section>
+
+<!-- ============ ETHOS ============ -->
+<section class="ethos">
+  <div class="ethos__txt">
+    <span class="eyebrow">The FORMA way</span>
+    <h2 class="split">We cap membership at <em>400</em>, so the coach always knows your name and the rack is always free.</h2>
+    <div class="facts">
+      <div><b data-n="400">0</b><span>Members, never more</span></div>
+      <div><b data-n="18">0</b><span>Certified coaches</span></div>
+      <div><b data-n="22000">0</b><span>Sq ft across 2 floors</span></div>
+    </div>
+  </div>
+  <div class="ethos__pics">
+    <figure class="ep ep--a"><img src="img/hero-full.jpg" alt="A member training with a barbell" loading="lazy" /></figure>
+    <figure class="ep ep--b"><img src="img/ethos-a.jpg" alt="Dumbbell racks on the strength floor" loading="lazy" /></figure>
+    <figure class="ep ep--c"><img src="img/ethos-b.jpg" alt="A member doing core work by the window" loading="lazy" /></figure>
+  </div>
+</section>
+
+<!-- ============ THE HOUR: a 60-minute dial turns as you scroll ============ -->
+<section class="hour" id="hour">
+  <div class="hour__pin">
+    <div class="hour__txt">
+      <span class="eyebrow">The FORMA Hour</span>
+      <h2>Every session,<br /><em>sixty minutes.</em></h2>
+      <div class="phases">
+        <article class="phase on"><span>00 – 10 min</span><h3>Prime</h3><p>Breathing, mobility and activation, so your joints are ready before the weight is.</p></article>
+        <article class="phase"><span>10 – 35 min</span><h3>Strength</h3><p>The main lift of the day, coached rep by rep and logged in the app.</p></article>
+        <article class="phase"><span>35 – 50 min</span><h3>Condition</h3><p>Ropes, sleds and intervals that build an engine without wrecking you.</p></article>
+        <article class="phase"><span>50 – 60 min</span><h3>Restore</h3><p>Stretch, sauna or a 10-minute recovery massage. Then back to your day.</p></article>
+      </div>
+    </div>
+    <div class="dial">
+      <svg viewBox="-260 -260 520 520" aria-hidden="true">
+        <g id="ticks"></g>
+        <circle r="214" class="dial__track" />
+        <circle r="214" class="dial__arc" id="dialArc" pathLength="1" />
+        <g id="dialHand"><line y1="-30" y2="-200" class="dial__hand" /><circle cy="-214" r="7" class="dial__dot" /></g>
+      </svg>
+      <div class="dial__pics">
+        <img src="img/hour-1.jpg" alt="Mobility warm-up in the studio" class="on" loading="lazy" />
+        <img src="img/hour-2.jpg" alt="A coached back squat" loading="lazy" />
+        <img src="img/hour-3.jpg" alt="Battle rope conditioning" loading="lazy" />
+        <img src="img/hour-4.jpg" alt="A recovery massage" loading="lazy" />
+      </div>
+      <div class="dial__time"><b id="dialMin">00</b><span>min</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE CLUB: floor plan ============ -->
+<section class="club" id="club">
+  <div class="sec-head">
+    <span class="eyebrow">The club</span>
+    <h2>Two floors. <em>Six spaces.</em></h2>
+    <p>Hover or tap a space on the plan to step inside.</p>
+  </div>
+  <div class="plan">
+    <svg class="plan__svg" id="plan" viewBox="0 0 1000 600" aria-label="Floor plan of the club">
+      <g class="plan__walls">
+        <path class="ln" pathLength="1" d="M20 20H980V580H20Z" />
+        <path class="ln" pathLength="1" d="M470 20V350M730 20V580M20 350H730M470 230H730M350 350V580" />
+        <path class="ln thin" pathLength="1" d="M200 350a40 40 0 0 1 40-40M470 120a40 40 0 0 1 40 40M730 420a40 40 0 0 1-40 40M600 350a36 36 0 0 0 36 36" />
+        <path class="ln thin" pathLength="1" d="M60 60h60v20h-60zM60 110h60v20h-60zM60 160h60v20h-60zM160 60h60v20h-60zM160 110h60v20h-60zM300 70h120v8h-120zM300 130h120v8h-120zM300 190h120v8h-120zM300 250h120v8h-120z" />
+        <path class="ln thin" pathLength="1" d="M500 60h30v14h-30zM550 60h30v14h-30zM600 60h30v14h-30zM650 60h30v14h-30zM500 110h30v14h-30zM550 110h30v14h-30zM600 110h30v14h-30zM650 110h30v14h-30z" />
+        <path class="ln thin" pathLength="1" d="M80 420h50v100h-50zM160 420h50v100h-50zM240 420h50v100h-50z" />
+        <path class="ln thin" pathLength="1" d="M400 400h120v70h-120zM560 400h130v130h-130zM420 500a30 30 0 1 0 60 0a30 30 0 1 0-60 0" />
+      </g>
+      <g class="zones">
+        <rect class="zone" data-z="0" x="22" y="22" width="446" height="326" />
+        <rect class="zone" data-z="1" x="472" y="22" width="256" height="206" />
+        <rect class="zone" data-z="2" x="732" y="22" width="246" height="326" />
+        <rect class="zone" data-z="3" x="472" y="232" width="256" height="116" />
+        <rect class="zone" data-z="4" x="22" y="352" width="326" height="226" />
+        <rect class="zone" data-z="5" x="352" y="352" width="376" height="226" />
+        <rect class="zone zone--off" x="732" y="352" width="246" height="226" />
+      </g>
+      <g class="plan__labels">
+        <text x="245" y="300">STRENGTH FLOOR</text><text x="600" y="200">CARDIO DECK</text><text x="855" y="190">STUDIO</text>
+        <text x="600" y="300">TURF</text><text x="185" y="555">YOGA DECK</text><text x="540" y="555">RECOVERY &amp; SPA</text><text x="855" y="470">LOUNGE &amp; JUICE BAR</text>
+      </g>
+    </svg>
+    <aside class="plan__card" id="planCard">
+      <figure><img src="img/zone-strength.jpg" alt="" id="zoneImg" /></figure>
+      <span class="plan__no" id="zoneNo">01 / 06</span>
+      <h3 id="zoneName">Strength floor</h3>
+      <p id="zoneTxt">Twelve Eleiko racks, calibrated plates and a coach on the floor at every hour.</p>
+      <ul id="zoneList"><li>12 power racks</li><li>Dumbbells to 60 kg</li><li>Lifting platforms</li></ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ COACHES ============ -->
+<section class="coaches" id="coaches">
+  <div class="sec-head sec-head--row">
+    <div><span class="eyebrow">Coaches</span><h2>People who <em>pay attention.</em></h2></div>
+    <p>Every coach is certified, background-checked and trains at least one member group a day.</p>
+  </div>
+  <div class="coach-row">
+    <article class="coach"><figure><img src="img/coach-1.jpg" alt="Coach Arjun Mehra" loading="lazy" /></figure><div class="coach__info"><span>Head of strength</span><h3>Arjun Mehra</h3><p>NSCA-CSCS · 11 yrs</p></div></article>
+    <article class="coach"><figure><img src="img/coach-2.jpg" alt="Coach Kavya Rao" loading="lazy" /></figure><div class="coach__info"><span>Women's strength</span><h3>Kavya Rao</h3><p>ACE · Pre &amp; postnatal</p></div></article>
+    <article class="coach"><figure><img src="img/coach-3.jpg" alt="Coach Dev Malhotra" loading="lazy" /></figure><div class="coach__info"><span>Hypertrophy</span><h3>Dev Malhotra</h3><p>IFBB Pro · Nutrition</p></div></article>
+    <article class="coach"><figure><img src="img/coach-4.jpg" alt="Coach Sana Qureshi" loading="lazy" /></figure><div class="coach__info"><span>Conditioning</span><h3>Sana Qureshi</h3><p>CrossFit L2 · Mobility</p></div></article>
+  </div>
+</section>
+
+<!-- ============ STORY: progress chart draws ============ -->
+<section class="story">
+  <figure class="story__pic"><img src="img/story-1.jpg" alt="Member Rohan training with dumbbells" loading="lazy" /></figure>
+  <div class="story__body">
+    <span class="eyebrow">Member story</span>
+    <blockquote>"I came in unable to do a single pull-up. Six months later I deadlifted twice my body weight, and my back pain is gone."</blockquote>
+    <p class="story__who">Rohan Kapoor, 41 · Member since 2024</p>
+    <div class="chart">
+      <svg viewBox="0 0 600 240" aria-label="Deadlift progress from 60 kg to 160 kg over 24 weeks">
+        <g class="chart__grid"><path d="M0 200H600M0 140H600M0 80H600M0 20H600" /></g>
+        <path class="chart__area" id="chartArea" d="M0 200 C60 190 90 176 150 160 S260 128 300 110 S420 70 450 56 S560 30 600 22 L600 240 L0 240Z" />
+        <path class="chart__line" id="chartLine" pathLength="1" d="M0 200 C60 190 90 176 150 160 S260 128 300 110 S420 70 450 56 S560 30 600 22" />
+        <g class="chart__pts">
+          <circle cx="150" cy="160" r="6" /><circle cx="300" cy="110" r="6" /><circle cx="450" cy="56" r="6" /><circle cx="600" cy="22" r="6" />
+        </g>
+      </svg>
+      <div class="chart__labels"><span>Wk 6<br /><b>First pull-up</b></span><span>Wk 12<br /><b>100 kg</b></span><span>Wk 18<br /><b>Pain-free</b></span><span>Wk 24<br /><b>160 kg</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOSAIC GALLERY ============ -->
+<section class="mosaic">
+  <div class="sec-head"><span class="eyebrow">Inside FORMA</span><h2>A day at <em>the club.</em></h2></div>
+  <div class="mosaic__grid" id="mosaic">
+    <figure class="t t1"><img src="img/m-1.jpg" alt="Barbell on the platform" loading="lazy" /></figure>
+    <figure class="t t2"><img src="img/m-3.jpg" alt="Dumbbell rack close-up" loading="lazy" /></figure>
+    <figure class="t t3"><img src="img/m-2.jpg" alt="Lifting shoes beside a plate" loading="lazy" /></figure>
+    <figure class="t t4"><img src="img/m-6.jpg" alt="The bright cardio deck" loading="lazy" /></figure>
+    <figure class="t t5"><img src="img/m-8.jpg" alt="Yoga stretch by the window" loading="lazy" /></figure>
+    <figure class="t t6"><img src="img/m-4.jpg" alt="A rack in low light" loading="lazy" /></figure>
+    <figure class="t t7"><img src="img/m-9.jpg" alt="A deadlift setup" loading="lazy" /></figure>
+    <figure class="t t8"><img src="img/m-5.jpg" alt="A downward dog stretch" loading="lazy" /></figure>
+    <figure class="t t9"><img src="img/m-7.jpg" alt="Treadmills by the windows" loading="lazy" /></figure>
+  </div>
+</section>
+
+<!-- ============ MEMBERSHIP ============ -->
+<section class="membership" id="membership">
+  <div class="sec-head">
+    <span class="eyebrow">Membership</span>
+    <h2>Simple, <em>all-inclusive.</em></h2>
+    <div class="toggle" id="toggle" role="group" aria-label="Billing"><button class="on" data-b="m">Monthly</button><button data-b="y">Annual <i>save 20%</i></button><span class="toggle__pill"></span></div>
+  </div>
+  <div class="plans">
+    <article class="plan-c"><span class="plan-c__name">Essential</span><div class="price">₹<span class="odo" data-m="6500" data-y="5200"></span><small>/ month</small></div><ul><li>Full gym access, 6am to 11pm</li><li>Monthly assessment</li><li>Locker &amp; towel service</li><li>2 guest passes a year</li></ul><a href="#trial" class="btn btn--line">Choose Essential</a></article>
+    <article class="plan-c plan-c--hot"><span class="plan-c__badge">Most chosen</span><span class="plan-c__name">Signature</span><div class="price">₹<span class="odo" data-m="11500" data-y="9200"></span><small>/ month</small></div><ul><li>Everything in Essential</li><li>Unlimited studio classes</li><li>8 coached sessions a month</li><li>Sauna &amp; steam</li><li>Nutrition plan</li></ul><a href="#trial" class="btn btn--solid">Choose Signature</a></article>
+    <article class="plan-c"><span class="plan-c__name">Private</span><div class="price">₹<span class="odo" data-m="24000" data-y="19200"></span><small>/ month</small></div><ul><li>Everything in Signature</li><li>Your own coach, 4× a week</li><li>Weekly recovery massage</li><li>Blood work &amp; body scan</li><li>Priority booking</li></ul><a href="#trial" class="btn btn--line">Choose Private</a></article>
+  </div>
+</section>
+
+<!-- ============ TRIAL ============ -->
+<section class="trial" id="trial">
+  <div class="trial__bg"><img src="img/cta.jpg" alt="" loading="lazy" /></div>
+  <div class="trial__in">
+    <div class="trial__copy">
+      <span class="eyebrow">Your first visit is on us</span>
+      <h2>Book a <em>free trial.</em></h2>
+      <p>A tour, a body assessment and one coached session. No contract, no pressure.</p>
+      <div class="visit"><div><b>Visit</b><span>Golf Course Road, Sector 54, Gurugram</span></div><div><b>Hours</b><span>Mon–Sat 6am–11pm · Sun 7am–8pm</span></div><div><b>Call</b><span>+91 00000 00000</span></div></div>
+    </div>
+    <form class="trial__form" id="trialForm">
+      <label><span>Your name</span><input type="text" placeholder="Aanya Sharma" /></label>
+      <label><span>Phone</span><input type="tel" placeholder="+91" /></label>
+      <label><span>Your goal</span>
+        <div class="chips"><button type="button" class="on">Get stronger</button><button type="button">Lose fat</button><button type="button">Fix pain</button><button type="button">Feel better</button></div>
+      </label>
+      <label><span>Preferred time</span>
+        <div class="chips"><button type="button">Morning</button><button type="button" class="on">Evening</button><button type="button">Weekend</button></div>
+      </label>
+      <button type="submit" class="btn btn--solid btn--wide">Request my trial</button>
+      <p class="trial__ok" id="trialOk">Thank you. The club will call you within the hour.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__big" aria-hidden="true">FORMA</div>
+  <div class="foot__row">
+    <span>© 2026 FORMA Private Club · Demo website</span>
+    <span><a href="#hour">The Hour</a> · <a href="#club">The Club</a> · <a href="#membership">Membership</a></span>
+    <span>Photos: Unsplash</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -24,6 +24,7 @@ salon/
 clinic/
   ayana/                                     Multispeciality clinic (ECG intro, X-ray lens, 3D point-cloud body, lanyard badges, Rx pad)
 gym/
+  forma/                                     Luxury fitness club (breath loader, zoom-through-letters hero, 60-min dial, floor plan, price toggle)
   gravity/                                   Strength gym (barbell loader, Matter.js physics hero, intensity dial, split-flap timetable, lockers)
 ```
 

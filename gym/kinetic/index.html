@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KINETIC · Performance &amp; Health Club, Hyderabad</title>
+  <meta name="description" content="KINETIC is a performance and health club in Hyderabad: run club, strength, HIIT and mobility, with a free health calculator for BMI, calories, body fat and more." />
+  <meta name="theme-color" content="#f3f1ec" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="img/hero.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+
+<!-- loader: track lanes and a countdown -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-lanes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ld-count" id="ldCount">3</div>
+  <div class="ld-label">On your marks</div>
+</div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo"><span class="logo__mark"><i></i><i></i><i></i></span>KINETIC</a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#programs">Programs</a><a href="#calculator">Health calculator</a><a href="#timetable">Timetable</a><a href="#plans">Plans</a>
+  </nav>
+  <a href="#join" class="nav__cta">Start free week</a>
+  <button class="nav__menu" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="drawer" id="drawer"><a href="#programs">Programs</a><a href="#calculator">Health calculator</a><a href="#timetable">Timetable</a><a href="#plans">Plans</a><a href="#join">Start free week</a></div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero__txt">
+    <span class="kicker"><b></b>Performance &amp; health club · Hyderabad</span>
+    <h1>
+      <span class="row"><span>Move</span></span>
+      <span class="row row--blue"><span>faster.</span></span>
+      <span class="row"><span>Live</span></span>
+      <span class="row row--track"><span>longer.</span></span>
+    </h1>
+    <p class="hero__sub">Coached training for real life: run further, lift stronger and know your numbers. Your first week is free.</p>
+    <div class="hero__btns">
+      <a href="#join" class="btn btn--blue">Start free week <i>→</i></a>
+      <a href="#calculator" class="btn btn--ghost">Check your health numbers</a>
+    </div>
+  </div>
+  <div class="hero__media">
+    <div class="hero__img"><img src="img/hero.jpg" alt="An athlete in the starting blocks on a red running track" /></div>
+    <div class="hud hud--hr"><span class="hud__l">Heart rate</span><b><span id="hudHr">128</span><small>bpm</small></b><svg viewBox="0 0 120 30" class="hud__spark"><polyline id="hudLine" points="" /></svg></div>
+    <div class="hud hud--kcal"><span class="hud__l">Burned today</span><b><span id="hudKcal">412</span><small>kcal</small></b><div class="hud__bar"><i id="hudBar"></i></div></div>
+    <div class="hud hud--pace"><span class="hud__l">Pace</span><b>4:52<small>/km</small></b></div>
+  </div>
+  <div class="hero__strip">
+    <div><b data-n="3200">0</b><span>Active members</span></div>
+    <div><b data-n="24">0</b><span>Coaches</span></div>
+    <div><b data-n="96">0</b><span>Classes a week</span></div>
+    <div><b data-n="400">0</b><span>Metre indoor track</span></div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMS: a runner laps the track ============ -->
+<section class="programs" id="programs">
+  <div class="programs__pin">
+    <div class="programs__head">
+      <span class="kicker"><b></b>Programs</span>
+      <h2>Four lanes.<br /><span class="ital">One body.</span></h2>
+      <p class="programs__txt" id="progSide">Track intervals on Tuesday, a long run on Sunday and a coach who fixes your form.</p>
+    </div>
+    <div class="stadium">
+      <svg viewBox="0 0 800 440" aria-hidden="true">
+                <path class="trk trk--surface" d="M220 30 H580 A190 190 0 0 1 580 410 H220 A190 190 0 0 1 220 30 Z" />
+        <path class="trk trk--field" d="M220 110 H580 A110 110 0 0 1 580 330 H220 A110 110 0 0 1 220 110 Z" />
+        <path class="trk trk--inner" d="M220 110 H580 A110 110 0 0 1 580 330 H220 A110 110 0 0 1 220 110 Z" />
+        <path class="trk trk--lane" d="M220 50 H580 A170 170 0 0 1 580 390 H220 A170 170 0 0 1 220 50 Z" />
+        <path class="trk trk--lane" d="M220 70 H580 A150 150 0 0 1 580 370 H220 A150 150 0 0 1 220 70 Z" />
+        <path class="trk trk--lane" d="M220 90 H580 A130 130 0 0 1 580 350 H220 A130 130 0 0 1 220 90 Z" />
+        <path class="trk trk--run" id="lapRun" d="M220 70 H580 A150 150 0 0 1 580 370 H220 A150 150 0 0 1 220 70 Z" pathLength="1" />
+        <path id="lapPath" fill="none" stroke="none" d="M220 70 H580 A150 150 0 0 1 580 370 H220 A150 150 0 0 1 220 70 Z" />
+        <g class="trk__marks"><line x1="400" y1="26" x2="400" y2="114" /><line x1="400" y1="326" x2="400" y2="414" /></g>
+        <circle r="12" class="runner" id="runner" />
+        <circle r="24" class="runner-glow" id="runnerGlow" />
+      </svg>
+      <div class="stadium__card" id="progCard">
+        <figure><img src="img/p-run.jpg" alt="" id="progImg" /></figure>
+        <div class="stadium__body">
+          <span class="stadium__no" id="progNo">Lane 1 · Run Club</span>
+          <h3 id="progName">Run Club</h3>
+          <p id="progTxt">Track intervals on Tuesday, a long run on Sunday and a coach who fixes your form.</p>
+        </div>
+      </div>
+    </div>
+    <div class="programs__lap"><span>Lap</span><b id="lapPct">0</b><span>%</span></div>
+  </div>
+</section>
+
+<!-- ============ HEALTH CALCULATOR ============ -->
+<section class="calc" id="calculator">
+  <div class="calc__head">
+    <span class="kicker"><b></b>Free health calculator</span>
+    <h2>Know your <span class="ital">numbers.</span></h2>
+    <p>Move the sliders. BMI, calories, body fat, ideal weight, water and heart-rate zones update as you go.</p>
+  </div>
+
+  <div class="calc__grid">
+    <!-- inputs -->
+    <form class="panel inputs" id="calcForm" onsubmit="return false">
+      <div class="seg" role="group" aria-label="Sex">
+        <button type="button" class="on" data-sex="m">Male</button><button type="button" data-sex="f">Female</button>
+      </div>
+      <label class="rng"><span>Age <output id="oAge">28</output> yrs</span><input type="range" id="age" min="15" max="80" value="28" /></label>
+      <label class="rng"><span>Height <output id="oH">172</output> cm <em id="oFt">5′8″</em></span><input type="range" id="height" min="130" max="210" value="172" /></label>
+      <label class="rng"><span>Weight <output id="oW">70</output> kg</span><input type="range" id="weight" min="35" max="160" value="70" /></label>
+      <div class="field">
+        <span class="field__l">Activity</span>
+        <div class="chips" id="activity">
+          <button type="button" data-a="1.2">Desk</button><button type="button" data-a="1.375">Light</button><button type="button" class="on" data-a="1.55">Moderate</button><button type="button" data-a="1.725">Active</button><button type="button" data-a="1.9">Athlete</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field__l">Goal</span>
+        <div class="chips" id="goal">
+          <button type="button" data-g="lose">Lose fat</button><button type="button" class="on" data-g="keep">Maintain</button><button type="button" data-g="gain">Build muscle</button>
+        </div>
+      </div>
+      <details class="more" open>
+        <summary>Body fat (tape measure)</summary>
+        <label class="rng"><span>Waist <output id="oWaist">84</output> cm</span><input type="range" id="waist" min="55" max="150" value="84" /></label>
+        <label class="rng"><span>Neck <output id="oNeck">38</output> cm</span><input type="range" id="neck" min="25" max="55" value="38" /></label>
+        <label class="rng" id="hipRow" hidden><span>Hips <output id="oHip">96</output> cm</span><input type="range" id="hip" min="70" max="150" value="96" /></label>
+      </details>
+    </form>
+
+    <!-- results -->
+    <div class="results">
+      <article class="panel res res--bmi">
+        <header><span>BMI</span><i class="pill" id="bmiTag">Healthy</i></header>
+        <div class="gauge">
+          <svg viewBox="0 0 240 140" aria-hidden="true">
+            <path class="g-arc g1" d="M20 120 A100 100 0 0 1 48.3 49.3" />
+            <path class="g-arc g2" d="M50.4 47.2 A100 100 0 0 1 152.7 25.4" />
+            <path class="g-arc g3" d="M155.6 26.5 A100 100 0 0 1 204.7 66.9" />
+            <path class="g-arc g4" d="M206.2 69.6 A100 100 0 0 1 220 120" />
+            <g id="needle"><line x1="120" y1="120" x2="120" y2="36" /><circle cx="120" cy="120" r="8" /></g>
+          </svg>
+          <b class="gauge__val" id="bmiVal">25.0</b>
+        </div>
+        <div class="scale"><span>Under 18.5</span><span>18.5–24.9</span><span>25–29.9</span><span>30+</span></div>
+      </article>
+
+      <article class="panel res res--kcal">
+        <header><span>Daily calories</span><i class="pill pill--blue" id="goalTag">Maintain</i></header>
+        <div class="kcal">
+          <div class="donut">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle r="48" cx="60" cy="60" class="d-bg" />
+              <circle r="48" cx="60" cy="60" class="d-seg d-p" id="dP" pathLength="100" />
+              <circle r="48" cx="60" cy="60" class="d-seg d-c" id="dC" pathLength="100" />
+              <circle r="48" cx="60" cy="60" class="d-seg d-f" id="dF" pathLength="100" />
+            </svg>
+            <div class="donut__mid"><b id="kcalVal">2,450</b><span>kcal / day</span></div>
+          </div>
+          <ul class="macros">
+            <li><i class="m-p"></i>Protein<b id="mP">130 g</b></li>
+            <li><i class="m-c"></i>Carbs<b id="mC">300 g</b></li>
+            <li><i class="m-f"></i>Fat<b id="mF">70 g</b></li>
+            <li class="sub">BMR<b id="bmrVal">1,700</b></li>
+            <li class="sub">Maintenance<b id="tdeeVal">2,450</b></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel res res--fat">
+        <header><span>Body fat</span><i class="pill" id="fatTag">Fitness</i></header>
+        <div class="fat">
+          <svg viewBox="0 0 80 160" class="body" aria-hidden="true">
+            <defs><clipPath id="bodyClip"><path d="M40 4a14 14 0 1 1 0 28a14 14 0 1 1 0-28ZM22 38h36q8 0 10 9l6 40q1 6-5 6h-5l-3 63q0 4-5 4h-4q-4 0-4-4l-3-46h-2l-3 46q0 4-4 4h-4q-5 0-5-4l-3-63h-5q-6 0-5-6l6-40q2-9 10-9Z" /></clipPath></defs>
+            <g clip-path="url(#bodyClip)"><rect width="80" height="160" class="body__bg" /><rect id="fatFill" x="0" y="160" width="80" height="160" class="body__fill" /></g>
+          </svg>
+          <div class="fat__nums"><b id="fatVal">18.4<small>%</small></b><span>Fat mass <b id="fatKg">13.6 kg</b></span><span>Lean mass <b id="leanKg">60.4 kg</b></span></div>
+        </div>
+      </article>
+
+      <article class="panel res res--ideal">
+        <header><span>Healthy weight</span></header>
+        <b class="big" id="idealVal">55–74 kg</b>
+        <div class="range"><div class="range__band" id="idealBand"></div><i id="idealYou"></i></div>
+        <p class="note" id="idealNote">You're inside your healthy range.</p>
+      </article>
+
+      <article class="panel res res--water">
+        <header><span>Water</span></header>
+        <div class="water">
+          <div class="glass"><div class="glass__fill" id="waterFill"><svg viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M0 6 Q15 0 30 6 T60 6 T90 6 T120 6 V12 H0Z" /></svg></div></div>
+          <div><b class="big" id="waterVal">3.0 L</b><p class="note" id="waterGlasses">About 12 glasses a day</p></div>
+        </div>
+      </article>
+
+      <article class="panel res res--zones">
+        <header><span>Heart-rate zones</span><i class="pill" id="maxHr">Max 188</i></header>
+        <ul class="zones" id="zones"></ul>
+      </article>
+
+      <article class="panel res res--plan">
+        <span class="kicker kicker--light"><b></b>Your starting plan</span>
+        <h3 id="planName">Strength + Run Club</h3>
+        <p id="planTxt">3 strength sessions and 2 runs a week, with a check-in every 4 weeks.</p>
+        <a href="#join" class="btn btn--light">Book my free week <i>→</i></a>
+      </article>
+    </div>
+  </div>
+  <p class="calc__fine">These are estimates from standard formulas (Mifflin-St Jeor, US Navy, Tanaka). They are not medical advice. Our coaches measure you properly at your first visit.</p>
+</section>
+
+<!-- ============ TIMETABLE ============ -->
+<section class="tt" id="timetable">
+  <div class="sec-head">
+    <span class="kicker"><b></b>Timetable</span>
+    <h2>96 classes. <span class="ital">Pick a day.</span></h2>
+  </div>
+  <div class="days" id="days"></div>
+  <div class="tt__list" id="ttList"></div>
+</section>
+
+<!-- ============ COACHES (fan out) ============ -->
+<section class="coaches">
+  <div class="sec-head">
+    <span class="kicker"><b></b>Coaches</span>
+    <h2>Your <span class="ital">pit crew.</span></h2>
+  </div>
+  <div class="fan" id="fan">
+    <article class="card"><figure><img src="img/c-1.jpg" alt="Coach Vikram Reddy" loading="lazy" /></figure><div><span>Strength · 9 yrs</span><h3>Vikram Reddy</h3></div></article>
+    <article class="card"><figure><img src="img/c-2.jpg" alt="Coach Meera Iyer" loading="lazy" /></figure><div><span>Powerlifting · 7 yrs</span><h3>Meera Iyer</h3></div></article>
+    <article class="card"><figure><img src="img/c-3.jpg" alt="Coach Aditya Rao" loading="lazy" /></figure><div><span>HIIT &amp; boxing · 6 yrs</span><h3>Aditya Rao</h3></div></article>
+    <article class="card"><figure><img src="img/c-4.jpg" alt="Coach Nisha Thomas" loading="lazy" /></figure><div><span>Mobility · 8 yrs</span><h3>Nisha Thomas</h3></div></article>
+  </div>
+</section>
+
+<!-- ============ STORIES (sticky stack) ============ -->
+<section class="stories">
+  <div class="sec-head">
+    <span class="kicker"><b></b>Members</span>
+    <h2>Real people. <span class="ital">Real numbers.</span></h2>
+  </div>
+  <div class="stack">
+    <article class="story" style="--bg:#2346ff;--fg:#fff"><figure><img src="img/stairs.jpg" alt="Member Priya running up stairs" loading="lazy" /></figure><div class="story__txt"><b class="story__num">−14 kg</b><p>"I signed up for the free week to check my BMI. A year later I ran my first half marathon."</p><span>Priya S. · Member since 2025</span></div></article>
+    <article class="story" style="--bg:#e8553a;--fg:#fff"><figure><img src="img/plates.jpg" alt="Coloured weight plates" loading="lazy" /></figure><div class="story__txt"><b class="story__num">2× bodyweight</b><p>"The coaches log every lift. Seeing the numbers go up every month keeps me coming back."</p><span>Karthik M. · Member since 2023</span></div></article>
+    <article class="story" style="--bg:#0d0f14;--fg:#f3f1ec"><figure><img src="img/highfive.jpg" alt="Two members high-fiving during a plank" loading="lazy" /></figure><div class="story__txt"><b class="story__num">18% → 24%</b><p>"I wanted to be stronger, not just smaller. My muscle went up and my back pain went away."</p><span>Ananya &amp; Ritu · Members since 2024</span></div></article>
+  </div>
+</section>
+
+<!-- ============ PLANS ============ -->
+<section class="plans" id="plans">
+  <div class="sec-head">
+    <span class="kicker"><b></b>Plans</span>
+    <h2>No joining fee. <span class="ital">Ever.</span></h2>
+  </div>
+  <div class="plan-grid">
+    <article class="plan"><span class="plan__tier">Lane 1</span><h3>Open Gym</h3><div class="plan__price">₹2,499<small>/mo</small></div><ul><li>Gym &amp; track access</li><li>Health check every quarter</li><li>App with workout log</li></ul><a href="#join" class="btn btn--ghost">Choose</a></article>
+    <article class="plan plan--hot"><span class="plan__tier">Lane 2 · Popular</span><h3>All Classes</h3><div class="plan__price">₹3,999<small>/mo</small></div><ul><li>Everything in Open Gym</li><li>Unlimited classes</li><li>Monthly body scan</li><li>Nutrition guide</li></ul><a href="#join" class="btn btn--light">Choose</a></article>
+    <article class="plan"><span class="plan__tier">Lane 3</span><h3>Coached</h3><div class="plan__price">₹7,999<small>/mo</small></div><ul><li>Everything in All Classes</li><li>12 personal sessions</li><li>Custom meal plan</li><li>Weekly check-in</li></ul><a href="#join" class="btn btn--ghost">Choose</a></article>
+  </div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section class="join" id="join">
+  <div class="join__bg"><img src="img/lanes.jpg" alt="" loading="lazy" /></div>
+  <div class="join__in">
+    <h2>Your lane<br />is <span class="ital">open.</span></h2>
+    <p>7 days, every class, a health check and a coach on day one. Free.</p>
+    <div class="join__row">
+      <a href="#join" class="btn btn--blue btn--big">Claim free week <i>→</i></a>
+      <div class="join__info"><b>Jubilee Hills, Hyderabad</b><span>5am – 11pm · 7 days</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__top">
+    <a href="#top" class="logo"><span class="logo__mark"><i></i><i></i><i></i></span>KINETIC</a>
+    <span>Road No. 36, Jubilee Hills, Hyderabad · +91 00000 00000</span>
+  </div>
+  <div class="foot__base"><span>© 2026 KINETIC Performance &amp; Health Club · Demo website</span><span>Photos: Unsplash</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -3,12 +3,13 @@
 Demo websites grouped by industry. The root `index.html` is the portfolio page that links to each one.
 
 ```
-index.html                                   Portfolio home (categories)
+index.html                                   Showroom home: 3D thumbnail wall, hover index, horizontal device showroom
 assets/thumbs/                               Screenshots used on the portfolio page
 wedding/
-  radhakrishnam-event-planner/               Wedding planner site, 3 themes
-    maroon-gold/  emerald/  blush/           One folder per theme
-    index.html                               Opens the last-used theme
+  radhakrishnam-event-planner/               Wedding planner site
+    index.html, style.css, script.js         Main "Leela" site (diya + curtain intro, jharokha zoom, rasm yatra, rangoli, shagun envelopes)
+    assets/img/                              Its photos (credits.json lists the Wikimedia Commons ones)
+    maroon-gold/  emerald/  blush/           The 3 older classic themes
     theme-switcher.js                        "Change Theme" button shown on every theme
     track.js, stats.html                     Anonymous visit counter (see stats.html)
     viewer.html                              Side-by-side theme viewer
@@ -29,6 +30,6 @@ gym/
 ## Adding a new website
 1. Put it in `<category>/<website-name>/` with its own `index.html`.
 2. Save a 1200×750 screenshot in `assets/thumbs/`.
-3. Add a card for it in the root `index.html` (copy an existing `.proj` block).
+3. Add an entry to the `SITES` list in the root `index.html` (and to `INDS` if it is a new industry).
 
 All brand names, prices and contact details are demo content.

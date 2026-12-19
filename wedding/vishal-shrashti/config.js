@@ -34,7 +34,8 @@
 
     invocation: {
       title: '|| Om Shree Ganeshaya Namah ||',
-      shloka: 'मङ्गलम् भगवान विष्णुः मङ्गलम् गरुडध्वजः ।\nमङ्गलम् पुण्डरी काक्षः मङ्गलाय तनो हरिः ।।',
+      // '·' marks where a verse line may break on phones
+      shloka: 'मङ्गलम् भगवान विष्णुः · मङ्गलम् गरुडध्वजः ।\nमङ्गलम् पुण्डरी काक्षः · मङ्गलाय तनो हरिः ।।',
       roman: 'Mangalam Bhagwan Vishnu · Mangalam Garudadhwajah\nMangalam Pundarikakshah · Mangalaya Tano Harih'
     },
 

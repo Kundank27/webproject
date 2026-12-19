@@ -20,6 +20,19 @@
     if (v != null) el.textContent = v;
   });
   $$('[data-ini]').forEach(el => el.textContent = W.couple.initials[+el.dataset.ini]);
+  /* verses: each line is split at '·' into halves that never break in the middle (no lonely '।' on phones) */
+  $$('.shloka__hi, .shloka__en').forEach(el => {
+    const lines = el.textContent.split('\n');
+    el.textContent = '';
+    lines.forEach(line => {
+      const row = document.createElement('span'); row.className = 'vl';
+      line.split('·').forEach((half, i) => {
+        if (i) row.appendChild(document.createTextNode(' '));
+        const h = document.createElement('span'); h.textContent = half.trim().replace(/ (।+)$/, '\u00a0$1'); row.appendChild(h);
+      });
+      el.appendChild(row);
+    });
+  });
 
   /* ---------- images: your file first, then fallback ---------- */
   function setImg(img, slot, onLoadOwn) {
@@ -54,7 +67,7 @@
     const src = W.video && W.video[v.dataset.video];
     if (!src) { v.remove(); return; }
     v.addEventListener('error', () => v.remove(), { once: true });
-    v.addEventListener('loadeddata', () => { v.classList.add('is-on'); v.play().catch(() => {}); }, { once: true });
+    v.addEventListener('loadeddata', () => { v.classList.add('is-on'); const sec = v.closest('section'); if (sec) sec.classList.add('has-video'); v.play().catch(() => {}); }, { once: true });
     v.preload = 'auto'; v.src = src;
   }
 
@@ -129,6 +142,14 @@
     useFilm = true; intro.classList.add('is-film');
     const wide = innerWidth > innerHeight && W.video.introWide;
     if (W.video.introPoster && !wide) iv.poster = W.video.introPoster;
+    // laptops: a soft, blurred copy of the film fills the sides so the portrait film sits in its own scene
+    const ib = $('#introBlur');
+    iv.addEventListener('play', () => { if (ib.src) { ib.currentTime = iv.currentTime; ib.play().catch(() => {}); } });
+    function setupBlur() {
+      if (innerWidth <= innerHeight * .8) return;
+      if (W.video.introPoster) ib.poster = W.video.introPoster;
+      ib.src = W.video.intro + '#t=0.001'; ib.load();
+    }
     const fallback = () => { if (opened) return; useFilm = false; intro.classList.remove('is-film', 'is-wide'); };
     if (wide) {
       intro.classList.add('is-wide');
@@ -137,25 +158,64 @@
         if (W.video.introPoster) iv.poster = W.video.introPoster;
         iv.src = W.video.intro + '#t=0.001'; iv.load();
         iv.addEventListener('error', fallback, { once: true });
+        setupBlur();
       }, { once: true });
     } else iv.addEventListener('error', fallback, { once: true });
     iv.src = (wide || W.video.intro) + '#t=0.001';
     iv.load();
+    if (!wide) setupBlur();
   }
 
-  /* the film ends in a burst of light: we fly into that light and land on the website */
+  /* flower flood: the screen fills with flowers, then they part from the centre to show the website */
+  const FLOWERS = ['assets/decor/rose-a.webp', 'assets/decor/peony.webp', 'assets/decor/rose-b.webp', 'assets/decor/rose-c.webp'];
+  FLOWERS.forEach(src => { const i = new Image(); i.src = src; });
+  function flowerFlood(vid) {
+    const W0 = innerWidth, H0 = innerHeight, cx = W0 / 2, cy = H0 * .46;
+    const layer = document.createElement('div'); layer.className = 'bloom';
+    const veil = document.createElement('div'); veil.className = 'bloom__veil'; layer.appendChild(veil);
+    const size = Math.max(W0, H0) * (W0 < 600 ? .36 : .3), step = size * .55;
+    const items = [];
+    for (let pass = 0; pass < 2; pass++) {
+      const off = pass * step / 2;
+      for (let y = -size * .3 + off; y < H0 + size * .2; y += step) {
+        for (let x = -size * .3 + off; x < W0 + size * .2; x += step) {
+          const img = document.createElement('img');
+          img.src = FLOWERS[(Math.random() * FLOWERS.length) | 0]; img.alt = '';
+          const s = size * rand(.8, 1.15), px = x + rand(-step * .25, step * .25), py = y + rand(-step * .25, step * .25);
+          img.style.cssText = `width:${s}px;left:${px - s / 2}px;top:${py - s / 2}px`;
+          const dx = px - cx, dy = py - cy, dist = Math.hypot(dx, dy);
+          items.push({ img, dx, dy, dist });
+          layer.appendChild(img);
+        }
+      }
+    }
+    document.body.appendChild(layer);
+    const maxD = Math.max(...items.map(i => i.dist)) || 1;
+    items.forEach(i => gsap.set(i.img, { scale: 0, rotate: rand(-140, 140), autoAlpha: 0 }));
+    const tl = gsap.timeline({ onComplete: () => layer.remove() });
+    tl.to(vid, { scale: 1.6, duration: 1.6, ease: 'power2.in' }, 0);
+    // flowers bloom from the centre outward until the screen is full
+    items.forEach(i => tl.to(i.img, { scale: 1, rotate: rand(-25, 25), autoAlpha: 1, duration: .85, ease: 'back.out(1.4)' }, .1 + (i.dist / maxD) * .75));
+    tl.to(veil, { autoAlpha: 1, duration: .5, ease: 'power1.in' }, .6)
+      .add(() => { intro.remove(); reveal(); }, 1.35)
+      .add(() => burstPetals(80, cx, cy), 1.6);
+    // then they part from the centre and drift away, opening onto the site
+    items.forEach(i => {
+      const k = 1 + 260 / Math.max(i.dist, 60);
+      tl.to(i.img, { x: i.dx * k * .9 + rand(-60, 60), y: i.dy * k * .9 + rand(80, 220), rotate: `+=${rand(-90, 90)}`, scale: rand(1.1, 1.4), autoAlpha: 0,
+        duration: 1.3, ease: 'power2.in' }, 1.6 + (i.dist / maxD) * .45);
+    });
+    tl.to(veil, { autoAlpha: 0, duration: .7, ease: 'power1.out' }, 1.55);
+  }
+
+  /* the film ends with the envelope opening: the flowers flood out of it and land on the website */
   function openFilm() {
     const vid = $('#envVid'), glow = $('#envGlow');
     let flying = false;
     const flyIn = () => {
       if (flying) return; flying = true;
       if (!hasGsap || reduce) { reveal(); intro.remove(); return; }
-      gsap.timeline()
-        .to(vid, { scale: 2.1, duration: 2, ease: 'power2.in' }, 0)
-        .to(glow, { autoAlpha: 1, scale: 1, duration: 1, ease: 'power1.in' }, .45)
-        .add(() => burstPetals(60, innerWidth / 2, innerHeight * .45), .9)
-        .add(reveal, 1.25)
-        .to(intro, { autoAlpha: 0, duration: 1.2, ease: 'power1.inOut', onComplete: () => intro.remove() }, 1.45);
+      flowerFlood(vid);
     };
     if (hasGsap) gsap.to('.env__vidnames', { autoAlpha: 0, duration: .5, ease: 'power1.out' });
     iv.currentTime = 0;

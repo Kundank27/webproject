@@ -55,8 +55,12 @@
   <!-- Opening film (video/intro.mp4). When it loads, it replaces the CSS envelope above. -->
   <div class="env__vid" id="envVid" aria-hidden="true">
     <img class="env__vidbg" data-asset="paper" alt="" />
+    <video class="env__vidblur" id="introBlur" muted playsinline preload="auto"></video>
     <video id="introVideo" muted playsinline preload="auto"></video>
-    <p class="env__vidnames"><span data-c="groom"></span> <i>&amp;</i> <span data-c="bride"></span></p>
+    <p class="env__vidnames">
+      <span class="vn vn--l"><small>The wedding of</small><b data-c="groom"></b></span>
+      <span class="vn vn--r"><b data-c="bride"></b><small data-c="dateText"></small></span>
+    </p>
   </div>
   <div class="env__glow" id="envGlow" aria-hidden="true"></div>
   <button class="env__btn" id="openBtn" type="button">Tap to open</button>
@@ -109,6 +113,8 @@
 
   <!-- ================= INVITATION PAGE ================= -->
   <section class="inv" id="invite">
+    <div class="sheet-wrap">
+    <div class="sheet__under" aria-hidden="true"></div>
     <div class="sheet" id="sheet">
       <div class="sheet__frame" aria-hidden="true">
         <img class="sheet__custom" data-asset="frame" alt="" />
@@ -150,6 +156,7 @@
         <p class="inv__when rv"><span data-c="dateDays"></span><b data-c="dateText"></b><span data-c="venue.name"></span> · <span data-c="city"></span></p>
       </div>
     </div>
+  </div>
   </section>
 
   <!-- ================= EVENTS ================= -->

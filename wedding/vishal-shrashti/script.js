@@ -121,44 +121,57 @@
   const intro = $('#intro');
   let opened = false;
 
-  /* opening film: if video/intro.mp4 loads, it takes over from the CSS envelope */
+  /* opening film: video/intro.mp4 is the opening. The whole screen is an invisible tap target.
+     If the file is missing, the built-in CSS envelope is used instead. */
   const iv = $('#introVideo');
   let useFilm = false;
   if (W.video && W.video.intro) {
-    iv.addEventListener('loadeddata', () => {
-      if (opened) return;
-      useFilm = true; intro.classList.add('is-film');
-      if (hasGsap && !reduce) gsap.fromTo('#envVid', { autoAlpha: 0 }, { autoAlpha: 1, duration: .8, ease: 'power1.out' });
-    }, { once: true });
+    useFilm = true; intro.classList.add('is-film');
     const wide = innerWidth > innerHeight && W.video.introWide;
-    iv.src = (wide || W.video.intro) + '#t=0.001';
+    if (W.video.introPoster && !wide) iv.poster = W.video.introPoster;
+    const fallback = () => { if (opened) return; useFilm = false; intro.classList.remove('is-film', 'is-wide'); };
     if (wide) {
       intro.classList.add('is-wide');
-      iv.addEventListener('error', () => { if (useFilm) return; intro.classList.remove('is-wide'); iv.src = W.video.intro + '#t=0.001'; iv.load(); }, { once: true });
-    }
+      iv.addEventListener('error', () => {
+        intro.classList.remove('is-wide');
+        if (W.video.introPoster) iv.poster = W.video.introPoster;
+        iv.src = W.video.intro + '#t=0.001'; iv.load();
+        iv.addEventListener('error', fallback, { once: true });
+      }, { once: true });
+    } else iv.addEventListener('error', fallback, { once: true });
+    iv.src = (wide || W.video.intro) + '#t=0.001';
     iv.load();
   }
+
+  /* the film ends in a burst of light: we fly into that light and land on the website */
   function openFilm() {
-    const done = () => {
-      if (done.ran) return; done.ran = true;
-      reveal();
-      if (hasGsap) gsap.to(intro, { autoAlpha: 0, duration: .9, ease: 'power1.inOut', onComplete: () => intro.remove() });
-      else intro.remove();
+    const vid = $('#envVid'), glow = $('#envGlow');
+    let flying = false;
+    const flyIn = () => {
+      if (flying) return; flying = true;
+      if (!hasGsap || reduce) { reveal(); intro.remove(); return; }
+      gsap.timeline()
+        .to(vid, { scale: 2.1, duration: 2, ease: 'power2.in' }, 0)
+        .to(glow, { autoAlpha: 1, scale: 1, duration: 1, ease: 'power1.in' }, .45)
+        .add(() => burstPetals(60, innerWidth / 2, innerHeight * .45), .9)
+        .add(reveal, 1.25)
+        .to(intro, { autoAlpha: 0, duration: 1.2, ease: 'power1.inOut', onComplete: () => intro.remove() }, 1.45);
     };
-    if (hasGsap) {
-      gsap.to(['#openBtn', '.env__vidnames'], { autoAlpha: 0, y: 10, duration: .4, ease: 'power2.out' });
-    } else { $('#openBtn').style.visibility = 'hidden'; }
+    if (hasGsap) gsap.to('.env__vidnames', { autoAlpha: 0, duration: .5, ease: 'power1.out' });
     iv.currentTime = 0;
     iv.play().then(() => {
       const d = iv.duration || 4;
+      const start = Math.max(d * .55, d - 1.3);
       let burst = false;
-      iv.addEventListener('timeupdate', () => {
-        if (!burst && iv.currentTime > d * .5) { burst = true; burstPetals(70, innerWidth / 2, innerHeight * .42); }
-        if (iv.currentTime > d - .55) done();
-      });
-      iv.addEventListener('ended', done);
-      setTimeout(done, (d + 1.5) * 1000);
-    }).catch(done);
+      const tick = () => {
+        if (!burst && iv.currentTime > d * .45) { burst = true; burstPetals(50, innerWidth / 2, innerHeight * .42); }
+        if (iv.currentTime >= start) flyIn();
+        else if (!flying) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      iv.addEventListener('ended', flyIn);
+      setTimeout(flyIn, (d + 1) * 1000);
+    }).catch(flyIn);
   }
 
   function openInvite() {

@@ -55,7 +55,7 @@
     music: 'music/song.mp3',
     // intro: the envelope-opening film shown first (portrait 9:16). Remove it to use the built-in envelope.
     // introWide (optional): a 16:9 version used on laptops/desktops.
-    video: { intro: 'video/intro.mp4', introWide: 'video/intro-wide.mp4', hero: 'video/hero.mp4', closing: 'video/closing.mp4', film: 'video/film.mp4' },
+    video: { intro: 'video/intro.mp4', introPoster: 'video/intro-poster.jpg', introWide: 'video/intro-wide.mp4', hero: 'video/hero.mp4', closing: 'video/closing.mp4', film: 'video/film.mp4' },
 
     // RSVP is sent to this WhatsApp number (country code, no +)
     rsvpWhatsApp: '919800000000',

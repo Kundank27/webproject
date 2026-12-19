@@ -68,12 +68,6 @@
     .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); transition-delay: var(--d, 0s); }
     .go .fade-up, .fade-up.in { opacity: 1; transform: none; }
 
-    /* ticker */
-    .ticker { border-block: 1px solid var(--line); overflow: hidden; padding: 20px 0; }
-    .ticker__t { display: flex; gap: 50px; width: max-content; animation: tk 30s linear infinite; }
-    .ticker span { font-family: var(--disp); font-weight: 700; font-size: clamp(28px, 3.4vw, 52px); letter-spacing: -.03em; white-space: nowrap; display: flex; align-items: center; gap: 50px; }
-    .ticker span::after { content: "✺"; color: var(--acc); font-size: .6em; transition: color .6s; }
-    @keyframes tk { to { transform: translateX(-50%); } }
 
     /* index list */
     .idx { padding: clamp(90px, 12vw, 170px) var(--pad) clamp(60px, 8vw, 110px); }
@@ -207,7 +201,6 @@
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="ticker__t" id="ticker"></div></div>
 
 <section class="idx" id="index">
   <div class="sec-top">
@@ -295,9 +288,6 @@ $('#wall').innerHTML = [0, 1, 2, 3].map(c => {
   return `<div class="wall__col">${tiles}</div>`;
 }).join('');
 
-/* ticker */
-const tk = ['Weddings', 'Real estate', 'Restaurants', 'Salons', 'Clinics', 'Gyms', 'Invitations', 'Your business'].map(w => `<span>${w}</span>`).join('');
-$('#ticker').innerHTML = tk + tk;
 
 /* index rows */
 $('#rows').innerHTML = SITES.map((s, i) => `

@@ -155,16 +155,6 @@
   };
   lenis ? lenis.on('scroll', e => onScroll(e.scroll)) : addEventListener('scroll', () => onScroll(scrollY), { passive: true });
 
-  /* ---------------- marquee band ---------------- */
-  const flower = '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#f28c18">' +
-    Array.from({ length: 10 }, (_, i) => `<ellipse cx="20" cy="9" rx="5" ry="9" transform="rotate(${i * 36} 20 20)"/>`).join('') +
-    '</g><circle cx="20" cy="20" r="6" fill="#ffc21a"/></svg>';
-  const words = ['Haldi', 'Mehendi', 'Sangeet', 'Baraat', 'Phere', 'Vidaai', 'Reception'];
-  qa('.band__t').forEach((t, k) => {
-    const set = (k ? [...words].reverse() : words).map(w => `<span>${w}</span>${flower}`).join('');
-    t.innerHTML = set + set + set + set;
-  });
-
   if (!hasGsap) return;
 
   /* ---------------- hero: jharokha opens to full screen ---------------- */
@@ -181,16 +171,6 @@
     .to('.hero__wall', { scale: 1.3, opacity: 0, duration: 1 }, 0)
     .to('.arch__shade', { background: 'linear-gradient(180deg, rgba(10,15,20,.35), rgba(10,15,20,.2) 45%, rgba(10,15,20,.88))', duration: 1 }, 0)
     .fromTo('.arch__inner', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .4 }, .7);
-
-  /* ---------------- marquee movement (speeds up with scroll) ---------------- */
-  const bands = qa('.band__t').map(t => {
-    const dir = +t.dataset.dir;
-    return gsap.fromTo(t, { xPercent: dir < 0 ? 0 : -50 }, { xPercent: dir < 0 ? -50 : 0, duration: 40, ease: 'none', repeat: -1 });
-  });
-  ScrollTrigger.create({
-    trigger: '.band', start: 'top bottom', end: 'bottom top',
-    onUpdate: s => { const v = Math.min(Math.abs(s.getVelocity()) / 300, 6); bands.forEach(b => gsap.to(b, { timeScale: 1 + v, duration: .3, overwrite: true, onComplete: () => gsap.to(b, { timeScale: 1, duration: 1 }) })); }
-  });
 
   /* ---------------- story: words light up, parallax photos, counters ---------------- */
   const big = q('#storyBig');
@@ -332,7 +312,7 @@
   /* ---------------- photo credits ---------------- */
   fetch('assets/img/credits.json').then(r => r.json()).then(c => {
     const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
-    q('#credits').innerHTML = 'Decor photos: the Radhakrishnam team\'s own work. Other photos from Wikimedia Commons: ' +
+    q('#credits').innerHTML = 'All photos from Wikimedia Commons, used under their free licences: ' +
       Object.values(c).map(x => `<a href="${esc(x.page)}" target="_blank" rel="noopener">${esc(x.title.replace(/\.(jpe?g|png)$/i, ''))}</a> by ${esc(x.artist)} (${esc(x.license)})`).join('; ') + '.';
   }).catch(() => {});
 

@@ -3,454 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayana Multispeciality Clinic · Koregaon Park, Pune</title>
-  <meta name="description" content="Ayana is a multispeciality clinic in Koregaon Park, Pune. 40+ specialists, in-house lab and diagnostics, unhurried 20-minute consults." />
-  <meta name="theme-color" content="#EEF4F2" />
+  <title>Ayana Clinic · Koregaon Park, Pune</title>
+  <meta name="description" content="Multispeciality clinic in Koregaon Park, Pune. See which doctor is in right now, what a visit costs, and book a 20-minute consultation." />
+  <meta name="theme-color" content="#A9D4F5" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2316224F'/%3E%3Cpath d='M7 29a13 13 0 0 1 26 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='27' cy='17' r='5.5' fill='%23FFB21A'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&family=Anek+Devanagari:wght@400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="is-loading">
-
-<!-- ============ LOADER : heartbeat, then CRT power-off ============ -->
-<div id="loader" aria-hidden="true">
-  <div class="ld-grid"></div>
-  <div class="ld-top">
-    <span>AYANA · PATIENT MONITOR</span>
-    <span class="ld-rec"><i></i> LIVE</span>
-  </div>
-  <svg class="ld-ecg" viewBox="0 0 1200 300" preserveAspectRatio="none">
-    <path class="ld-ecg__ghost" d="" />
-    <path class="ld-ecg__line" d="" />
-  </svg>
-  <span class="ld-dot"></span>
-  <div class="ld-read">
-    <div><small>HR</small><b id="ldBpm">00</b><em>bpm</em></div>
-    <div><small>SpO₂</small><b>98</b><em>%</em></div>
-  </div>
-  <div class="ld-name">Ayana<span>Multispeciality Clinic</span></div>
-</div>
-<div class="flatline" aria-hidden="true"></div>
+<body>
+<a class="skip" href="#book">Skip to booking</a>
 
 <!-- ============ NAV ============ -->
-<header class="nav">
-  <a class="brand" href="#top" aria-label="Ayana home">
-    <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
-      <rect x="1" y="1" width="38" height="38" rx="11" />
-      <path d="M20 8v24" />
-      <path d="M6 20h7l2.5-5 4 11 3-8 1.5 2H34" />
-    </svg>
-    <span>Ayana<small>Multispeciality Clinic</small></span>
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 44 30" aria-hidden="true"><path d="M4 27a18 18 0 0 1 36 0" /><circle cx="31.5" cy="11.5" r="6.5" /></svg>
+    <span>Ayana Clinic</span>
   </a>
-  <nav class="nav__links" id="navLinks">
-    <a href="#specialities">Specialities</a>
+  <nav class="nav__links" id="navLinks" aria-label="Main">
+    <a href="#concerns">Which doctor?</a>
     <a href="#visit">Your visit</a>
-    <a href="#doctors">Doctors</a>
-    <a href="#facilities">Facilities</a>
-    <a href="#book" class="only-m">Book a visit</a>
+    <a href="#fees">Fees</a>
+    <a href="#contact">Contact</a>
   </nav>
-  <span class="nav__live"><i></i>OPD open · ~6 min wait</span>
-  <a class="nav__cta" href="#book">Book visit</a>
-  <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  <span class="nav__open" id="openNow"></span>
+  <a class="btn btn--sm nav__book" href="#book">Book a visit</a>
+  <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
 </header>
 
-<main id="top">
+<main>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
+<!-- ============ HERO : slide the sun, see who is in ============ -->
+<section class="hero" id="top">
+  <div class="stars" aria-hidden="true"></div>
+
+  <div class="arc" id="arc">
+    <svg id="arcSvg" aria-hidden="true">
+      <path class="arc__hit" />
+      <path class="arc__track" />
+      <path class="arc__done" />
+      <g class="arc__hours"></g>
+    </svg>
+    <input class="arc__range" id="sunRange" type="range" step="20" aria-label="Time of your visit" />
+    <div class="sun" id="sun"><i></i></div>
+    <div class="sunlabel" id="sunLabel"><b></b><span></span></div>
+  </div>
+
   <div class="hero__copy">
-    <p class="eyebrow hx"><span class="plus">+</span> Multispeciality Clinic · Koregaon Park, Pune</p>
-    <h1 class="hero__title">
-      <span class="ln"><span>Care that</span></span>
-      <span class="ln"><span><em>listens</em> before</span></span>
-      <span class="ln"><span>it prescribes.</span></span>
-    </h1>
-    <p class="hero__lede hx">40+ specialists, an in-house lab and 20-minute consults where nobody rushes you out. Book in 30 seconds, walk in without a queue.</p>
-    <div class="hero__ctas hx">
-      <a class="btn btn--ink" href="#book">Book a consult <i>→</i></a>
-      <a class="btn btn--ghost" href="#specialities">Explore specialities</a>
-    </div>
-
-    <div class="vitals hx">
-      <div class="vital vital--hr">
-        <small>Heart rate</small>
-        <canvas id="miniEcg" width="220" height="56"></canvas>
-        <b><span id="hrNum">72</span><em>bpm</em></b>
-      </div>
-      <div class="vital">
-        <small>Patients today</small>
-        <b><span class="count" data-to="214">0</span></b>
-        <span class="vital__sub">↑ 18 since 9 am</span>
-      </div>
-      <div class="vital">
-        <small>Google rating</small>
-        <b><span class="count" data-to="4.9" data-dec="1">0</span><em>★</em></b>
-        <span class="vital__sub">3,200+ reviews</span>
-      </div>
+    <h1>Come when<br />it suits you.</h1>
+    <p>Slide the sun to the hour you are free. The lit windows show which doctors are in.</p>
+    <div class="hero__go">
+      <div class="days" id="heroDays" role="group" aria-label="Day of your visit"></div>
+      <a class="btn btn--sun" id="heroBook" href="#book">Book a visit</a>
     </div>
   </div>
 
-  <div class="hero__scan" id="scan">
-    <div class="scan__frame">
-      <img class="scan__base" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=1200&q=80&auto=format&fit=crop" alt="Dr. Kabir Rao, Medical Director at Ayana" />
-      <div class="scan__xray" aria-hidden="true">
-        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=1200&q=80&auto=format&fit=crop" alt="" />
-        <div class="scan__grid"></div>
-      </div>
-      <div class="scan__lens" aria-hidden="true">
-        <span class="tick t1"></span><span class="tick t2"></span><span class="tick t3"></span><span class="tick t4"></span>
-        <span class="scan__sweep"></span>
-      </div>
-      <div class="scan__read" aria-hidden="true">
-        <b id="scanZone">CRANIAL</b>
-        <span id="scanVal">36.8°C · clear</span>
-      </div>
-      <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
-    </div>
-    <div class="scan__cap">
-      <span class="scan__hint"><i></i> Move over the photo to scan</span>
-      <span><b>Dr. Kabir Rao</b> · Medical Director, Internal Medicine</span>
-    </div>
+  <div class="clinic">
+    <div class="clinic__sign"><span>Ayana Clinic</span><span lang="hi">अयन क्लिनिक</span><span>Koregaon Park, Pune</span></div>
+    <div class="windows" id="windows"></div>
   </div>
+  <noscript><p class="nojs">OPD is open Monday to Saturday, 9 am to 9 pm, and Sunday, 10 am to 2 pm. Please call the clinic to book.</p></noscript>
 </section>
 
-<!-- ============ TICKER ============ -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker__track">
-    <span>24×7 Emergency</span><i>+</i><span>40+ Specialists</span><i>+</i><span>In-house Lab &amp; Imaging</span><i>+</i><span>Cashless Insurance</span><i>+</i><span>Reports on WhatsApp</span><i>+</i><span>Free Follow-up in 7 Days</span><i>+</i>
-    <span>24×7 Emergency</span><i>+</i><span>40+ Specialists</span><i>+</i><span>In-house Lab &amp; Imaging</span><i>+</i><span>Cashless Insurance</span><i>+</i><span>Reports on WhatsApp</span><i>+</i><span>Free Follow-up in 7 Days</span><i>+</i>
+<!-- ============ CONCERNS : plain words to the right doctor ============ -->
+<section class="concerns wrap" id="concerns">
+  <div class="concerns__ask">
+    <h2>What's bothering you?</h2>
+    <p class="lede">You don't need to know the speciality. Pick what you feel and we'll tell you who to see and what to bring.</p>
+    <div class="concerns__list" id="concernList" role="group" aria-label="Concerns"></div>
   </div>
-</div>
-
-<!-- ============ SPECIALITIES : point-cloud body ============ -->
-<section class="body" id="specialities">
-  <div class="sec-head">
-    <p class="eyebrow rv"><span class="no">01</span> Specialities</p>
-    <h2 class="rv">One clinic, <em>head to toe.</em></h2>
-    <p class="sec-head__lede rv">Pick a speciality, or drag the body to turn it. Seven departments under one roof, with the lab and imaging just down the corridor.</p>
-  </div>
-
-  <div class="body__stage">
-    <ol class="body__list" id="specList"></ol>
-
-    <div class="body__canvas rv">
-      <canvas id="bodyCanvas"></canvas>
-      <span class="body__pin" id="bodyPin"><i></i></span>
-      <div class="body__hud">
-        <span>SCAN <b id="hudScan">00</b>%</span>
-        <span>ROT <b id="hudRot">000</b>°</span>
-      </div>
-      <span class="body__drag">⟲ drag to rotate</span>
-    </div>
-
-    <article class="body__card rv" id="specCard">
-      <span class="body__idx" id="specIdx">04 / 07</span>
-      <h3 id="specName">Cardiology</h3>
-      <p id="specDesc"></p>
-      <ul id="specTags"></ul>
-      <div class="body__doc">
-        <small>Lead consultant</small>
-        <b id="specDoc"></b>
-      </div>
-      <div class="body__bar"><i id="specBar"></i></div>
-    </article>
-  </div>
+  <article class="answer" id="answer" aria-live="polite"></article>
 </section>
 
-<!-- ============ VISIT : DNA helix ============ -->
+<!-- ============ VISIT : one real morning ============ -->
 <section class="visit" id="visit">
-  <div class="visit__helix">
-    <canvas id="helix"></canvas>
-  </div>
-  <div class="visit__steps">
-    <div class="sec-head sec-head--left">
-      <p class="eyebrow rv"><span class="no">02</span> Your visit</p>
-      <h2 class="rv">Four steps.<br /><em>Zero waiting-room dread.</em></h2>
-    </div>
-
-    <article class="step" data-step="0">
-      <span class="step__no">01</span>
-      <div class="step__txt">
-        <h3>Book in 30 seconds</h3>
-        <p>WhatsApp us, call, or tap a slot on this page. Your token lands on your phone with a live countdown, so you leave home at the right time.</p>
-      </div>
-      <div class="step__vis phone">
-        <div class="phone__notch"></div>
-        <small>Ayana · Token</small>
-        <b>A-14</b>
-        <span>Cardiology · Dr. Kulkarni</span>
-        <div class="phone__bar"><i></i></div>
-        <em>Your turn in ~ 18 min</em>
-      </div>
-    </article>
-
-    <article class="step" data-step="1">
-      <span class="step__no">02</span>
-      <div class="step__txt">
-        <h3>Walk in, skip the queue</h3>
-        <p>The token board at reception moves in real time. Average wait last month: 6 minutes. There's chai, Wi-Fi and a kids' corner if you're early.</p>
-      </div>
-      <div class="step__vis board">
-        <div class="board__row board__row--now"><span>NOW</span><b>A-12</b><em>Room 3</em></div>
-        <div class="board__row"><span>NEXT</span><b>A-13</b><em>Room 3</em></div>
-        <div class="board__row"><span>NEXT</span><b>A-14</b><em>Room 3</em></div>
-        <div class="board__row"><span>NEXT</span><b>B-07</b><em>Room 1</em></div>
-      </div>
-    </article>
-
-    <article class="step" data-step="2">
-      <span class="step__no">03</span>
-      <div class="step__txt">
-        <h3>An unhurried consult</h3>
-        <p>Every slot is 20 minutes. Your doctor walks you through the reports on a big screen and writes the plan in plain language, not just in medical terms.</p>
-      </div>
-      <figure class="step__vis photo">
-        <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=900&q=75&auto=format&fit=crop" alt="Doctor talking to a patient" loading="lazy" />
-        <figcaption>20 min · minimum consult time</figcaption>
-      </figure>
-    </article>
-
-    <article class="step" data-step="3">
-      <span class="step__no">04</span>
-      <div class="step__txt">
-        <h3>Reports &amp; follow-up</h3>
-        <p>Lab results reach your WhatsApp within 6 hours. Follow-up visits within 7 days are free, and your full history stays in one place.</p>
-      </div>
-      <div class="step__vis report">
-        <div class="report__head"><b>Lipid profile</b><span>Ready · 4h 12m</span></div>
-        <div class="report__row"><span>Total cholesterol</span><i style="--v:.62"></i><b>182</b></div>
-        <div class="report__row"><span>HDL</span><i style="--v:.78"></i><b>54</b></div>
-        <div class="report__row"><span>LDL</span><i style="--v:.48"></i><b>98</b></div>
-        <div class="report__row"><span>Triglycerides</span><i style="--v:.55"></i><b>131</b></div>
-        <div class="report__ok">✓ All within range</div>
-      </div>
-    </article>
+  <div class="wrap">
+    <h2>One visit, start to finish</h2>
+    <p class="lede">Consultation, lab and imaging are in the same building, so a check-up fits in a morning.</p>
+    <ol class="steps">
+      <li class="step">
+        <div class="step__pic token"><small>Your token</small><b>KR-07</b><span>Room 3, first floor</span></div>
+        <h3>10:50 am</h3>
+        <p>Show the token on your phone at reception. No form to fill if you booked online.</p>
+      </li>
+      <li class="step">
+        <img class="step__pic" src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&h=900&fit=crop&q=75&auto=format" alt="A doctor holding a patient's hand" loading="lazy" width="800" height="900" />
+        <h3>11:00 am</h3>
+        <p>Twenty minutes with your doctor, who goes through your old reports with you before writing anything.</p>
+      </li>
+      <li class="step">
+        <img class="step__pic" src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&h=900&fit=crop&q=75&auto=format" alt="The pathology lab, with analysers along both sides" loading="lazy" width="800" height="900" />
+        <h3>11:25 am</h3>
+        <p>Blood test, ECG or X-ray downstairs, only if you need one. You see the price first.</p>
+      </li>
+      <li class="step">
+        <img class="step__pic" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=900&fit=crop&q=75&auto=format" alt="A doctor sending a message from a phone" loading="lazy" width="800" height="900" />
+        <h3>4:30 pm</h3>
+        <p>Reports reach you on WhatsApp with a note from the doctor. The follow-up within 7 days is free.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<!-- ============ DOCTORS : lanyard badges ============ -->
-<section class="docs" id="doctors">
-  <div class="sec-head">
-    <p class="eyebrow rv"><span class="no">03</span> The doctors</p>
-    <h2 class="rv">Meet them <em>before</em> you meet them.</h2>
-    <p class="sec-head__lede rv">Grab a badge and swing it. Tap one to flip it over and see qualifications and OPD timings.</p>
+<!-- ============ FEES ============ -->
+<section class="fees wrap" id="fees">
+  <div class="fees__side">
+    <h2>What it costs</h2>
+    <p class="lede">Pay by UPI, card or cash. We also file cashless claims with most insurers.</p>
+    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1000&h=700&fit=crop&q=75&auto=format" alt="The dental room at the clinic" loading="lazy" width="1000" height="700" />
   </div>
-  <div class="docs__rail">
-    <div class="docs__bar"></div>
-    <div class="docs__row" id="badges">
-
-      <div class="badge" data-i="0">
-        <span class="badge__strap"></span>
-        <div class="badge__card">
-          <div class="badge__face badge__front">
-            <span class="badge__hole"></span>
-            <div class="badge__top"><span>AYANA</span><span>STAFF · 0114</span></div>
-            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=75&auto=format&fit=crop&crop=faces" alt="Dr. Ananya Kulkarni" loading="lazy" draggable="false" />
-            <b>Dr. Ananya Kulkarni</b>
-            <span class="badge__role">Cardiology</span>
-            <div class="badge__foot"><i class="bars"></i><span>14 yrs</span></div>
-          </div>
-          <div class="badge__face badge__back">
-            <span class="badge__hole"></span>
-            <small>Qualifications</small>
-            <p>MBBS, MD (Medicine), DM (Cardiology), KEM Mumbai</p>
-            <small>OPD</small>
-            <p>Mon – Sat · 10:00 – 14:00</p>
-            <small>Languages</small>
-            <p>English, Hindi, Marathi</p>
-            <span class="badge__flip">tap to flip back</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="badge" data-i="1">
-        <span class="badge__strap"></span>
-        <div class="badge__card">
-          <div class="badge__face badge__front">
-            <span class="badge__hole"></span>
-            <div class="badge__top"><span>AYANA</span><span>STAFF · 0127</span></div>
-            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=75&auto=format&fit=crop&crop=faces" alt="Dr. Rohan Deshpande" loading="lazy" draggable="false" />
-            <b>Dr. Rohan Deshpande</b>
-            <span class="badge__role">Orthopaedics</span>
-            <div class="badge__foot"><i class="bars"></i><span>11 yrs</span></div>
-          </div>
-          <div class="badge__face badge__back">
-            <span class="badge__hole"></span>
-            <small>Qualifications</small>
-            <p>MBBS, MS (Ortho), Fellowship in Sports Medicine</p>
-            <small>OPD</small>
-            <p>Mon – Fri · 17:00 – 20:30</p>
-            <small>Languages</small>
-            <p>English, Hindi, Marathi</p>
-            <span class="badge__flip">tap to flip back</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="badge" data-i="2">
-        <span class="badge__strap"></span>
-        <div class="badge__card">
-          <div class="badge__face badge__front">
-            <span class="badge__hole"></span>
-            <div class="badge__top"><span>AYANA</span><span>STAFF · 0139</span></div>
-            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=500&q=75&auto=format&fit=crop&crop=faces" alt="Dr. Meera Iyer" loading="lazy" draggable="false" />
-            <b>Dr. Meera Iyer</b>
-            <span class="badge__role">Dermatology</span>
-            <div class="badge__foot"><i class="bars"></i><span>9 yrs</span></div>
-          </div>
-          <div class="badge__face badge__back">
-            <span class="badge__hole"></span>
-            <small>Qualifications</small>
-            <p>MBBS, MD (Dermatology), Laser &amp; Aesthetics, Chennai</p>
-            <small>OPD</small>
-            <p>Tue – Sun · 11:00 – 18:00</p>
-            <small>Languages</small>
-            <p>English, Hindi, Tamil</p>
-            <span class="badge__flip">tap to flip back</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="badge" data-i="3">
-        <span class="badge__strap"></span>
-        <div class="badge__card">
-          <div class="badge__face badge__front">
-            <span class="badge__hole"></span>
-            <div class="badge__top"><span>AYANA</span><span>STAFF · 0142</span></div>
-            <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=500&q=75&auto=format&fit=crop&crop=faces" alt="Dr. Zoya Khan" loading="lazy" draggable="false" />
-            <b>Dr. Zoya Khan</b>
-            <span class="badge__role">Gynaecology</span>
-            <div class="badge__foot"><i class="bars"></i><span>12 yrs</span></div>
-          </div>
-          <div class="badge__face badge__back">
-            <span class="badge__hole"></span>
-            <small>Qualifications</small>
-            <p>MBBS, MS (OBGY), DNB, High-risk Pregnancy Care</p>
-            <small>OPD</small>
-            <p>Mon – Sat · 09:30 – 13:30</p>
-            <small>Languages</small>
-            <p>English, Hindi, Urdu</p>
-            <span class="badge__flip">tap to flip back</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
+  <div class="fees__tables">
+    <table>
+      <caption>Consultation, 20 minutes</caption>
+      <tbody id="docFees"></tbody>
+    </table>
+    <table>
+      <caption>Tests</caption>
+      <tbody>
+        <tr><th scope="row">Blood sugar, fasting</th><td>₹80</td></tr>
+        <tr><th scope="row">Complete blood count</th><td>₹300</td></tr>
+        <tr><th scope="row">ECG</th><td>₹300</td></tr>
+        <tr><th scope="row">Digital X-ray, one view</th><td>₹450</td></tr>
+        <tr><th scope="row">Lipid profile</th><td>₹600</td></tr>
+        <tr><th scope="row">Full health check, 62 tests</th><td>₹2,400</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-<!-- ============ FACILITIES : CT-scan reveal ============ -->
-<section class="facil" id="facilities">
-  <div class="sec-head sec-head--split">
-    <div>
-      <p class="eyebrow rv"><span class="no">04</span> Facilities</p>
-      <h2 class="rv">Everything in-house. <em>Nothing outsourced.</em></h2>
-    </div>
-    <p class="sec-head__lede rv">Labs, imaging, procedure rooms and a dental wing, all on one floor. You don't drive across the city for a blood test.</p>
-  </div>
-  <div class="facil__grid">
-    <figure class="fx fx--a"><div class="fx__img"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=75&auto=format&fit=crop" alt="Reception" loading="lazy" /></div><figcaption><b>Reception &amp; lounge</b><span>RM 00</span></figcaption></figure>
-    <figure class="fx fx--b"><div class="fx__img"><img src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=900&q=75&auto=format&fit=crop" alt="Digital X-ray film" loading="lazy" /></div><figcaption><b>Digital X-ray</b><span>RM 02</span></figcaption></figure>
-    <figure class="fx fx--c"><div class="fx__img"><img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=900&q=75&auto=format&fit=crop" alt="Diagnostics room with imaging screens" loading="lazy" /></div><figcaption><b>Imaging &amp; diagnostics</b><span>RM 04</span></figcaption></figure>
-    <figure class="fx fx--d"><div class="fx__img"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&q=75&auto=format&fit=crop" alt="Dental wing" loading="lazy" /></div><figcaption><b>Dental wing</b><span>RM 07</span></figcaption></figure>
-    <figure class="fx fx--e"><div class="fx__img"><img src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=900&q=75&auto=format&fit=crop" alt="Pathology lab" loading="lazy" /></div><figcaption><b>Pathology lab</b><span>RM 09</span></figcaption></figure>
-    <figure class="fx fx--f"><div class="fx__img"><img src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=1200&q=75&auto=format&fit=crop" alt="Procedure room" loading="lazy" /></div><figcaption><b>Day-care procedure suite</b><span>RM 11</span></figcaption></figure>
-  </div>
-</section>
-
-<!-- ============ VOICES ============ -->
-<section class="voices">
-  <div class="voices__bg"><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=1600&q=70&auto=format&fit=crop" alt="" loading="lazy" /></div>
-  <div class="voices__inner">
-    <p class="eyebrow eyebrow--light rv"><span class="no">05</span> Patient notes</p>
-    <h2 class="rv">Written by patients, <em>not by us.</em></h2>
-    <div class="notes">
-      <blockquote class="note" style="--r:-3deg">
-        <p>"Dr. Kulkarni spent half an hour explaining my father's echo report. Nobody had ever done that for him."</p>
-        <cite>Priya S. · Kalyani Nagar</cite>
-      </blockquote>
-      <blockquote class="note" style="--r:2deg">
-        <p>"Booked at 9, seen at 9:40, blood reports on WhatsApp by lunch. I didn't know clinics could work like this."</p>
-        <cite>Aditya M. · Viman Nagar</cite>
-      </blockquote>
-      <blockquote class="note" style="--r:-1.5deg">
-        <p>"My knee physio and follow-ups were all in one place. Back to running in eight weeks."</p>
-        <cite>Farah K. · Koregaon Park</cite>
-      </blockquote>
-    </div>
+<!-- ============ PATIENTS ============ -->
+<section class="words wrap" aria-label="What patients say">
+  <blockquote class="words__big">
+    <p>Dr. Kulkarni spent half an hour explaining my father's echo report. Nobody had ever done that for him.</p>
+    <cite>Priya S., Kalyani Nagar</cite>
+  </blockquote>
+  <div class="words__more">
+    <blockquote>
+      <p>Booked at 9, seen at 9:40, blood reports on WhatsApp by lunch.</p>
+      <cite>Aditya M., Viman Nagar</cite>
+    </blockquote>
+    <blockquote>
+      <p>My knee physio and follow-ups were all in one place. I was back to running in eight weeks.</p>
+      <cite>Farah K., Koregaon Park</cite>
+    </blockquote>
   </div>
 </section>
 
-<!-- ============ BOOK : prescription pad ============ -->
+<!-- ============ BOOK ============ -->
 <section class="book" id="book">
-  <div class="sec-head">
-    <p class="eyebrow rv"><span class="no">06</span> Book a visit</p>
-    <h2 class="rv">Fill the form. <em>We'll write the rest.</em></h2>
-  </div>
-
-  <div class="book__wrap">
-    <form class="book__form" id="bookForm" autocomplete="off" novalidate>
+  <div class="wrap book__grid">
+    <form class="book__form" id="bookForm" novalidate>
+      <h2>Book a visit</h2>
       <fieldset>
-        <legend>Who should you see?</legend>
-        <div class="chips" id="fSpec"></div>
+        <legend>Doctor</legend>
+        <div class="pickdoc" id="fDoc"></div>
       </fieldset>
       <fieldset>
-        <legend>Which day?</legend>
-        <div class="chips chips--days" id="fDay"></div>
+        <legend>Day</legend>
+        <div class="days" id="fDay"></div>
       </fieldset>
       <fieldset>
-        <legend>What time?</legend>
-        <div class="chips chips--time" id="fTime"></div>
+        <legend>Time</legend>
+        <div class="times" id="fTime"></div>
       </fieldset>
-      <fieldset class="two">
-        <label><span>Your name</span><input id="fName" type="text" placeholder="Full name" maxlength="28" /></label>
-        <label><span>Phone</span><input id="fPhone" type="tel" placeholder="98xxx xxxxx" maxlength="12" /></label>
-      </fieldset>
-      <button class="btn btn--ink btn--wide" type="submit">Confirm appointment <i>→</i></button>
+      <div class="two">
+        <label for="fName">Patient's name
+          <input id="fName" name="name" type="text" autocomplete="name" maxlength="40" aria-describedby="eName" />
+          <small class="err" id="eName"></small>
+        </label>
+        <label for="fPhone">Mobile number
+          <input id="fPhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" aria-describedby="ePhone" />
+          <small class="err" id="ePhone"></small>
+        </label>
+      </div>
+      <button class="btn btn--wide" type="submit">Confirm visit</button>
+      <p class="demo">This is a demo website, so no real appointment is made and nothing you type is sent.</p>
     </form>
 
-    <div class="rx" id="rx">
-      <div class="rx__head">
-        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
-          <rect x="1" y="1" width="38" height="38" rx="11" />
-          <path d="M20 8v24" />
-          <path d="M6 20h7l2.5-5 4 11 3-8 1.5 2H34" />
-        </svg>
-        <div><b>Ayana Multispeciality Clinic</b><span>Lane 6, Koregaon Park, Pune 411001 · 020 4000 1234</span></div>
+    <aside class="slip" id="slip" tabindex="-1" aria-label="Your visit">
+      <div class="slip__sky">
+        <svg viewBox="0 0 400 150" aria-hidden="true"><path d="M30 150a170 120 0 0 1 340 0" /><circle id="slipSun" r="15" /></svg>
+        <div><span id="slipDay"></span><b id="slipTime"></b></div>
       </div>
-      <div class="rx__meta"><span>Appointment slip</span><span id="rxDate"></span></div>
-      <div class="rx__sym">℞</div>
-      <ul class="rx__lines">
-        <li><small>Patient</small><span class="hw" id="rxName">—</span></li>
-        <li><small>Consult</small><span class="hw" id="rxSpec">—</span></li>
-        <li><small>Doctor</small><span class="hw" id="rxDoc">—</span></li>
-        <li><small>On</small><span class="hw" id="rxWhen">—</span></li>
-        <li><small>Token</small><span class="hw" id="rxToken">—</span></li>
-      </ul>
-      <p class="rx__note hw">Please arrive 10 min early. Bring old reports, if any.</p>
-      <svg class="rx__sign" viewBox="0 0 200 60" aria-hidden="true"><path d="M8 42c14-22 22-30 26-24s-8 26-2 22 14-30 22-26-4 20 4 18 10-14 18-12 0 10 8 8 16-10 26-8 18 2 30-4 22-6 40-4" /></svg>
-      <div class="rx__stamp" id="rxStamp"><span>CONFIRMED</span><small id="rxStampSub">AYANA · OPD</small></div>
-    </div>
+      <dl>
+        <div><dt>Doctor</dt><dd id="slipDoc"></dd></div>
+        <div><dt>For</dt><dd id="slipName"></dd></div>
+        <div><dt>Room</dt><dd id="slipRoom"></dd></div>
+        <div><dt>Fee, paid at the clinic</dt><dd id="slipFee"></dd></div>
+      </dl>
+      <p class="slip__done" id="slipDone" role="status"></p>
+    </aside>
   </div>
 </section>
 </main>
 
-<!-- ============ FOOTER : cursor-driven ECG ============ -->
-<footer class="foot">
-  <canvas id="footEcg"></canvas>
-  <div class="foot__big">Ayana<em>.</em></div>
-  <div class="foot__cols">
-    <div><small>Visit</small><p>Lane 6, Koregaon Park<br />Pune 411001</p></div>
-    <div><small>OPD hours</small><p>Mon – Sat · 9 am – 9 pm<br />Sun · 10 am – 2 pm</p></div>
-    <div><small>Emergency · 24×7</small><p class="foot__em">020 4000 1234</p></div>
-    <div><small>Follow</small><p>Instagram · WhatsApp<br />Google Maps</p></div>
+<!-- ============ FOOTER : night ============ -->
+<footer class="foot" id="contact">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="foot__em">The emergency desk stays open all night.</p>
+    <a class="foot__tel" href="tel:+910000000000">+91 00000 00000</a>
+    <div class="foot__cols">
+      <div><h3>Clinic</h3><p>Lane 6, Koregaon Park<br />Pune 411001</p></div>
+      <div><h3>OPD hours</h3><p>Monday to Saturday, 9 am to 9 pm<br />Sunday, 10 am to 2 pm</p></div>
+      <div><h3>Message us</h3><p><a href="https://wa.me/910000000000?text=Hello%2C%20I%20would%20like%20to%20book%20a%20visit.">WhatsApp</a></p></div>
+      <div><h3>The name</h3><p>Ayana (<span lang="sa">अयन</span>) is Sanskrit for a path, and for the sun's journey across the sky.</p></div>
+    </div>
+    <p class="foot__base">© 2026 Ayana Clinic. Demo website; the doctors, prices and contact details are not real.</p>
   </div>
-  <div class="foot__base"><span>© 2026 Ayana Multispeciality Clinic</span><span>Demo website · portfolio piece</span><span>Move your cursor across the line ↑</span></div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<!-- ============ MOBILE ACTION BAR ============ -->
+<div class="bar" id="bar">
+  <a href="tel:+910000000000">Call</a>
+  <a href="https://wa.me/910000000000?text=Hello%2C%20I%20would%20like%20to%20book%20a%20visit.">WhatsApp</a>
+  <a class="bar__book" href="#book">Book a visit</a>
+</div>
+
 <script src="script.js"></script>
 </body>
 </html>

@@ -1,5 +1,7 @@
 # Website Portfolio
 
+**Live dashboard (home): https://kundank27.github.io/webproject/**
+
 Demo websites grouped by industry. The root `index.html` is the portfolio page that links to each one.
 
 ```
@@ -22,7 +24,7 @@ restaurant/
 salon/
   velour/                                    Luxury hair, skin & bridal salon (comb intro, vanity mirror, colour fan)
 clinic/
-  ayana/                                     Multispeciality clinic (ECG intro, X-ray lens, 3D point-cloud body, lanyard badges, Rx pad)
+  ayana/                                     Multispeciality clinic (slide the sun to see which doctors are in, complaint-to-doctor finder in English + Hindi, fees, slot booking). Doctors, timings and fees: DOCTORS in script.js
 gym/
   kinetic/                                   Performance & health club (3-2-1-GO loader, stadium lap programs, working health calculator, timetable)
   forma/                                     Luxury fitness club (breath loader, zoom-through-letters hero, 60-min dial, floor plan, price toggle)

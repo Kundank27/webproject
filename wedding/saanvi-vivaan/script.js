@@ -138,10 +138,21 @@
     else if (!document.hidden && wantMusic === 'resume') playMusic();
   });
 
+  /* ---------- hero background video (photo stays as the fallback) ---------- */
+  const hv = $('#heroVid');
+  if (hv) {
+    hv.addEventListener('playing', () => hv.classList.add('is-on'), { once: true });
+    const tryPlay = () => { const pr = hv.play(); if (pr) pr.catch(() => {}); };
+    tryPlay();
+    document.addEventListener('pointerdown', tryPlay, { once: true });
+    // pause it when the hero is off screen, to save battery
+    if (hasG) ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: s => (s.isActive ? tryPlay() : hv.pause()) });
+  }
+
   /* ---------- hero entrance ---------- */
   const heroIn = () => {
     if (!hasG) return;
-    gsap.fromTo('.hero__img img', { scale: 1.22 }, { scale: 1.08, duration: 3, ease: 'power3.out' });
+    gsap.fromTo('.hero__img > *', { scale: 1.22 }, { scale: 1.08, duration: 3, ease: 'power3.out' });
     gsap.fromTo('.names__n .ch', { yPercent: 70, opacity: 0, filter: 'blur(8px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 1.6, ease: 'power4.out', stagger: .05, delay: .2 });
     gsap.fromTo('.h-in', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4, ease: 'power3.out', stagger: .12, delay: .6 });
   };

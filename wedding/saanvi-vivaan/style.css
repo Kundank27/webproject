@@ -221,6 +221,9 @@ em { font-style: normal; }
 .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; display: grid; place-items: start center; }
 .hero__img { position: absolute; inset: -6% 0 0; }
 .hero__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transform: scale(1.08); }
+.hero__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(1.08);
+  filter: saturate(.92) hue-rotate(-14deg) brightness(1.04); opacity: 0; transition: opacity 1.2s var(--ease); }
+.hero__vid.is-on { opacity: 1; }
 .hero__veil {
   position: absolute; inset: 0;
   background:

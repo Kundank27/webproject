@@ -6,6 +6,10 @@
   <title>KAIRO · Premium Websites for Businesses</title>
   <meta name="description" content="KAIRO designs premium, animated websites for weddings, real estate, restaurants, salons, clinics and gyms." />
   <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" type="image/png" href="assets/brand/kairo-icon.png" />
+  <link rel="apple-touch-icon" href="assets/brand/kairo-icon.png" />
+  <meta property="og:title" content="KAIRO · Digital Experiences" />
+  <meta property="og:image" content="https://kair-o.github.io/assets/brand/kairo-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
@@ -32,6 +36,9 @@
     #ld .bar { position: absolute; left: var(--pad); right: var(--pad); bottom: 50px; height: 1px; background: var(--line); }
     #ld .bar i { position: absolute; inset: 0; background: var(--acc); transform: scaleX(0); transform-origin: left; }
     #ld .t { position: absolute; left: var(--pad); bottom: 66px; }
+    #ld .brand { position: absolute; left: var(--pad); top: 26px; height: 24px; width: auto; }
+    .logo img { height: 26px; width: auto; display: block; }
+    .cta__logo { display: block; width: min(560px, 82vw); height: auto; margin: 110px auto 0; opacity: .92; }
 
     /* nav */
     .nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--pad); mix-blend-mode: difference; }
@@ -175,11 +182,11 @@
 </head>
 <body class="wait">
 
-<div id="ld" aria-hidden="true"><div class="n"><span id="ldn">00</span><small>%</small></div><span class="lbl t">KAIRO · opening the showroom</span><div class="bar"><i id="ldb"></i></div></div>
+<div id="ld" aria-hidden="true"><img class="brand" src="assets/brand/kairo-wordmark.png" alt="" /><div class="n"><span id="ldn">00</span><small>%</small></div><span class="lbl t">Opening the showroom</span><div class="bar"><i id="ldb"></i></div></div>
 <div class="peek" id="peek" aria-hidden="true"></div>
 
 <header class="nav">
-  <a href="#" class="logo"><i></i>KAIRO</a>
+  <a href="#" class="logo" aria-label="KAIRO home"><img src="assets/brand/kairo-wordmark.png" alt="KAIRO" /></a>
   <nav class="nav__links"><a href="#index">Index</a><a href="#showroom">Showroom</a><a href="#industries">Industries</a></nav>
   <a href="#contact" class="nav__cta">Get your website</a>
 </header>
@@ -229,6 +236,7 @@
   <h2>Let's build<br /><em>yours.</em></h2>
   <p>Tell us about your business and we'll design a website people remember, one that brings you enquiries.</p>
   <a class="btn" href="#">DM us on Instagram <i>→</i></a>
+  <img class="cta__logo" src="assets/brand/kairo-logo-full.png" alt="KAIRO · Digital Experiences" loading="lazy" />
   <div class="foot"><span>© 2026 KAIRO</span><span>Weddings · Real Estate · Restaurants · Salons · Clinics · Gyms</span><span>Made in India</span></div>
 </section>
 

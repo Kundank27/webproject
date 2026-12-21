@@ -53,19 +53,42 @@ em { font-style: normal; }
    INTRO: the keepsake box
    ========================================================= */
 .gift {
-  --W: min(56vw, 300px); --D: var(--W); --H: calc(var(--W) * .34); --LH: calc(var(--W) * .13);
+  --W: min(60vw, 330px, 40vh); --D: var(--W); --H: calc(var(--W) * .34); --LH: calc(var(--W) * .13);
   position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: clamp(18px, 3.4vh, 34px); overflow: hidden;
   background:
     radial-gradient(60% 50% at 50% 55%, #FFFFFF 0%, rgba(255,255,255,0) 70%),
     radial-gradient(120% 90% at 50% 0%, #F4EEFF 0%, #E6DCF8 55%, #D8CAF2 100%);
 }
-.gift::before { /* faint damask dots */
-  content: ''; position: absolute; inset: 0; opacity: .5; pointer-events: none;
-  background-image: radial-gradient(circle at 1px 1px, rgba(125,102,191,.18) 1px, transparent 1.4px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(70% 60% at 50% 50%, transparent 30%, #000 100%);
-  -webkit-mask-image: radial-gradient(70% 60% at 50% 50%, transparent 30%, #000 100%);
+/* floral frame around the box */
+.gift__frame { position: absolute; inset: 0; pointer-events: none; }
+.gf { position: absolute; display: block; height: auto; filter: drop-shadow(0 10px 14px rgba(63,42,92,.18)); animation: gsway 8s ease-in-out infinite; }
+.gf--tl  { left: 2%;  top: -4%; width: clamp(90px, 11vw, 170px); transform-origin: 50% 0; }
+.gf--tl2 { left: 9%;  top: -10%; width: clamp(70px, 8vw, 130px); transform-origin: 50% 0; animation-delay: -2s; opacity: .95; }
+.gf--tr  { right: 2%; top: -6%; width: clamp(90px, 11vw, 170px); transform-origin: 50% 0; animation-delay: -4s; }
+.gf--tr2 { right: 10%; top: -12%; width: clamp(70px, 8vw, 125px); transform-origin: 50% 0; animation-delay: -6s; opacity: .95; }
+.gf--bl  { left: -3%; bottom: -6%; width: clamp(150px, 20vw, 300px); transform-origin: 30% 100%; rotate: 18deg; animation-name: gsway2; }
+.gf--br  { right: -3%; bottom: -6%; width: clamp(150px, 20vw, 300px); transform-origin: 70% 100%; transform: scaleX(-1); rotate: -18deg; animation-name: gsway2; animation-delay: -3s; }
+@keyframes gsway { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
+@keyframes gsway2 { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+.gift__bokeh { position: absolute; inset: 0; pointer-events: none; }
+.gift__bokeh i { position: absolute; border-radius: 50%; filter: blur(2px); animation: bokeh 12s ease-in-out infinite; }
+.gift__bokeh i:nth-child(odd) { background: radial-gradient(circle, rgba(246,190,214,.55), rgba(246,190,214,0) 70%); }
+.gift__bokeh i:nth-child(even) { background: radial-gradient(circle, rgba(190,170,240,.5), rgba(190,170,240,0) 70%); }
+.gift__bokeh i:nth-child(1) { left: 14%; top: 30%; width: 90px; height: 90px; }
+.gift__bokeh i:nth-child(2) { left: 24%; top: 64%; width: 60px; height: 60px; animation-delay: -3s; }
+.gift__bokeh i:nth-child(3) { left: 78%; top: 36%; width: 110px; height: 110px; animation-delay: -6s; }
+.gift__bokeh i:nth-child(4) { left: 70%; top: 70%; width: 70px; height: 70px; animation-delay: -2s; }
+.gift__bokeh i:nth-child(5) { left: 36%; top: 14%; width: 50px; height: 50px; animation-delay: -8s; }
+.gift__bokeh i:nth-child(6) { left: 60%; top: 10%; width: 80px; height: 80px; animation-delay: -5s; }
+.gift__bokeh i:nth-child(7) { left: 6%; top: 52%; width: 120px; height: 120px; animation-delay: -9s; }
+.gift__bokeh i:nth-child(8) { left: 88%; top: 56%; width: 96px; height: 96px; animation-delay: -1s; }
+.gift__bokeh i:nth-child(9) { left: 46%; top: 82%; width: 64px; height: 64px; animation-delay: -7s; }
+.gift__bokeh i:nth-child(10) { left: 30%; top: 40%; width: 40px; height: 40px; animation-delay: -4s; }
+@keyframes bokeh { 0%, 100% { translate: 0 0; opacity: .5; } 50% { translate: 10px -24px; opacity: 1; } }
+@media (max-width: 700px) {
+  .gf--tl { width: 64px; } .gf--tr { width: 64px; } .gf--tl2 { width: 52px; left: 17%; } .gf--tr2 { width: 50px; right: 18%; }
+  .gf--bl, .gf--br { width: 150px; bottom: -4%; }
 }
 .gift__glow {
   position: absolute; left: 50%; top: 52%; width: 120vmax; height: 120vmax; transform: translate(-50%, -50%) scale(.2);
@@ -83,7 +106,7 @@ em { font-style: normal; }
 .gift__cta:hover { transform: translateY(-2px); background: #fff; }
 .gift__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lav-3); box-shadow: 0 0 0 0 rgba(125,102,191,.6); animation: ping 1.8s infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(125,102,191,.55); } 100% { box-shadow: 0 0 0 14px rgba(125,102,191,0); } }
-.gift__s { position: relative; font-size: 12px; letter-spacing: .12em; color: var(--mute); margin-top: calc(clamp(18px, 3.4vh, 34px) * -.55); }
+.gift__s { position: relative; font-size: 12px; letter-spacing: .12em; color: var(--mute); margin-top: calc(clamp(18px, 3.4vh, 34px) * -.3); }
 
 .scene {
   position: relative; width: calc(var(--W) * 1.5); height: calc(var(--W) * 1.12);
@@ -114,11 +137,12 @@ em { font-style: normal; }
   opacity: .96;
 }
 /* flowers on the box */
-.peek { position: absolute; inset: 0; pointer-events: none; }
-.peek img { position: absolute; display: block; height: auto; filter: drop-shadow(0 3px 4px rgba(63,42,92,.3)); }
-.s-front .peek img { top: calc(var(--LH) * .15); transform: translate(-50%, 0) rotate(var(--r)); transform-origin: 50% 0; }
-.s-left .peek img { right: calc(var(--LH) * .15); transform: translate(0, -50%) rotate(calc(90deg + var(--r))); transform-origin: 100% 50%; }
-.lid-sprig { position: absolute; width: 52%; left: 34%; top: 80%; transform: translate(-50%, -50%) rotate(-74deg); filter: drop-shadow(0 4px 3px rgba(63,42,92,.35)); pointer-events: none; }
+.garland, .spray, .strew { position: absolute; inset: 0; pointer-events: none; }
+.garland img, .spray img, .strew img { position: absolute; display: block; height: auto; transform: translate(-50%, -50%) rotate(var(--r)); }
+.garland img { filter: drop-shadow(0 4px 4px rgba(63,42,92,.35)); }
+.spray img { filter: drop-shadow(0 3px 3px rgba(63,42,92,.3)); }
+.strew { z-index: -1; }
+.strew img { filter: drop-shadow(0 6px 6px rgba(63,42,92,.22)); }
 .corsage { position: absolute; inset: 0; }
 .corsage img { position: absolute; transform: translate(-50%, -50%) rotate(var(--r)); width: var(--w); filter: drop-shadow(0 3px 4px rgba(63,42,92,.3)); }
 .rise__ring { position: absolute; inset: 0; pointer-events: none; }

@@ -22,6 +22,15 @@
 
 <!-- ============ INTRO: the keepsake box ============ -->
 <section class="gift" id="gift" aria-label="Open your invitation">
+  <div class="gift__bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="gift__frame" aria-hidden="true">
+    <img class="gf gf--tl" src="img/decor/wisteria.webp" alt="" />
+    <img class="gf gf--tl2" src="img/decor/wisteria-white.webp" alt="" />
+    <img class="gf gf--tr" src="img/decor/wisteria-white.webp" alt="" />
+    <img class="gf gf--tr2" src="img/decor/wisteria.webp" alt="" />
+    <img class="gf gf--bl" src="img/decor/lilac.webp" alt="" />
+    <img class="gf gf--br" src="img/decor/lilac.webp" alt="" />
+  </div>
   <div class="gift__glow" aria-hidden="true"></div>
   <p class="gift__k reveal-k">A little something, just for you</p>
 
@@ -31,7 +40,7 @@
       <div class="base">
         <i class="f floor"></i>
         <i class="f s-back"></i><i class="f s-left"></i><i class="f s-right"></i>
-        <i class="f s-front"><b class="rib rib--v"></b><span class="peek" data-peek="front"></span></i>
+        <i class="f s-front"><b class="rib rib--v"></b></i>
         <div class="tissue" aria-hidden="true"></div>
         <div class="inglow" aria-hidden="true"></div>
         <div class="beam" aria-hidden="true"></div>
@@ -48,9 +57,9 @@
       <!-- lid -->
       <div class="lid" id="lid">
         <i class="f l-back"></i><i class="f l-left"></i><i class="f l-right"></i>
-        <i class="f l-front"><b class="rib rib--v"></b></i>
+        <i class="f l-front"><b class="rib rib--v"></b><span class="garland" id="garland"></span></i>
         <div class="f l-top"><i class="sheen" aria-hidden="true"></i>
-          <img class="lid-sprig" src="img/decor/lilac.webp" alt="" />
+          <span class="spray" id="spray"></span>
           <b class="rib rib--v" id="ribV"></b>
           <b class="rib rib--h" id="ribH"></b>
           <div class="foil">
@@ -67,6 +76,7 @@
       </div>
     </div>
     <div class="shadow" aria-hidden="true"></div>
+    <div class="strew" id="strew" aria-hidden="true"></div>
   </div>
 
   <button class="gift__cta" id="openBtn" type="button">

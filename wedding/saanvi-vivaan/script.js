@@ -205,17 +205,33 @@
   /* ---------- flowers on the box ---------- */
   const FX = window.FlowerFX;
   if (FX) {
-    const kinds = ['blossom', 'rose', 'florets', 'blossom', 'leaf', 'rose'];
     const fill = (el, list) => { el.innerHTML = list.map(([k, i, x, y, w, r]) => `<img src="${FX.url(k, i)}" alt="" style="left:${x}%;top:${y}%;--w:${w};width:${w};--r:${r}deg">`).join(''); };
-    // peeking out from under the lid (front + left side), positions are % of the face
-    $$('.peek').forEach(pk => {
-      const front = pk.dataset.peek === 'front', n = front ? 11 : 9, out = [];
-      for (let i = 0; i < n; i++) {
-        const t = (i + .5) / n, k = kinds[i % kinds.length], w = `calc(var(--W) * ${(.17 + Math.random() * .08).toFixed(3)})`;
-        out.push(front ? [k, i, 4 + t * 92, null, w, (Math.random() - .5) * 50] : [k, i + 2, null, 4 + t * 92, w, (Math.random() - .5) * 50]);
-      }
-      pk.innerHTML = out.map(([k, i, x, y, w, r]) => `<img src="${FX.url(k, i)}" alt="" style="${x != null ? `left:${x}%;` : `top:${y}%;`}width:${w};--r:${r}deg">`).join('');
-    });
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    // a garland spilling out from under the lid, all along the front edge
+    const gar = [], W_ = f => `calc(var(--W) * ${f.toFixed(3)})`;
+    // [x%, y% of the lid skirt, size] — thin along the middle, cascading at the two front corners
+    const GP = [
+      [-2, 110, .2], [4, 150, .17], [-3, 190, .15], [6, 225, .12], [1, 262, .1], [9, 118, .16], [12, 170, .12],
+      [22, 112, .13], [31, 118, .1], [40, 108, .12], [50, 116, .1], [59, 110, .12], [66, 120, .1],
+      [88, 110, .14], [94, 128, .17], [101, 112, .18], [99, 165, .14], [104, 205, .12], [96, 238, .09]
+    ];
+    const GK = ['rose', 'blossom', 'rose', 'florets', 'blossom', 'florets', 'rose', 'blossom', 'florets', 'rose', 'blossom', 'florets', 'blossom', 'rose', 'blossom', 'rose', 'florets', 'blossom', 'rose'];
+    // leaves first so they sit behind the blooms
+    [[2, 135, 100], [-5, 205, 80], [8, 250, 110], [16, 140, 120], [36, 128, 70], [56, 130, 110], [92, 145, 70], [103, 185, 100], [98, 225, 80]]
+      .forEach(([x, y, r], i) => gar.push(['leaf', i, x, y, W_(rnd(.15, .2)), r + rnd(-15, 15)]));
+    GP.forEach(([x, y, w], i) => gar.push([GK[i], [3, 1, 0, 4, 5, 1, 3, 0, 6, 1, 2, 0, 4, 1, 5, 3, 0, 6, 1][i], x + rnd(-1, 1), y + rnd(-5, 5), W_(w * rnd(.95, 1.1)), rnd(0, 360)]));
+    fill($('#garland'), gar);
+    // a spray of flowers on the lid, around where the ribbons cross
+    fill($('#spray'), [
+      ['leaf', 0, 56, 66, '26%', 160], ['leaf', 1, 58, 88, '24%', 205], ['leaf', 0, 94, 58, '22%', -40], ['leaf', 1, 92, 92, '22%', 30],
+      ['florets', 3, 60, 76, '17%', 20], ['rose', 1, 67, 84, '19%', 0], ['blossom', 0, 70, 64, '16%', 30], ['rose', 3, 88, 66, '18%', 40],
+      ['blossom', 6, 86, 85, '16%', 10], ['florets', 0, 79, 93, '14%', 0], ['blossom', 4, 63, 92, '12%', 50]
+    ]);
+    // a few flowers lying on the table around the box
+    fill($('#strew'), [
+      ['leaf', 0, 8, 82, '18%', 150], ['leaf', 1, 18, 92, '15%', 200], ['rose', 1, 12, 80, '14%', 0], ['blossom', 4, 21, 87, '11%', 20], ['florets', 3, 4, 90, '10%', 0], ['petal', 1, 30, 93, '5%', 40], ['petal', 3, 26, 99, '4%', 120],
+      ['leaf', 1, 91, 72, '17%', -20], ['leaf', 0, 84, 86, '14%', 30], ['blossom', 0, 87, 75, '13%', 10], ['rose', 4, 95, 82, '11%', 40], ['florets', 0, 80, 82, '9%', 0], ['petal', 4, 74, 90, '5%', -30], ['petal', 0, 68, 95, '4%', 60]
+    ]);
     // corsage behind the bow
     fill($('#corsage'), [['leaf', 0, 14, 58, '30%', 200], ['leaf', 1, 86, 56, '28%', -20], ['rose', 0, 30, 46, '30%', -20], ['blossom', 1, 72, 40, '27%', 15], ['florets', 3, 50, 22, '28%', 0], ['blossom', 4, 54, 64, '22%', 40]]);
     // a bed of flowers inside the box
@@ -270,6 +286,8 @@
       .to('.lid .rib--v, .s-front .rib--v', { scaleY: 0, duration: .5, ease: 'power2.in' }, .7)
       // 2. the lid lifts, light spills out, then the lid drifts away
       .to(lid, { '--lz': `${H * .8}px`, duration: .9, ease: 'power2.out' }, 1.25)
+      .to('#garland img', { y: () => `+=${40 + Math.random() * 60}`, rotate: () => `+=${(Math.random() - .5) * 120}`, opacity: 0, duration: .9, ease: 'power2.in', stagger: { each: .015, from: 'random' } }, 1.3)
+      .to('#strew', { opacity: 0, duration: 1.2, ease: 'power1.out' }, 2.4)
       .to('.inglow', { opacity: 1, duration: .9, ease: 'power2.out' }, 1.3)
       .to('.beam', { opacity: .85, scaleY: 1, duration: 1.1, ease: 'power2.out' }, 1.4)
       .to('.gift__glow', { opacity: .9, scale: .6, duration: 1.4, ease: 'power2.out' }, 1.35)

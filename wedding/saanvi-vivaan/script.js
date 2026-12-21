@@ -32,7 +32,7 @@
   for (let i = 0; i < first; i++) cal += '<span class="x">·</span>';
   for (let d = 1; d <= nDays; d++) {
     const on = C.days.includes(d);
-    cal += `<span class="${on ? 'is-day' : ''}">${d}${on ? `<i class="seal"><i class="ring"></i><b>${d}</b><small>${C.monogram.join(' ')}</small></i>` : ''}</span>`;
+    cal += `<span class="${on ? 'is-day' : ''}">${d}${on ? `<i class="seal"><i class="ring"></i><b>${d}</b></i>` : ''}</span>`;
   }
   $('#calDays').innerHTML = cal;
 
@@ -166,11 +166,15 @@
     return { c, S };
   })();
 
-  /* ---------- decor video in the arch behind the calendar ---------- */
+  /* ---------- decor video (its own section). The last 5 seconds are skipped. ---------- */
   const dv = $('#decorVid');
   const playV = () => { const pr = dv.play(); if (pr) pr.catch(() => {}); };
-  if (dv && hasG) ScrollTrigger.create({ trigger: '.cal', start: 'top bottom', end: 'bottom top', onToggle: st => (st.isActive ? playV() : dv.pause()) });
-  document.addEventListener('pointerdown', () => { if (dv && dv.paused && ScrollTrigger.isInViewport && ScrollTrigger.isInViewport(dv)) playV(); });
+  if (dv) {
+    dv.addEventListener('timeupdate', () => { if (dv.duration && dv.currentTime >= dv.duration - 5) { dv.currentTime = 0; playV(); } });
+    dv.addEventListener('ended', () => { dv.currentTime = 0; playV(); });
+    if (hasG) ScrollTrigger.create({ trigger: '.decor', start: 'top bottom', end: 'bottom top', onToggle: st => (st.isActive ? playV() : dv.pause()) });
+    document.addEventListener('pointerdown', () => { if (dv.paused && ScrollTrigger.isInViewport && ScrollTrigger.isInViewport(dv)) playV(); });
+  }
 
   /* ---------- hero: sky lanterns rising over the lavender field ---------- */
   const hc = $('#heroFx'), hx = hc.getContext('2d');
@@ -449,8 +453,7 @@
       FX.burst(innerWidth / 2, Math.max(120, w.top + innerHeight * .4), innerWidth < 700 ? 60 : 110, { speed: 11, spread: 40 });
     }
   });
-  invTl.to('#band', { xPercent: 112, rotate: 3, duration: .3, ease: 'power2.in' })
-    .to('#velL .vellum__in', { y: -30, scale: .96, opacity: 0, duration: .22, ease: 'power2.in' }, .1)
+  invTl.to('#velL .vellum__in', { y: -30, scale: .96, opacity: 0, duration: .22, ease: 'power2.in' }, .1)
     .to('#velL', { opacity: 0, scale: 1.035, duration: .46, ease: 'power2.inOut' }, .32)
     .fromTo('.sheet .fl', { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: .4, stagger: .05, ease: 'power2.out' }, .36);
   ScrollTrigger.batch('.sheet .rv', {
@@ -481,8 +484,8 @@
     pin.style.setProperty('--tx', dark ? '#FBF7FF' : '#3F2A5C');
     pin.style.setProperty('--tx2', dark ? '#DCD2F2' : '#6E5F86');
     const w = pin.clientWidth, h = pin.clientHeight;
-    const mob = w < 700, cxp = w / 2, cyp = h * (mob ? .5 : .62), rx = w * (mob ? .46 : .42), ry = h * (mob ? .34 : .56);
-    const A0 = Math.PI * .9, A1 = Math.PI * .25, P = a => [cxp + Math.cos(a) * rx, cyp - Math.sin(a) * ry];
+    const mob = w < 700, cxp = w / 2, cyp = h * (mob ? .35 : .62), rx = w * (mob ? .44 : .42), ry = h * (mob ? .24 : .56);
+    const A0 = Math.PI * .9, A1 = Math.PI * .1, P = a => [cxp + Math.cos(a) * rx, cyp - Math.sin(a) * ry];
     if (w !== skyW || h !== skyH) {
       skyW = w; skyH = h;
       const [x0, y0] = P(A0), [x1, y1] = P(A1);

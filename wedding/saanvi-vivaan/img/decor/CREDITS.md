@@ -1,7 +1,9 @@
 # Decor credits
 
-All flower art is public domain, from Wikimedia Commons. The backgrounds were removed for this site.
+All rose art is public domain: plates by Pierre-Joseph Redouté from *Les Roses* (1817–1824), via Wikimedia Commons. For this site the paper backgrounds were removed.
 
-- `wisteria.webp`, `wisteria-white.webp`: H. Witte, *Flora* (1868), plate 11, Wisteria sinensis. Public domain. https://commons.wikimedia.org/wiki/File:WitteHeinrichFlora1868-011-Wisteria_sinensis.png
-- `lilac.webp`: "Lilas ordinaire", 19th-century botanical engraving. Public domain. https://commons.wikimedia.org/wiki/File:Lilas_ordinaire.jpg
+- `rose-0.webp`, `rose-head.webp`: Rosa centifolia. https://commons.wikimedia.org/wiki/File:Rosa_centifolia_101.JPG
+- `rose-2.webp`: Rosa damascena Celsiana. https://commons.wikimedia.org/wiki/File:Rosa_Damascena_Celsiana_001.JPG
+- `rose-3.webp`: Rosa alba Regalis. https://commons.wikimedia.org/wiki/File:Rosa_alba_Regalis_001.JPG
+- `rose-6.webp`: Rosa indica fragrans. https://commons.wikimedia.org/wiki/File:Rosa_indica_fragrans_001.JPG
 - `deckle-mask.png`, `paper-texture.jpg`: reused from the Vishal & Shrashti invitation.

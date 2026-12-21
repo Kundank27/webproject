@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Saanvi &amp; Vivaan · Wedding Invitation</title>
+  <meta name="description" content="You are invited to the wedding of Saanvi & Vivaan, 6 & 7 March 2027, Jaipur." />
+  <meta name="theme-color" content="#EDE6FA" />
+  <meta property="og:title" content="Saanvi & Vivaan · Wedding Invitation" />
+  <meta property="og:description" content="6 & 7 March 2027 · Jaipur. Untie the ribbon to open your invitation." />
+  <meta property="og:image" content="img/hero.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Italiana&family=Jost:wght@300;400;500&family=Marcellus&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="img/hero.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-closed">
+
+<canvas id="buds" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+<!-- ============ INTRO: the keepsake box ============ -->
+<section class="gift" id="gift" aria-label="Open your invitation">
+  <div class="gift__glow" aria-hidden="true"></div>
+  <p class="gift__k reveal-k">A little something, just for you</p>
+
+  <div class="scene" id="scene" role="button" tabindex="0" aria-label="Untie the ribbon to open">
+    <div class="box" id="box">
+      <!-- base -->
+      <div class="base">
+        <i class="f floor"></i>
+        <i class="f s-back"></i><i class="f s-left"></i><i class="f s-right"></i>
+        <i class="f s-front"><b class="rib rib--v"></b></i>
+        <div class="tissue" aria-hidden="true"></div>
+        <!-- the card that rises out -->
+        <div class="rise" id="rise">
+          <div class="rise__card">
+            <span class="rise__k">You are invited</span>
+            <span class="rise__n">Saanvi</span>
+            <span class="rise__a">&amp;</span>
+            <span class="rise__n">Vivaan</span>
+          </div>
+        </div>
+      </div>
+      <!-- lid -->
+      <div class="lid" id="lid">
+        <i class="f l-back"></i><i class="f l-left"></i><i class="f l-right"></i>
+        <i class="f l-front"><b class="rib rib--v"></b></i>
+        <div class="f l-top">
+          <b class="rib rib--v" id="ribV"></b>
+          <b class="rib rib--h" id="ribH"></b>
+          <div class="foil">
+            <span class="foil__m"><em>S</em><i></i><em>V</em></span>
+            <span class="foil__t">Saanvi · Vivaan</span>
+          </div>
+        </div>
+        <div class="bow" id="bow" aria-hidden="true">
+          <i class="bow__loop bow__loop--l"></i><i class="bow__loop bow__loop--r"></i>
+          <i class="bow__tail bow__tail--l"></i><i class="bow__tail bow__tail--r"></i>
+          <i class="bow__knot"></i>
+        </div>
+      </div>
+    </div>
+    <div class="shadow" aria-hidden="true"></div>
+  </div>
+
+  <button class="gift__cta" id="openBtn" type="button">
+    <span class="gift__dot"></span> Tap to untie the ribbon
+  </button>
+  <p class="gift__s">Best with sound on</p>
+</section>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero__img"><img src="img/hero.jpg" alt="A lavender field at golden hour" /></div>
+  <div class="hero__veil"></div>
+  <div class="hero__in">
+    <p class="kicker h-in">Together with their families</p>
+    <h1 class="names">
+      <span class="names__n split" data-k="bride"></span>
+      <span class="names__amp h-in">&amp;</span>
+      <span class="names__n split" data-k="groom"></span>
+    </h1>
+    <p class="hero__d h-in"><span data-k="dateText"></span><i></i><span data-k="city"></span></p>
+  </div>
+  <a class="cue h-in" href="#date" aria-label="Scroll down"><span>Scroll</span><i></i></a>
+</header>
+
+<main>
+
+<!-- ============ SAVE THE DATE: stamped calendar ============ -->
+<section class="date" id="date">
+  <div class="wrap date__grid">
+    <div class="date__copy">
+      <p class="kicker">Save the date</p>
+      <h2 class="title">Two days,<br /><em>one forever</em></h2>
+      <p class="lede">Mark your calendar. We have sealed the dates in lavender wax so you can't forget them.</p>
+      <div class="count" id="count">
+        <div class="count__u"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" /><circle class="r" cx="50" cy="50" r="45" /></svg><b data-u="d">00</b><span>Days</span></div>
+        <div class="count__u"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" /><circle class="r" cx="50" cy="50" r="45" /></svg><b data-u="h">00</b><span>Hours</span></div>
+        <div class="count__u"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" /><circle class="r" cx="50" cy="50" r="45" /></svg><b data-u="m">00</b><span>Minutes</span></div>
+        <div class="count__u"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" /><circle class="r" cx="50" cy="50" r="45" /></svg><b data-u="s">00</b><span>Seconds</span></div>
+      </div>
+    </div>
+    <div class="cal" id="cal">
+      <div class="cal__photo"><img src="img/sprigs.jpg" alt="Sprigs of lavender" loading="lazy" /></div>
+      <div class="cal__card">
+        <div class="cal__head"><span class="cal__m" id="calMonth">March</span><span class="cal__y" id="calYear">2027</span></div>
+        <div class="cal__dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+        <div class="cal__days" id="calDays"></div>
+        <p class="cal__foot"><span data-k="dateText"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INVITATION: vellum lift ============ -->
+<section class="inv" id="invite">
+  <div class="inv__stage">
+    <div class="inv__card" id="invCard">
+      <div class="inv__arch">
+        <p class="inv__om" data-k="invocation"></p>
+        <p class="inv__shloka" data-k="shloka"></p>
+        <p class="inv__line" data-k="inviteLine"></p>
+        <p class="inv__name" data-k="bride"></p>
+        <p class="inv__fam"><span data-f="bride.rel"></span> <span data-f="bride.parents"></span></p>
+        <p class="inv__amp">&amp;</p>
+        <p class="inv__name" data-k="groom"></p>
+        <p class="inv__fam"><span data-f="groom.rel"></span> <span data-f="groom.parents"></span></p>
+        <div class="inv__rule"><i></i><b>✦</b><i></i></div>
+        <p class="inv__when"><span data-k="dateText"></span><br /><span data-v="name"></span>, <span data-k="city"></span></p>
+      </div>
+    </div>
+    <!-- the vellum sheet on top -->
+    <div class="vellum" id="vellum">
+      <div class="vellum__in">
+        <span class="vellum__k">The wedding of</span>
+        <span class="vellum__m"><em>S</em><i></i><em>V</em></span>
+        <span class="vellum__d" data-k="dateText"></span>
+      </div>
+    </div>
+    <div class="band" id="band"><span>Keep scrolling to lift</span></div>
+  </div>
+</section>
+
+<!-- ============ EVENTS: morning to night ============ -->
+<section class="evs" id="events">
+  <div class="evs__pin" id="evPin">
+    <div class="sky" id="sky" aria-hidden="true">
+      <div class="sky__stars" id="stars"></div>
+      <div class="sky__orb" id="orb"><i class="sun"></i><i class="moon"></i></div>
+    </div>
+    <div class="evs__head">
+      <p class="kicker">The celebrations</p>
+      <h2 class="title">From <em>sunrise</em> to <em>starlight</em></h2>
+    </div>
+    <div class="evs__track" id="evTrack"></div>
+    <div class="evs__clock" id="evClock" aria-hidden="true"><span>11:00 AM</span></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gal" id="gallery">
+  <div class="wrap">
+    <p class="kicker">Little moments</p>
+    <h2 class="title">Pressed between <em>pages</em></h2>
+  </div>
+  <div class="gal__board" id="gal"></div>
+</section>
+
+<!-- ============ VENUE ============ -->
+<section class="venue" id="venue">
+  <div class="wrap venue__grid">
+    <figure class="venue__img"><img src="img/venue.jpg" alt="A flower-lined wedding aisle in a garden" loading="lazy" /></figure>
+    <div class="venue__copy">
+      <p class="kicker">Where</p>
+      <h2 class="title" data-v="name"></h2>
+      <p class="lede" data-v="address"></p>
+      <ul class="chips">
+        <li><b>Airport</b>Jaipur International, 22 km</li>
+        <li><b>Stay</b>Rooms reserved for all guests</li>
+        <li><b>Weather</b>Pleasant, 15° – 28° C</li>
+      </ul>
+      <a class="btn" id="dirBtn" href="#" target="_blank" rel="noopener">Get directions <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RSVP ============ -->
+<section class="rsvp" id="rsvp">
+  <div class="wrap rsvp__grid">
+    <div class="rsvp__form">
+      <p class="kicker">Kindly reply</p>
+      <h2 class="title">Will you <em>join us?</em></h2>
+      <p class="lede">Please let us know by <span data-k="rsvpBy"></span>.</p>
+      <form id="rsvpForm" autocomplete="off">
+        <label class="fld"><span>Your name</span><input id="fName" type="text" placeholder="e.g. Ananya Gupta" maxlength="40" /></label>
+        <div class="fld"><span>Attending?</span>
+          <div class="seg" id="fAtt">
+            <button type="button" class="on" data-a="yes">Joyfully yes</button>
+            <button type="button" data-a="no">Regretfully no</button>
+          </div>
+        </div>
+        <div class="fld fld--row"><span>Guests</span>
+          <div class="step"><button type="button" id="gMinus" aria-label="Fewer guests">−</button><b id="gNum">2</b><button type="button" id="gPlus" aria-label="More guests">+</button></div>
+        </div>
+        <div class="fld"><span>Events</span><div class="pills" id="fEv"></div></div>
+        <button class="btn btn--full" type="submit">Send reply on WhatsApp <span>→</span></button>
+      </form>
+    </div>
+    <div class="reply" aria-live="polite">
+      <div class="reply__card" id="reply">
+        <img class="reply__flower" src="img/bouquet.jpg" alt="" loading="lazy" />
+        <p class="reply__to">Dear Saanvi &amp; Vivaan,</p>
+        <p class="reply__body" id="replyBody"></p>
+        <p class="reply__sign" id="replySign">With love</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="close" id="closing">
+  <canvas id="lanterns" aria-hidden="true"></canvas>
+  <div class="close__in">
+    <span class="close__m"><em>S</em><i></i><em>V</em></span>
+    <p class="close__s">Aapka intezaar rahega</p>
+    <p class="close__t">Your presence is the only gift we wish for.</p>
+    <p class="close__f">With love, the Mehra &amp; Khanna families</p>
+    <p class="close__h" data-k="hashtag"></p>
+  </div>
+  <p class="close__credit">A KAIRO demo invitation · names and details are illustrative</p>
+</section>
+
+</main>
+
+<button class="music" id="music" type="button" aria-label="Play music" hidden>
+  <i></i><i></i><i></i><i></i>
+</button>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

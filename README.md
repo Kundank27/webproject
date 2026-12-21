@@ -13,6 +13,7 @@
 | KINETIC (gym) | [kair-o.github.io/gym/kinetic](https://kair-o.github.io/gym/kinetic/) |
 | Radhakrishnam (wedding planner) | [kair-o.github.io/wedding/radhakrishnam-event-planner](https://kair-o.github.io/wedding/radhakrishnam-event-planner/) |
 | Vishal & Shrashti (wedding invite) | [kair-o.github.io/wedding/vishal-shrashti](https://kair-o.github.io/wedding/vishal-shrashti/) |
+| Saanvi & Vivaan (wedding invite) | [kair-o.github.io/wedding/saanvi-vivaan](https://kair-o.github.io/wedding/saanvi-vivaan/) |
 
 Demo websites grouped by industry. The root `index.html` is the portfolio page that links to each one.
 
@@ -29,6 +30,7 @@ wedding/
     viewer.html                              Side-by-side theme viewer
   vishal-shrashti/                           Bright pastel wedding invitation (envelope-opening film, scratch-to-reveal date, countdown, shloka invitation page, RSVP)
                                              Edit everything in config.js; image/video/song guide in IMAGE-PROMPTS.md
+  saanvi-vivaan/                             Lavender wedding invitation (3D keepsake box intro, wax-sealed calendar, vellum lift, sunrise-to-night events, RSVP card)
 real-estate/
   aurelle-estates/                           Luxury real estate landing page (GSAP, ScrollTrigger, Lenis)
 restaurant/

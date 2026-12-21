@@ -113,6 +113,16 @@ em { font-style: normal; }
   clip-path: polygon(0 6%, 12% 0, 30% 5%, 52% 0, 70% 4%, 88% 0, 100% 8%, 96% 30%, 100% 55%, 95% 78%, 100% 100%, 76% 96%, 50% 100%, 28% 95%, 8% 100%, 0 82%, 4% 58%, 0 32%);
   opacity: .96;
 }
+/* flowers on the box */
+.peek { position: absolute; inset: 0; pointer-events: none; }
+.peek img { position: absolute; display: block; height: auto; filter: drop-shadow(0 3px 4px rgba(63,42,92,.3)); }
+.s-front .peek img { top: calc(var(--LH) * .15); transform: translate(-50%, 0) rotate(var(--r)); transform-origin: 50% 0; }
+.s-left .peek img { right: calc(var(--LH) * .15); transform: translate(0, -50%) rotate(calc(90deg + var(--r))); transform-origin: 100% 50%; }
+.lid-sprig { position: absolute; width: 52%; left: 34%; top: 80%; transform: translate(-50%, -50%) rotate(-74deg); filter: drop-shadow(0 4px 3px rgba(63,42,92,.35)); pointer-events: none; }
+.corsage { position: absolute; inset: 0; }
+.corsage img { position: absolute; transform: translate(-50%, -50%) rotate(var(--r)); width: var(--w); filter: drop-shadow(0 3px 4px rgba(63,42,92,.3)); }
+.rise__ring { position: absolute; inset: 0; pointer-events: none; }
+.rise__ring img { position: absolute; transform: translate(-50%, -50%) rotate(var(--r)); width: var(--w); filter: drop-shadow(0 4px 6px rgba(63,42,92,.3)); }
 /* light from inside the box */
 .inglow {
   position: absolute; inset: 8%; transform: translateZ(calc(var(--H) * .58)); opacity: 0; pointer-events: none;
@@ -221,9 +231,7 @@ em { font-style: normal; }
 .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; display: grid; place-items: start center; }
 .hero__img { position: absolute; inset: -6% 0 0; }
 .hero__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transform: scale(1.08); }
-.hero__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(1.08);
-  filter: saturate(.92) hue-rotate(-14deg) brightness(1.04); opacity: 0; transition: opacity 1.2s var(--ease); }
-.hero__vid.is-on { opacity: 1; }
+.hero__fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero__veil {
   position: absolute; inset: 0;
   background:
@@ -262,7 +270,8 @@ em { font-style: normal; }
 
 .cal { position: relative; padding: 40px 0 40px 40px; }
 .cal__photo { position: absolute; top: 0; right: 0; width: 70%; height: 82%; border-radius: 200px 200px 20px 20px; overflow: hidden; }
-.cal__photo img { width: 100%; height: 100%; object-fit: cover; }
+.cal__photo img, .cal__photo video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cal__photo { box-shadow: 0 40px 70px -40px rgba(63,42,92,.55); background: #D9CDEF; }
 .cal__card {
   position: relative; width: min(400px, 92%); background: #fff; border-radius: 22px; padding: 28px 26px 24px;
   box-shadow: 0 40px 80px -40px rgba(63,42,92,.45), 0 0 0 1px rgba(184,164,227,.3); transform: rotate(-3deg);
@@ -383,6 +392,9 @@ em { font-style: normal; }
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), 0 30px 60px -40px rgba(63,42,92,.5);
 }
 .vellum::before { content: ''; position: absolute; inset: 16px; border: 1px dashed rgba(156,134,214,.5); border-radius: 4px; }
+.vellum--l { clip-path: inset(0 50% 0 0); transform-origin: 0 50%; }
+.vellum--r { clip-path: inset(0 0 0 50%); transform-origin: 100% 50%; }
+.vellum--l::after, .vellum--r::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: linear-gradient(180deg, rgba(156,134,214,.1), rgba(156,134,214,.6) 30%, rgba(156,134,214,.6) 70%, rgba(156,134,214,.1)); }
 .vellum__in { position: sticky; top: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding-top: clamp(150px, 24vh, 240px); }
 .vellum__k { font-family: var(--f-c); font-size: 12px; letter-spacing: .36em; text-transform: uppercase; color: var(--plum-2); }
 .vellum__m { display: flex; align-items: center; gap: 18px; font-family: var(--f-d); font-size: clamp(96px, 15vw, 160px); line-height: 1; }

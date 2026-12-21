@@ -138,15 +138,93 @@
     else if (!document.hidden && wantMusic === 'resume') playMusic();
   });
 
-  /* ---------- hero background video (photo stays as the fallback) ---------- */
-  const hv = $('#heroVid');
-  if (hv) {
-    hv.addEventListener('playing', () => hv.classList.add('is-on'), { once: true });
-    const tryPlay = () => { const pr = hv.play(); if (pr) pr.catch(() => {}); };
-    tryPlay();
-    document.addEventListener('pointerdown', tryPlay, { once: true });
-    // pause it when the hero is off screen, to save battery
-    if (hasG) ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: s => (s.isActive ? tryPlay() : hv.pause()) });
+  // one pre-drawn lantern sprite, scaled per lantern
+  const SPR = (() => {
+    const S = 64, c = document.createElement('canvas'); c.width = S * 1.2; c.height = S * 1.6;
+    const g = c.getContext('2d'), cx0 = c.width / 2, top = S * .12, bot = S * 1.42, tw = S * .44, bw = S * .3;
+    g.beginPath();
+    g.moveTo(cx0 - bw, bot);
+    g.bezierCurveTo(cx0 - bw - S * .05, bot - S * .6, cx0 - tw - S * .02, top + S * .35, cx0 - tw, top + S * .14);
+    g.quadraticCurveTo(cx0 - tw + S * .02, top, cx0, top);
+    g.quadraticCurveTo(cx0 + tw - S * .02, top, cx0 + tw, top + S * .14);
+    g.bezierCurveTo(cx0 + tw + S * .02, top + S * .35, cx0 + bw + S * .05, bot - S * .6, cx0 + bw, bot);
+    g.closePath();
+    const body = g.createLinearGradient(0, top, 0, bot);
+    body.addColorStop(0, '#C9683A'); body.addColorStop(.35, '#F09A4E'); body.addColorStop(.75, '#FFC979'); body.addColorStop(1, '#FFE7B0');
+    g.fillStyle = body; g.fill();
+    g.save(); g.clip();
+    const hi = g.createRadialGradient(cx0, bot, 2, cx0, bot - S * .2, S * .75);
+    hi.addColorStop(0, 'rgba(255,252,225,.95)'); hi.addColorStop(.5, 'rgba(255,224,150,.45)'); hi.addColorStop(1, 'rgba(255,200,120,0)');
+    g.fillStyle = hi; g.fillRect(0, 0, c.width, c.height);
+    g.strokeStyle = 'rgba(150,60,30,.28)'; g.lineWidth = 1.2;
+    [-.5, 0, .5].forEach(k => { g.beginPath(); g.moveTo(cx0 + k * tw * .9, top + 2); g.quadraticCurveTo(cx0 + k * tw * 1.05, (top + bot) / 2, cx0 + k * bw * .9, bot); g.stroke(); });
+    g.restore();
+    g.fillStyle = 'rgba(120,50,25,.7)'; g.beginPath(); g.ellipse(cx0, bot, bw, S * .045, 0, 0, 6.283); g.fill();
+    const fl = g.createRadialGradient(cx0, bot - S * .02, 0, cx0, bot - S * .02, S * .12);
+    fl.addColorStop(0, '#FFFFFF'); fl.addColorStop(.4, '#FFF1B8'); fl.addColorStop(1, 'rgba(255,190,90,0)');
+    g.fillStyle = fl; g.beginPath(); g.arc(cx0, bot - S * .02, S * .12, 0, 6.283); g.fill();
+    return { c, S };
+  })();
+
+  /* ---------- decor video in the arch behind the calendar ---------- */
+  const dv = $('#decorVid');
+  const playV = () => { const pr = dv.play(); if (pr) pr.catch(() => {}); };
+  if (dv && hasG) ScrollTrigger.create({ trigger: '.cal', start: 'top bottom', end: 'bottom top', onToggle: st => (st.isActive ? playV() : dv.pause()) });
+  document.addEventListener('pointerdown', () => { if (dv && dv.paused && ScrollTrigger.isInViewport && ScrollTrigger.isInViewport(dv)) playV(); });
+
+  /* ---------- hero: sky lanterns rising over the lavender field ---------- */
+  const hc = $('#heroFx'), hx = hc.getContext('2d');
+  let HW, HH, hLan = [], heroOn = false;
+  const hsize = () => { HW = hc.clientWidth; HH = hc.clientHeight; hc.width = HW * DPR; hc.height = HH * DPR; hx.setTransform(DPR, 0, 0, DPR, 0, 0); };
+  const mkH = y => { const d = Math.random(); return { x: Math.random() * HW, y: y ?? HH * (.82 + Math.random() * .2), d, s: 7 + d * d * 20, v: .14 + d * .38, sw: Math.random() * 6.28, f: Math.random() * 6.28, a: y === undefined ? 0 : 1 }; };
+  const hloop = () => {
+    if (!heroOn) return;
+    hx.clearRect(0, 0, HW, HH);
+    hLan.sort((a, b) => a.d - b.d).forEach(l => {
+      l.y -= l.v; l.sw += .012; l.f += .16; l.x += Math.sin(l.sw) * .2 * (.5 + l.d); if (l.a < 1) l.a += .008;
+      if (l.y < HH * .05) Object.assign(l, mkH());
+      const fl = .82 + Math.sin(l.f) * .1 + Math.sin(l.f * 2.7) * .08;
+      const k = l.a * Math.min(1, (l.y - HH * .05) / (HH * .25)), s = l.s, al = (.5 + l.d * .5) * k;
+      const g = hx.createRadialGradient(l.x, l.y + s * .3, 0, l.x, l.y + s * .3, s * 3.4);
+      g.addColorStop(0, `rgba(255,196,120,${.55 * al * fl})`); g.addColorStop(1, 'rgba(255,170,90,0)');
+      hx.fillStyle = g; hx.beginPath(); hx.arc(l.x, l.y + s * .3, s * 3.4, 0, 6.283); hx.fill();
+      hx.save(); hx.globalAlpha = al; hx.translate(l.x, l.y); hx.rotate(Math.sin(l.sw) * .06);
+      hx.drawImage(SPR.c, -s * .6, -s * .8, s * 1.2, s * 1.6); hx.restore();
+    });
+    requestAnimationFrame(hloop);
+  };
+  const heroFxOn = on => {
+    if (RM) return;
+    heroOn = on;
+    if (on) { hsize(); if (!hLan.length) hLan = Array.from({ length: innerWidth < 700 ? 12 : 22 }, () => mkH(HH * (.3 + Math.random() * .7))); requestAnimationFrame(hloop); }
+  };
+  addEventListener('resize', () => { if (heroOn) hsize(); });
+  if (hasG) ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: st => heroFxOn(st.isActive) });
+  heroFxOn(true);
+
+  /* ---------- flowers on the box ---------- */
+  const FX = window.FlowerFX;
+  if (FX) {
+    const kinds = ['blossom', 'rose', 'florets', 'blossom', 'leaf', 'rose'];
+    const fill = (el, list) => { el.innerHTML = list.map(([k, i, x, y, w, r]) => `<img src="${FX.url(k, i)}" alt="" style="left:${x}%;top:${y}%;--w:${w};width:${w};--r:${r}deg">`).join(''); };
+    // peeking out from under the lid (front + left side), positions are % of the face
+    $$('.peek').forEach(pk => {
+      const front = pk.dataset.peek === 'front', n = front ? 11 : 9, out = [];
+      for (let i = 0; i < n; i++) {
+        const t = (i + .5) / n, k = kinds[i % kinds.length], w = `calc(var(--W) * ${(.17 + Math.random() * .08).toFixed(3)})`;
+        out.push(front ? [k, i, 4 + t * 92, null, w, (Math.random() - .5) * 50] : [k, i + 2, null, 4 + t * 92, w, (Math.random() - .5) * 50]);
+      }
+      pk.innerHTML = out.map(([k, i, x, y, w, r]) => `<img src="${FX.url(k, i)}" alt="" style="${x != null ? `left:${x}%;` : `top:${y}%;`}width:${w};--r:${r}deg">`).join('');
+    });
+    // corsage behind the bow
+    fill($('#corsage'), [['leaf', 0, 14, 58, '30%', 200], ['leaf', 1, 86, 56, '28%', -20], ['rose', 0, 30, 46, '30%', -20], ['blossom', 1, 72, 40, '27%', 15], ['florets', 3, 50, 22, '28%', 0], ['blossom', 4, 54, 64, '22%', 40]]);
+    // a bed of flowers inside the box
+    $('.tissue').style.background = `url(${FX.bed(420, 420)}) center / cover`;
+    // a ring of flowers around the rising card
+    const ring = [];
+    const R2 = [[0, 0], [50, -3], [100, 0], [-3, 35], [103, 38], [-4, 70], [104, 72], [0, 100], [50, 103], [100, 100], [25, -4], [75, -4], [25, 104], [75, 104]];
+    R2.forEach(([x, y], i) => ring.push([['rose', 'blossom', 'florets', 'blossom'][i % 4], i, x, y, `${18 + (i % 3) * 6}%`, Math.random() * 360]));
+    fill($('#riseRing'), ring);
   }
 
   /* ---------- hero entrance ---------- */
@@ -195,7 +273,11 @@
       .to('.inglow', { opacity: 1, duration: .9, ease: 'power2.out' }, 1.3)
       .to('.beam', { opacity: .85, scaleY: 1, duration: 1.1, ease: 'power2.out' }, 1.4)
       .to('.gift__glow', { opacity: .9, scale: .6, duration: 1.4, ease: 'power2.out' }, 1.35)
-      .add(() => burst(r.left + r.width / 2, r.top + r.height * .42, innerWidth < 700 ? 60 : 110), 1.75)
+      .add(() => {
+        const bx = r.left + r.width / 2, by = r.top + r.height * .42;
+        burst(bx, by, innerWidth < 700 ? 40 : 70);
+        if (FX) FX.burst(bx, by, innerWidth < 700 ? 70 : 120, { up: true, speed: 12, spread: r.width * .4 });
+      }, 1.75)
       .to(lid, { '--lz': `${H * 3.2}px`, '--lx': `${r.width * .55}px`, '--lrx': '-28deg', '--lry': '22deg', duration: 1, ease: 'power2.in' }, 2.0)
       .to(lid, { opacity: 0, duration: .45, ease: 'power1.in' }, 2.5)
       .to('.shadow', { scale: .9, opacity: .7, duration: 1, ease: 'power2.out' }, 1.3)
@@ -203,18 +285,19 @@
       .to(rise, { '--rz': `${H * 1.05}px`, '--rr': 1, duration: 1.25, ease: 'back.out(1.15)' }, 2.55)
       .to(scene, { y: () => Math.min(innerHeight * .1, 80), duration: 1.3, ease: 'power2.inOut' }, 2.4)
       .to('.beam', { opacity: .4, duration: .8 }, 3.0)
-      // 4. fly into the card until its paper fills the screen, then dissolve into the hero
+      // 4. flowers bloom all around the name card
+      .fromTo('#riseRing img', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .7, ease: 'back.out(2)', stagger: { each: .04, from: 'random' } }, 2.95)
       .add(() => {
-        const c = $('.rise__card').getBoundingClientRect(), sr = scene.getBoundingClientRect();
-        const cx = c.left + c.width / 2, cy = c.top + c.height / 2;
-        gsap.set(scene, { transformOrigin: `${cx - sr.left}px ${cy - sr.top}px` });
-        gsap.to(scene, { scale: Math.max(innerWidth / c.width, innerHeight / c.height) * 1.9, x: `+=${innerWidth / 2 - cx}`, y: `+=${innerHeight / 2 - cy}`, duration: 1.15, ease: 'power3.in' });
-      }, 3.45)
-      .to('.beam, .shadow', { opacity: 0, duration: .5 }, 3.45)
-      .to('.gift__veil', { opacity: 1, duration: .5, ease: 'power1.in' }, 4.15)
-      .add(heroIn, 4.45)
-      .to(gift, { opacity: 0, duration: .9, ease: 'power2.inOut' }, 4.65)
-      .add(finish, 5.6);
+        if (!FX) return;
+        const c = $('.rise__card').getBoundingClientRect();
+        FX.burst(c.left + c.width / 2, c.top + c.height / 2, innerWidth < 700 ? 50 : 90, { speed: 10, spread: c.width * .8 });
+      }, 3.35)
+      .to(scene, { scale: 1.12, duration: 1.4, ease: 'power1.inOut' }, 3.3)
+      // 5. a flood of flowers fills the screen, the hero opens underneath, the flowers fall away
+      .add(() => {
+        if (!FX) { gsap.to(gift, { opacity: 0, duration: .8, onComplete: finish }); heroIn(); return; }
+        FX.flood(() => { gsap.set(gift, { opacity: 0 }); finish(); heroIn(); });
+      }, 3.85);
   };
   scene.addEventListener('click', open);
   $('#openBtn').addEventListener('click', open);
@@ -264,10 +347,19 @@
   const invTl = gsap.timeline({
     scrollTrigger: { trigger: '#invWrap', start: 'top 28px', end: '+=110%', scrub: .7, pin: true, anticipatePin: 1 }
   });
-  invTl.to('#band', { xPercent: 112, rotate: 3, duration: .32, ease: 'power2.in' })
-    .to('#vellum', { yPercent: -22, rotationX: -38, transformPerspective: 1400, transformOrigin: '50% 0%', duration: .62, ease: 'power2.inOut' }, .26)
-    .to('#vellum', { opacity: 0, duration: .3, ease: 'power1.in' }, .58)
-    .fromTo('.sheet .fl', { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: .4, stagger: .05, ease: 'power2.out' }, .3);
+  let gateBurst = false;
+  invTl.eventCallback('onUpdate', () => {
+    if (!gateBurst && invTl.progress() > .38 && FX) {
+      gateBurst = true;
+      const w = $('#invWrap').getBoundingClientRect();
+      FX.burst(innerWidth / 2, Math.max(120, w.top + innerHeight * .4), innerWidth < 700 ? 60 : 110, { speed: 11, spread: 40 });
+    }
+  });
+  invTl.to('#band', { xPercent: 112, rotate: 3, duration: .3, ease: 'power2.in' })
+    .to('#velL', { rotationY: 82, xPercent: -6, transformPerspective: 2600, transformOrigin: '0% 30%', duration: .6, ease: 'power2.inOut' }, .28)
+    .to('#velR', { rotationY: -82, xPercent: 6, transformPerspective: 2600, transformOrigin: '100% 30%', duration: .6, ease: 'power2.inOut' }, .28)
+    .to('#velL, #velR', { opacity: 0, duration: .3, ease: 'power1.in' }, .58)
+    .fromTo('.sheet .fl', { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: .4, stagger: .05, ease: 'power2.out' }, .36);
   ScrollTrigger.batch('.sheet .rv', {
     start: 'top 90%',
     onEnter: els => gsap.fromTo(els, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'power3.out', stagger: .08, overwrite: true })
@@ -277,9 +369,9 @@
   const pin = $('#evPin'), track = $('#evTrack'), orb = $('#orb'), clock = $('#evClock span');
   const SKY = [
     [0, '#ECE3FA', '#F1E8FB', 0, '#3F2A5C', '#7B6E91'],
-    [.16, '#FFF1D2', '#F3E9FB', 0, '#3F2A5C', '#7B6E91'],
-    [.34, '#FFE2C2', '#E7D9FA', 0, '#3F2A5C', '#6E5F86'],
-    [.6, '#F9CFD8', '#CDB8EE', .1, '#3F2A5C', '#5E4F77'],
+    [.16, '#FFE1EC', '#F6E6F8', 0, '#3F2A5C', '#7B6E91'],
+    [.34, '#FCD3E3', '#EBDDFA', 0, '#3F2A5C', '#6E5F86'],
+    [.6, '#F5BCD3', '#CDB8EE', .1, '#3F2A5C', '#5E4F77'],
     [.74, '#3E2C68', '#7A63B4', .85, '#FBF7FF', '#DCD2F2'],
     [1, '#1E1638', '#4B3A7E', 1, '#FBF7FF', '#D2C7EE']
   ];
@@ -350,6 +442,7 @@
   }));
   $('#rsvpForm').addEventListener('submit', e => {
     e.preventDefault();
+    if (FX) { const b = e.submitter ? e.submitter.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0 }; FX.burst(b.left + b.width / 2, b.top, 60, { up: true, speed: 11 }); }
     const txt = $('#replyBody').textContent;
     window.open(`https://wa.me/${C.rsvpWhatsApp}?text=${encodeURIComponent(`Dear Saanvi & Vivaan,\n${txt}\n${$('#replySign').textContent}`)}`, '_blank', 'noopener');
   });
@@ -359,33 +452,6 @@
   const lc = $('#lanterns'), lx = lc.getContext('2d');
   let LW, LH, WL, lan = [], diyas = [], stars = [], lanOn = false, lt = 0;
   const small = innerWidth < 700;
-  // one pre-drawn lantern sprite, scaled per lantern
-  const SPR = (() => {
-    const S = 64, c = document.createElement('canvas'); c.width = S * 1.2; c.height = S * 1.6;
-    const g = c.getContext('2d'), cx0 = c.width / 2, top = S * .12, bot = S * 1.42, tw = S * .44, bw = S * .3;
-    g.beginPath();
-    g.moveTo(cx0 - bw, bot);
-    g.bezierCurveTo(cx0 - bw - S * .05, bot - S * .6, cx0 - tw - S * .02, top + S * .35, cx0 - tw, top + S * .14);
-    g.quadraticCurveTo(cx0 - tw + S * .02, top, cx0, top);
-    g.quadraticCurveTo(cx0 + tw - S * .02, top, cx0 + tw, top + S * .14);
-    g.bezierCurveTo(cx0 + tw + S * .02, top + S * .35, cx0 + bw + S * .05, bot - S * .6, cx0 + bw, bot);
-    g.closePath();
-    const body = g.createLinearGradient(0, top, 0, bot);
-    body.addColorStop(0, '#C9683A'); body.addColorStop(.35, '#F09A4E'); body.addColorStop(.75, '#FFC979'); body.addColorStop(1, '#FFE7B0');
-    g.fillStyle = body; g.fill();
-    g.save(); g.clip();
-    const hi = g.createRadialGradient(cx0, bot, 2, cx0, bot - S * .2, S * .75);
-    hi.addColorStop(0, 'rgba(255,252,225,.95)'); hi.addColorStop(.5, 'rgba(255,224,150,.45)'); hi.addColorStop(1, 'rgba(255,200,120,0)');
-    g.fillStyle = hi; g.fillRect(0, 0, c.width, c.height);
-    g.strokeStyle = 'rgba(150,60,30,.28)'; g.lineWidth = 1.2;
-    [-.5, 0, .5].forEach(k => { g.beginPath(); g.moveTo(cx0 + k * tw * .9, top + 2); g.quadraticCurveTo(cx0 + k * tw * 1.05, (top + bot) / 2, cx0 + k * bw * .9, bot); g.stroke(); });
-    g.restore();
-    g.fillStyle = 'rgba(120,50,25,.7)'; g.beginPath(); g.ellipse(cx0, bot, bw, S * .045, 0, 0, 6.283); g.fill();
-    const fl = g.createRadialGradient(cx0, bot - S * .02, 0, cx0, bot - S * .02, S * .12);
-    fl.addColorStop(0, '#FFFFFF'); fl.addColorStop(.4, '#FFF1B8'); fl.addColorStop(1, 'rgba(255,190,90,0)');
-    g.fillStyle = fl; g.beginPath(); g.arc(cx0, bot - S * .02, S * .12, 0, 6.283); g.fill();
-    return { c, S };
-  })();
   const lsize = () => {
     LW = lc.clientWidth; LH = lc.clientHeight; WL = LH * .76;
     lc.width = LW * DPR; lc.height = LH * DPR; lx.setTransform(DPR, 0, 0, DPR, 0, 0);

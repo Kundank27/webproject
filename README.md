@@ -1,18 +1,18 @@
 # KAIRO · Website Portfolio
 
-🔗 **Live website: [kundank27.github.io/KAIRO](https://kundank27.github.io/KAIRO/)**
+🔗 **Live website: [kair-o.github.io](https://kair-o.github.io/)**
 
 | Demo | Live link |
 |---|---|
-| Velour (salon) | [kundank27.github.io/KAIRO/salon/velour](https://kundank27.github.io/KAIRO/salon/velour/) |
-| Kesar Koyla (restaurant) | [kundank27.github.io/KAIRO/restaurant/kesar-koyla](https://kundank27.github.io/KAIRO/restaurant/kesar-koyla/) |
-| Aurelle Estates (real estate) | [kundank27.github.io/KAIRO/real-estate/aurelle-estates](https://kundank27.github.io/KAIRO/real-estate/aurelle-estates/) |
-| Ayana (clinic) | [kundank27.github.io/KAIRO/clinic/ayana](https://kundank27.github.io/KAIRO/clinic/ayana/) |
-| Gravity (gym) | [kundank27.github.io/KAIRO/gym/gravity](https://kundank27.github.io/KAIRO/gym/gravity/) |
-| FORMA (gym) | [kundank27.github.io/KAIRO/gym/forma](https://kundank27.github.io/KAIRO/gym/forma/) |
-| KINETIC (gym) | [kundank27.github.io/KAIRO/gym/kinetic](https://kundank27.github.io/KAIRO/gym/kinetic/) |
-| Radhakrishnam (wedding planner) | [kundank27.github.io/KAIRO/wedding/radhakrishnam-event-planner](https://kundank27.github.io/KAIRO/wedding/radhakrishnam-event-planner/) |
-| Vishal & Shrashti (wedding invite) | [kundank27.github.io/KAIRO/wedding/vishal-shrashti](https://kundank27.github.io/KAIRO/wedding/vishal-shrashti/) |
+| Velour (salon) | [kair-o.github.io/salon/velour](https://kair-o.github.io/salon/velour/) |
+| Kesar Koyla (restaurant) | [kair-o.github.io/restaurant/kesar-koyla](https://kair-o.github.io/restaurant/kesar-koyla/) |
+| Aurelle Estates (real estate) | [kair-o.github.io/real-estate/aurelle-estates](https://kair-o.github.io/real-estate/aurelle-estates/) |
+| Ayana (clinic) | [kair-o.github.io/clinic/ayana](https://kair-o.github.io/clinic/ayana/) |
+| Gravity (gym) | [kair-o.github.io/gym/gravity](https://kair-o.github.io/gym/gravity/) |
+| FORMA (gym) | [kair-o.github.io/gym/forma](https://kair-o.github.io/gym/forma/) |
+| KINETIC (gym) | [kair-o.github.io/gym/kinetic](https://kair-o.github.io/gym/kinetic/) |
+| Radhakrishnam (wedding planner) | [kair-o.github.io/wedding/radhakrishnam-event-planner](https://kair-o.github.io/wedding/radhakrishnam-event-planner/) |
+| Vishal & Shrashti (wedding invite) | [kair-o.github.io/wedding/vishal-shrashti](https://kair-o.github.io/wedding/vishal-shrashti/) |
 
 Demo websites grouped by industry. The root `index.html` is the portfolio page that links to each one.
 

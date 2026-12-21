@@ -46,6 +46,7 @@ window.INVITE = {
   },
 
   rsvpWhatsApp: '919800000000',   // country code + number, no +
+  decorWhatsApp: '919800000000',  // number for decor shoot bookings
   rsvpBy: '15 February 2027',
   music: 'music/song.mp3'
 };

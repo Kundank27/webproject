@@ -166,6 +166,9 @@
     return { c, S };
   })();
 
+  const dBtn = $('#decorBtn');
+  if (dBtn) dBtn.href = `https://wa.me/${C.decorWhatsApp || C.rsvpWhatsApp}?text=${encodeURIComponent('Hi! I saw the décor in Saanvi & Vivaan\'s invitation and would like to book a décor shoot.')}`;
+
   /* ---------- decor video (its own section). The last 5 seconds are skipped. ---------- */
   const dv = $('#decorVid');
   const playV = () => { const pr = dv.play(); if (pr) pr.catch(() => {}); };

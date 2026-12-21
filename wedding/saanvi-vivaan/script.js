@@ -249,14 +249,18 @@
       .to('.cal__card', { y: 3, duration: .08, yoyo: true, repeat: 1, ease: 'power1.inOut' }, '<');
   });
 
-  /* invitation: belly band slides off, vellum lifts away */
+  /* invitation: the sheet pins for a moment, the band slides off and the vellum lifts away */
   const invTl = gsap.timeline({
-    scrollTrigger: { trigger: '#invite', start: 'top top', end: '+=150%', scrub: .6, pin: '.inv__stage', anticipatePin: 1 }
+    scrollTrigger: { trigger: '#invWrap', start: 'top 28px', end: '+=110%', scrub: .7, pin: true, anticipatePin: 1 }
   });
-  invTl.to('#band', { xPercent: 115, rotate: 4, duration: .3, ease: 'power2.in' })
-    .to('#vellum', { rotationX: -96, y: -40, duration: .55, ease: 'power2.inOut' }, .28)
-    .to('#vellum', { opacity: 0, duration: .15 }, .7)
-    .fromTo('.inv__arch > *', { y: 10, opacity: .35 }, { y: 0, opacity: 1, stagger: .02, duration: .3, ease: 'power2.out' }, .45);
+  invTl.to('#band', { xPercent: 112, rotate: 3, duration: .32, ease: 'power2.in' })
+    .to('#vellum', { yPercent: -22, rotationX: -38, transformPerspective: 1400, transformOrigin: '50% 0%', duration: .62, ease: 'power2.inOut' }, .26)
+    .to('#vellum', { opacity: 0, duration: .3, ease: 'power1.in' }, .58)
+    .fromTo('.sheet .fl', { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: .4, stagger: .05, ease: 'power2.out' }, .3);
+  ScrollTrigger.batch('.sheet .rv', {
+    start: 'top 90%',
+    onEnter: els => gsap.fromTo(els, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'power3.out', stagger: .08, overwrite: true })
+  });
 
   /* events: horizontal journey, sky runs from morning to night */
   const pin = $('#evPin'), track = $('#evTrack'), orb = $('#orb'), clock = $('#evClock span');
@@ -340,39 +344,148 @@
   });
   render();
 
-  /* ---------- sky lanterns on the closing ---------- */
+  /* ---------- closing: a lake at night, sky lanterns rising, diyas floating ---------- */
   const lc = $('#lanterns'), lx = lc.getContext('2d');
-  let LW, LH, lan = [], lanOn = false;
-  const lsize = () => { LW = lc.clientWidth; LH = lc.clientHeight; lc.width = LW * DPR; lc.height = LH * DPR; lx.setTransform(DPR, 0, 0, DPR, 0, 0); };
-  const mkLan = y => ({ x: Math.random() * LW, y: y ?? LH + 40, s: 8 + Math.random() * 16, v: .25 + Math.random() * .55, sw: Math.random() * 6.28, f: Math.random() * 6.28 });
+  let LW, LH, WL, lan = [], diyas = [], stars = [], lanOn = false, lt = 0;
+  const small = innerWidth < 700;
+  // one pre-drawn lantern sprite, scaled per lantern
+  const SPR = (() => {
+    const S = 64, c = document.createElement('canvas'); c.width = S * 1.2; c.height = S * 1.6;
+    const g = c.getContext('2d'), cx0 = c.width / 2, top = S * .12, bot = S * 1.42, tw = S * .44, bw = S * .3;
+    g.beginPath();
+    g.moveTo(cx0 - bw, bot);
+    g.bezierCurveTo(cx0 - bw - S * .05, bot - S * .6, cx0 - tw - S * .02, top + S * .35, cx0 - tw, top + S * .14);
+    g.quadraticCurveTo(cx0 - tw + S * .02, top, cx0, top);
+    g.quadraticCurveTo(cx0 + tw - S * .02, top, cx0 + tw, top + S * .14);
+    g.bezierCurveTo(cx0 + tw + S * .02, top + S * .35, cx0 + bw + S * .05, bot - S * .6, cx0 + bw, bot);
+    g.closePath();
+    const body = g.createLinearGradient(0, top, 0, bot);
+    body.addColorStop(0, '#C9683A'); body.addColorStop(.35, '#F09A4E'); body.addColorStop(.75, '#FFC979'); body.addColorStop(1, '#FFE7B0');
+    g.fillStyle = body; g.fill();
+    g.save(); g.clip();
+    const hi = g.createRadialGradient(cx0, bot, 2, cx0, bot - S * .2, S * .75);
+    hi.addColorStop(0, 'rgba(255,252,225,.95)'); hi.addColorStop(.5, 'rgba(255,224,150,.45)'); hi.addColorStop(1, 'rgba(255,200,120,0)');
+    g.fillStyle = hi; g.fillRect(0, 0, c.width, c.height);
+    g.strokeStyle = 'rgba(150,60,30,.28)'; g.lineWidth = 1.2;
+    [-.5, 0, .5].forEach(k => { g.beginPath(); g.moveTo(cx0 + k * tw * .9, top + 2); g.quadraticCurveTo(cx0 + k * tw * 1.05, (top + bot) / 2, cx0 + k * bw * .9, bot); g.stroke(); });
+    g.restore();
+    g.fillStyle = 'rgba(120,50,25,.7)'; g.beginPath(); g.ellipse(cx0, bot, bw, S * .045, 0, 0, 6.283); g.fill();
+    const fl = g.createRadialGradient(cx0, bot - S * .02, 0, cx0, bot - S * .02, S * .12);
+    fl.addColorStop(0, '#FFFFFF'); fl.addColorStop(.4, '#FFF1B8'); fl.addColorStop(1, 'rgba(255,190,90,0)');
+    g.fillStyle = fl; g.beginPath(); g.arc(cx0, bot - S * .02, S * .12, 0, 6.283); g.fill();
+    return { c, S };
+  })();
+  const lsize = () => {
+    LW = lc.clientWidth; LH = lc.clientHeight; WL = LH * .76;
+    lc.width = LW * DPR; lc.height = LH * DPR; lx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    stars = Array.from({ length: small ? 50 : 110 }, () => ({ x: Math.random() * LW, y: Math.random() * WL * .7, r: Math.random() * 1.2 + .3, p: Math.random() * 6.28 }));
+    const nD = small ? 9 : 16;
+    diyas = Array.from({ length: nD }, (_, i) => {
+      const d = Math.random();                       // 0 far .. 1 near
+      return { x: (i + Math.random() * .8) / nD * LW, d, y: WL + 10 + d * (LH - WL - 40), s: 7 + d * 11, v: (Math.random() - .5) * .18, b: Math.random() * 6.28, f: Math.random() * 6.28 };
+    }).sort((a, b) => a.d - b.d);
+  };
+  const mkLan = (y, fromWater) => {
+    const d = Math.random();                         // depth: 0 far, 1 near
+    return { x: Math.random() * LW, y: y ?? WL + 10, d, s: 9 + d * d * 26, v: .18 + d * .5, sw: Math.random() * 6.28, f: Math.random() * 6.28, a: fromWater ? 0 : 1, rot: (Math.random() - .5) * .1 };
+  };
+  const drawLantern = l => {
+    const fl = .82 + Math.sin(l.f) * .1 + Math.sin(l.f * 2.7) * .08;
+    const k = Math.min(1, l.a) * Math.min(1, (l.y + 40) / (WL * .35));          // fades near the top
+    const s = l.s, al = (.45 + l.d * .55) * k;
+    const g = lx.createRadialGradient(l.x, l.y + s * .3, 0, l.x, l.y + s * .3, s * 3.6);
+    g.addColorStop(0, `rgba(255,196,120,${.5 * al * fl})`); g.addColorStop(1, 'rgba(255,170,90,0)');
+    lx.fillStyle = g; lx.beginPath(); lx.arc(l.x, l.y + s * .3, s * 3.6, 0, 6.283); lx.fill();
+    lx.save(); lx.globalAlpha = al; lx.translate(l.x, l.y); lx.rotate(Math.sin(l.sw) * .06 + l.rot);
+    const w = s * 1.2, h = s * 1.6; lx.drawImage(SPR.c, -w / 2, -h / 2, w, h);
+    lx.restore();
+    // reflection on the lake
+    if (l.y < WL) {
+      const ry = WL + (WL - l.y) * .35, ra = al * .28 * fl * Math.max(0, 1 - (WL - l.y) / WL);
+      if (ra > .01) {
+        const rg = lx.createRadialGradient(l.x, ry, 0, l.x, ry, s * 1.6);
+        rg.addColorStop(0, `rgba(255,205,140,${ra})`); rg.addColorStop(1, 'rgba(255,205,140,0)');
+        lx.fillStyle = rg; lx.save(); lx.translate(l.x, ry); lx.scale(1, 2.2); lx.translate(-l.x, -ry); lx.beginPath(); lx.arc(l.x, ry, s * 1.6, 0, 6.283); lx.fill(); lx.restore();
+      }
+    }
+  };
+  const drawDiya = d => {
+    const bob = Math.sin(lt * 1.4 + d.b) * 1.6 * (.4 + d.d), x = d.x, y = d.y + bob, s = d.s;
+    const fl = .85 + Math.sin(d.f) * .1 + Math.sin(d.f * 3.1) * .06;
+    // reflection streak
+    const rg = lx.createLinearGradient(0, y, 0, y + s * 5);
+    rg.addColorStop(0, `rgba(255,190,110,${.35 * fl})`); rg.addColorStop(1, 'rgba(255,190,110,0)');
+    lx.fillStyle = rg;
+    for (let i = 0; i < 5; i++) { const yy = y + s * (.4 + i * .9), wv = Math.sin(lt * 3 + i + d.b) * s * .25; lx.fillRect(x - s * .5 + wv, yy, s * (1 - i * .14), s * .22); }
+    // glow
+    const g = lx.createRadialGradient(x, y - s * .9, 0, x, y - s * .9, s * 3.4);
+    g.addColorStop(0, `rgba(255,200,120,${.55 * fl})`); g.addColorStop(1, 'rgba(255,170,90,0)');
+    lx.fillStyle = g; lx.beginPath(); lx.arc(x, y - s * .9, s * 3.4, 0, 6.283); lx.fill();
+    // clay bowl
+    const cg = lx.createLinearGradient(0, y - s * .25, 0, y + s * .45);
+    cg.addColorStop(0, '#D4733F'); cg.addColorStop(1, '#6E2A14');
+    lx.fillStyle = cg; lx.beginPath(); lx.ellipse(x, y - s * .2, s * .95, s * .58, 0, 0, Math.PI); lx.fill();
+    lx.fillStyle = '#E8955A'; lx.beginPath(); lx.ellipse(x, y - s * .2, s * .95, s * .16, 0, 0, 6.283); lx.fill();
+    lx.fillStyle = '#5A2412'; lx.beginPath(); lx.ellipse(x, y - s * .22, s * .75, s * .1, 0, 0, 6.283); lx.fill();
+    // flame
+    const fh = s * 1.15 * fl, fx = x + Math.sin(d.f * .7) * s * .06;
+    const fg = lx.createLinearGradient(0, y - s * .3 - fh, 0, y - s * .25);
+    fg.addColorStop(0, 'rgba(255,150,60,.0)'); fg.addColorStop(.25, 'rgba(255,170,70,.95)'); fg.addColorStop(.7, '#FFE9A8'); fg.addColorStop(1, '#FFFFFF');
+    lx.fillStyle = fg; lx.beginPath();
+    lx.moveTo(fx, y - s * .3 - fh);
+    lx.quadraticCurveTo(x + s * .34, y - s * .45, x, y - s * .24);
+    lx.quadraticCurveTo(x - s * .34, y - s * .45, fx, y - s * .3 - fh);
+    lx.fill();
+  };
   const lloop = () => {
     if (!lanOn) return;
+    lt += 1 / 60;
     lx.clearRect(0, 0, LW, LH);
+    // sky
+    const sky = lx.createLinearGradient(0, 0, 0, WL);
+    sky.addColorStop(0, '#1C1433'); sky.addColorStop(.55, '#3A2A63'); sky.addColorStop(.88, '#7A64B2'); sky.addColorStop(1, '#B8A4E3');
+    lx.fillStyle = sky; lx.fillRect(0, 0, LW, WL);
+    stars.forEach(t => { lx.globalAlpha = .35 + Math.sin(lt * 1.5 + t.p) * .3; lx.fillStyle = '#fff'; lx.beginPath(); lx.arc(t.x, t.y, t.r, 0, 6.283); lx.fill(); });
+    lx.globalAlpha = 1;
+    // moon
+    const mx = LW * .82, my = WL * .16, mr = small ? 18 : 26;
+    const mg = lx.createRadialGradient(mx, my, mr * .6, mx, my, mr * 5);
+    mg.addColorStop(0, 'rgba(235,228,255,.35)'); mg.addColorStop(1, 'rgba(235,228,255,0)');
+    lx.fillStyle = mg; lx.beginPath(); lx.arc(mx, my, mr * 5, 0, 6.283); lx.fill();
+    lx.fillStyle = '#F4F0FF'; lx.beginPath(); lx.arc(mx, my, mr, 0, 6.283); lx.fill();
+    // lake
+    const lake = lx.createLinearGradient(0, WL, 0, LH);
+    lake.addColorStop(0, '#8C77C4'); lake.addColorStop(.18, '#4E3B80'); lake.addColorStop(1, '#1B1330');
+    lx.fillStyle = lake; lx.fillRect(0, WL, LW, LH - WL);
+    lx.fillStyle = 'rgba(255,255,255,.08)';
+    for (let i = 0; i < 26; i++) { const yy = WL + Math.pow(i / 26, 1.6) * (LH - WL), off = (lt * (12 + i) + i * 97) % (LW + 200) - 100; lx.fillRect(off, yy, 40 + i * 4, 1); lx.fillRect(LW - off, yy + 3, 30 + i * 3, 1); }
+    // moon path on the water
+    const mp = lx.createLinearGradient(0, WL, 0, LH);
+    mp.addColorStop(0, 'rgba(240,235,255,.25)'); mp.addColorStop(1, 'rgba(240,235,255,0)');
+    lx.fillStyle = mp;
+    for (let i = 0; i < 14; i++) { const yy = WL + 4 + i * (LH - WL) / 14, w = 30 - i + Math.sin(lt * 2 + i) * 8; lx.fillRect(mx - w / 2 + Math.sin(lt + i) * 6, yy, w, 2); }
+    // lanterns: far ones first
+    lan.sort((a, b) => a.d - b.d);
     lan.forEach(l => {
-      l.y -= l.v * (l.s / 14); l.sw += .01; l.f += .15; l.x += Math.sin(l.sw) * .25;
-      if (l.y < -60) Object.assign(l, mkLan());
-      const a = Math.min(1, l.y / (LH * .35)), fl = .85 + Math.sin(l.f) * .15, s = l.s;
-      const g = lx.createRadialGradient(l.x, l.y, 0, l.x, l.y, s * 3.2);
-      g.addColorStop(0, `rgba(255,200,130,${.35 * a * fl})`); g.addColorStop(1, 'rgba(255,200,130,0)');
-      lx.fillStyle = g; lx.beginPath(); lx.arc(l.x, l.y, s * 3.2, 0, 6.283); lx.fill();
-      lx.fillStyle = `rgba(255,${200 + 30 * fl | 0},150,${.95 * a})`;
-      lx.beginPath();
-      lx.moveTo(l.x - s * .55, l.y - s * .8); lx.lineTo(l.x + s * .55, l.y - s * .8);
-      lx.lineTo(l.x + s * .42, l.y + s * .7); lx.lineTo(l.x - s * .42, l.y + s * .7); lx.closePath(); lx.fill();
-      lx.fillStyle = `rgba(255,245,220,${.9 * a * fl})`; lx.fillRect(l.x - s * .18, l.y + s * .45, s * .36, s * .2);
+      l.y -= l.v; l.sw += .012; l.f += .16; l.x += Math.sin(l.sw) * .22 * (.5 + l.d); if (l.a < 1) l.a += .01;
+      if (l.y < -80) Object.assign(l, mkLan(undefined, true));
+      drawLantern(l);
     });
+    diyas.forEach(d => { d.f += .2; d.x += d.v; if (d.x < -30) d.x = LW + 30; if (d.x > LW + 30) d.x = -30; drawDiya(d); });
     requestAnimationFrame(lloop);
   };
   ScrollTrigger.create({
     trigger: '.close', start: 'top bottom', end: 'bottom top',
     onToggle: s => {
       lanOn = s.isActive && !RM;
-      if (lanOn) { lsize(); if (!lan.length) lan = Array.from({ length: innerWidth < 700 ? 16 : 30 }, () => mkLan(Math.random() * LH)); requestAnimationFrame(lloop); }
-      // fewer buds over the night sky
+      if (lanOn) { lsize(); if (!lan.length) lan = Array.from({ length: small ? 16 : 30 }, () => mkLan(Math.random() * WL)); requestAnimationFrame(lloop); }
       budsOn = !RM && !s.isActive;
     }
   });
   addEventListener('resize', () => { if (lanOn) lsize(); });
+
+  // dates: a script ampersand
+  $$('.when__t, .vellum__d').forEach(el => { el.innerHTML = el.textContent.replace('&', '<i class="amp">&amp;</i>'); });
 
   // the box is visible before scrolling is allowed; skip the intro with ?open
   if (/[?&]open\b/.test(location.search)) { opened = true; finish(); heroIn(); }

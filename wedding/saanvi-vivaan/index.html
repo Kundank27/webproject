@@ -118,23 +118,52 @@
   </div>
 </section>
 
-<!-- ============ INVITATION: vellum lift ============ -->
+<!-- ============ INVITATION: vellum lift + botanical stationery ============ -->
 <section class="inv" id="invite">
-  <div class="inv__stage">
-    <div class="inv__card" id="invCard">
-      <div class="inv__arch">
-        <p class="inv__om" data-k="invocation"></p>
-        <p class="inv__shloka" data-k="shloka"></p>
-        <p class="inv__line" data-k="inviteLine"></p>
-        <p class="inv__name" data-k="bride"></p>
-        <p class="inv__fam"><span data-f="bride.rel"></span> <span data-f="bride.parents"></span></p>
-        <p class="inv__amp">&amp;</p>
-        <p class="inv__name" data-k="groom"></p>
-        <p class="inv__fam"><span data-f="groom.rel"></span> <span data-f="groom.parents"></span></p>
-        <div class="inv__rule"><i></i><b>✦</b><i></i></div>
-        <p class="inv__when"><span data-k="dateText"></span><br /><span data-v="name"></span>, <span data-k="city"></span></p>
+  <div class="inv__wrap" id="invWrap">
+    <div class="sheet__under" aria-hidden="true"></div>
+    <article class="sheet" id="invCard">
+      <div class="sheet__deco" aria-hidden="true">
+        <svg class="arch" viewBox="0 0 1000 1600" preserveAspectRatio="none">
+          <defs><linearGradient id="silv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9BCEB" /><stop offset=".45" stop-color="#8E7CC3" /><stop offset=".7" stop-color="#D8CEF2" /><stop offset="1" stop-color="#9C86D6" /></linearGradient></defs>
+          <path d="M120 1600 V560 C120 360 270 280 370 238 C440 208 474 176 500 92 C526 176 560 208 630 238 C730 280 880 360 880 560 V1600" fill="none" stroke="url(#silv)" stroke-width="4" vector-effect="non-scaling-stroke" />
+          <path d="M148 1600 V568 C148 382 286 306 382 268 C446 242 480 214 500 146 C520 214 554 242 618 268 C714 306 852 382 852 568 V1600" fill="none" stroke="url(#silv)" stroke-width="1.4" vector-effect="non-scaling-stroke" />
+        </svg>
+        <img class="fl fl--wis" src="img/decor/wisteria.webp" alt="" />
+        <img class="fl fl--wisw" src="img/decor/wisteria-white.webp" alt="" />
+        <img class="fl fl--lil" src="img/decor/lilac.webp" alt="" />
+        <img class="fl fl--lil2" src="img/decor/lilac.webp" alt="" />
       </div>
-    </div>
+
+      <div class="sheet__in">
+        <div class="medal rv"><span class="medal__om">ॐ</span></div>
+        <p class="pill rv"><span data-k="invocation"></span><small data-k="invocationRoman"></small></p>
+        <div class="shloka rv">
+          <p class="shloka__hi" data-k="shloka"></p>
+          <p class="shloka__en" data-k="shlokaRoman"></p>
+        </div>
+        <p class="inv__line rv" data-k="inviteLine"></p>
+
+        <h2 class="inv__name rv" data-k="bride"></h2>
+        <p class="inv__rel rv"><span data-f="bride.rel"></span> <b data-f="bride.parents"></b></p>
+        <p class="inv__eld rv" data-f="bride.elders"></p>
+
+        <p class="weds rv"><i></i><span>weds</span><i></i></p>
+
+        <h2 class="inv__name rv" data-k="groom"></h2>
+        <p class="inv__rel rv"><span data-f="groom.rel"></span> <b data-f="groom.parents"></b></p>
+        <p class="inv__eld rv" data-f="groom.elders"></p>
+
+        <div class="when rv">
+          <span class="when__d" data-k="dateDays"></span>
+          <b class="when__t" data-k="dateText"></b>
+          <span class="when__v"><span data-v="name"></span> · <span data-k="city"></span></span>
+        </div>
+        <p class="compl rv" data-k="compliments"></p>
+        <span class="mini-seal rv"><b>SV</b></span>
+      </div>
+    </article>
+
     <!-- the vellum sheet on top -->
     <div class="vellum" id="vellum">
       <div class="vellum__in">
@@ -143,7 +172,7 @@
         <span class="vellum__d" data-k="dateText"></span>
       </div>
     </div>
-    <div class="band" id="band"><span>Keep scrolling to lift</span></div>
+    <div class="band" id="band"><span>Scroll to lift the vellum</span></div>
   </div>
 </section>
 
@@ -223,6 +252,7 @@
   </div>
 </section>
 
+<div class="dusk" aria-hidden="true"></div>
 <!-- ============ CLOSING ============ -->
 <section class="close" id="closing">
   <canvas id="lanterns" aria-hidden="true"></canvas>

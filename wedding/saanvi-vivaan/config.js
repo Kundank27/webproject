@@ -14,16 +14,20 @@ window.INVITE = {
   month: { year: 2027, index: 2 },   // March (0 = January)
   days: [6, 7],                      // dates stamped on the calendar
   dateText: '6 & 7 March 2027',
+  dateDays: 'Saturday & Sunday',
+  compliments: 'With best compliments from the Mehra & Khanna families',
   city: 'Jaipur, Rajasthan',
 
   invocation: '॥ श्री गणेशाय नमः ॥',
+  invocationRoman: 'Shree Ganeshaya Namah',
   shloka: 'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥',
+  shlokaRoman: 'Vakratunda Mahakaya Suryakoti Samaprabha\nNirvighnam Kuru Me Deva Sarvakaryeshu Sarvada',
 
   inviteLine: 'With the blessings of the Almighty and our elders, we joyfully invite you and your family to celebrate the wedding of',
 
   families: {
-    bride: { rel: 'Daughter of', parents: 'Mrs. Ritu & Mr. Alok Mehra' },
-    groom: { rel: 'Son of', parents: 'Mrs. Kavita & Mr. Sanjay Khanna' }
+    bride: { rel: 'Daughter of', parents: 'Mrs. Ritu & Mr. Alok Mehra', elders: 'Granddaughter of Smt. Usha & Late Shri Ramesh Chandra Mehra' },
+    groom: { rel: 'Son of', parents: 'Mrs. Kavita & Mr. Sanjay Khanna', elders: 'Grandson of Smt. Sushila & Shri Harbans Lal Khanna' }
   },
 
   events: [

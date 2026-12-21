@@ -243,10 +243,85 @@
     fill($('#riseRing'), ring);
   }
 
+  /* ---------- hero scene: wisteria canopy + a painted flower bed ---------- */
+  (() => {
+    const can = $('#canopy');
+    if (can && window.FlowerFX) {
+      const SPc = FlowerFX.sprites(), d = Math.min(devicePixelRatio || 1, 2), small = innerWidth < 700;
+      const HH0 = innerHeight;
+      const raceme = (pal, sw, len) => {
+        // a painted wisteria-like raceme: wide at the top, tapering to a point
+        const c = document.createElement('canvas'); c.width = sw * d; c.height = len * d;
+        Object.assign(c.style, { width: sw + 'px', height: len + 'px' });
+        const g = c.getContext('2d'); g.scale(d, d);
+        const steps = Math.round(len / 5);
+        for (let i = 0; i < steps; i++) {
+          const t = i / steps, y = 8 + t * (len - 18), half = sw * .42 * (1 - t * .82), sz = sw * (.34 - t * .2);
+          for (let k = 0; k < 2; k++) {
+            const img = Math.random() < .55 ? SPc.petal[pal] : (Math.random() < .5 ? SPc.florets[pal] : SPc.blossom[pal]);
+            const x = sw / 2 + (Math.random() - .5) * 2 * half, s2 = sz * (.8 + Math.random() * .5);
+            g.save(); g.globalAlpha = .75 + (1 - t) * .25; g.translate(x, y); g.rotate(Math.random() * 6.283); g.drawImage(img, -s2 / 2, -s2 / 2, s2, s2); g.restore();
+          }
+        }
+        return c;
+      };
+      const n = small ? 9 : 17, frag = document.createDocumentFragment();
+      // leafy, flowery band along the very top
+      const band = document.createElement('canvas'), bw = innerWidth * 1.04, bh = small ? 70 : 96;
+      band.width = bw * d; band.height = bh * d; Object.assign(band.style, { position: 'absolute', left: '0', top: '-14px', width: bw + 'px', height: bh + 'px', zIndex: 3 });
+      const bg = band.getContext('2d'); bg.scale(d, d);
+      for (let x = -20; x < bw + 20; x += small ? 16 : 20) {
+        const leafy = Math.random() < .35, pool = leafy ? SPc.leaf : (Math.random() < .5 ? SPc.blossom : Math.random() < .5 ? SPc.rose : SPc.florets);
+        const img = pool[(Math.random() * pool.length) | 0], sz = (small ? 34 : 46) * (.8 + Math.random() * .6);
+        bg.save(); bg.translate(x, bh * (.25 + Math.random() * .4)); bg.rotate(leafy ? 1.2 + Math.random() * 1.2 : Math.random() * 6.283); bg.drawImage(img, -sz / 2, -sz / 2, sz, sz); bg.restore();
+      }
+      frag.appendChild(band);
+      const pals = [0, 1, 2, 3, 4];
+      for (let i = 0; i < n; i++) {
+        const t = i / (n - 1), edge = Math.abs(t - .5) * 2;
+        const sw = (small ? 40 : 62) * (.85 + Math.random() * .35);
+        const len = HH0 * ((small ? .14 : .16) + edge * (small ? .16 : .2) + Math.random() * .06);
+        const c = raceme(pals[i % pals.length], sw, len);
+        c.style.cssText += `position:absolute;left:${(t * 100).toFixed(1)}%;top:${small ? 20 : 26}px;margin-left:${-sw / 2}px;transform-origin:50% 0;animation:gsway ${(7 + Math.random() * 4).toFixed(1)}s ease-in-out ${(-Math.random() * 9).toFixed(1)}s infinite;filter:drop-shadow(0 6px 8px rgba(63,42,92,.14));z-index:${i % 2 ? 1 : 2}`;
+        frag.appendChild(c);
+        if (!small && i < n - 1) { // a second, shorter raceme in between
+          const c2 = raceme(pals[(i + 2) % 5], sw * .8, len * .6);
+          c2.style.cssText += `position:absolute;left:${((t + .5 / (n - 1)) * 100).toFixed(1)}%;top:22px;margin-left:${-sw * .4}px;transform-origin:50% 0;animation:gsway ${(8 + Math.random() * 3).toFixed(1)}s ease-in-out ${(-Math.random() * 9).toFixed(1)}s infinite;opacity:.85;z-index:0`;
+          frag.appendChild(c2);
+        }
+      }
+      can.innerHTML = ''; can.appendChild(frag);
+    }
+    const cv = $('#heroBed'); if (!cv || !window.FlowerFX) return;
+    const SP = FlowerFX.sprites();
+    const draw = () => {
+      const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+      cv.width = w * d; cv.height = h * d; const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
+      const small = w < 700, rows = 7;
+      for (let r = 0; r < rows; r++) {
+        const k = r / (rows - 1), y0 = h * (.14 + k * .8), s = (small ? 24 : 30) + k * (small ? 36 : 58), step = s * .42;
+        for (let x = -s; x < w + s; x += step * (0.7 + Math.random() * .6)) {
+          const pool = Math.random() < .16 ? SP.leaf : Math.random() < .5 ? SP.blossom : Math.random() < .5 ? SP.rose : SP.florets;
+          const img = pool[(Math.random() * pool.length) | 0], ss = s * (.75 + Math.random() * .5);
+          g.save(); g.translate(x, y0 + (Math.random() - .5) * s * 1.1); g.rotate(Math.random() * 6.283); g.drawImage(img, -ss / 2, -ss / 2, ss, ss); g.restore();
+        }
+        if (r < rows - 1) { g.fillStyle = `rgba(246,236,250,${.3 - k * .2})`; g.fillRect(0, 0, w, h); }
+      }
+      // soften the top edge into the sky
+      g.globalCompositeOperation = 'destination-out';
+      const fg = g.createLinearGradient(0, 0, 0, h * .3); fg.addColorStop(0, 'rgba(0,0,0,1)'); fg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = fg; g.fillRect(0, 0, w, h * .3); g.globalCompositeOperation = 'source-over';
+    };
+    draw();
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 250); });
+  })();
+
   /* ---------- hero entrance ---------- */
   const heroIn = () => {
     if (!hasG) return;
-    gsap.fromTo('.hero__img > *', { scale: 1.22 }, { scale: 1.08, duration: 3, ease: 'power3.out' });
+    gsap.fromTo('#canopy canvas', { yPercent: -40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 2.2, ease: 'power3.out', stagger: { each: .06, from: 'center' } });
+    gsap.fromTo('.hero__bed, .hero__lilac', { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 2, ease: 'power3.out', delay: .2 });
+    gsap.fromTo('.hero__palace', { y: 40, opacity: 0 }, { y: 0, opacity: .45, duration: 2.4, ease: 'power2.out', delay: .3 });
     gsap.fromTo('.names__n .ch', { yPercent: 70, opacity: 0, filter: 'blur(8px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 1.6, ease: 'power4.out', stagger: .05, delay: .2 });
     gsap.fromTo('.h-in', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4, ease: 'power3.out', stagger: .12, delay: .6 });
   };
@@ -343,7 +418,8 @@
   gsap.to('#prog', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
 
   /* hero parallax */
-  gsap.to('.hero__img', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('#canopy', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero__palace', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.hero__in', { yPercent: -30, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 30%', scrub: true } });
 
   /* generic reveals */
@@ -374,9 +450,8 @@
     }
   });
   invTl.to('#band', { xPercent: 112, rotate: 3, duration: .3, ease: 'power2.in' })
-    .to('#velL', { rotationY: 82, xPercent: -6, transformPerspective: 2600, transformOrigin: '0% 30%', duration: .6, ease: 'power2.inOut' }, .28)
-    .to('#velR', { rotationY: -82, xPercent: 6, transformPerspective: 2600, transformOrigin: '100% 30%', duration: .6, ease: 'power2.inOut' }, .28)
-    .to('#velL, #velR', { opacity: 0, duration: .3, ease: 'power1.in' }, .58)
+    .to('#velL .vellum__in', { y: -30, scale: .96, opacity: 0, duration: .22, ease: 'power2.in' }, .1)
+    .to('#velL', { opacity: 0, scale: 1.035, duration: .46, ease: 'power2.inOut' }, .32)
     .fromTo('.sheet .fl', { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: .4, stagger: .05, ease: 'power2.out' }, .36);
   ScrollTrigger.batch('.sheet .rv', {
     start: 'top 90%',
@@ -384,7 +459,8 @@
   });
 
   /* events: horizontal journey, sky runs from morning to night */
-  const pin = $('#evPin'), track = $('#evTrack'), orb = $('#orb'), clock = $('#evClock span');
+  const pin = $('#evPin'), track = $('#evTrack'), orb = $('#orb'), clock = $('#evClock span'), skyPath = $('#skyPath');
+  let skyW = 0, skyH = 0;
   const SKY = [
     [0, '#ECE3FA', '#F1E8FB', 0, '#3F2A5C', '#7B6E91'],
     [.16, '#FFE1EC', '#F6E6F8', 0, '#3F2A5C', '#7B6E91'],
@@ -405,8 +481,21 @@
     pin.style.setProperty('--tx', dark ? '#FBF7FF' : '#3F2A5C');
     pin.style.setProperty('--tx2', dark ? '#DCD2F2' : '#6E5F86');
     const w = pin.clientWidth, h = pin.clientHeight;
-    const ang = Math.PI * (1 - p);
-    orb.style.transform = `translate(${w / 2 + Math.cos(ang) * w * .42}px, ${h * .62 - Math.sin(ang) * h * .5}px)`;
+    const mob = w < 700, cxp = w / 2, cyp = h * (mob ? .5 : .62), rx = w * (mob ? .46 : .42), ry = h * (mob ? .34 : .56);
+    const A0 = Math.PI * .9, A1 = Math.PI * .25, P = a => [cxp + Math.cos(a) * rx, cyp - Math.sin(a) * ry];
+    if (w !== skyW || h !== skyH) {
+      skyW = w; skyH = h;
+      const [x0, y0] = P(A0), [x1, y1] = P(A1);
+      const d = `M${x0.toFixed(1)} ${y0.toFixed(1)} A${rx} ${ry} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+      skyPath.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      skyPath.querySelectorAll('path').forEach(el => el.setAttribute('d', d));
+    }
+    $('.sp-done', skyPath).style.strokeDasharray = `${p.toFixed(4)} 1`;
+    const [ox, oy] = P(A0 + (A1 - A0) * p);
+    orb.style.transform = `translate(${ox}px, ${oy}px)`;
+    const nightV = Math.min(1, Math.max(0, (p - .6) / .16));
+    orb.style.setProperty('--n', nightV.toFixed(3));
+    pin.classList.toggle('is-night', nightV > .5);
     const mins = 11 * 60 + p * 11 * 60, hh = Math.floor(mins / 60), mm = Math.floor(mins % 60 / 15) * 15;
     clock.textContent = `${((hh + 11) % 12) + 1}:${pad(mm)} ${hh >= 12 ? 'PM' : 'AM'}`;
   };

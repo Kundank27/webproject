@@ -205,6 +205,7 @@ window.FlowerFX = (() => {
       }, coverAt);
       start();
     },
+    sprites() { return build(); },
     url(kind = 'blossom', i = 0) { build(); const a = SP[kind]; return a[i % a.length].toDataURL('image/png'); },
     bed(w, h) {
       // a dense bed of flowers, for the inside of the box

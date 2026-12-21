@@ -586,32 +586,16 @@
   gsap.from('.bridal .eyebrow, .bridal__list li', { y: 30, opacity: 0, duration: 1, stagger: .08, ease: EXPO, scrollTrigger: { trigger: '.bridal__copy', start: 'top 70%' } });
 
   /* =====================================================
-     7. ARTISTS: a portrait follows the cursor
+     7. ARTISTS: portrait rows, hover focuses one artist
      ===================================================== */
-  const floatEl = $('#artistFloat');
-  const floatImg = $('img', floatEl);
   const rows = $$('#artistList li');
   rows.forEach(li => {
     const m = document.createElement('img');
-    m.className = 'artists__img-m'; m.src = li.dataset.img; m.alt = ''; m.loading = 'lazy';
+    m.className = 'artists__img-m'; m.src = li.dataset.img; m.alt = li.querySelector('b').textContent; m.loading = 'lazy';
     li.prepend(m);
   });
-  if (!isTouch) {
-    const fx = gsap.quickTo(floatEl, 'x', { duration: .6, ease: 'power3' });
-    const fy = gsap.quickTo(floatEl, 'y', { duration: .6, ease: 'power3' });
-    const fr = gsap.quickTo(floatEl, 'rotation', { duration: .8, ease: 'power3' });
-    let lx = 0;
-    $('#artistList').addEventListener('mousemove', e => { fx(e.clientX - 130); fy(e.clientY - 170); fr(gsap.utils.clamp(-12, 12, (e.clientX - lx) * .6)); lx = e.clientX; });
-    rows.forEach(li => li.addEventListener('mouseenter', () => {
-      floatImg.src = li.dataset.img;
-      gsap.fromTo(floatImg, { scale: 1.3 }, { scale: 1, duration: .8, ease: EXPO });
-    }));
-    $('#artistList').addEventListener('mouseenter', () => gsap.to(floatEl, { opacity: 1, scale: 1, duration: .5, ease: EXPO }));
-    $('#artistList').addEventListener('mouseleave', () => gsap.to(floatEl, { opacity: 0, scale: .6, duration: .4 }));
-    gsap.set(floatEl, { scale: .6 });
-  }
   gsap.from(split($('.artists__title')), { yPercent: 100, opacity: 0, duration: 1.2, stagger: .04, ease: EXPO, scrollTrigger: { trigger: '.artists', start: 'top 70%' } });
-  gsap.from(rows, { y: 60, opacity: 0, duration: 1.2, stagger: .1, ease: EXPO, scrollTrigger: { trigger: '#artistList', start: 'top 80%' } });
+  gsap.from(rows, { y: 60, opacity: 0, duration: 1.2, stagger: .1, ease: EXPO, clearProps: 'transform,opacity', scrollTrigger: { trigger: '#artistList', start: 'top 80%' } });
 
   /* =====================================================
      8. BOOKING CONCIERGE
@@ -728,5 +712,6 @@
   gsap.from('#tiles .tile', { y: 80, opacity: 0, duration: 1.2, stagger: .07, ease: EXPO, scrollTrigger: { trigger: '#tiles', start: 'top 85%' } });
 
   /* ---------- Footer ---------- */
-  gsap.from('#footMast span', { yPercent: 80, opacity: 0, duration: 1.6, stagger: .07, ease: EXPO, scrollTrigger: { trigger: '.foot', start: 'top 85%' } });
+  $$('#footMast span').forEach((sp, i) => sp.style.setProperty('--i', i));
+  ScrollTrigger.create({ trigger: '.foot', start: 'top 90%', once: true, onEnter: () => $('.foot').classList.add('is-in') });
 })();

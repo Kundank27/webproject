@@ -37,7 +37,8 @@
   }
 
   /* ---------- hero mask geometry (portrait screens get a taller canvas) ---------- */
-  const svg = q('#heroMask'), txt = q('#knockText');
+  const svg = q('#heroMask'), txt = q('#knockText'), line = q('#knockLine');
+  const syncLine = () => { ['x', 'y'].forEach(a => line.setAttribute(a, txt.getAttribute(a))); line.style.fontSize = txt.style.fontSize; line.style.letterSpacing = txt.style.letterSpacing; };
   const portrait = innerWidth / innerHeight < .9;
   if (portrait) {
     svg.setAttribute('viewBox', '0 0 900 1600');
@@ -45,6 +46,7 @@
     txt.setAttribute('x', 450); txt.setAttribute('y', 900);
     txt.style.letterSpacing = '-4px';
   }
+  syncLine();
 
   /* ---------- odometer prices ---------- */
   const fmt = n => Number(n).toLocaleString('en-IN');
@@ -117,7 +119,7 @@
   const word = q('#breathWord');
   gsap.set('.hero__pre .tag, .hero__hint', { opacity: 0, y: 20 });
   const knockRect = q('#heroMask > rect');
-  gsap.set(knockRect, { opacity: 0 });
+  gsap.set([knockRect, line], { opacity: 0 });
   gsap.set('.nav', { yPercent: -120 });
   gsap.timeline({ delay: .2, onComplete: finish })
     .to('.breath__ring', { scale: 1, duration: 1.9, ease: 'sine.inOut' })
@@ -128,7 +130,7 @@
     .to(word, { opacity: 0, duration: .3 })
     .to('.breath__ring', { scale: 14, opacity: 0, duration: 1, ease: 'power3.in' }, '<')
     .to('#loader', { opacity: 0, duration: .5 }, '-=.35')
-    .to(knockRect, { opacity: 1, duration: 1.4, ease: 'power2.out' }, '-=.2')
+    .to([knockRect, line], { opacity: 1, duration: 1.4, ease: 'power2.out' }, '-=.2')
     .to('.hero__img img', { scale: 1.08, duration: 2, ease: 'power3.out' }, '<')
     .to('.hero__pre .tag, .hero__hint', { opacity: 1, y: 0, stagger: .1, duration: 1, ease: 'expo.out' }, '<.4')
     .to('.nav', { yPercent: 0, duration: 1, ease: 'expo.out' }, '<');
@@ -141,6 +143,7 @@
     const fs = Math.min(300 * (visW * (portrait ? .9 : .8)) / w, vb.height * .42);
     txt.style.fontSize = fs + 'px';
     txt.setAttribute('y', vb.height / 2 + fs * .33);
+    syncLine();
   };
   const zoomOrigin = () => {
     const ext = txt.getExtentOfChar(1);
@@ -154,6 +157,8 @@
     try { gsap.set(svg, { transformOrigin: zoomOrigin() }); } catch (e) {}
     const tl = gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=160%', scrub: 1, pin: true, onRefresh: () => gsap.set(svg, { transformOrigin: zoomOrigin() }) } });
     tl.to('.hero__pre, .hero__hint', { opacity: 0, duration: .1 }, 0)
+      .to('#knockLineG', { opacity: 0, duration: .12 }, 0)
+      .to('.hero__img img', { filter: 'brightness(1) saturate(1)', ease: 'none', duration: .55 }, 0)
       .to(svg, { scale: 70, ease: 'power3.in', duration: .62 }, 0)
       .to(svg, { opacity: 0, duration: .03 }, .6)
       .to('.hero__img img', { scale: 1, ease: 'none', duration: 1 }, 0)

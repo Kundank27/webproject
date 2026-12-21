@@ -33,6 +33,8 @@
         <i class="f s-back"></i><i class="f s-left"></i><i class="f s-right"></i>
         <i class="f s-front"><b class="rib rib--v"></b></i>
         <div class="tissue" aria-hidden="true"></div>
+        <div class="inglow" aria-hidden="true"></div>
+        <div class="beam" aria-hidden="true"></div>
         <!-- the card that rises out -->
         <div class="rise" id="rise">
           <div class="rise__card">
@@ -47,7 +49,7 @@
       <div class="lid" id="lid">
         <i class="f l-back"></i><i class="f l-left"></i><i class="f l-right"></i>
         <i class="f l-front"><b class="rib rib--v"></b></i>
-        <div class="f l-top">
+        <div class="f l-top"><i class="sheen" aria-hidden="true"></i>
           <b class="rib rib--v" id="ribV"></b>
           <b class="rib rib--h" id="ribH"></b>
           <div class="foil">
@@ -69,6 +71,7 @@
     <span class="gift__dot"></span> Tap to untie the ribbon
   </button>
   <p class="gift__s">Best with sound on</p>
+  <div class="gift__veil" aria-hidden="true"></div>
 </section>
 
 <!-- ============ HERO ============ -->
@@ -235,13 +238,15 @@
 
 </main>
 
-<button class="music" id="music" type="button" aria-label="Play music" hidden>
+<button class="music" id="music" type="button" aria-label="Play or pause music" hidden>
   <i></i><i></i><i></i><i></i>
 </button>
 
 <script src="config.js"></script>
+<script src="music.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

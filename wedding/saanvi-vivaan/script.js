@@ -6,6 +6,14 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasG = typeof gsap !== 'undefined';
   if (hasG) gsap.registerPlugin(ScrollTrigger);
+  let lenis = null;
+  if (hasG && !RM && typeof Lenis !== 'undefined') {
+    lenis = new Lenis({ duration: 1.25, easing: t => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    lenis.stop();
+  }
 
   /* ---------- fill content from config ---------- */
   $$('[data-k]').forEach(el => { if (C[el.dataset.k] != null) el.textContent = C[el.dataset.k]; });
@@ -105,82 +113,119 @@
   requestAnimationFrame(loop);
   const burst = (x, y, n = 90) => { if (RM) return; for (let i = 0; i < n; i++) bursts.push(mkBud(x, y, true)); };
 
-  /* ---------- music ---------- */
+  /* ---------- music: song.mp3 if present, else the built-in instrumental ---------- */
   const mBtn = $('#music');
-  let audio = null;
+  const SONG = window.LavenderSong;
+  let audio = null, wantMusic = false;
   fetch(C.music, { method: 'HEAD' }).then(r => {
     if (!r.ok) return;
-    audio = new Audio(C.music); audio.loop = true; audio.volume = .6; mBtn.hidden = false;
+    audio = new Audio(C.music); audio.loop = true; audio.volume = .6;
+    if (wantMusic && SONG && SONG.playing) { SONG.stop(); playMusic(); }
   }).catch(() => {});
-  const playMusic = () => { if (!audio) return; audio.play().then(() => mBtn.classList.add('on')).catch(() => {}); };
-  mBtn.addEventListener('click', () => {
-    if (!audio) return;
-    if (audio.paused) playMusic(); else { audio.pause(); mBtn.classList.remove('on'); }
+  const playMusic = () => {
+    wantMusic = true;
+    if (audio) audio.play().then(() => mBtn.classList.add('on')).catch(() => {});
+    else if (SONG) { SONG.start(); mBtn.classList.add('on'); }
+  };
+  const stopMusic = () => {
+    wantMusic = false; mBtn.classList.remove('on');
+    if (audio) audio.pause(); if (SONG) SONG.stop();
+  };
+  mBtn.hidden = false;
+  mBtn.addEventListener('click', () => (mBtn.classList.contains('on') ? stopMusic() : playMusic()));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && mBtn.classList.contains('on')) { stopMusic(); wantMusic = 'resume'; }
+    else if (!document.hidden && wantMusic === 'resume') playMusic();
   });
 
   /* ---------- hero entrance ---------- */
   const heroIn = () => {
     if (!hasG) return;
-    gsap.fromTo('.hero__img img', { scale: 1.25 }, { scale: 1.08, duration: 2.6, ease: 'power3.out' });
-    gsap.fromTo('.names__n .ch', { yPercent: 90, opacity: 0, filter: 'blur(10px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 1.4, ease: 'expo.out', stagger: .055, delay: .15 });
-    gsap.fromTo('.h-in', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: .12, delay: .5 });
+    gsap.fromTo('.hero__img img', { scale: 1.22 }, { scale: 1.08, duration: 3, ease: 'power3.out' });
+    gsap.fromTo('.names__n .ch', { yPercent: 70, opacity: 0, filter: 'blur(8px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 1.6, ease: 'power4.out', stagger: .05, delay: .2 });
+    gsap.fromTo('.h-in', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4, ease: 'power3.out', stagger: .12, delay: .6 });
   };
 
   /* ---------- the box opening ---------- */
-  const gift = $('#gift'), scene = $('#scene'), lid = $('#lid'), rise = $('#rise');
-  let opened = false;
+  const gift = $('#gift'), scene = $('#scene'), box = $('#box'), lid = $('#lid'), rise = $('#rise');
+  let opened = false, introTl = null, bob = null;
   const finish = () => {
     document.body.classList.remove('is-closed');
     gift.remove();
     setDensity(innerWidth < 700 ? 14 : 22);
+    if (lenis) lenis.start();
     ScrollTrigger.refresh();
   };
   const open = () => {
     if (opened) return; opened = true;
     playMusic();
     if (!hasG || RM) { finish(); heroIn(); return; }
-    scene.style.animation = 'none';
+    if (introTl) introTl.progress(1).kill();       // never fight the entrance animation
+    if (bob) bob.kill();
+    gsap.killTweensOf(box);
     const r = scene.getBoundingClientRect();
-    const tl = gsap.timeline({ defaults: { ease: 'expo.inOut' } });
-    tl.to('.gift__cta, .gift__s', { opacity: 0, y: 12, duration: .5, ease: 'power2.out' }, 0)
-      .to('.gift__k', { opacity: 0, y: -16, duration: .6, ease: 'power2.out' }, 0)
-      // untie: bow loops slip, tails drop, ribbons slide away
-      .to('.bow__loop--l', { rotate: -70, scale: .2, opacity: 0, duration: .7, ease: 'back.in(1.6)' }, .05)
-      .to('.bow__loop--r', { rotate: 70, scale: .2, opacity: 0, duration: .7, ease: 'back.in(1.6)' }, .05)
-      .to('.bow__tail, .bow__knot', { y: 30, opacity: 0, duration: .5, ease: 'power2.in' }, .35)
-      .to('#ribV', { scaleY: 0, duration: .6, ease: 'power3.in' }, .55)
-      .to('#ribH', { scaleX: 0, duration: .6, ease: 'power3.in' }, .6)
-      .to('.lid .rib--v, .s-front .rib--v', { opacity: 0, duration: .4 }, .7)
-      // lid lifts, tilts and floats off
-      .to(lid, { '--lz': '140px', '--lrx': '-14deg', duration: 1.1, ease: 'power3.inOut' }, 1.05)
-      .to('.gift__glow', { opacity: 1, scale: .55, duration: 1.2, ease: 'power2.out' }, 1.3)
-      .to(lid, { '--lz': '700px', '--lrx': '-50deg', '--lry': '25deg', opacity: 0, duration: 1.1, ease: 'power3.in' }, 1.9)
-      .add(() => burst(r.left + r.width / 2, r.top + r.height * .45, innerWidth < 700 ? 70 : 120), 1.7)
-      // the card rises and stands up
-      .to(rise, { '--rz': () => `${r.height * .26}px`, '--rr': 1, duration: 1.4, ease: 'expo.out' }, 2.05)
-      // zoom into the card, then into the hero
+    const H = box.offsetWidth * .34;               // box height in px (matches --H)
+    const tl = gsap.timeline();
+    tl.to(scene, { y: 0, duration: .6, ease: 'power2.out' }, 0)
+      .to(box, { '--tz': '0deg', '--tx': '0deg', duration: .9, ease: 'power2.inOut' }, 0)
+      .to('.gift__cta, .gift__s', { opacity: 0, y: 14, duration: .5, ease: 'power2.out', overwrite: true }, 0)
+      .to('.gift__k', { opacity: 0, y: -14, duration: .6, ease: 'power2.out', overwrite: true }, 0)
+      // 1. untie: the loops slip outward, the knot lets go, the ribbons slide off
+      .to('.bow__loop--l', { rotate: -48, x: '-30%', scale: .55, opacity: 0, duration: .75, ease: 'power2.in' }, .1)
+      .to('.bow__loop--r', { rotate: 48, x: '30%', scale: .55, opacity: 0, duration: .75, ease: 'power2.in' }, .1)
+      .to('.bow__knot', { scale: .3, opacity: 0, duration: .45, ease: 'power2.in' }, .45)
+      .to('.bow__tail--l', { rotate: 60, y: 18, opacity: 0, duration: .6, ease: 'power2.in' }, .35)
+      .to('.bow__tail--r', { rotate: -60, y: 18, opacity: 0, duration: .6, ease: 'power2.in' }, .35)
+      .to('#ribV', { scaleY: 0, duration: .7, ease: 'power3.inOut' }, .6)
+      .to('#ribH', { scaleX: 0, duration: .7, ease: 'power3.inOut' }, .66)
+      .to('.lid .rib--v, .s-front .rib--v', { scaleY: 0, duration: .5, ease: 'power2.in' }, .7)
+      // 2. the lid lifts, light spills out, then the lid drifts away
+      .to(lid, { '--lz': `${H * .8}px`, duration: .9, ease: 'power2.out' }, 1.25)
+      .to('.inglow', { opacity: 1, duration: .9, ease: 'power2.out' }, 1.3)
+      .to('.beam', { opacity: .85, scaleY: 1, duration: 1.1, ease: 'power2.out' }, 1.4)
+      .to('.gift__glow', { opacity: .9, scale: .6, duration: 1.4, ease: 'power2.out' }, 1.35)
+      .add(() => burst(r.left + r.width / 2, r.top + r.height * .42, innerWidth < 700 ? 60 : 110), 1.75)
+      .to(lid, { '--lz': `${H * 3.2}px`, '--lx': `${r.width * .55}px`, '--lrx': '-28deg', '--lry': '22deg', duration: 1, ease: 'power2.in' }, 2.0)
+      .to(lid, { opacity: 0, duration: .45, ease: 'power1.in' }, 2.5)
+      .to('.shadow', { scale: .9, opacity: .7, duration: 1, ease: 'power2.out' }, 1.3)
+      // 3. the card rises and turns to face you (only once the lid is clear)
+      .to(rise, { '--rz': `${H * 1.05}px`, '--rr': 1, duration: 1.25, ease: 'back.out(1.15)' }, 2.55)
+      .to(scene, { y: () => Math.min(innerHeight * .1, 80), duration: 1.3, ease: 'power2.inOut' }, 2.4)
+      .to('.beam', { opacity: .4, duration: .8 }, 3.0)
+      // 4. fly into the card until its paper fills the screen, then dissolve into the hero
       .add(() => {
         const c = $('.rise__card').getBoundingClientRect(), sr = scene.getBoundingClientRect();
-        gsap.set(scene, { transformOrigin: `${c.left + c.width / 2 - sr.left}px ${c.top + c.height / 2 - sr.top}px` });
-        gsap.to(scene, { scale: Math.max(innerWidth / c.width, innerHeight / c.height) * 1.15, x: innerWidth / 2 - (c.left + c.width / 2), y: innerHeight / 2 - (c.top + c.height / 2), duration: 1.25, ease: 'expo.in' });
-      }, 3.35)
-      .to('.gift__glow', { scale: 1.4, duration: 1.2, ease: 'expo.in' }, 3.35)
-      .to(gift, { opacity: 0, duration: .7, ease: 'power2.out' }, 4.25)
-      .add(heroIn, 4.1)
-      .add(finish, 4.95);
+        const cx = c.left + c.width / 2, cy = c.top + c.height / 2;
+        gsap.set(scene, { transformOrigin: `${cx - sr.left}px ${cy - sr.top}px` });
+        gsap.to(scene, { scale: Math.max(innerWidth / c.width, innerHeight / c.height) * 1.9, x: `+=${innerWidth / 2 - cx}`, y: `+=${innerHeight / 2 - cy}`, duration: 1.15, ease: 'power3.in' });
+      }, 3.45)
+      .to('.beam, .shadow', { opacity: 0, duration: .5 }, 3.45)
+      .to('.gift__veil', { opacity: 1, duration: .5, ease: 'power1.in' }, 4.15)
+      .add(heroIn, 4.45)
+      .to(gift, { opacity: 0, duration: .9, ease: 'power2.inOut' }, 4.65)
+      .add(finish, 5.6);
   };
   scene.addEventListener('click', open);
   $('#openBtn').addEventListener('click', open);
   scene.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   // gentle tilt toward the pointer before opening
   gift.addEventListener('pointermove', e => {
-    if (opened || !hasG) return;
+    if (opened || !hasG || e.pointerType !== 'mouse') return;
     const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    gsap.to('#box', { rotateZ: -12 + x * 14, rotateX: 56 - y * 10, duration: 1.2, ease: 'power3.out' });
+    gsap.to(box, { '--tz': `${x * 14}deg`, '--tx': `${-y * 10}deg`, duration: 1.2, ease: 'power3.out', overwrite: 'auto' });
   });
-  if (hasG) gsap.from('.gift > *:not(.gift__glow)', { opacity: 0, y: 24, duration: 1.4, ease: 'expo.out', stagger: .12, delay: .2 });
+  if (hasG && !RM) {
+    introTl = gsap.from('.gift > *:not(.gift__glow):not(.gift__veil)', { opacity: 0, y: 24, duration: 1.4, ease: 'expo.out', stagger: .12, delay: .2 });
+    bob = gsap.to(scene, { y: -8, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  }
 
   if (!hasG) { $('#openBtn').addEventListener('click', finish); return; }
+
+  /* smooth in-page links */
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const t = $(a.getAttribute('href')); if (!t) return;
+    e.preventDefault(); lenis ? lenis.scrollTo(t, { duration: 1.6 }) : t.scrollIntoView({ behavior: 'smooth' });
+  }));
 
   /* ---------- scroll progress ---------- */
   gsap.to('#prog', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
@@ -216,7 +261,8 @@
   /* events: horizontal journey, sky runs from morning to night */
   const pin = $('#evPin'), track = $('#evTrack'), orb = $('#orb'), clock = $('#evClock span');
   const SKY = [
-    [0, '#FFF1D2', '#F3E9FB', 0, '#3F2A5C', '#7B6E91'],
+    [0, '#ECE3FA', '#F1E8FB', 0, '#3F2A5C', '#7B6E91'],
+    [.16, '#FFF1D2', '#F3E9FB', 0, '#3F2A5C', '#7B6E91'],
     [.34, '#FFE2C2', '#E7D9FA', 0, '#3F2A5C', '#6E5F86'],
     [.6, '#F9CFD8', '#CDB8EE', .1, '#3F2A5C', '#5E4F77'],
     [.74, '#3E2C68', '#7A63B4', .85, '#FBF7FF', '#DCD2F2'],
@@ -252,7 +298,7 @@
   /* gallery: polaroids drop and settle */
   ScrollTrigger.batch('.pol', {
     start: 'top 92%',
-    onEnter: els => gsap.from(els, { y: -60, rotate: () => gsap.utils.random(-14, 14), opacity: 0, duration: 1.3, ease: 'elastic.out(1, .75)', stagger: .1 })
+    onEnter: els => gsap.from(els, { y: -50, rotate: () => gsap.utils.random(-10, 10), opacity: 0, duration: 1.4, ease: 'power3.out', stagger: .09 })
   });
 
   /* venue image parallax */

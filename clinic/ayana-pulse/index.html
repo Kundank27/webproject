@@ -94,68 +94,47 @@
   <div class="hero__scan" id="scan">
     <div class="scan__frame">
       <img class="scan__base" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=1200&q=80&auto=format&fit=crop" alt="Dr. Kabir Rao, Medical Director at Ayana" />
-      <div class="scan__xray" aria-hidden="true">
-        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=1200&q=80&auto=format&fit=crop" alt="" />
-        <div class="scan__grid"></div>
-      </div>
-      <div class="scan__lens" aria-hidden="true">
-        <span class="tick t1"></span><span class="tick t2"></span><span class="tick t3"></span><span class="tick t4"></span>
-        <span class="scan__sweep"></span>
-      </div>
-      <div class="scan__read" aria-hidden="true">
-        <b id="scanZone">CRANIAL</b>
-        <span id="scanVal">36.8°C · clear</span>
-      </div>
-      <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+      <div class="scan__shine" aria-hidden="true"></div>
+    </div>
+    <div class="hchip hchip--slot" data-d="1.3">
+      <span class="hchip__live"></span>
+      <div><small>Next free slot</small><b>Today, 11:20 am</b></div>
+    </div>
+    <div class="hchip hchip--wait" data-d=".9">
+      <small>Average wait</small>
+      <b class="hchip__big">6<em>min</em></b>
+    </div>
+    <div class="hchip hchip--pulse" data-d="1.7">
+      <svg viewBox="0 0 120 36" aria-hidden="true"><path pathLength="1" d="M0 20 H34 L40 20 L45 6 L51 32 L56 14 L60 20 H82 L86 17 L90 20 H120" /></svg>
+      <div><small>Every consult</small><b>20 min, never rushed</b></div>
     </div>
     <div class="scan__cap">
-      <span class="scan__hint"><i></i> Move over the photo to scan</span>
+      <span class="scan__hint"><i></i> In today, 9 am to 2 pm</span>
       <span><b>Dr. Kabir Rao</b> · Medical Director, Internal Medicine</span>
     </div>
   </div>
 </section>
 
-<!-- ============ TICKER ============ -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker__track">
-    <span>24×7 Emergency</span><i>+</i><span>40+ Specialists</span><i>+</i><span>In-house Lab &amp; Imaging</span><i>+</i><span>Cashless Insurance</span><i>+</i><span>Reports on WhatsApp</span><i>+</i><span>Free Follow-up in 7 Days</span><i>+</i>
-    <span>24×7 Emergency</span><i>+</i><span>40+ Specialists</span><i>+</i><span>In-house Lab &amp; Imaging</span><i>+</i><span>Cashless Insurance</span><i>+</i><span>Reports on WhatsApp</span><i>+</i><span>Free Follow-up in 7 Days</span><i>+</i>
-  </div>
-</div>
+<!-- ============ TRUST BAR ============ -->
+<section class="trust" aria-label="Why patients choose Ayana">
+  <ul class="trust__grid">
+    <li class="trust__it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg><b>24×7</b><small>Emergency, every day of the year</small></li>
+    <li class="trust__it"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><b>40+</b><small>Specialists under one roof</small></li>
+    <li class="trust__it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/></svg><b>6 hrs</b><small>Lab and imaging reports</small></li>
+    <li class="trust__it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg><b>Cashless</b><small>With 30+ insurers</small></li>
+    <li class="trust__it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg><b>WhatsApp</b><small>Reports sent to your phone</small></li>
+    <li class="trust__it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><b>7 days</b><small>Free follow-up visit</small></li>
+  </ul>
+</section>
 
-<!-- ============ SPECIALITIES : point-cloud body ============ -->
+<!-- ============ SPECIALITIES : expanding photo panels ============ -->
 <section class="body" id="specialities">
   <div class="sec-head">
     <p class="eyebrow rv"><span class="no">01</span> Specialities</p>
     <h2 class="rv">One clinic, <em>head to toe.</em></h2>
-    <p class="sec-head__lede rv">Pick a speciality, or drag the body to turn it. Seven departments under one roof, with the lab and imaging just down the corridor.</p>
+    <p class="sec-head__lede rv">Seven departments under one roof, with the lab and imaging just down the corridor. Open one to meet the doctor who leads it.</p>
   </div>
-
-  <div class="body__stage">
-    <ol class="body__list" id="specList"></ol>
-
-    <div class="body__canvas rv">
-      <canvas id="bodyCanvas"></canvas>
-      <span class="body__pin" id="bodyPin"><i></i></span>
-      <div class="body__hud">
-        <span>SCAN <b id="hudScan">00</b>%</span>
-        <span>ROT <b id="hudRot">000</b>°</span>
-      </div>
-      <span class="body__drag">⟲ drag to rotate</span>
-    </div>
-
-    <article class="body__card rv" id="specCard">
-      <span class="body__idx" id="specIdx">04 / 07</span>
-      <h3 id="specName">Cardiology</h3>
-      <p id="specDesc"></p>
-      <ul id="specTags"></ul>
-      <div class="body__doc">
-        <small>Lead consultant</small>
-        <b id="specDoc"></b>
-      </div>
-      <div class="body__bar"><i id="specBar"></i></div>
-    </article>
-  </div>
+  <div class="spec rv" id="specPanels"></div>
 </section>
 
 <!-- ============ VISIT : DNA helix ============ -->

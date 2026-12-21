@@ -44,13 +44,13 @@
      DATA
      ========================================================= */
   const SPECS = [
-    { name: 'Neurology', desc: 'Migraines, epilepsy, stroke recovery and a memory clinic for parents who keep forgetting their keys.', tags: ['EEG', 'NCV', 'Stroke rehab', 'Memory clinic'], doc: 'Dr. Vikram Sethi', c: [0, .86, 0], zoom: 2.2, rot: -.55 },
-    { name: 'Eye care', desc: 'Cataract and LASIK consults, retina checks for diabetics and a kids\' vision corner that feels like a game.', tags: ['Retina', 'Cataract', 'LASIK consult', 'Paediatric'], doc: 'Dr. Sana Mirza', c: [0, .835, .1], zoom: 3, rot: 0 },
-    { name: 'Dental', desc: 'Painless root canals, clear aligners, implants and smile design in a dental wing with its own sterilisation room.', tags: ['RCT', 'Aligners', 'Implants', 'Smile design'], doc: 'Dr. Neel Joshi', c: [0, .755, .09], zoom: 3, rot: .3 },
-    { name: 'Cardiology', desc: 'ECG, 2D-Echo and TMT on the same floor, plus a heart-failure clinic that follows up with you every month.', tags: ['ECG', '2D-Echo', 'TMT', 'Holter'], doc: 'Dr. Ananya Kulkarni', c: [.03, .44, .035], zoom: 1.45, rot: .4 },
-    { name: 'Gastroenterology', desc: 'Acidity, IBS, fatty liver and endoscopy done in day-care. You go home the same afternoon.', tags: ['Endoscopy', 'Liver care', 'IBS', 'Nutrition'], doc: 'Dr. Kabir Rao', c: [-.02, .25, .04], zoom: 1.4, rot: -.35 },
-    { name: 'Orthopaedics', desc: 'Knee and joint replacements, spine care and sports injuries, with a physio studio down the corridor.', tags: ['Knee', 'Spine', 'Sports injury', 'Physio'], doc: 'Dr. Rohan Deshpande', c: [.1, -.45, .015], zoom: 1.4, rot: .7 },
-    { name: 'Dermatology', desc: 'Acne, hair loss, pigmentation and laser. Skin is your largest organ, so we look after all of it.', tags: ['Acne', 'Hair loss', 'Laser', 'Pigmentation'], doc: 'Dr. Meera Iyer', c: [0, .1, 0], zoom: 1, rot: 0 }
+    { name: 'Neurology', img: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=1100&q=75&auto=format&fit=crop', desc: 'Migraines, epilepsy, stroke recovery and a memory clinic for parents who keep forgetting their keys.', tags: ['EEG', 'NCV', 'Stroke rehab', 'Memory clinic'], doc: 'Dr. Vikram Sethi', c: [0, .86, 0], zoom: 2.2, rot: -.55 },
+    { name: 'Eye care', img: 'https://images.unsplash.com/photo-1494869042583-f6c911f04b4c?w=1100&q=75&auto=format&fit=crop', desc: 'Cataract and LASIK consults, retina checks for diabetics and a kids\' vision corner that feels like a game.', tags: ['Retina', 'Cataract', 'LASIK consult', 'Paediatric'], doc: 'Dr. Sana Mirza', c: [0, .835, .1], zoom: 3, rot: 0 },
+    { name: 'Dental', img: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1100&q=75&auto=format&fit=crop', desc: 'Painless root canals, clear aligners, implants and smile design in a dental wing with its own sterilisation room.', tags: ['RCT', 'Aligners', 'Implants', 'Smile design'], doc: 'Dr. Neel Joshi', c: [0, .755, .09], zoom: 3, rot: .3 },
+    { name: 'Cardiology', img: 'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=1100&q=75&auto=format&fit=crop', desc: 'ECG, 2D-Echo and TMT on the same floor, plus a heart-failure clinic that follows up with you every month.', tags: ['ECG', '2D-Echo', 'TMT', 'Holter'], doc: 'Dr. Ananya Kulkarni', c: [.03, .44, .035], zoom: 1.45, rot: .4 },
+    { name: 'Gastroenterology', img: 'https://images.unsplash.com/photo-1584362917165-526a968579e8?w=1100&q=75&auto=format&fit=crop', desc: 'Acidity, IBS, fatty liver and endoscopy done in day-care. You go home the same afternoon.', tags: ['Endoscopy', 'Liver care', 'IBS', 'Nutrition'], doc: 'Dr. Kabir Rao', c: [-.02, .25, .04], zoom: 1.4, rot: -.35 },
+    { name: 'Orthopaedics', img: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1100&q=75&auto=format&fit=crop', desc: 'Knee and joint replacements, spine care and sports injuries, with a physio studio down the corridor.', tags: ['Knee', 'Spine', 'Sports injury', 'Physio'], doc: 'Dr. Rohan Deshpande', c: [.1, -.45, .015], zoom: 1.4, rot: .7 },
+    { name: 'Dermatology', img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1100&q=75&auto=format&fit=crop', desc: 'Acne, hair loss, pigmentation and laser. Skin is your largest organ, so we look after all of it.', tags: ['Acne', 'Hair loss', 'Laser', 'Pigmentation'], doc: 'Dr. Meera Iyer', c: [0, .1, 0], zoom: 1, rot: 0 }
   ];
 
   /* =========================================================
@@ -124,52 +124,41 @@
       .from('.hero__title .ln > span', { yPercent: 115, duration: 1.2, stagger: .1, ease: 'expo.out' })
       .fromTo('.scan__frame', { clipPath: 'inset(49.5% 0% 49.5% 0% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.2, ease: 'expo.inOut', clearProps: 'clipPath' }, 0)
       .to('.hx', { opacity: 1, y: 0, duration: 1, stagger: .09, ease: 'expo.out' }, .25)
+      .from('.hchip', { opacity: 0, scale: .85, duration: 1, stagger: .14, ease: 'expo.out', clearProps: 'opacity,scale' }, .9)
       .fromTo('.hero__title em', { '--u': 0 }, { '--u': 1, duration: .8, ease: 'power3.inOut' }, .9)
       .from('.nav', { top: -90, opacity: 0, duration: 1, ease: 'expo.out', clearProps: 'top,opacity' }, .2);
   }
 
-  /* ---- scan lens ---- */
-  const scanFrame = $('.scan__frame');
-  const lens = $('.scan__lens'), read = $('.scan__read'), zoneEl = $('#scanZone'), valEl = $('#scanVal');
-  const scan = { x: 0, y: 0, r: 0, tx: 0, ty: 0, tr: 0, active: false, w: 1, h: 1, zone: '' };
-  if (scanFrame) {
-    watch(scanFrame);
-    const measure = () => { scan.w = scanFrame.clientWidth; scan.h = scanFrame.clientHeight; };
-    measure(); addEventListener('resize', measure);
-    scan.x = scan.w * .5; scan.y = scan.h * .35;
-    const move = e => {
-      const r = scanFrame.getBoundingClientRect();
-      scan.tx = e.clientX - r.left; scan.ty = e.clientY - r.top; scan.active = true;
-    };
-    scanFrame.addEventListener('pointermove', move);
-    scanFrame.addEventListener('pointerdown', move);
-    scanFrame.addEventListener('pointerleave', () => scan.active = false);
-  }
-  const ZONES = [
-    [.43, 'CRANIAL', ['36.8°C · clear', 'ICP normal', 'α-waves steady']],
-    [.64, 'THORACIC', ['HR 72 · sinus', 'SpO₂ 98%', 'lungs clear']],
-    [.84, 'ABDOMINAL', ['no anomaly', 'BP 118/76', 'glucose 94']],
-    [1.1, 'PELVIC', ['bone density ok', 'joints aligned', 'no anomaly']]
-  ];
-  function drawScan(t) {
-    if (!scanFrame || !isOn(scanFrame)) return;
-    const { w, h } = scan;
-    if (!scan.active) {
-      scan.tx = w * (.5 + .26 * Math.sin(t * .55));
-      scan.ty = h * (.42 + .24 * Math.sin(t * .8 + 1));
+  /* ---- hero photo: gentle 3D tilt, glass chips float at different depths ---- */
+  const scanWrap = $('.hero__scan'), scanFrame = $('.scan__frame'), scanImg = $('.scan__base');
+  const chips = $$('.hchip').map(el => ({ el, d: parseFloat(el.dataset.d) || 1 }));
+  const tilt = { x: 0, y: 0, tx: 0, ty: 0, active: false };
+  const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (scanWrap) {
+    watch(scanWrap);
+    const hero = $('.hero');
+    if (FINE && hero) {
+      hero.addEventListener('pointermove', e => {
+        const r = scanWrap.getBoundingClientRect();
+        tilt.tx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width * .9), -1, 1);
+        tilt.ty = clamp((e.clientY - (r.top + r.height / 2)) / (r.height * .9), -1, 1);
+        tilt.active = true;
+      });
+      hero.addEventListener('pointerleave', () => tilt.active = false);
     }
-    scan.tr = (scan.active ? .2 : .17) * Math.min(w, h * .9);
-    scan.x = lerp(scan.x, scan.tx, .12); scan.y = lerp(scan.y, scan.ty, .12); scan.r = lerp(scan.r, scan.tr, .08);
-    scanFrame.style.setProperty('--x', scan.x.toFixed(1) + 'px');
-    scanFrame.style.setProperty('--y', scan.y.toFixed(1) + 'px');
-    scanFrame.style.setProperty('--r', scan.r.toFixed(1) + 'px');
-    lens.style.transform = `translate(${scan.x}px, ${scan.y}px)`;
-    const rx = clamp(scan.x + scan.r * .72, 10, w - 150), ry = clamp(scan.y - scan.r * .95, 10, h - 50);
-    read.style.transform = `translate(${rx}px, ${ry}px)`;
-    const f = scan.y / h, z = ZONES.find(z => f < z[0]);
-    const v = z[2][Math.floor(t / 1.4) % 3];
-    if (zoneEl.textContent !== z[1]) zoneEl.textContent = z[1];
-    if (valEl.textContent !== v) valEl.textContent = v;
+  }
+  function drawScan(t) {
+    if (!scanWrap || !isOn(scanWrap)) return;
+    if (!tilt.active) { tilt.tx = Math.sin(t * .45) * .35; tilt.ty = Math.sin(t * .6 + 1) * .25; }
+    tilt.x = lerp(tilt.x, tilt.tx, .06); tilt.y = lerp(tilt.y, tilt.ty, .06);
+    scanFrame.style.transform = `rotateY(${(tilt.x * 6).toFixed(2)}deg) rotateX(${(-tilt.y * 5).toFixed(2)}deg)`;
+    scanImg.style.transform = `translate(${(-tilt.x * 10).toFixed(1)}px, ${(-tilt.y * 8).toFixed(1)}px)`;
+    scanFrame.style.setProperty('--sx', (50 + tilt.x * 40).toFixed(1) + '%');
+    scanFrame.style.setProperty('--sy', (20 + tilt.y * 30).toFixed(1) + '%');
+    chips.forEach((c, i) => {
+      const bob = Math.sin(t * 1.1 + i * 1.7) * 5;
+      c.el.style.transform = `translate(${(tilt.x * 16 * c.d).toFixed(1)}px, ${(tilt.y * 12 * c.d + bob).toFixed(1)}px)`;
+    });
   }
 
   /* ---- mini ECG monitor in the vitals strip ---- */
@@ -208,196 +197,39 @@
   }
 
   /* =========================================================
-     SPECIALITIES · 3D point-cloud body
+     SPECIALITIES · expanding photo panels
      ========================================================= */
-  const bodyCanvas = $('#bodyCanvas'), bodyWrap = $('.body__canvas'), pin = $('#bodyPin');
-  const PTS = [];     // flat arrays for speed
-  let bodyC = null;
-  const cam = { rot: 0, zoom: 1, fx: 0, fy: 0 };
-  const sel = { i: 3, userRot: 0, auto: true, timer: 0 };
-  const AUTO_MS = 5200;
-
-  function addPt(x, y, z, org) { PTS.push(x, y, z, org); }
-  function segment(a, b, r1, r2, n, rz1 = r1, rz2 = r2, org = -1) {
-    const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2];
-    const L = Math.hypot(dx, dy, dz), d = [dx / L, dy / L, dz / L];
-    let ref = Math.abs(d[2]) > .9 ? [1, 0, 0] : [0, 0, 1];
-    let u = [d[1] * ref[2] - d[2] * ref[1], d[2] * ref[0] - d[0] * ref[2], d[0] * ref[1] - d[1] * ref[0]];
-    const ul = Math.hypot(...u); u = u.map(v => v / ul);
-    const v = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]];
-    for (let k = 0; k < n; k++) {
-      const t = rnd(), th = rnd() * Math.PI * 2;
-      const rx = lerp(r1, r2, t), rz = lerp(rz1, rz2, t);
-      const cx = Math.cos(th) * rx, cz = Math.sin(th) * rz;
-      addPt(a[0] + dx * t + u[0] * cx + v[0] * cz, a[1] + dy * t + u[1] * cx + v[1] * cz, a[2] + dz * t + u[2] * cx + v[2] * cz, org);
-    }
-  }
-  function ellipsoid(c, r, n, org = -1, filled = false) {
-    for (let k = 0; k < n; k++) {
-      let x, y, z, l;
-      do { x = rnd() * 2 - 1; y = rnd() * 2 - 1; z = rnd() * 2 - 1; l = Math.hypot(x, y, z); } while (l > 1 || l < .01);
-      const s = filled ? Math.cbrt(rnd()) / l : 1 / l;
-      addPt(c[0] + x * s * r[0], c[1] + y * s * r[1], c[2] + z * s * r[2], org);
-    }
-  }
-
-  function buildBody(q) {
-    PTS.length = 0; seed = 7;
-    const N = n => Math.round(n * q);
-    // surface
-    ellipsoid([0, .83, 0], [.105, .125, .115], N(420));
-    segment([0, .72, 0], [0, .66, 0], .046, .05, N(60));
-    ellipsoid([0, .6, 0], [.215, .05, .1], N(220));
-    segment([0, .62, 0], [0, .17, 0], .2, .145, N(900), .1, .085);
-    segment([0, .17, 0], [0, -.02, 0], .15, .165, N(330), .088, .095);
-    ellipsoid([0, -.02, 0], [.165, .04, .095], N(140));
-    for (const s of [-1, 1]) {
-      ellipsoid([s * .21, .585, 0], [.058, .058, .058], N(80));
-      segment([s * .225, .57, 0], [s * .285, .28, .01], .052, .042, N(230));
-      segment([s * .285, .28, .01], [s * .31, .03, .045], .042, .03, N(180));
-      ellipsoid([s * .315, -.04, .055], [.03, .06, .022], N(70));
-      segment([s * .09, 0, 0], [s * .1, -.45, .012], .082, .056, N(420));
-      segment([s * .1, -.45, .012], [s * .1, -.9, 0], .056, .04, N(330));
-      ellipsoid([s * .1, -.94, .045], [.042, .025, .085], N(80));
-    }
-    // organs (index = SPECS index)
-    ellipsoid([0, .855, -.01], [.083, .078, .092], N(320), 0, true);
-    for (const s of [-1, 1]) ellipsoid([s * .038, .835, .095], [.018, .016, .012], N(50), 1);
-    for (let k = 0; k < N(110); k++) {
-      const a = (rnd() * 2 - 1) * 1.15, row = rnd() < .5 ? 1 : -1;
-      addPt(Math.sin(a) * .046, .752 + row * .009 + (rnd() - .5) * .006, .055 + Math.cos(a) * .045, 2);
-    }
-    ellipsoid([.03, .44, .035], [.05, .06, .044], N(260), 3, true);
-    ellipsoid([-.04, .31, .04], [.068, .045, .04], N(150), 4, true);
-    ellipsoid([0, .18, .03], [.1, .065, .05], N(200), 4, true);
-    for (const s of [-1, 1]) ellipsoid([s * .1, -.45, .015], [.052, .052, .052], N(110), 5);
-    for (let k = 0; k < N(170); k++) {
-      const y = lerp(.0, .68, rnd());
-      addPt((rnd() - .5) * .022, y, -.065 + Math.sin(y * 9) * .012 + (rnd() - .5) * .01, 5);
-    }
-  }
-
-  function selectSpec(i, fromUser) {
-    sel.i = i; sel.userRot = 0; sel.timer = 0;
-    if (fromUser) sel.auto = false;
-    $$('#specList button').forEach((b, k) => b.classList.toggle('is-on', k === i));
-    const s = SPECS[i];
-    const card = $('#specCard');
-    const apply = () => {
-      $('#specIdx').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(SPECS.length).padStart(2, '0');
-      $('#specName').textContent = s.name;
-      $('#specDesc').textContent = s.desc;
-      $('#specTags').innerHTML = s.tags.map(t => `<li>${t}</li>`).join('');
-      $('#specDoc').textContent = s.doc;
-    };
-    if (HAS_GSAP && card.dataset.ready) {
-      gsap.timeline()
-        .to(['#specName', '#specDesc', '#specTags', '.body__doc'], { opacity: 0, y: -12, duration: .22, stagger: .03, ease: 'power2.in', onComplete: apply })
-        .to(['#specName', '#specDesc', '#specTags', '.body__doc'], { opacity: 1, y: 0, duration: .6, stagger: .05, ease: 'expo.out' });
-    } else apply();
-    card.dataset.ready = 1;
-  }
-
-  if (bodyCanvas) {
-    const list = $('#specList');
-    list.innerHTML = SPECS.map((s, i) => `<li><button type="button"><small>${String(i + 1).padStart(2, '0')}</small>${s.name}<span class="dot"></span></button></li>`).join('');
-    $$('button', list).forEach((b, i) => b.addEventListener('click', () => selectSpec(i, true)));
-    buildBody(innerWidth < 700 ? .85 : 1.35);
-    watch(bodyWrap);
-    const setup = () => { bodyC = fit(bodyCanvas); };
-    setup(); addEventListener('resize', setup);
-    selectSpec(3);
-
-    let drag = null;
-    bodyWrap.addEventListener('pointerdown', e => { drag = { x: e.clientX, id: e.pointerId }; sel.auto = false; });
-    addEventListener('pointermove', e => {
-      if (!drag || e.pointerId !== drag.id) return;
-      sel.userRot += (e.clientX - drag.x) * .012; drag.x = e.clientX;
-    });
-    addEventListener('pointerup', () => drag = null);
-    addEventListener('pointercancel', () => drag = null);
-  }
-
-  const SURF_A = Array.from({ length: 11 }, (_, k) => `rgba(10,36,38,${(.08 + k * .055).toFixed(3)})`);
-  function drawBody(t, dt) {
-    if (!bodyC || !isOn(bodyWrap)) return;
-    const { ctx, w, h } = bodyC;
-    const s = SPECS[sel.i];
-
-    if (sel.auto) {
-      sel.timer += dt * 1000;
-      $('#specBar').style.width = (sel.timer / AUTO_MS * 100).toFixed(1) + '%';
-      if (sel.timer > AUTO_MS) selectSpec((sel.i + 1) % SPECS.length);
-    } else $('#specBar').style.width = '100%';
-
-    const sway = Math.sin(t * .5) * .35;
-    const tRot = s.rot + sel.userRot + (s.zoom > 1.2 ? sway * .4 : t * .35);
-    cam.rot = lerp(cam.rot, tRot, .06);
-    cam.zoom = lerp(cam.zoom, s.zoom, .05);
-    const k = 1 - 1 / cam.zoom;
-    const cr = Math.cos(cam.rot), sr = Math.sin(cam.rot);
-    const ox = s.c[0] * cr + s.c[2] * sr;
-    cam.fx = lerp(cam.fx, ox * k, .06);
-    cam.fy = lerp(cam.fy, s.c[1] * k, .05);
-
-    const scale = Math.min(h * .43, w * .9) * cam.zoom;
-    const cx = w / 2, cy = h * .5;
-    const scanY = Math.sin(t * .9) * 1.05;
-    const beat = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2 * 1.2)), 8);
-    const derm = sel.i === 6;
-    const hc = s.c;
-
-    ctx.clearRect(0, 0, w, h);
-    const base = derm ? 1.6 : 1.35;
-    for (let p = 0; p < PTS.length; p += 4) {
-      let x = PTS[p], y = PTS[p + 1], z = PTS[p + 2];
-      const org = PTS[p + 3];
-      const act = org === sel.i;
-      if (act && sel.i === 3) { x = hc[0] + (x - hc[0]) * (1 + beat * .12); y = hc[1] + (y - hc[1]) * (1 + beat * .12); z = hc[2] + (z - hc[2]) * (1 + beat * .12); }
-      const x1 = x * cr + z * sr, z1 = -x * sr + z * cr;
-      const persp = 3.2 / (3.2 - z1 * cam.zoom * .9);
-      const sx = cx + (x1 - cam.fx) * scale * persp;
-      const sy = cy - (y - cam.fy) * scale * persp;
-      if (sx < -4 || sx > w + 4 || sy < -4 || sy > h + 4) continue;
-      const depth = clamp((z1 + .22) / .44, 0, 1);
-      let size = base * (0.7 + depth * .6) * Math.min(persp, 1.6) * (cam.zoom > 2 ? 1.25 : 1);
-      const inScan = Math.abs(y - scanY) < .025;
-      if (org === -1) {
-        if (derm) {
-          const sh = .5 + .5 * Math.sin(y * 26 + t * 3 + x * 10);
-          ctx.fillStyle = sh > .72 ? 'rgba(255,94,77,.9)' : `rgba(8,122,110,${(.25 + depth * .55).toFixed(2)})`;
-        } else if (inScan) {
-          ctx.fillStyle = 'rgba(15,168,152,.95)'; size *= 1.5;
-        } else {
-          ctx.fillStyle = SURF_A[Math.round(depth * (sel.i === -1 ? 10 : 7))];
-        }
-      } else if (act) {
-        ctx.fillStyle = (p / 4) % 5 === 0 ? 'rgba(255,190,180,1)' : 'rgba(255,94,77,.95)'; size *= 1.5;
-      } else {
-        ctx.fillStyle = inScan ? 'rgba(15,168,152,.9)' : 'rgba(15,168,152,.26)';
+  const panels = $('#specPanels');
+  if (panels) {
+    panels.innerHTML = SPECS.map((sp, i) => `
+      <article class="sp${i === 3 ? ' is-on' : ''}" tabindex="0" aria-label="${sp.name}">
+        <img class="sp__img" src="${sp.img}" alt="${sp.name} at Ayana" loading="lazy" />
+        <span class="sp__no">${String(i + 1).padStart(2, '0')}</span>
+        <span class="sp__name">${sp.name}</span>
+        <div class="sp__body">
+          <div>
+            <h3>${sp.name}</h3>
+            <p>${sp.desc}</p>
+            <ul class="sp__tags">${sp.tags.map(t => `<li>${t}</li>`).join('')}</ul>
+          </div>
+          <div class="sp__doc">
+            <small>Lead consultant</small>
+            <b>${sp.doc}</b>
+            <a class="sp__book" href="#book" data-spec="${i}">Book a visit <span>→</span></a>
+          </div>
+        </div>
+      </article>`).join('');
+    const items = $$('.sp', panels);
+    const open = i => items.forEach((el, k) => el.classList.toggle('is-on', k === i));
+    items.forEach((el, i) => {
+      el.addEventListener('click', () => open(i));
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+      if (FINE) {
+        let hov;
+        el.addEventListener('mouseenter', () => { hov = setTimeout(() => open(i), 140); });
+        el.addEventListener('mouseleave', () => clearTimeout(hov));
       }
-      ctx.fillRect(sx - size / 2, sy - size / 2, size, size);
-    }
-
-    // scanner bar
-    const sbY = cy - (scanY - cam.fy) * scale;
-    if (sbY > 0 && sbY < h) {
-      const grd = ctx.createLinearGradient(0, sbY - 30, 0, sbY);
-      grd.addColorStop(0, 'rgba(15,168,152,0)'); grd.addColorStop(1, 'rgba(15,168,152,.12)');
-      ctx.fillStyle = grd; ctx.fillRect(0, sbY - 30, w, 30);
-      ctx.fillStyle = 'rgba(15,168,152,.55)'; ctx.fillRect(0, sbY, w, 1);
-    }
-
-    // pin on the active organ
-    if (derm) pin.style.opacity = 0;
-    else {
-      const x1 = hc[0] * cr + hc[2] * sr, z1 = -hc[0] * sr + hc[2] * cr;
-      const persp = 3.2 / (3.2 - z1 * cam.zoom * .9);
-      pin.style.opacity = 1;
-      pin.style.transform = `translate(${cx + (x1 - cam.fx) * scale * persp}px, ${cy - (hc[1] - cam.fy) * scale * persp}px)`;
-    }
-    $('#hudScan').textContent = String(Math.round((scanY + 1.05) / 2.1 * 100)).padStart(2, '0');
-    $('#hudRot').textContent = String(Math.round(((cam.rot * 180 / Math.PI) % 360 + 360) % 360)).padStart(3, '0');
+    });
   }
 
   /* =========================================================
@@ -599,6 +431,7 @@
     $$('.chip', fDay).forEach((c, i) => c.onclick = () => { book.day = i; changed(); });
     $$('.chip', fTime).forEach((c, i) => c.onclick = () => { book.time = i; changed(); });
   }
+  document.querySelectorAll('.sp__book').forEach(btn => btn.addEventListener('click', e => { e.stopPropagation(); book.spec = +btn.dataset.spec; changed(); }));
   function write(el, text) {
     if (el.textContent === text) return;
     el.textContent = text;
@@ -696,7 +529,6 @@
     const t = now / 1000;
     drawScan(t);
     drawMini(dt);
-    drawBody(t, dt);
     drawHelix(t);
     stepBadges(dt);
     drawFoot(t);

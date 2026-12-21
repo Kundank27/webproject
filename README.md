@@ -1,6 +1,18 @@
 # KAIRO · Website Portfolio
 
-**Live dashboard (home): https://kundank27.github.io/kairo/**
+🔗 **Live website: [kundank27.github.io/kairo](https://kundank27.github.io/kairo/)**
+
+| Demo | Live link |
+|---|---|
+| Velour (salon) | [kundank27.github.io/kairo/salon/velour](https://kundank27.github.io/kairo/salon/velour/) |
+| Kesar Koyla (restaurant) | [kundank27.github.io/kairo/restaurant/kesar-koyla](https://kundank27.github.io/kairo/restaurant/kesar-koyla/) |
+| Aurelle Estates (real estate) | [kundank27.github.io/kairo/real-estate/aurelle-estates](https://kundank27.github.io/kairo/real-estate/aurelle-estates/) |
+| Ayana (clinic) | [kundank27.github.io/kairo/clinic/ayana](https://kundank27.github.io/kairo/clinic/ayana/) |
+| Gravity (gym) | [kundank27.github.io/kairo/gym/gravity](https://kundank27.github.io/kairo/gym/gravity/) |
+| FORMA (gym) | [kundank27.github.io/kairo/gym/forma](https://kundank27.github.io/kairo/gym/forma/) |
+| KINETIC (gym) | [kundank27.github.io/kairo/gym/kinetic](https://kundank27.github.io/kairo/gym/kinetic/) |
+| Radhakrishnam (wedding planner) | [kundank27.github.io/kairo/wedding/radhakrishnam-event-planner](https://kundank27.github.io/kairo/wedding/radhakrishnam-event-planner/) |
+| Vishal & Shrashti (wedding invite) | [kundank27.github.io/kairo/wedding/vishal-shrashti](https://kundank27.github.io/kairo/wedding/vishal-shrashti/) |
 
 Demo websites grouped by industry. The root `index.html` is the portfolio page that links to each one.
 

@@ -156,9 +156,9 @@
   const startHero = () => {
     try { gsap.set(svg, { transformOrigin: zoomOrigin() }); } catch (e) {}
     const tl = gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=160%', scrub: 1, pin: true, onRefresh: () => gsap.set(svg, { transformOrigin: zoomOrigin() }) } });
+    if (portrait) tl.to('.hero__img img', { filter: 'brightness(1) saturate(1)', ease: 'none', duration: .55 }, 0);
     tl.to('.hero__pre, .hero__hint', { opacity: 0, duration: .1 }, 0)
       .to('#knockLineG', { opacity: 0, duration: .12 }, 0)
-      .to('.hero__img img', { filter: 'brightness(1) saturate(1)', ease: 'none', duration: .55 }, 0)
       .to(svg, { scale: 70, ease: 'power3.in', duration: .62 }, 0)
       .to(svg, { opacity: 0, duration: .03 }, .6)
       .to('.hero__img img', { scale: 1, ease: 'none', duration: 1 }, 0)

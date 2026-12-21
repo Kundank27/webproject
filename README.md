@@ -7,7 +7,8 @@
 | Velour (salon) | [kair-o.github.io/salon/velour](https://kair-o.github.io/salon/velour/) |
 | Kesar Koyla (restaurant) | [kair-o.github.io/restaurant/kesar-koyla](https://kair-o.github.io/restaurant/kesar-koyla/) |
 | Aurelle Estates (real estate) | [kair-o.github.io/real-estate/aurelle-estates](https://kair-o.github.io/real-estate/aurelle-estates/) |
-| Ayana (clinic) | [kair-o.github.io/clinic/ayana](https://kair-o.github.io/clinic/ayana/) |
+| Ayana (clinic, sun-path version) | [kair-o.github.io/clinic/ayana](https://kair-o.github.io/clinic/ayana/) |
+| Ayana Pulse (clinic, first ECG version) | [kair-o.github.io/clinic/ayana-pulse](https://kair-o.github.io/clinic/ayana-pulse/) |
 | Gravity (gym) | [kair-o.github.io/gym/gravity](https://kair-o.github.io/gym/gravity/) |
 | FORMA (gym) | [kair-o.github.io/gym/forma](https://kair-o.github.io/gym/forma/) |
 | KINETIC (gym) | [kair-o.github.io/gym/kinetic](https://kair-o.github.io/gym/kinetic/) |
@@ -39,6 +40,7 @@ salon/
   velour/                                    Luxury hair, skin & bridal salon (comb intro, vanity mirror, colour fan)
 clinic/
   ayana/                                     Multispeciality clinic (slide the sun to see which doctors are in, complaint-to-doctor finder in English + Hindi, fees, slot booking). Doctors, timings and fees: DOCTORS in script.js
+  ayana-pulse/                               First Ayana design, kept as a second clinic demo (ECG loader, X-ray lens, 3D point-cloud body, DNA helix, lanyard badges, Rx-pad booking)
 gym/
   kinetic/                                   Performance & health club (3-2-1-GO loader, stadium lap programs, working health calculator, timetable)
   forma/                                     Luxury fitness club (breath loader, zoom-through-letters hero, 60-min dial, floor plan, price toggle)

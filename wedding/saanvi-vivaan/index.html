@@ -59,6 +59,11 @@
           <span class="spray" id="spray"></span>
           <b class="rib rib--v" id="ribV"></b>
           <b class="rib rib--h" id="ribH"></b>
+          <svg class="tails" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><linearGradient id="tSat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCD4EF"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D3CAEA"/></linearGradient></defs>
+            <g class="bow__tail bow__tail--l"><path d="M47 6 C40 30 28 52 10 86 L20 82 L22 94 C38 64 50 40 55 10 Z" fill="url(#tSat)" stroke="rgba(140,120,190,.35)" stroke-width=".7"/></g>
+            <g class="bow__tail bow__tail--r"><path d="M53 6 C62 30 72 54 90 84 L80 81 L79 93 C64 66 52 42 45 10 Z" fill="url(#tSat)" stroke="rgba(140,120,190,.35)" stroke-width=".7"/></g>
+          </svg>
           <div class="foil">
             <span class="foil__m"><em>S</em><i></i><em>V</em></span>
             <span class="foil__t">Saanvi · Vivaan</span>
@@ -66,9 +71,28 @@
         </div>
         <div class="bow" id="bow" aria-hidden="true">
           <span class="corsage" id="corsage"></span>
-          <i class="bow__loop bow__loop--l"></i><i class="bow__loop bow__loop--r"></i>
-          <i class="bow__tail bow__tail--l"></i><i class="bow__tail bow__tail--r"></i>
-          <i class="bow__knot"></i>
+          <svg class="bow__svg" viewBox="0 0 200 125" aria-hidden="true">
+            <defs>
+              <linearGradient id="bSat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#F4F0FC"/><stop offset=".55" stop-color="#DCD3F0"/><stop offset=".72" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6DFF5"/></linearGradient>
+              <linearGradient id="bSatR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#F4F0FC"/><stop offset=".55" stop-color="#DCD3F0"/><stop offset=".72" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6DFF5"/></linearGradient>
+              <linearGradient id="bIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9BEE6"/><stop offset="1" stop-color="#E9E3F7"/></linearGradient>
+              <linearGradient id="bTail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4DDF3"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D6CDEB"/></linearGradient>
+              <radialGradient id="bKnot" cx="40%" cy="35%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#EAE4F7"/><stop offset="1" stop-color="#CFC5E8"/></radialGradient>
+            </defs>
+            <g transform="translate(0 30)">
+            <g class="bow__loop bow__loop--l" transform="rotate(-10 100 62)">
+              <path d="M100 62 C82 34 40 6 16 18 C-2 28 4 66 28 78 C52 90 84 74 100 62 Z" fill="url(#bSat)" stroke="rgba(140,120,190,.4)" stroke-width=".9"/>
+              <path d="M100 62 C80 48 50 40 34 50 C26 56 34 68 50 68 C68 68 88 66 100 62 Z" fill="url(#bIn)" opacity=".85"/>
+              <path d="M26 30 C40 22 62 30 80 44" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+            </g>
+            <g class="bow__loop bow__loop--r" transform="rotate(10 100 62)">
+              <path d="M100 62 C118 34 160 6 184 18 C202 28 196 66 172 78 C148 90 116 74 100 62 Z" fill="url(#bSatR)" stroke="rgba(140,120,190,.4)" stroke-width=".9"/>
+              <path d="M100 62 C120 48 150 40 166 50 C174 56 166 68 150 68 C132 68 112 66 100 62 Z" fill="url(#bIn)" opacity=".85"/>
+              <path d="M174 30 C160 22 138 30 120 44" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+            </g>
+            <g class="bow__knot"><rect x="88" y="49" width="24" height="27" rx="9" fill="url(#bKnot)" stroke="rgba(140,120,190,.45)" stroke-width=".9"/><path d="M93 54 C98 58 102 58 107 54 M93 71 C98 67 102 67 107 71" fill="none" stroke="rgba(150,130,200,.45)" stroke-width="1"/></g>
+            </g>
+          </svg>
         </div>
       </div>
     </div>

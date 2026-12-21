@@ -1,6 +1,6 @@
-# Website Portfolio
+# KAIRO · Website Portfolio
 
-**Live dashboard (home): https://kundank27.github.io/webproject/**
+**Live dashboard (home): https://kundank27.github.io/kairo/**
 
 Demo websites grouped by industry. The root `index.html` is the portfolio page that links to each one.
 

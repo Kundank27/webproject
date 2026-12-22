@@ -189,6 +189,21 @@
   }
   mBtn.addEventListener('click', () => (musicOn ? musicStop() : musicStart()));
 
+  /* ---------- keep scroll positions right when the page height changes ----------
+     (images / fonts loading after the first measurement used to shift the closing pin on phones,
+     so the ending started early or late and seemed to jump) */
+  {
+    let lastH = 0, rt = 0;
+    const remeasure = () => {
+      const h = $('#main').offsetHeight;
+      if (Math.abs(h - lastH) < 2) return;
+      lastH = h; clearTimeout(rt);
+      rt = setTimeout(() => ScrollTrigger.refresh(), 250);
+    };
+    new ResizeObserver(remeasure).observe($('#main'));
+    addEventListener('load', () => { lastH = 0; remeasure(); });
+  }
+
   /* ---------- pause CSS loops that are off screen ----------
      infinite animations (stars, fireworks, foil shine, baraat bob…) kept the whole page
      re-layerizing every frame on phones, even far off screen */

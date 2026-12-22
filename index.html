@@ -94,6 +94,7 @@
     .row:hover .row__arr { background: var(--c); border-color: var(--c); color: #111; transform: rotate(-45deg); }
     .row__thumb { display: none; }
     /* grouped index */
+    .grp { scroll-margin-top: 90px; }
     .grp__head { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); color: inherit; font: inherit; text-align: left; cursor: pointer; }
     .grp__head .row__arr { font-size: 20px; line-height: 1; }
     .grp.open .grp__head .row__arr { background: var(--c); border-color: var(--c); color: #111; transform: rotate(45deg); }
@@ -114,8 +115,8 @@
     .pills button { background: none; border: 1px solid var(--line); color: var(--muted); font: inherit; font-size: 13px; padding: 9px 16px; border-radius: 99px; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
     .pills button:hover { border-color: var(--c); color: var(--ink, #fff); }
     .pills button.on { background: var(--c); border-color: var(--c); color: #111; font-weight: 600; }
-    .slide .dev, .slide__body { transition: opacity .25s, transform .25s; }
-    .slide.swap .dev, .slide.swap .slide__body { opacity: 0; transform: translateY(12px); }
+    .slide .dev, .slide__fade { transition: opacity .25s, translate .25s; }
+    .slide.swap .dev, .slide.swap .slide__fade { opacity: 0; translate: 0 12px; }
     .peek { position: fixed; left: 0; top: 0; z-index: 40; width: 380px; aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.6) rotate(-6deg); transition: opacity .35s, transform .5s var(--ease); box-shadow: 0 40px 80px -20px rgba(0,0,0,.9); }
     .peek.on { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-3deg); }
     .peek img { position: absolute; inset: 0; transition: opacity .3s; }
@@ -393,7 +394,7 @@ $('#track').innerHTML = GROUPS.map((g, gi) => { const s = g.sites[0]; return `
     <div class="slide__txt">
       <span class="slide__no">${pad(gi + 1)} / ${pad(GROUPS.length)} · ${esc(g.label)}</span>
       ${g.sites.length > 1 ? `<div class="pills">${g.sites.map((x, k) => `<button type="button" data-k="${k}"${k ? '' : ' class="on"'}>${esc(x.name)}</button>`).join('')}</div>` : '<div></div>'}
-      <div class="slide__body">${slideBody(s)}</div>
+      <div class="slide__body"><div class="slide__fade">${slideBody(s)}</div></div>
     </div>
   </article>`; }).join('');
 $('#sTot').textContent = pad(GROUPS.length);
@@ -406,7 +407,7 @@ document.querySelectorAll('.slide').forEach(sl => sl.querySelectorAll('.pills bu
     sl.style.setProperty('--c', s.c); sl.style.setProperty('--pp', s.pp);
     const dev = sl.querySelector('.dev'); dev.href = s.url; dev.setAttribute('aria-label', 'Open ' + s.full);
     sl.querySelector('.laptop img').src = s.img; sl.querySelector('.phone img').src = s.img2 || s.img;
-    sl.querySelector('.slide__body').innerHTML = slideBody(s);
+    sl.querySelector('.slide__fade').innerHTML = slideBody(s);
     setAcc(s.c); requestAnimationFrame(() => sl.classList.remove('swap'));
   }, 260);
 })));
@@ -460,7 +461,7 @@ addEventListener('mousemove', e => { if (scrollY > innerHeight) return; const x 
 if (window.gsap && !reduce) {
   gsap.registerPlugin(ScrollTrigger);
   if (window.Lenis) { const lenis = new Lenis({ duration: 1.1 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
-    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href'); if (h.length > 1) { e.preventDefault(); lenis.scrollTo(h); } })); }
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href'); if (h.length > 1) { e.preventDefault(); lenis.scrollTo(h, { offset: h.startsWith('#g-') ? -90 : 0 }); } })); }
   const track = $('#track'), slides = [...track.children], dist = () => track.scrollWidth - innerWidth;
   let cur = -1;
   const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#showroom', pin: true, scrub: 1, end: () => '+=' + dist(), invalidateOnRefresh: true,

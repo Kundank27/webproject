@@ -21,7 +21,7 @@
   --f-h: 'Tiro Devanagari Hindi', serif;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; overflow-x: clip; }
 body {
   font-family: var(--f-b); font-weight: 300; color: var(--ink); background: var(--paper);
   line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased;
@@ -329,7 +329,7 @@ em { font-style: normal; }
 /* =========================================================
    INVITATION: botanical stationery under a vellum sheet
    ========================================================= */
-.inv { position: relative; padding: clamp(70px, 11vh, 130px) 0 clamp(90px, 14vh, 160px); background: linear-gradient(180deg, #F1EAFC 0%, #EBE2FA 40%, #ECE3FA 100%); }
+.inv { position: relative; overflow-x: clip; padding: clamp(70px, 11vh, 130px) 0 clamp(90px, 14vh, 160px); background: linear-gradient(180deg, #F1EAFC 0%, #EBE2FA 40%, #ECE3FA 100%); }
 .inv__wrap { position: relative; width: min(780px, 92vw); margin: 0 auto; }
 .sheet, .sheet__under { -webkit-mask-box-image: url("img/decor/deckle-mask.png") 44 round; mask-border: url("img/decor/deckle-mask.png") 44 round; }
 .sheet__under {

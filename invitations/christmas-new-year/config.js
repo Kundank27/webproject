@@ -23,9 +23,10 @@ window.INVITE = {
     mapEmbed: 'https://www.google.com/maps?q=Connaught+Place,+New+Delhi&output=embed',
   },
 
-  // 👉 Song: drop an MP3 into music/ and write its path, e.g. 'music/song.mp3'.
-  //    Empty = built-in music box (“Silent Night”, public domain). Starts only when the guest taps the globe.
-  music: '',
+  // 👉 Song: music/song.mp3 (“Merry Christmas” by atlasaudio). To change it, replace that file.
+  //    Empty, or the file is missing = built-in music box (“Silent Night”, public domain).
+  //    Starts only when the guest taps the globe, and loops.
+  music: 'music/song.mp3',
 
   // 👉 Gallery photos (in img/). Captions are handwritten on the polaroids.
   gallery: [
@@ -41,7 +42,8 @@ window.INVITE = {
 
   secretSanta: {
     enabled: true,
-    budget: 'Gift budget · ₹1,000',
+    // 👉 Gift budget: guests in India see the rupee price, guests anywhere else the dollar price.
+    budget: { india: '₹1,000', world: '$25' },
     intro: 'Every name goes into a hat. You draw one, and for one evening you get to make someone feel truly seen.',
     rules: [
       'Draw your Secret Santa name by 19 December.',

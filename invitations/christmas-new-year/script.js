@@ -130,9 +130,17 @@
   if (cr && cr.name) $('#credit').innerHTML = `${esc(cr.text)} <a href="${esc(cr.url)}" target="_blank" rel="noopener">${esc(cr.name)}</a>`;
 
   const SS = C.secretSanta, showSanta = SS.enabled && E.santa;
+  // the gift budget in the guest's own money: rupees in India (the phone's time zone
+  // says so), dollars anywhere else. ?region=in or ?region=world shows either one.
+  const inIndia = (() => {
+    const r = (qs.get('region') || '').toLowerCase();
+    if (r) return r === 'in' || r === 'india';
+    try { return /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (_) { return false; }
+  })();
+  const B = SS.budget, price = typeof B === 'string' ? B.replace(/^.*·\s*/, '') : (inIndia ? B.india : B.world) || B.world || B.india;
   if (showSanta) {
     $('#santa').hidden = false;
-    setText('#santaBudget', SS.budget); setText('#santaIntro', SS.intro);
+    setText('#santaBudget', 'Gift budget · ' + price); setText('#santaIntro', SS.intro);
     $('#santaRules').innerHTML = SS.rules.map(r => `<li>${esc(r)}</li>`).join('');
   }
 
@@ -154,25 +162,55 @@
      THE VILLAGE (hero + inside the globe + finale)
      ========================================================= */
   const SCENE = A.scene();
-  const ORDER = ['mountains', 'far', 'village', 'square', 'front'];
-  const DEPTH = { mountains: .12, far: .25, village: .45, square: .7, front: 1 };
-  // inside the globe: one svg with a sky, framed on the tree
-  $('#globeScene').innerHTML = `<svg viewBox="440 262 720 720" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gGlobeSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03131b"/><stop offset=".55" stop-color="#0b3c46"/><stop offset="1" stop-color="#1a6553"/></linearGradient></defs><rect x="0" y="0" width="1600" height="1000" fill="url(#gGlobeSky)"/><circle cx="1040" cy="370" r="34" fill="#fbf3dc"/><circle cx="1040" cy="370" r="80" fill="#fbf3dc" opacity=".12"/>${ORDER.map(n => SCENE[n]).join('')}</svg>`;
+  // depth layers, back to front; the *Fx layers hold only the twinkling lights
+  const ORDER = ['mountains', 'far', 'village', 'villageFx', 'square', 'squareFx', 'front'];
+  const DEPTH = { mountains: .12, far: .25, village: .45, villageFx: .45, square: .7, squareFx: .7, front: 1 };
+  const isFx = n => /Fx$/.test(n);
+  // inside the globe: a sky, framed on the tree; still art and lights in separate svgs
+  {
+    const vb = 'viewBox="440 262 720 720" preserveAspectRatio="xMidYMid slice"';
+    const sky = `<defs><linearGradient id="gGlobeSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03131b"/><stop offset=".55" stop-color="#0b3c46"/><stop offset="1" stop-color="#1a6553"/></linearGradient></defs><rect x="0" y="0" width="1600" height="1000" fill="url(#gGlobeSky)"/><circle cx="1040" cy="370" r="34" fill="#fbf3dc"/><circle cx="1040" cy="370" r="80" fill="#fbf3dc" opacity=".12"/>`;
+    $('#globeScene').innerHTML =
+      `<svg ${vb}>${sky}${SCENE.mountains}${SCENE.far}${SCENE.village}</svg><svg class="fxl" ${vb}>${SCENE.villageFx}</svg>` +
+      `<svg ${vb}>${SCENE.square}</svg><svg class="fxl" ${vb}>${SCENE.squareFx}</svg><svg ${vb}>${SCENE.front}</svg>`;
+  }
 
   let heroMode = null, qt = null, opened = false;
   function heroModeNow() { const a = innerWidth / innerHeight; return a >= 1.2 && innerWidth >= 700 ? 'side' : 'stack'; }
   function buildHero() {
     const mode = heroModeNow();
-    if (mode === heroMode) return;
+    if (mode === heroMode) return false;
     heroMode = mode;
     const vb = mode === 'side' ? '-520 -300 1900 1300' : '400 286 800 740';
     const par = 'xMidYMax meet';
-    $('#heroLayers').innerHTML = ORDER.map(n => `<svg class="ly" data-d="${DEPTH[n]}" viewBox="${vb}" preserveAspectRatio="${par}">${SCENE[n]}</svg>`).join('');
+    $('#heroLayers').innerHTML = ORDER.map(n => `<svg class="ly${isFx(n) ? ' ly--fx' : ''}" data-d="${DEPTH[n]}" viewBox="${vb}" preserveAspectRatio="${par}">${SCENE[n]}</svg>`).join('');
     $('#hero').classList.toggle('hero--side', mode === 'side');
     qt = null;
+    return true;
   }
   buildHero();
-  $('#finTown').innerHTML = `<svg viewBox="0 360 1600 520" preserveAspectRatio="xMidYMax slice">${SCENE.mountains}${SCENE.far}${SCENE.village}<rect x="-500" y="0" width="2600" height="1000" fill="#020a10" opacity=".38"/></svg>`;
+  // the words stand above the village, never on it. Short phones: the village sits a
+  // little lower (its foot is in the fade). Still no room (tablets, short laptop
+  // windows): the words shrink a little.
+  function seatHero() {
+    const hero = $('#hero'), L = $('#heroLayers'), T = $('#heroText');
+    const W = hero.clientWidth, H = hero.clientHeight;
+    let s = 0, line;
+    if (heroMode === 'stack') {
+      const k = Math.min(W / 800, H / 740);
+      line = H - (1026 - 396) * k;                     // the tree's star, in the 400 286 800 740 view
+      s = Math.max(0, Math.min(96, T.offsetTop + T.offsetHeight + 14 - line));
+      line += s;
+    } else {
+      line = H - (1000 - 606) * Math.min(W / 1900, H / 1300);   // roofs and tall pines under the words
+    }
+    L.style.top = s + 'px'; L.style.bottom = -s + 'px';
+    const z = Math.max(.74, Math.min(1, (line - 14 - T.offsetTop) / T.offsetHeight));
+    gsap.set(T, { scale: z, transformOrigin: heroMode === 'stack' ? '50% 0' : '0 0' });
+  }
+  seatHero();
+  // the finale town is a still backdrop (its lights drawn, not animated); CSS dims it
+  $('#finTown').innerHTML = `<svg viewBox="0 340 1600 488" preserveAspectRatio="xMidYMax slice">${SCENE.mountains}${SCENE.far}${SCENE.village}${SCENE.villageFx}</svg>`;
 
   // mouse parallax on the hero
   if (FINE && !RM) addEventListener('pointermove', e => {
@@ -210,6 +248,7 @@
     setText('#musicTxt', on ? 'Music on' : 'Music off');
   }
   musicBtn.addEventListener('click', async () => setMusicUI(await M.set(!M.on)));
+  addEventListener('music', e => setMusicUI(e.detail));   // e.g. the phone would not let the song resume
 
   let floatTw;
   function introIn() {
@@ -240,7 +279,10 @@
     document.body.classList.remove('is-locked');
     musicBtn.classList.add('show');
     opened = true;
-    if (lenis) lenis.start();
+    globeSnow.stop();
+    // some phones let the page scroll under the intro: always start at the top
+    scrollTo(0, 0);
+    if (lenis) { lenis.scrollTo(0, { immediate: true, force: true }); lenis.start(); }
     ScrollTrigger.refresh();
   }
 
@@ -252,6 +294,8 @@
     globeSnow.shake(1.4);
     if (RM) { gsap.to('#intro', { opacity: 0, duration: .5, onComplete: () => { unlock(); heroIn(true); } }); return; }
     const ball = $('#globeBall'), g = $('#globe');
+    // keep the zoom on the GPU: no re-drawing of the globe at every step
+    g.style.willChange = 'transform';
     const gb = g.getBoundingClientRect(), bb = ball.getBoundingClientRect();
     // zoom around the centre of the glass ball
     const ox = (bb.left + bb.width / 2 - gb.left) / gb.width * 100, oy = (bb.top + bb.height / 2 - gb.top) / gb.height * 100;
@@ -270,7 +314,7 @@
       .to(g, { scale: k, x: dx, y: dy, transformOrigin: `${ox}% ${oy}%`, duration: 1.7, ease: 'power3.in' }, 1.25)
       .to('.globe__glass', { opacity: 0, duration: .8 }, 1.7)
       .to('#flash', { opacity: 1, duration: .45, ease: 'power1.in' }, 2.55)
-      .add(() => { unlock(); heroIn(); gsap.set('#heroText', { opacity: 1 }); globeSnow.stop(); }, 3.0)
+      .add(() => { unlock(); heroIn(); gsap.set('#heroText', { opacity: 1 }); }, 3.0)
       .to('#heroLayers', { scale: 1, duration: 2.4, ease: 'power3.out' }, 3.0)
       .to('#flash', { opacity: 0, duration: 1.1, ease: 'power2.out' }, 3.0);
   }
@@ -286,17 +330,19 @@
   /* =========================================================
      SCROLL STORY
      ========================================================= */
-  // hero: the camera drifts as you leave the globe
-  if (!RM) {
-    const htl = gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1 } });
+  // hero: the camera drifts as you leave the globe. Far layers lag behind the
+  // page and the front layer moves with it, so the bottom edge never opens up.
+  let htl = null;
+  function heroScroll() {
+    if (RM) return;
+    if (htl) htl.revert();
+    htl = gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1 } });
     htl.to('#heroText', { y: -90, opacity: 0, ease: 'none' }, 0)
-      .to('.hero__sky', { y: 60, ease: 'none' }, 0)
+      .to('.hero__sky', { y: 120, ease: 'none' }, 0)
       .to('.scroll-hint', { opacity: 0, ease: 'none', duration: .3 }, 0);
-    ScrollTrigger.create({
-      trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1,
-      onUpdate: self => { $$('#heroLayers .ly').forEach(l => { const d = +l.dataset.d; gsap.set(l, { y: -self.progress * d * 140 }); }); }
-    });
+    $$('#heroLayers .ly').forEach(l => htl.to(l, { y: (1 - +l.dataset.d) * 170, ease: 'none' }, 0));
   }
+  heroScroll();
 
   /* ---------- the card opens ---------- */
   (() => {
@@ -305,7 +351,7 @@
     if (RM) { gsap.set('#xcover', { rotateY: -180, opacity: 0 }); return; }
     const mob = () => isMob();
     gsap.set(lines, { opacity: 0, y: 14 });
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '#greeting', start: 'top top', end: '+=180%', pin: true, scrub: 1, invalidateOnRefresh: true } });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#greeting', start: 'top top', end: '+=180%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true } });
     tl.to('.pin-hint', { opacity: 0, duration: .1 }, 0)
       .to('#xcover', { rotateY: () => mob() ? -165 : -180, duration: 1, ease: 'power1.inOut' }, .05)
       .to('#xcard', { xPercent: () => mob() ? 0 : 50, duration: 1, ease: 'power1.inOut' }, .05)
@@ -317,7 +363,7 @@
   /* ---------- advent calendar ---------- */
   (() => {
     const santaDoor = showSanta
-      ? { k: 'Secret Santa', v: SS.budget.replace(/^.*·\s*/, ''), n: 'Bring one wrapped surprise', i: 'gift' }
+      ? { k: 'Secret Santa', v: price, n: 'Bring one wrapped surprise', i: 'gift' }
       : { k: 'Bring along', v: 'Your best wish', n: 'for the year ahead', i: 'spark' };
     const D = [
       { k: 'The date', v: dayMonth, n: `${weekday}, ${year}`, i: 'calendar' },
@@ -335,11 +381,14 @@
     </div>`).join('');
     const leaves = $$('.door__leaf'), ins = $$('.door__in > *');
     reveal(['#details .sec-head > *', '#board'], '#details', { start: 'top 90%', end: 'top 25%' });
-    if (RM) { gsap.set(leaves, { rotateY: -104 }); return; }
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '#details', start: 'top top', end: '+=210%', pin: true, scrub: 1 } });
+    // An open door stands almost square to the board and narrows as it swings,
+    // so it never lies over the next door's details.
+    const OPEN = { rotateY: -96, scaleX: .5 };
+    if (RM) { gsap.set(leaves, OPEN); return; }
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#details', start: 'top top', end: '+=210%', pin: true, scrub: 1, anticipatePin: 1 } });
     leaves.forEach((l, i) => {
       const at = i * .5;
-      tl.to(l, { rotateY: -104, duration: .6, ease: 'power2.inOut' }, at)
+      tl.to(l, { ...OPEN, duration: .6, ease: 'power2.inOut' }, at)
         .from($$('.door__in > *', l.parentNode), { opacity: 0, y: 10, stagger: .06, duration: .3, ease: 'none' }, at + .25);
     });
     tl.to({}, { duration: .5 });
@@ -369,21 +418,26 @@
       $('#exHills').innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:${W}px">${s}</svg>`;
     }
     size();
-    addEventListener('resize', () => { size(); });
-    const sky = $('#exSky');
+    // rebuild only when the width really changes (not when a phone's address bar hides)
+    let lastW = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; size(); } });
+    const sky = $('#exSky'), rail = $('#rail');
     const head = $('#evening .sec-head');
+    // rail, wheels and sky follow the same smoothed progress as the scenery,
+    // so the wheels never stop while the hills are still gliding
+    let lastP = -1;
+    const track = p => {
+      if (Math.abs(p - lastP) < 1e-4) return; lastP = p;
+      sky.style.setProperty('--night', clamp01((p - .12) / .4).toFixed(3));
+      sky.style.setProperty('--mid', clamp01((p - .62) / .3).toFixed(3));
+      const dist = p * (W - innerWidth);
+      rail.style.backgroundPosition = `0 0, ${(-dist).toFixed(1)}px 0`;
+      const rot = ((dist * 1.2) % 360).toFixed(1);
+      wheels.forEach(({ w, cx, cy }) => w.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`));
+    };
     const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: '#evening', start: 'top top', end: () => '+=' + (W - innerWidth) * 1.15, pin: true, scrub: 1, invalidateOnRefresh: true,
-        onUpdate: self => {
-          const p = self.progress;
-          sky.style.setProperty('--night', clamp01((p - .12) / .4).toFixed(3));
-          sky.style.setProperty('--mid', clamp01((p - .62) / .3).toFixed(3));
-          const dist = p * (W - innerWidth);
-          $('#rail').style.backgroundPosition = `0 0, ${-dist}px 0`;
-          wheels.forEach(({ w, cx, cy }) => w.setAttribute('transform', `rotate(${(dist * 1.2) % 360} ${cx} ${cy})`));
-        }
-      }
+      onUpdate() { track(this.progress()); },
+      scrollTrigger: { trigger: '#evening', start: 'top top', end: () => '+=' + (W - innerWidth) * 1.15, pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true }
     });
     tl.to(world, { x: () => -(W - innerWidth), ease: 'none' }, 0)
       .to(head, { opacity: 0, y: -30, ease: 'none', duration: .08 }, .02);
@@ -400,11 +454,13 @@
   const G = C.gallery;
   (() => {
     const host = $('#strings');
-    let cols = 0;
+    let cols = 0, lastWc = 0;
     function build() {
       const c = innerWidth < 560 ? 2 : innerWidth < 980 ? 3 : 4;
-      if (c === cols) return; cols = c;
-      const Wc = host.clientWidth - 24, pw = Math.min(250, Wc / c * .78), sag = Math.min(46, Wc * .05);
+      const Wc = host.clientWidth - 24;
+      if (c === cols && Wc === lastWc) return false;
+      cols = c; lastWc = Wc;
+      const pw = Math.min(250, Wc / c * .78), sag = Math.min(46, Wc * .05);
       let html = '';
       for (let r = 0; r * c < G.length; r++) {
         const items = G.slice(r * c, r * c + c);
@@ -418,13 +474,15 @@
         });
         html += '</div>';
       }
+      rowTweens.forEach(t => { t.scrollTrigger && t.scrollTrigger.kill(); t.kill(); });
       host.innerHTML = html;
-      if (!RM) $$('.srow', host).forEach(row => {
-        gsap.fromTo($$('.pol', row), { y: -90, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', stagger: .12, scrollTrigger: { trigger: row, start: 'top 95%', end: 'top 50%', scrub: 1 } });
-      });
+      rowTweens = RM ? [] : $$('.srow', host).map(row =>
+        gsap.fromTo($$('.pol', row), { y: -90, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', stagger: .12, scrollTrigger: { trigger: row, start: 'top 95%', end: 'top 50%', scrub: 1 } }));
+      return true;
     }
+    let rowTweens = [];
     build();
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const before = cols; build(); if (before !== cols) ScrollTrigger.refresh(); }, 200); });
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (build()) ScrollTrigger.refresh(); }, 200); });
     reveal('#gallery .sec-head > *', '#gallery');
     host.addEventListener('click', e => { const b = e.target.closest('.pol'); if (b) openLB(+b.dataset.i); });
   })();
@@ -457,26 +515,26 @@
     const B = A.giftBox();
     $('#gbase').innerHTML = B.base; $('#glid').innerHTML = B.lid; $('#gbow').innerHTML = B.bow;
     const wrap = $('#gtagwrap'), tag = $('#gtag'), box = $('#gbox');
-    function fit() {
-      wrap.style.height = tag.offsetHeight + 'px';
-      const avail = innerHeight - $('#santa .sec-head').offsetHeight - 70;
-      const k = Math.min(1, avail / box.offsetHeight);
-      gsap.set(box, { scale: k });
-    }
-    fit(); addEventListener('resize', fit);
+    // the tag's slot is as tall as the tag; measured again whenever layout settles
+    const slot = () => { wrap.style.height = tag.scrollHeight + 'px'; };
+    slot();
+    ScrollTrigger.addEventListener('refreshInit', slot);
     reveal(['#santa .sec-head > *', '#gboxwrap'], '#santa', { start: 'top 90%', end: 'top 25%' });
     if (RM) { gsap.set('#gbow', { opacity: 0 }); gsap.set('#glid', { opacity: 0 }); return; }
     gsap.set(tag, { yPercent: 101 });
     let burst = false;
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: '#santa', start: 'top top', end: '+=170%', pin: true, scrub: 1, onRefresh: fit,
+        trigger: '#santa', start: 'top top', end: '+=170%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: self => { if (self.progress > .5 && !burst) { burst = true; const r = $('#gboxwrap').getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + 10, 80); } if (self.progress < .3) burst = false; }
       }
     });
-    tl.to('#gbow', { scale: .2, rotation: 50, opacity: 0, y: -40, duration: .3, ease: 'power2.in' }, 0)
-      .to('#glid', { yPercent: -160, xPercent: 26, rotation: 18, duration: .4, ease: 'power2.out' }, .22)
-      .to('#glid', { opacity: 0, duration: .15 }, .5)
+    // while the tag is still inside, the box sits in the middle of the screen;
+    // it settles down as the tag rises out of it
+    tl.fromTo(box, { y: () => -wrap.offsetHeight / 2 }, { y: 0, duration: .55, ease: 'power2.out', immediateRender: true }, .45)
+      .to('#gbow', { scale: .2, rotation: 50, opacity: 0, y: -40, duration: .3, ease: 'power2.in' }, 0)
+      .to('#glid', { yPercent: -230, xPercent: 55, rotation: 26, duration: .4, ease: 'power2.out' }, .2)
+      .to('#glid', { opacity: 0, duration: .12 }, .4)
       .to(tag, { yPercent: 0, duration: .55, ease: 'power2.out' }, .45)
       .to({}, { duration: .3 });
   })();
@@ -574,24 +632,27 @@
     let fw = null, struck = false;
     const startFW = () => { if (fw) return; const launch = () => FX.rocket(innerWidth * (.12 + Math.random() * .76), innerHeight * (.12 + Math.random() * .3)); launch(); fw = setInterval(launch, isMob() ? 1300 : 900); };
     const stopFW = () => { clearInterval(fw); fw = null; };
+    // the words and the town arrive while the section scrolls in (no empty screen),
+    // then the screen holds while the clock strikes twelve
+    gsap.timeline({ scrollTrigger: { trigger: '#finale', start: 'top 85%', end: 'top top', scrub: 1 } })
+      .from('#finTown', { yPercent: 30, ease: 'none', duration: 1 }, 0)
+      .from(parts, { opacity: 0, y: 30, stagger: .06, duration: .5, ease: 'none' }, .1);
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: '#finale', start: 'top top', end: '+=150%', pin: true, scrub: 1,
+        trigger: '#finale', start: 'top top', end: '+=120%', pin: true, scrub: 1, anticipatePin: 1,
         onUpdate: self => {
           const p = self.progress;
-          if (p > .52 && !struck) { struck = true; startFW(); }
-          if (p < .45 && struck) { struck = false; stopFW(); }
+          if (p > .5 && !struck) { struck = true; startFW(); }
+          if (p < .42 && struck) { struck = false; stopFW(); }
         },
         onLeaveBack: stopFW,
       }
     });
-    tl.from('#finTown', { yPercent: 30, ease: 'none', duration: .5 }, 0)
-      .from(parts, { opacity: 0, y: 30, stagger: .05, duration: .3, ease: 'none' }, 0)
-      .to('.fm', { rotation: 0, duration: .3, ease: 'power1.inOut' }, .2)
-      .to('.fh', { rotation: 0, duration: .3, ease: 'power1.inOut' }, .2)
-      .to('.fglow', { opacity: .9, duration: .1 }, .48)
-      .to('#reel', { yPercent: -50, duration: .14, ease: 'back.out(2)' }, .52)
-      .to({}, { duration: .4 });
+    tl.to('.fm', { rotation: 0, duration: .4, ease: 'power1.inOut' }, 0)
+      .to('.fh', { rotation: 0, duration: .4, ease: 'power1.inOut' }, 0)
+      .to('.fglow', { opacity: .9, duration: .1 }, .38)
+      .to('#reel', { yPercent: -50, duration: .14, ease: 'back.out(2)' }, .42)
+      .to({}, { duration: .45 });
     // keep fireworks going while the finale is on screen
     ScrollTrigger.create({ trigger: '#finale', start: 'top 60%', end: 'bottom top', onLeave: stopFW, onEnterBack: () => { if (struck) startFW(); } });
   })();
@@ -608,7 +669,7 @@
   let tt;
   function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2600); }
   $('#shareBtn').addEventListener('click', async () => {
-    const u = new URL(location.href); u.searchParams.delete('name'); u.searchParams.delete('open');
+    const u = new URL(location.href); u.searchParams.delete('name'); u.searchParams.delete('open'); u.searchParams.delete('region');
     const data = { title: E.kicker, text: `You’re invited: ${E.kicker} · ${dateLong}`, url: u.href };
     try {
       if (navigator.share) { await navigator.share(data); return; }
@@ -630,6 +691,23 @@
     toast('Saved to your calendar. See you there! 📅');
   });
 
+  /* ---------- pinned screens always fit the screen ----------
+     On short phones and short laptop windows a pinned screen could be taller
+     than the window, and its bottom would stay hidden while pinned. */
+  const FITS = $$('.fit');
+  function fitAll() {
+    const avail = innerHeight - 24;
+    FITS.forEach(el => {
+      if (el.closest('[hidden]')) return;
+      gsap.set(el, { scale: 1 });
+      const pad = el.classList.contains('finale__content') ? 0 : 40;
+      const k = Math.min(1, avail / (el.offsetHeight + pad));
+      gsap.set(el, { scale: k });
+    });
+  }
+  fitAll();
+  ScrollTrigger.addEventListener('refreshInit', fitAll);
+
   /* ---------- in-page links go through Lenis ---------- */
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const t = $(a.getAttribute('href')); if (!t) return;
@@ -643,8 +721,14 @@
     $$('main > section').forEach(s => io.observe(s));
   }
 
-  /* ---------- resize: rebuild the hero framing when orientation changes ---------- */
+  /* ---------- resize: only a real width change (rotation, window resize) re-lays
+     the page. A phone's address bar showing or hiding changes only the height,
+     and re-laying then made pinned screens jump mid-scroll. ---------- */
+  // (ScrollTrigger refreshes by itself on real resizes and ignores the address bar.)
   let rz;
-  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { buildHero(); ScrollTrigger.refresh(); }, 250); });
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => ScrollTrigger.refresh());
+  addEventListener('resize', () => {
+    clearTimeout(rz);
+    rz = setTimeout(() => { if (buildHero()) { heroScroll(); ScrollTrigger.refresh(); } seatHero(); }, 250);
+  });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { seatHero(); ScrollTrigger.refresh(); });
 })();

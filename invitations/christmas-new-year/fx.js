@@ -11,11 +11,16 @@ window.FX = (() => {
     let W, H, F = [], run = true, density = 1, wind = .15;
     const mk = any => { const r = Math.random() ** 2.3 * 3.4 + .6; return { x: Math.random() * W, y: any ? Math.random() * H : -8, r, vy: .3 + r * .34, sw: Math.random() * 6.28, ss: .004 + Math.random() * .014, o: .25 + Math.random() * .6 }; };
     function size() {
-      const d = DPR(); W = innerWidth; H = innerHeight;
+      const d = DPR(), widthChanged = innerWidth !== W;
+      W = innerWidth; H = innerHeight;
       cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-      const n = Math.round(Math.min(RM ? 40 : 140, W * H / 10000) * density);
-      F = Array.from({ length: n }, () => mk(true));
-      if (RM) draw();
+      // keep the flakes where they are when only the height changes (a phone's
+      // address bar sliding), so the snow doesn't jump
+      if (widthChanged || !F.length) {
+        const n = Math.round(Math.min(RM ? 40 : 140, W * H / 10000) * density);
+        F = Array.from({ length: n }, () => mk(true));
+      }
+      draw();
     }
     function draw() {
       ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff';
@@ -40,7 +45,9 @@ window.FX = (() => {
     const ctx = cv.getContext('2d');
     let S = 0, F = [], on = true, energy = 0;
     function size() {
-      const d = DPR(); S = cv.clientWidth;
+      const d = DPR(), s = cv.clientWidth;
+      if (!on || s === S || !s) return;
+      S = s;
       cv.width = S * d; cv.height = S * d; ctx.setTransform(d, 0, 0, d, 0, 0);
       F = Array.from({ length: 150 }, () => ({ x: Math.random() * S, y: S * (.55 + Math.random() * .4), vx: 0, vy: 0, r: Math.random() * 2.2 + .7, o: .6 + Math.random() * .4 }));
       settle();
@@ -64,7 +71,7 @@ window.FX = (() => {
     }
     size(); addEventListener('resize', size);
     requestAnimationFrame(frame);
-    return { shake(e = 1) { energy = e; }, stop() { on = false; } };
+    return { shake(e = 1) { energy = e; }, stop() { on = false; removeEventListener('resize', size); } };
   }
 
   /* ---------- sparks, shooting stars, fireworks ---------- */

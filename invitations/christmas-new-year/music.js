@@ -63,13 +63,35 @@ window.MUSIC = (() => {
     noiseBuf = ac.createBuffer(1, ac.sampleRate * .3, ac.sampleRate);
     const nd = noiseBuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
   }
+  // ---- the song file (INVITE.music): loaded with the page, so the tap starts it at once ----
+  const SRC = (window.INVITE || {}).music || '', VOL = .6;
+  let fileOK = !!SRC, fadeT = 0;
+  if (SRC) {
+    audio = new Audio();
+    audio.preload = 'auto'; audio.loop = true; audio.volume = 0; audio.src = SRC;
+    audio.addEventListener('error', () => { fileOK = false; });
+  }
+  // (iPhones ignore volume: there the song simply starts and stops)
+  function fadeTo(v, ms, done) {
+    clearInterval(fadeT);
+    const from = audio.volume, t0 = performance.now();
+    fadeT = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / ms);
+      audio.volume = Math.max(0, Math.min(1, from + (v - from) * k));
+      if (k >= 1) { clearInterval(fadeT); if (done) done(); }
+    }, 40);
+  }
+  const tell = on => { playing = on; dispatchEvent(new CustomEvent('music', { detail: on })); };
+
   async function play() {
-    const src = (window.INVITE || {}).music;
-    if (src) {
-      audio = audio || Object.assign(new Audio(src), { loop: true, volume: 0 });
-      try { await audio.play(); } catch (_) { return false; }
-      let v = 0; const fade = setInterval(() => { v = Math.min(.65, v + .05); audio.volume = v; if (v >= .65) clearInterval(fade); }, 80);
-      return true;
+    if (fileOK) {
+      clearInterval(fadeT);
+      try { await audio.play(); fadeTo(VOL, 1200); return true; }
+      catch (e) {
+        // blocked, or switched off before it started
+        if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) return false;
+        fileOK = false;   // missing or broken file: the music box plays instead
+      }
     }
     if (!ac) init();
     await ac.resume();
@@ -80,13 +102,24 @@ window.MUSIC = (() => {
     return true;
   }
   function pause() {
-    if (audio) { audio.pause(); return; }
+    if (fileOK) { fadeTo(0, 450, () => { if (!playing) audio.pause(); }); return; }
     if (!ac) return;
     master.gain.cancelScheduledValues(ac.currentTime); master.gain.setValueAtTime(master.gain.value, ac.currentTime);
     master.gain.linearRampToValueAtTime(0, ac.currentTime + .5);
     clearInterval(timer);
     setTimeout(() => { if (!playing) ac.suspend(); }, 700);
   }
+  // the guest switches to WhatsApp or the home screen: the music waits, then carries on
+  document.addEventListener('visibilitychange', () => {
+    if (!playing) return;
+    if (document.hidden) {
+      if (fileOK) { clearInterval(fadeT); audio.pause(); } else if (ac) ac.suspend();
+    } else if (fileOK) {
+      audio.volume = 0;
+      audio.play().then(() => fadeTo(VOL, 800)).catch(() => tell(false));
+    } else if (ac) ac.resume();
+  });
+
   return {
     get on() { return playing; },
     async set(v) { playing = v; if (v) playing = await play(); else pause(); return playing; },

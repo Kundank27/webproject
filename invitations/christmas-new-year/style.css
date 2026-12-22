@@ -43,7 +43,7 @@ main{position:relative}
 /* =========================================================
    INTRO · the snow globe
    ========================================================= */
-.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden}
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;touch-action:none;overscroll-behavior:contain}
 .intro__bg{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 45%,#16604a 0%,#0b3d2e 45%,#051f17 80%),#051f17}
 .intro__bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.55));}
 .intro__bokeh span{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(243,220,138,.5),rgba(243,220,138,0) 70%);animation:drift var(--t) ease-in-out infinite alternate}
@@ -57,6 +57,8 @@ main{position:relative}
 .globe{--g:min(68vw,44svh,380px);position:relative;display:flex;flex-direction:column;align-items:center;opacity:0}
 .globe__ball{position:relative;width:var(--g);height:var(--g);border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#0f3e4a,#05202a 75%);z-index:1;box-shadow:0 0 70px -10px rgba(243,220,138,.35),0 30px 60px -20px rgba(0,0,0,.6);transform:translateZ(0)}
 .globe__scene,.globe__scene svg{position:absolute;inset:0;width:100%;height:100%}
+.globe__scene .fxl{will-change:transform}
+.globe__ball::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),inset 0 0 0 5px rgba(190,230,240,.08);pointer-events:none;z-index:3}
 .globe__snow{position:absolute;inset:0;width:100%;height:100%}
 .globe__glass{position:absolute;inset:0;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.55) 0,rgba(255,255,255,.12) 9%,transparent 22%),
@@ -95,6 +97,8 @@ main{position:relative}
 .moon--sm{width:clamp(40px,5vw,70px);right:16%;top:16%}
 .hero__layers{position:absolute;inset:0}
 .hero__layers .ly{position:absolute;left:0;bottom:0;width:100%;height:100%;will-change:transform}
+/* the snow fades into the next section, and keeps the scroll hint readable */
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(90px,16vh,150px);z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(9,53,39,0),rgba(9,53,39,.55) 55%,#093527)}
 .hero__garland{position:absolute;top:0;left:0;width:100%;height:clamp(96px,13vw,180px);object-fit:cover;object-position:top center;z-index:4;pointer-events:none}
 .hero__text{position:absolute;z-index:5;left:0;right:0;top:clamp(92px,15vh,150px);text-align:center;padding:0 18px}
 .hero__text::before{content:"";position:absolute;inset:-60px -10% -40px;z-index:-1;background:radial-gradient(60% 60% at 50% 40%,rgba(3,19,27,.55),transparent 75%);pointer-events:none}
@@ -125,12 +129,14 @@ main{position:relative}
 .bb--go b,.bb--iv b{color:#3a2a08;text-shadow:0 1px 0 rgba(255,255,255,.4)}
 .bb__ball small{position:relative;z-index:1;margin-top:3px;font:600 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85)}
 .bb--go small,.bb--iv small{color:#4a3a14}
-.hero__cap{margin-top:12px;font:italic 500 1rem var(--serif);color:rgba(255,248,238,.8)}
+.hero__cap{margin-top:12px;font:italic 500 1rem var(--serif);color:rgba(255,248,238,.86);text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 14px rgba(3,19,27,.9)}
 .cd-done{margin-top:20px;font:italic 600 1.4rem var(--serif);color:var(--goldL)}
-.scroll-hint{position:absolute;z-index:6;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ivory);text-decoration:none;font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.scroll-hint{position:absolute;z-index:6;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ivory);text-decoration:none;font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.scroll-hint span{padding:8px 16px;border-radius:999px;background:rgba(4,26,20,.62);border:1px solid rgba(243,220,138,.35)}
 .scroll-hint i{width:1px;height:34px;background:linear-gradient(var(--goldL),transparent);animation:hint 2s var(--ease) infinite;transform-origin:top}
 @keyframes hint{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
-/* village life */
+/* village life (each puff grows from its own centre, not from the corner of the drawing) */
+.smoke circle,.puffs circle{transform-box:fill-box;transform-origin:center}
 .smoke circle{opacity:0;animation:smoke 5s linear infinite;animation-delay:calc(var(--i) * 1.6s)}
 @keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.35}100%{opacity:0;transform:translate(16px,-60px) scale(2)}}
 .tb,.bulb{animation:bulb 2.6s ease-in-out infinite var(--d,0s)}
@@ -146,8 +152,13 @@ main{position:relative}
    ========================================================= */
 .cardsec{position:relative;background:radial-gradient(80% 60% at 50% 40%,#145a43,#0b3d2e 55%,#06261c);overflow:hidden}
 .cardsec::before,.advent::before,.santa::before,.rsvp::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23f3dc8a' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M30 14v32M16 22l28 16M16 38l28-16M30 14l-4 4m4-4 4 4M30 46l-4-4m4 4 4-4'/%3E%3Cpath d='M90 76v24M79.6 82l20.8 12M79.6 94l20.8-12'/%3E%3C/g%3E%3C/svg%3E")}
-.cardsec__pin{position:relative;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:2400px;padding:20px 0}
-.cardsec__kicker{margin-bottom:18px}
+.cardsec__pin{position:relative;z-index:3;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0}
+/* .fit wraps what a pinned screen shows; script scales it down on short screens */
+.fit{position:relative;z-index:3;width:100%;transform-origin:50% 50%}
+.fit--card{display:flex;flex-direction:column;align-items:center;perspective:2400px}
+.fit--advent{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vh,30px)}
+.fit--santa{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vh,22px)}
+.cardsec__kicker{margin-bottom:38px}
 .dspray{position:absolute;width:clamp(170px,30vw,360px);pointer-events:none;z-index:2}
 .dspray--tl{left:-1%;top:-1%}
 .dspray--tr{right:-1%;top:-1%;transform:scaleX(-1)}
@@ -189,12 +200,12 @@ main{position:relative}
    ADVENT CALENDAR
    ========================================================= */
 .advent{position:relative;background:radial-gradient(80% 60% at 50% 30%,#5a1220,#3a0912 60%,#22050a);overflow:hidden}
-.advent__pin{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,30px);padding:40px 14px}
+.advent__pin{position:relative;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 14px}
 .advent__board{position:relative;width:min(94vw,940px);padding:clamp(40px,6vw,64px) clamp(12px,2.4vw,26px) clamp(14px,2.4vw,26px);border-radius:14px;
   background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 20%,transparent 80%,rgba(0,0,0,.18)),repeating-linear-gradient(90deg,#5b3a22 0 3px,#6b4528 3px 22px,#5f3d24 22px 26px,#70492a 26px 48px);
   box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 0 0 6px #3b2614,inset 0 0 0 9px #c79a2a,inset 0 0 0 11px #3b2614}
 .advent__garland{position:absolute;left:-2%;top:-26px;width:104%;height:clamp(84px,11vw,130px);object-fit:cover;object-position:top;pointer-events:none;z-index:3}
-.advent__grid{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(8px,1.6vw,16px)}
+.advent__grid{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(12px,1.8vw,18px)}
 @media (min-width:760px){.advent__grid{grid-template-columns:repeat(3,1fr)}}
 .door{position:relative;aspect-ratio:1/.92;perspective:2000px}
 @media (max-width:759px){.door{aspect-ratio:1/1.02}}
@@ -221,6 +232,8 @@ main{position:relative}
 .express__sky::before{--o:var(--night,0);background:linear-gradient(180deg,#061527,#0f2d45 55%,#24506a)}
 .express__sky::after{--o:var(--mid,0);background:linear-gradient(180deg,#02070f,#061a2a 60%,#0d3346)}
 .express__sky .stars,.express__sky .moon{z-index:1;opacity:var(--night,0)}
+/* day to night fades on the GPU: no full-screen repaint while the train runs */
+.express__sky::before,.express__sky::after,.express__sky .stars,.express__sky .moon{will-change:opacity}
 .express .sec-head{position:absolute;left:0;right:0;top:clamp(56px,9vh,90px)}
 .sec-head--light .sec-title{text-shadow:0 4px 24px rgba(0,0,0,.35)}
 .express__world{position:absolute;left:0;bottom:0;height:100%;will-change:transform}
@@ -229,7 +242,11 @@ main{position:relative}
 .express__stops{position:absolute;left:0;bottom:calc(var(--rail) + 6px);display:flex;list-style:none;padding:0}
 .express{--rail:clamp(70px,11vh,96px)}
 .stop{position:relative;width:var(--sw);display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.stop__art{width:min(100%,300px)}
+.stop__art{position:relative;width:min(100%,300px,max(170px,42svh))}
+/* short laptop windows: smaller cottages, so the first sign stays clear of the heading */
+@media (min-width:760px){.stop__art{width:min(100%,300px,max(170px,min(42svh,calc((80svh - 300px) * .9))))}}
+.stop__art svg{display:block;width:100%}
+.stop__art .fxl{position:absolute;inset:0;height:100%;will-change:transform}
 .stop__card{position:relative;width:min(88%,300px);margin-bottom:10px;padding:16px 18px 18px;border-radius:12px;background:#fbf4e6;color:var(--ink);text-align:center;box-shadow:0 20px 40px -18px rgba(0,0,0,.7),inset 0 0 0 1px rgba(212,175,55,.7),inset 0 0 0 5px #fbf4e6,inset 0 0 0 6px rgba(178,34,52,.35)}
 .stop__card::after{content:"";position:absolute;left:50%;bottom:-11px;width:22px;height:22px;margin-left:-11px;background:#fbf4e6;transform:rotate(45deg);box-shadow:3px 3px 0 0 rgba(212,175,55,.5)}
 .stop__time{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--sans);letter-spacing:.18em;color:var(--cr);text-transform:uppercase}
@@ -238,7 +255,7 @@ main{position:relative}
 .stop__card p{margin-top:4px;font-size:.88rem;line-height:1.45;color:#5b4b3a}
 .express__rail{position:absolute;left:0;right:0;bottom:0;height:var(--rail);background:linear-gradient(180deg,#f2f5f4 0,#d8e4e6 100%)}
 .express__rail i{position:absolute;left:0;right:0;top:12px;height:22px;background:linear-gradient(180deg,transparent 0 4px,#6b6f75 4px 7px,transparent 7px 15px,#6b6f75 15px 18px,transparent 18px),repeating-linear-gradient(90deg,#5b3a22 0 10px,transparent 10px 34px);background-size:100% 100%,34px 100%}
-.express__train{position:absolute;left:max(-40px,calc(50% - min(64vw,560px)));bottom:calc(var(--rail) - 26px);width:min(92vw,640px);z-index:4}
+.express__train{position:absolute;left:max(-40px,calc(50% - min(64vw,560px)));bottom:calc(var(--rail) - 26px);width:min(92vw,640px);z-index:4;will-change:transform}
 .express__train svg{width:100%;overflow:visible}
 .puffs circle{opacity:0;animation:puff 2.2s linear infinite;animation-delay:calc(var(--i) * .44s)}
 @keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:.7}100%{opacity:0;transform:translate(-90px,-70px) scale(2.2)}}
@@ -265,7 +282,7 @@ main{position:relative}
    SECRET SANTA
    ========================================================= */
 .santa{position:relative;background:radial-gradient(70% 60% at 50% 40%,#145a43,#0b3d2e 60%,#06261c);overflow:hidden}
-.santa__pin{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px;gap:clamp(10px,2vh,22px)}
+.santa__pin{position:relative;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px}
 .gbox{position:relative;width:min(90vw,430px);display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
 .gbox__tagwrap{position:relative;width:100%;overflow:hidden;z-index:1;padding:0 6px}
 .gbox__tag{position:relative;margin:0 auto;width:100%;padding:34px 22px 22px;background:#fbf4e6;color:var(--ink);border-radius:10px;clip-path:polygon(16% 0,84% 0,100% 9%,100% 100%,0 100%,0 9%);box-shadow:inset 0 0 0 1px rgba(212,175,55,.6)}
@@ -275,7 +292,7 @@ main{position:relative}
 .gbox__rules{list-style:none;padding:0;margin-top:10px;counter-reset:r}
 .gbox__rules li{counter-increment:r;position:relative;padding:8px 0 8px 36px;border-top:1px dashed rgba(178,34,52,.25);font-size:clamp(.82rem,3.2vw,.9rem);line-height:1.4;color:#3b2f24}
 .gbox__rules li::before{content:counter(r);position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 .78rem var(--serif);color:#fff;background:var(--cr)}
-.gbox__boxwrap{position:relative;width:78%;z-index:2}
+.gbox__boxwrap{position:relative;width:78%;z-index:2;margin-top:-6px}
 .gbox__base{position:relative;z-index:2}
 .gbox__lid{position:absolute;left:-3%;width:106%;top:-14%;z-index:3}
 .gbox__bow{position:absolute;left:50%;width:62%;top:-38%;margin-left:-31%;z-index:4}
@@ -288,7 +305,8 @@ main{position:relative}
 .venue__grid{max-width:1100px;margin:clamp(30px,5vw,56px) auto 0;padding:0 18px;display:grid;gap:clamp(26px,4vw,50px);align-items:center}
 @media (min-width:900px){.venue__grid{grid-template-columns:.8fr 1.2fr}}
 .vdoor{position:relative;width:min(72vw,340px);margin:0 auto;aspect-ratio:320/440;perspective:1100px}
-.vdoor::after{content:"";position:absolute;left:-30%;right:-30%;bottom:-16%;height:26%;background:radial-gradient(ellipse at 50% 0%,rgba(255,207,122,.55),transparent 70%);opacity:var(--spill,0);pointer-events:none}
+/* warm light spilling onto the snow: a soft pool, no hard top edge */
+.vdoor::after{content:"";position:absolute;left:-34%;right:-34%;bottom:-15%;height:30%;background:radial-gradient(closest-side,rgba(255,207,122,.5),rgba(255,207,122,.18) 55%,transparent);opacity:var(--spill,0);pointer-events:none}
 .vdoor__frame,.vdoor__frame svg{position:absolute;inset:0;width:100%;height:100%}
 .vdoor__inside{position:absolute;left:15.6%;top:9.1%;width:68.8%;height:90.9%;overflow:hidden;border-radius:50% 50% 0 0/31% 31% 0 0}
 .vdoor__inside svg{position:absolute;left:8%;bottom:0;width:84%}
@@ -360,11 +378,12 @@ main{position:relative}
    FINALE
    ========================================================= */
 .finale{position:relative;overflow:hidden;background:#020a10}
-.finale__pin{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.finale__pin{position:relative;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .finale__sky{position:absolute;inset:0;background:linear-gradient(180deg,#010509 0%,#031522 45%,#08303a 78%,#0d4140)}
 .aurora--fin{opacity:.9}
-.finale__town{position:absolute;left:0;right:0;bottom:0;height:46%}
-.finale__town svg{position:absolute;inset:0;width:100%;height:100%}
+.finale__town{position:absolute;left:0;right:0;bottom:0;height:46%;will-change:transform}
+.finale__town svg{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.62) saturate(.9)}
+.finale__town *{animation:none!important}
 .finale__content{position:relative;z-index:3;text-align:center;padding:60px 18px 140px}
 .fclock{width:clamp(110px,26vw,170px);margin:0 auto 18px}
 .fclock svg{width:100%;overflow:visible}
@@ -381,7 +400,8 @@ main{position:relative}
 .finale__closing{max-width:42ch;margin:18px auto 0;font:italic 500 clamp(1.02rem,3.8vw,1.2rem)/1.6 var(--serif);color:rgba(255,248,238,.85)}
 .finale__btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
 .wish{min-height:3em;margin:16px auto 0;max-width:30ch;font:400 clamp(1.6rem,6vw,2.1rem)/1.25 var(--script);color:var(--goldL);transition:opacity .6s}
-.credit{margin-top:24px;font-size:.8rem;color:rgba(255,248,238,.5)}
+.credit{display:inline-block;margin-top:22px;padding:6px 14px;border-radius:999px;font-size:.8rem;color:rgba(255,248,238,.72);background:rgba(2,10,16,.55)}
+.credit:empty{display:none}
 .credit a{color:var(--goldL)}
 
 /* =========================================================
@@ -415,6 +435,26 @@ main{position:relative}
 
 @media (max-width:759px){
   .aurora i{animation:none}
+  /* phone: the moon sits up among the garland, clear of the words */
+  .hero .moon{top:58px;right:8%;width:44px}
+  /* phone: smaller flower sprays, kept behind the words */
+  .dspray{width:clamp(120px,36vw,200px)}
+  .hero__meta{flex-direction:column;gap:2px}
+  .hero__meta i{display:none}
+  /* phone: music is a small round button, so it never covers the content */
+  .music{width:50px;min-height:50px;padding:0;justify-content:center;gap:4px}
+  .music #musicTxt{display:none}
+}
+/* short phones (iPhone SE, small Androids): a tighter hero */
+@media (max-width:759px) and (max-height:720px){
+  .hero__text{top:82px}
+  .hero .moon{top:40px;right:4%;width:36px}
+  .hero__title{font-size:2.15rem;margin-top:10px}
+  .hero__host{margin-top:8px;font-size:.95rem}
+  .baubles{margin-top:10px}
+  .bb__ball{width:54px}
+  .bb__ball b{font-size:1.1rem}
+  .hero__cap{margin-top:8px;font-size:.92rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}

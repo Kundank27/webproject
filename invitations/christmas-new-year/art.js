@@ -14,6 +14,12 @@ window.ART = (() => {
   const reseed = s => { seed = s; };
   const rr = (a, b) => a + R() * (b - a);
   const uri = svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  /* Twinkling bits (bulbs, smoke, lamp glow) go into their own light SVG layer
+     when a scene is split, so the big static drawing is not repainted every
+     frame. That repaint is what made phones stutter. */
+  let FXQ = null;
+  const fx = s => { if (FXQ) { FXQ.push(s); return ''; } return s; };
+  const split = build => { FXQ = []; const still = build(); const moving = FXQ.join(''); FXQ = null; return [still, moving]; };
 
   /* ---------- shared defs (rendered once in the page) ---------- */
   const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -28,6 +34,8 @@ window.ART = (() => {
     <radialGradient id="gBgo" cx=".35" cy=".3"><stop offset="0" stop-color="#fff4c9"/><stop offset=".45" stop-color="#d9b23c"/><stop offset="1" stop-color="#6d520e"/></radialGradient>
     <radialGradient id="gBiv" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#eadfc8"/><stop offset="1" stop-color="#8f8370"/></radialGradient>
     <radialGradient id="gBem" cx=".35" cy=".3"><stop offset="0" stop-color="#7fe0b4"/><stop offset=".45" stop-color="#1f7a57"/><stop offset="1" stop-color="#062a1d"/></radialGradient>
+    <radialGradient id="gSmoke"><stop offset="0" stop-color="#f4f7f7" stop-opacity=".95"/><stop offset=".55" stop-color="#e3eaec" stop-opacity=".55"/><stop offset="1" stop-color="#e3eaec" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gRibbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#8f6d14"/></linearGradient>
   </defs></svg>`;
   // same defs, inlined into standalone (data-URI) images
   const DEFS_INNER = DEFS.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
@@ -214,7 +222,7 @@ window.ART = (() => {
     // chimney + smoke
     const chx = x + w * .7;
     s += `<rect x="${f(chx)}" y="${f(base - h - rh * .75)}" width="${f(w * .12)}" height="${f(rh * .6)}" fill="#7a4b3a"/><rect x="${f(chx - 3)}" y="${f(base - h - rh * .78)}" width="${f(w * .12 + 6)}" height="7" rx="3" fill="${P.snow}"/>`;
-    s += `<g class="smoke">${[0, 1, 2].map(i => `<circle cx="${f(chx + w * .06)}" cy="${f(base - h - rh * .9)}" r="${f(w * .05 + i * 2)}" fill="#e9eef0" style="--i:${i}"/>`).join('')}</g>`;
+    s += fx(`<g class="smoke">${[0, 1, 2].map(i => `<circle cx="${f(chx + w * .06)}" cy="${f(base - h - rh * .9)}" r="${f(w * .07 + i * 2.5)}" fill="url(#gSmoke)" style="--i:${i}"/>`).join('')}</g>`);
     // body
     s += `<rect x="${f(x)}" y="${f(base - h)}" width="${f(w)}" height="${f(h)}" fill="${wall}"/>`;
     s += `<rect x="${f(x + w * .55)}" y="${f(base - h)}" width="${f(w * .45)}" height="${f(h)}" fill="#000" opacity=".12"/>`;
@@ -238,7 +246,7 @@ window.ART = (() => {
         const t = i / 10, side = t < .5, tt = side ? t * 2 : (t - .5) * 2;
         const lx = side ? x - w * .1 + (w * .6) * tt : x + w / 2 + (w * .6) * tt, ly = side ? base - h + 4 - (rh + 4) * tt : base - h - rh + (rh + 4) * tt;
         const c = ['#ffd47a', '#ff6b78', '#8ef0c0', '#fff3d6'][i % 4];
-        s += `<circle class="bulb" style="--d:${f(i * .3)}s" cx="${f(lx)}" cy="${f(ly + 7)}" r="${f(w * .025 + 1)}" fill="${c}"/>`;
+        s += fx(`<circle class="bulb" style="--d:${f(i * .3)}s" cx="${f(lx)}" cy="${f(ly + 7)}" r="${f(w * .025 + 1)}" fill="${c}"/>`);
       }
     }
     // windows
@@ -270,7 +278,7 @@ window.ART = (() => {
     // spire
     s += `<path d="M${f(x - tw * .12)} ${f(top + 4)}L${f(x + tw / 2)} ${f(top - tw * 1.5)}L${f(x + tw * 1.12)} ${f(top + 4)}Z" fill="#3d2a3a"/>`;
     s += `<path d="M${f(x + tw / 2)} ${f(top - tw * 1.5)}L${f(x - tw * .02)} ${f(top - tw * .45)}Q${f(x + tw * .2)} ${f(top - tw * .55)} ${f(x + tw * .3)} ${f(top - tw * .38)}Q${f(x + tw * .45)} ${f(top - tw * .62)} ${f(x + tw * .62)} ${f(top - tw * .42)}Q${f(x + tw * .82)} ${f(top - tw * .6)} ${f(x + tw * 1.02)} ${f(top - tw * .45)}Z" fill="${P.snow}"/>`;
-    s += `<line x1="${f(x + tw / 2)}" y1="${f(top - tw * 1.5)}" x2="${f(x + tw / 2)}" y2="${f(top - tw * 1.8)}" stroke="${P.gold}" stroke-width="2"/>` + sparkle(x + tw / 2, top - tw * 1.86, 7, P.goldL, 'tw');
+    s += `<line x1="${f(x + tw / 2)}" y1="${f(top - tw * 1.5)}" x2="${f(x + tw / 2)}" y2="${f(top - tw * 1.8)}" stroke="${P.gold}" stroke-width="2"/>` + fx(sparkle(x + tw / 2, top - tw * 1.86, 7, P.goldL, 'tw'));
     s += `<rect x="${f(x - tw * .12)}" y="${f(top - 2)}" width="${f(tw * 1.24)}" height="8" rx="4" fill="${P.snow}"/>`;
     // clock
     const cx = x + tw / 2, cy = top + tw * .62, r = tw * .36;
@@ -290,7 +298,7 @@ window.ART = (() => {
   }
 
   function lamp(x, base, h, o = {}) {
-    let s = `<circle cx="${f(x)}" cy="${f(base - h)}" r="${f(h * .32)}" fill="url(#gWarm)" class="lampglow"/>`;
+    let s = `<circle cx="${f(x)}" cy="${f(base - h)}" r="${f(h * .22)}" fill="url(#gWarm)" opacity=".55"/>` + fx(`<circle cx="${f(x)}" cy="${f(base - h)}" r="${f(h * .32)}" fill="url(#gWarm)" class="lampglow"/>`);
     s += `<rect x="${f(x - 2.5)}" y="${f(base - h)}" width="5" height="${f(h)}" fill="#1f2a2a"/><rect x="${f(x - 7)}" y="${f(base - 8)}" width="14" height="8" rx="2" fill="#1f2a2a"/>`;
     s += `<path d="M${f(x - 10)} ${f(base - h + 2)}h20l-4 -22h-12z" fill="${P.winL}" stroke="#1f2a2a" stroke-width="2.4"/><path d="M${f(x - 13)} ${f(base - h - 20)}h26l-13 -10z" fill="#1f2a2a"/>`;
     s += `<ellipse cx="${f(x)}" cy="${f(base - h - 28)}" rx="12" ry="4" fill="${P.snow}"/>`;
@@ -314,7 +322,7 @@ window.ART = (() => {
   /* the town-square tree: twinkling ornaments, bulbs, a star */
   function bigTree(x, base, h) {
     reseed(99);
-    let s = `<circle class="star-halo" cx="${f(x)}" cy="${f(base - h - 6)}" r="${f(h * .34)}" fill="url(#gStar)"/>`;
+    let s = `<circle cx="${f(x)}" cy="${f(base - h - 6)}" r="${f(h * .34)}" fill="url(#gStar)" opacity=".85"/>`;
     s += pine(x, base, h, { tiers: 5, wk: 1.05, c1: '#17644a', c2: P.pineD, snowO: .9 });
     const tiers = 5, w = h * .64 * 1.05;
     // garlands of bulbs
@@ -325,12 +333,13 @@ window.ART = (() => {
       for (let k = 0; k <= 8; k++) {
         const t = k / 8, u = 1 - t, bx = u * u * xl + 2 * u * t * x + t * t * xr, by = u * u * (y0 - h * .03) + 2 * u * t * (y0 + h * .06) + t * t * (y0 - h * .05);
         const c = ['#ffd47a', '#ff6b78', '#fff3d6', '#8ef0c0'][(k + i) % 4];
-        s += `<circle class="tb" style="--d:${f(R() * 3)}s" cx="${f(bx)}" cy="${f(by + 3)}" r="${f(h * .011 + 1.6)}" fill="${c}"/>`;
+        s += fx(`<circle class="tb" style="--d:${f(R() * 3)}s" cx="${f(bx)}" cy="${f(by + 3)}" r="${f(h * .011 + 1.6)}" fill="${c}"/>`);
       }
       // ornaments
       for (let k = 0; k < 3 + i; k++) {
         const t = (k + .5) / (3 + i), ox = x - wi * .42 + wi * .84 * t + rr(-6, 6), oy = yB - h * .02 - Math.abs(t - .5) * h * .06 + rr(-4, 2);
-        s += `<g class="orn" style="--d:${f(R() * 3)}s">${bauble(ox, oy, h * .022 + 3, ['cr', 'go', 'iv', 'cr', 'go'][(k + i) % 5])}</g>`;
+        R();
+        s += bauble(ox, oy, h * .022 + 3, ['cr', 'go', 'iv', 'cr', 'go'][(k + i) % 5]);
       }
     }
     // star
@@ -350,7 +359,7 @@ window.ART = (() => {
     for (let k = 1; k < n; k++) {
       const t = k / n, u = 1 - t, bx = u * u * x0 + 2 * u * t * cx + t * t * x1, by = u * u * y0 + 2 * u * t * cy + t * t * y1;
       const c = ['#ffd47a', '#ff6b78', '#fff3d6', '#8ef0c0'][k % 4];
-      s += `<circle class="${cls}" style="--d:${f(k * .37 % 3)}s" cx="${f(bx)}" cy="${f(by + 5)}" r="3.6" fill="${c}"/>`;
+      s += fx(`<circle class="${cls}" style="--d:${f(k * .37 % 3)}s" cx="${f(bx)}" cy="${f(by + 5)}" r="3.6" fill="${c}"/>`);
     }
     return s;
   }
@@ -358,7 +367,7 @@ window.ART = (() => {
   /* ---------- the full village scene, in depth layers (viewBox 0 0 1600 1000) ---------- */
   function scene() {
     reseed(11);
-    const L = {}, X0 = -700, X1 = 2300;
+    const L = {}, X0 = -1700, X1 = 2300;
     const wave = (y, amp, step, k = 0) => { let d = `M${X0} ${y}`; for (let x = X0, i = k; x < X1; x += step, i++) d += `Q${x + step / 2} ${y + (i % 2 ? amp : -amp)} ${x + step} ${y}`; return d; };
     // far mountains with snow caps
     let m = `M${X0} 700`, caps = '';
@@ -377,7 +386,8 @@ window.ART = (() => {
     }
     far += `<path d="${wave(708, 8, 260)}V745H${X0}Z" fill="url(#gSnowFar)"/>`;
     L.far = far;
-    // village row
+    // village row (its twinkling lights are kept apart in L.villageFx)
+    [L.village, L.villageFx] = split(() => {
     let v = `<path d="${wave(760, 16, 320)}V830H${X0}Z" fill="url(#gSnow)"/>`;
     v += house(-400, 776, 140, 112, { wall: '#2f5f57', roof: '#4b2626', win: 2, lights: true });
     v += house(-230, 782, 120, 100, { wall: '#d4b48b', roof: '#3a2b40', win: 1 });
@@ -393,14 +403,17 @@ window.ART = (() => {
     v += house(1820, 784, 130, 104, { wall: '#e3d3b4', roof: '#4b2626', win: 1 });
     v += pine(600, 790, 150, { tiers: 4 }) + pine(1530, 790, 170, { tiers: 4 }) + pine(30, 792, 120, { tiers: 3 });
     v += lightString(140, 660, 470, 650, 40, 14) + lightString(1240, 652, 1435, 676, 34, 9) + lightString(-360, 668, -170, 690, 30, 9);
-    L.village = v;
+    return v;
+    });
     // town square: big tree, lamps, light strings
+    [L.square, L.squareFx] = split(() => {
     let sq = `<path d="M240 905Q500 820 800 836T1360 905V950H240Z" fill="url(#gSnow)"/>`;
     sq += `<ellipse cx="800" cy="880" rx="210" ry="26" fill="#fff" opacity=".55"/>`;
     sq += lamp(560, 880, 150) + lamp(1040, 880, 150);
     sq += lightString(560, 730, 800, 560, 70, 12) + lightString(800, 560, 1040, 730, 70, 12);
     sq += bigTree(800, 872, 440);
-    L.square = sq;
+    return sq;
+    });
     // foreground: snowbanks, big pines, snowman, fence, gifts
     let fg = `<path d="${wave(905, 26, 440)}V1040H${X0}Z" fill="url(#gSnow)"/><path d="${wave(950, 18, 520, 1)}V1040H${X0}Z" fill="#fff"/>`;
     for (let i = 0; i < 9; i++) { const x = 140 + i * 34; fg += `<rect x="${f(x)}" y="${f(880 + i * 2.2)}" width="8" height="46" fill="${P.wood}"/><ellipse cx="${f(x + 4)}" cy="${f(880 + i * 2.2)}" rx="7" ry="4" fill="#fff"/>`; }
@@ -442,26 +455,33 @@ window.ART = (() => {
     s += wheel(585, 180, 26) + wheel(700, 176, 30) + wheel(790, 176, 30) + wheel(860, 186, 16);
     s += `<path d="M700 176L790 176" stroke="${P.gold}" stroke-width="5" class="rod"/>`;
     // smoke puffs (animated in CSS)
-    s += `<g class="puffs">${[0, 1, 2, 3, 4].map(i => `<circle cx="728" cy="18" r="${12 + i * 5}" fill="#f2f4f2" style="--i:${i}"/>`).join('')}</g>`;
+    s += `<g class="puffs">${[0, 1, 2, 3, 4].map(i => `<circle cx="728" cy="18" r="${18 + i * 6}" fill="url(#gSmoke)" style="--i:${i}"/>`).join('')}</g>`;
     return `<svg viewBox="0 0 1000 230" class="train-svg" aria-hidden="true">${s}</svg>`;
   }
 
-  /* a little station / cottage for each agenda stop (viewBox 0 0 300 330) */
+  /* a little station / cottage for each agenda stop (viewBox 0 0 300 330):
+     a still drawing plus a separate light layer for its bulbs and smoke */
   function stop(i) {
     reseed(200 + i);
     const walls = ['#c7a274', '#9a3b3b', '#2f5f57', '#e3d3b4', '#b6574a'], roofs = ['#4b2626', '#2c3d3a', '#5b2a2a', '#3a2b40', '#2c3d3a'];
-    let s = pine(36, 300, 150, { tiers: 4 }) + pine(270, 300, 120, { tiers: 3 });
-    s += house(70, 300, 160, 130, { wall: walls[i % 5], roof: roofs[i % 5], win: 2, lights: true });
-    s += lamp(250, 302, 110, { wreath: i % 2 === 0 });
-    s += `<path d="M0 300Q150 288 300 300V330H0Z" fill="url(#gSnow)"/>`;
-    return `<svg viewBox="0 0 300 330" aria-hidden="true">${s}</svg>`;
+    const [still, moving] = split(() => {
+      // a soft snowdrift the cottage sits in (no hard edges against the hills)
+      let s = `<ellipse cx="150" cy="320" rx="138" ry="22" fill="#000" opacity=".08"/>`;
+      s += pine(36, 312, 156, { tiers: 4 }) + pine(270, 314, 124, { tiers: 3 });
+      s += house(70, 300, 160, 130, { wall: walls[i % 5], roof: roofs[i % 5], win: 2, lights: true });
+      s += lamp(250, 308, 114, { wreath: i % 2 === 0 });
+      s += `<path d="M0 330C18 306 62 294 150 293S282 306 300 330Z" fill="url(#gSnow)"/><path d="M44 303Q150 295 258 303" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8" fill="none"/>`;
+      return s;
+    });
+    return `<svg viewBox="0 0 300 330" aria-hidden="true">${still}</svg><svg class="fxl" viewBox="0 0 300 330" aria-hidden="true">${moving}</svg>`;
   }
 
   /* gift box for Secret Santa (viewBox 0 0 400 420): parts animated separately */
   function giftBox() {
     return {
-      base: `<svg viewBox="0 0 400 300" aria-hidden="true"><rect x="40" y="20" width="320" height="270" rx="10" fill="${P.cr}"/><rect x="40" y="20" width="160" height="270" fill="#fff" opacity=".06"/><rect x="200" y="20" width="160" height="270" fill="#000" opacity=".12"/><rect x="176" y="20" width="48" height="270" fill="url(#gGoldF)"/><path d="M40 60h320" stroke="#000" stroke-opacity=".15" stroke-width="6"/>${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${80 + (i % 3) * 110}" cy="${110 + Math.floor(i / 3) * 110}" r="5" fill="${P.goldL}" opacity=".5"/>`).join('')}</svg>`,
-      lid: `<svg viewBox="0 0 400 100" aria-hidden="true"><rect x="20" y="20" width="360" height="74" rx="10" fill="${P.crL}"/><rect x="200" y="20" width="180" height="74" fill="#000" opacity=".1"/><rect x="172" y="20" width="56" height="74" fill="url(#gGoldF)"/><rect x="20" y="16" width="360" height="12" rx="6" fill="#fff" opacity=".18"/></svg>`,
+      // wrapping paper: little gold stars and snowflakes, a ribbon both ways
+      base: `<svg viewBox="0 0 400 300" aria-hidden="true"><defs><clipPath id="gbClip"><rect x="40" y="20" width="320" height="270" rx="10"/></clipPath></defs><g clip-path="url(#gbClip)"><rect x="40" y="20" width="320" height="270" fill="${P.cr}"/>${(() => { let o = ''; for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) { const x = 52 + c * 44 + (r % 2) * 22, y = 44 + r * 46; o += (r + c) % 2 ? sparkle(x, y, 6, P.goldL) : `<path d="M${x} ${y - 7}v14M${x - 6} ${y - 3.5}l12 7M${x - 6} ${y + 3.5}l12 -7" stroke="#ffd6db" stroke-width="1.6" stroke-linecap="round"/>`; } return `<g opacity=".38">${o}</g>`; })()}<rect x="40" y="20" width="160" height="270" fill="#fff" opacity=".06"/><rect x="200" y="20" width="160" height="270" fill="#000" opacity=".14"/><rect x="40" y="132" width="320" height="40" fill="url(#gRibbon)"/><rect x="176" y="20" width="48" height="270" fill="url(#gGoldF)"/><rect x="176" y="132" width="48" height="40" fill="#fff" opacity=".18"/><rect x="40" y="20" width="320" height="16" fill="#000" opacity=".18"/></g></svg>`,
+      lid: `<svg viewBox="0 0 400 100" aria-hidden="true"><rect x="20" y="20" width="360" height="74" rx="10" fill="${P.crL}"/><rect x="200" y="20" width="180" height="74" fill="#000" opacity=".1"/><rect x="172" y="20" width="56" height="74" fill="url(#gGoldF)"/><rect x="20" y="16" width="360" height="12" rx="6" fill="#fff" opacity=".18"/><rect x="20" y="84" width="360" height="10" rx="5" fill="#000" opacity=".15"/></svg>`,
       bow: `<svg viewBox="-120 -90 240 160" aria-hidden="true">${bow(0, 0, 2.4, P.gold, P.goldD)}</svg>`,
     };
   }
@@ -479,9 +499,23 @@ window.ART = (() => {
 
   /* the venue door (viewBox 0 0 320 440): frame + a separate door leaf */
   function doorFrame() {
-    return `<svg viewBox="0 0 320 440" aria-hidden="true"><rect x="0" y="0" width="320" height="440" fill="#2a2a2f"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(r => [0, 1, 2, 3].map(c => `<rect x="${c * 84 - (r % 2) * 42}" y="${r * 42}" width="80" height="38" fill="#33333a"/>`).join('')).join('')}
+    // fairy lights around the arch (still, so they cost nothing to draw)
+    let lights = '';
+    const pts = [];
+    for (let y = 430; y > 150; y -= 30) pts.push([24, y]);
+    for (let a = 180; a <= 360; a += 15) pts.push([160 + Math.cos(a * Math.PI / 180) * 136, 150 + Math.sin(a * Math.PI / 180) * 136]);
+    for (let y = 160; y < 440; y += 30) pts.push([296, y]);
+    pts.forEach(([x, y], i) => {
+      const c = ['#ffd47a', '#ff6b78', '#fff3d6', '#8ef0c0'][i % 4];
+      lights += `<circle cx="${f(x)}" cy="${f(y)}" r="9" fill="${c}" opacity=".22"/><circle cx="${f(x)}" cy="${f(y)}" r="3.6" fill="${c}"/>`;
+    });
+    return `<svg viewBox="0 0 320 440" aria-hidden="true"><defs><radialGradient id="gWallFade" cx=".5" cy=".62" r=".6"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="mWall" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="440"><rect width="320" height="440" fill="url(#gWallFade)"/></mask></defs>
+      <g mask="url(#mWall)"><rect x="0" y="0" width="320" height="440" fill="#2a2a2f"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(r => [0, 1, 2, 3].map(c => `<rect x="${c * 84 - (r % 2) * 42}" y="${r * 42}" width="80" height="38" fill="#33333a"/>`).join('')).join('')}</g>
       <path d="M50 440V150a110 110 0 0 1 220 0V440Z" fill="#ffcf7a"/><path d="M50 440V150a110 110 0 0 1 220 0V440Z" fill="url(#gWarm)"/>
-      <path d="M40 440V150a120 120 0 0 1 240 0V440" fill="none" stroke="${P.gold}" stroke-width="8"/><path d="M28 440V150a132 132 0 0 1 264 0V440" fill="none" stroke="#4a3a2a" stroke-width="10"/></svg>`;
+      <path d="M40 440V150a120 120 0 0 1 240 0V440" fill="none" stroke="${P.gold}" stroke-width="8"/><path d="M28 440V150a132 132 0 0 1 264 0V440" fill="none" stroke="#4a3a2a" stroke-width="10"/>
+      <path d="M24 440V150a136 136 0 0 1 272 0V440" fill="none" stroke="#1f2a2a" stroke-width="1.2"/>${lights}
+      <path d="M-6 440V428Q14 414 34 424Q40 432 44 440Z" fill="${P.snow}"/><path d="M326 440V428Q306 414 286 424Q280 432 276 440Z" fill="${P.snow}"/>
+      <path d="M160 14l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="url(#gGoldF)"/></svg>`;
   }
   function doorLeaf() {
     return `<svg viewBox="0 0 220 400" aria-hidden="true" preserveAspectRatio="none"><path d="M0 400V110A110 110 0 0 1 220 110V400Z" fill="#7a1420"/><path d="M0 400V110A110 110 0 0 1 220 110V400Z" fill="url(#gBcr)" opacity=".35"/>

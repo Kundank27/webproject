@@ -13,7 +13,7 @@
 
   let lenis = null;
   if (!RM && typeof Lenis !== 'undefined') {
-    lenis = new Lenis({ duration: 1.2, easing: t => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+    lenis = new Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: .9 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -22,6 +22,15 @@
   // always start at the top
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   scrollTo(0, 0);
+
+  // scroll-linked reveal: content eases in as it scrolls up, never pops
+  const reveal = (targets, trigger, o = {}) => {
+    if (RM) return;
+    gsap.fromTo(targets, { y: o.y ?? 46, opacity: 0, scale: o.scale ?? 1 }, {
+      y: 0, opacity: 1, scale: 1, ease: 'none', stagger: o.stagger ?? .12,
+      scrollTrigger: { trigger, start: o.start || 'top 96%', end: o.end || 'top 58%', scrub: 1 }
+    });
+  };
 
   /* ---------- content ---------- */
   $$('[data-k]').forEach(el => { if (C[el.dataset.k] != null) el.textContent = C[el.dataset.k]; });
@@ -96,7 +105,6 @@
     $$('.fin__bq').forEach((el, i) => { el.innerHTML = i ? BQ2 : BQ; });
     $('#finFw').innerHTML = A.fireworks();
     $('#finHedge').innerHTML = A.hedge(1600, 170);
-    $('#finArch').innerHTML = A.floralArch();
   })();
 
   /* =========================================================
@@ -235,13 +243,15 @@
   $('#stage').addEventListener('click', openBook);
   // idle hint on the cover
   if (!RM) {
-    gsap.from('.ifl', { scale: .4, opacity: 0, duration: 1.6, ease: 'back.out(1.4)', stagger: .12, delay: .2 });
-    gsap.from('#loose i', { y: -40, opacity: 0, duration: 1, ease: 'bounce.out', stagger: .08, delay: .6 });
+    gsap.fromTo('.ifl', { scale: .9, opacity: 0 }, { scale: 1, opacity: 1, duration: 2.2, ease: 'power2.out', stagger: .18, delay: .5 });
+    gsap.fromTo('#loose i', { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 1.6, ease: 'power2.out', stagger: .1, delay: 1 });
   }
   if (!RM) gsap.to('#book', { rotateY: -8, rotateX: 6, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   $('#openBtn').addEventListener('pointerdown', () => gsap.killTweensOf('#book'), { once: true });
   $('#stage').addEventListener('pointerdown', () => gsap.killTweensOf('#book'), { once: true });
   const _open = openBook;
+  const showIntro = () => gsap.to('#intro', { opacity: 1, duration: 1, ease: 'power2.out' });
+  (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(showIntro);
 
   // scroll-out parallax for the hero
   ScrollTrigger.create({
@@ -282,7 +292,7 @@
     });
     tl.from('.mandala__disc--3', { scale: 0, duration: .7, ease: 'back.out(2)' }, .9)
       .from('#kalash', { scale: .3, y: 30, opacity: 0, duration: .8, ease: 'back.out(1.8)' }, 1.05);
-    gsap.from('.bless__text > *', { y: 30, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: .12, scrollTrigger: { trigger: '.bless__text', start: 'top 80%' } });
+    reveal('.bless__text > *', '.bless__text', { end: 'top 40%' });
   })();
 
   /* =========================================================
@@ -304,19 +314,19 @@
       <path d="${A.leafD(22, 12, 26, -8, .32)}" fill="${P.teal}"/><path d="${A.leafD(12, 22, 26, 98, .32)}" fill="${P.tealL}"/>
       ${A.marigold(15, 15, 9)}<circle cx="74" cy="5" r="2.2" fill="${P.gold}"/><circle cx="5" cy="74" r="2.2" fill="${P.gold}"/><circle cx="82" cy="5" r="1.4" fill="${P.rani}"/><circle cx="5" cy="82" r="1.4" fill="${P.rani}"/></svg>`;
     $('#cardCorners').innerHTML = ['tl', 'tr', 'bl', 'br'].map(c => `<div class="cc cc--${c}">${corner}</div>`).join('');
-    $('#cardKalash').innerHTML = A.kalash();
+    $('#cardKalash').innerHTML = '<img src="img/kalash.png" alt="" width="420" height="380" />';
     if (RM) { $('#band').remove(); $('#bandHint').remove(); return; }
     gsap.set('.press', { opacity: 0, y: 8 });
-    const tl = gsap.timeline({ paused: true });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#card', start: 'top 78%', end: () => `top ${isMob() ? -10 : 5}%`, scrub: 1.2 } });
     tl.to('.band__seal', { scale: 1.12, duration: .35, ease: 'power2.out' })
       .to('.band__seal', { scale: 0, rotate: 200, opacity: 0, duration: .55, ease: 'back.in(1.6)' })
       .to('.band__strip', { scaleX: 0, transformOrigin: '100% 50%', duration: .8, ease: 'power3.inOut' }, '-=.2')
       .to('#bandHint', { opacity: 0, duration: .4 }, 0)
-      .add(() => { const r = $('#card').getBoundingClientRect(); Petals.burst(r.left + r.width / 2, r.top + r.height * .44, 28, { speed: 7 }); }, .6)
-      .to('.press', { opacity: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .09 }, '-=.3')
-      .set('#band', { display: 'none' });
-    ScrollTrigger.create({ trigger: '#card', start: 'top 40%', once: true, onEnter: () => tl.play() });
-    gsap.from('#card', { y: 80, rotate: -2, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: '#invite', start: 'top 75%' } });
+      .to('.press', { opacity: 1, y: 0, duration: .8, ease: 'power2.out', stagger: .12 }, '-=.3')
+      .to('#band', { autoAlpha: 0, duration: .01 });
+    let burst = false;
+    ScrollTrigger.create({ trigger: '#card', start: 'top 60%', onEnter: () => { if (burst) return; burst = true; const r = $('.band__seal').getBoundingClientRect(); Petals.burst(r.left + r.width / 2, r.top + r.height / 2, 26, { speed: 6 }); } });
+    gsap.fromTo('#card', { y: 90, rotate: -2 }, { y: 0, rotate: 0, ease: 'none', scrollTrigger: { trigger: '#invite', start: 'top 95%', end: 'top 30%', scrub: 1 } });
   })();
 
   /* =========================================================
@@ -352,7 +362,7 @@
     const layersOf = i => $$('.dl', leaves[i]);
     gsap.set($$('#eLeaves .dl'), { rotateX: 90, transformPerspective: 900, opacity: 0 });
     const tl = gsap.timeline({ defaults: { ease: 'none' } });
-    gsap.to(layersOf(0), { rotateX: 0, opacity: 1, duration: 1.2, ease: 'back.out(1.4)', stagger: .18, scrollTrigger: { trigger: '#ebook', start: 'top 75%' } });
+    gsap.to(layersOf(0), { rotateX: 0, opacity: 1, ease: 'none', stagger: .15, scrollTrigger: { trigger: '#ebook', start: 'top 90%', end: 'top 30%', scrub: 1 } });
     tl.to({}, { duration: .25 });
     let t = .25;
     for (let i = 0; i < n - 1; i++) {
@@ -378,9 +388,9 @@
     };
     tl.eventCallback('onUpdate', order);
     ScrollTrigger.create({
-      trigger: '#evPin', pin: true, start: 'top top', end: () => `+=${innerHeight * (n * .95)}`, scrub: .8, animation: tl, anticipatePin: 1,
+      trigger: '#evPin', pin: true, start: 'top top', end: () => `+=${innerHeight * (n * 1.05)}`, scrub: 1.2, animation: tl,
     });
-    gsap.from('.ebook', { y: 60, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '#events', start: 'top 70%' } });
+    reveal('.ebook', '#events', { y: 80, scale: .96, start: 'top 90%', end: 'top 10%' });
   })();
 
   /* =========================================================
@@ -447,14 +457,12 @@
     if (RM) { routes.forEach(r => { r.style.strokeDashoffset = 0; }); gsap.set('#mapPin', { opacity: 1 }); return; }
     const folds = $$('#map .mf');
     const w = () => folds[0].offsetWidth;
-    const tl = gsap.timeline({ paused: true });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#map', start: 'top 92%', end: 'center 45%', scrub: 1.2 } });
     tl.fromTo(folds, { rotateY: i => (i % 2 ? -76 : 76), x: i => -(i - 1) * w() * .74, transformOrigin: '50% 50%' }, { rotateY: 0, x: 0, duration: 1.4, ease: 'power3.inOut' })
       .fromTo($$('#map .mf__shade'), { opacity: 1 }, { opacity: .25, duration: 1.4 }, 0)
       .to(routes, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 1.1)
-      .fromTo('#mapPin', { y: -90, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'bounce.out' }, 2.3);
-    gsap.set(folds, { rotateY: i => (i % 2 ? -76 : 76), x: i => -(i - 1) * w() * .74 });
-    ScrollTrigger.create({ trigger: '#map', start: 'top 72%', once: true, onEnter: () => tl.play() });
-    gsap.from('.venue__info > *', { y: 30, opacity: 0, duration: 1, ease: 'power3.out', stagger: .1, scrollTrigger: { trigger: '.venue__info', start: 'top 80%' } });
+      .fromTo('#mapPin', { y: -90, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'power2.out' }, 2.3);
+    reveal('.venue__info > *', '.venue__info', { end: 'top 45%' });
   })();
 
   /* =========================================================
@@ -506,7 +514,7 @@
       const card = $('#rcard'); card.style.visibility = '';
       gsap.fromTo(card, { opacity: 0, scale: .9, rotateX: 0, scaleY: 1, rotate: 0 }, { opacity: 1, scale: 1, duration: .6, ease: 'back.out(1.6)' });
     });
-    gsap.from('#rcard', { y: 70, opacity: 0, rotate: 2, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: '#rsvp', start: 'top 65%' } });
+    reveal('#rcard', '#rsvp', { y: 90, start: 'top 85%', end: 'top 20%' });
   })();
 
   /* =========================================================
@@ -534,14 +542,17 @@
     $('#parade').innerHTML = figs.map(([k, s]) => `<div class="fig fig--${k} fig--bob">${s}</div>`).join('');
     const tl = gsap.timeline({ defaults: { ease: 'none' } });
     tl.fromTo('#parade', { x: () => innerWidth * 1.02 }, { x: () => innerWidth * .5 - $('#parade').scrollWidth * .82, duration: 1 }, 0)
-      .to('#finHead', { opacity: 0, y: -40, duration: .18 }, .3)
-      .fromTo('#finEnd', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .2, ease: 'power2.out' }, .62)
+      .fromTo('#finHead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .12 }, 0)
+      .to('#finHead', { opacity: 0, y: -40, duration: .16 }, .3)
+      .fromTo('.fin__day', { opacity: 1 }, { opacity: 0, duration: .55 }, .05)
+      .fromTo('.fin__stars, .fin__fw', { opacity: 0 }, { opacity: 1, duration: .4 }, .3)
+      .fromTo('#finEnd', { opacity: 0, y: 50, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .3, ease: 'power1.out' }, .55)
       .fromTo('#finPalace', { yPercent: 6 }, { yPercent: 0, duration: 1 }, 0)
       .fromTo('.fin__moon', { y: 60 }, { y: 0, duration: 1 }, 0);
     let rained = false;
     ScrollTrigger.create({
-      trigger: '#finPin', pin: true, start: 'top top', end: () => `+=${innerHeight * 2.4}`, scrub: .8, animation: tl, anticipatePin: 1,
-      onUpdate: s => { if (!rained && s.progress > .7) { rained = true; Petals.rain(70); } }
+      trigger: '#finPin', pin: true, start: 'top top', end: () => `+=${innerHeight * 2.8}`, scrub: 1.2, animation: tl,
+      onUpdate: s => { if (!rained && s.progress > .78) { rained = true; Petals.rain(70); } }
     });
     $('#blessBtn').addEventListener('click', e => {
       const r = e.currentTarget.getBoundingClientRect();
@@ -563,7 +574,7 @@
   }
 
   // section heads reveal
-  if (!RM) $$('.sec-head').forEach(h => gsap.from(h.children, { y: 34, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: .1, scrollTrigger: { trigger: h, start: 'top 82%' } }));
+  $$('.sec-head').forEach(h => reveal(h.children, h, { y: 34, end: 'top 55%' }));
 
   // test hook: ?open skips the tap (used for screenshots)
   if (/[?&]open\b/.test(location.search)) setTimeout(_open, 300);

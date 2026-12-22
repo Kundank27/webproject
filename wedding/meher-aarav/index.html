@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Meher &amp; Aarav · Wedding Invitation · 14–15 February 2027</title>
+  <meta name="description" content="You are invited to the wedding of Meher &amp; Aarav · 14 &amp; 15 February 2027 · Kumudini Lake Palace, Udaipur." />
+  <meta name="theme-color" content="#D6336C" />
+  <meta property="og:title" content="Meher &amp; Aarav · Wedding Invitation" />
+  <meta property="og:description" content="14 &amp; 15 February 2027 · Udaipur. Open the pop-up book to see your invitation." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23D6336C'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%23FFE08A' font-family='serif'%3EMA%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-locked">
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ========== INTRO · the pop-up book ========== -->
+  <div class="intro" id="intro">
+    <div class="intro__bg" aria-hidden="true"></div>
+    <div class="intro__toran" id="introToran" aria-hidden="true"></div>
+    <div class="intro__stage" id="stage">
+      <div class="book" id="book">
+        <div class="book__pages" aria-hidden="true"></div>
+        <div class="page" id="popPage">
+          <div class="page__lake" id="popLake"></div>
+          <div class="pop" id="pop"></div>
+          <span class="gate-mark" id="gateMark"></span>
+        </div>
+        <div class="cover" id="cover">
+          <div class="cover__front">
+            <div class="cover__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p class="cover__kicker">The wedding invitation of</p>
+            <div class="cover__mono" aria-hidden="true">
+              <svg class="cover__ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 5"/></svg>
+              <span class="foil">M</span><b class="foil">✦</b><span class="foil">A</span>
+            </div>
+            <h1 class="cover__names"><span class="foil">Meher</span> <em class="foil">&amp;</em> <span class="foil">Aarav</span></h1>
+            <p class="cover__date" data-k="dateText"></p>
+            <p class="cover__city" data-k="city"></p>
+          </div>
+          <div class="cover__inside">
+            <div class="endpaper" aria-hidden="true"></div>
+            <p class="cover__note">For you &amp; your family<br /><span>with love</span></p>
+          </div>
+        </div>
+        <div class="ribbon" id="ribbon" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+    <button class="intro__cta" id="openBtn" type="button"><span class="intro__cta-ring" aria-hidden="true"></span><span>Tap to open</span></button>
+    <p class="intro__hint">Sound on for the full experience</p>
+    <div class="intro__glow" id="glow" aria-hidden="true"></div>
+  </div>
+
+  <button class="music" id="musicBtn" type="button" aria-label="Play music" hidden><i></i><i></i><i></i><i></i></button>
+
+  <main id="main">
+    <!-- ========== HERO · paper diorama ========== -->
+    <header class="hero" id="hero">
+      <div class="hero__sky" aria-hidden="true"></div>
+      <div class="hero__layers" id="heroLayers"></div>
+      <div class="hero__toran" id="heroToran" aria-hidden="true"></div>
+      <div class="hero__corner hero__corner--l" id="cornerL" aria-hidden="true"></div>
+      <div class="hero__corner hero__corner--r" id="cornerR" aria-hidden="true"></div>
+      <div class="hero__text">
+        <p class="hero__inv" data-k="invocation"></p>
+        <p class="hero__pre">Together with their families</p>
+        <h2 class="hero__names"><span class="foil">Meher</span><em>&amp;</em><span class="foil">Aarav</span></h2>
+        <p class="hero__date"><span data-k="dateText"></span><i>✦</i><span>Udaipur</span></p>
+      </div>
+      <div class="count" id="count" aria-label="Countdown to the wedding">
+        <div><b data-u="d">00</b><span>Days</span></div>
+        <div><b data-u="h">00</b><span>Hours</span></div>
+        <div><b data-u="m">00</b><span>Minutes</span></div>
+        <div><b data-u="s">00</b><span>Seconds</span></div>
+      </div>
+    </header>
+
+    <!-- ========== BLESSING · kirigami mandala ========== -->
+    <section class="bless" id="bless">
+      <div class="torn" aria-hidden="true"></div>
+      <div class="bless__wrap">
+        <div class="mandala" id="mandala" aria-hidden="true">
+          <div class="mandala__disc mandala__disc--1"></div>
+          <div class="mandala__disc mandala__disc--2"></div>
+          <div class="mandala__petals" id="petals"></div>
+          <div class="mandala__disc mandala__disc--3"></div>
+          <div class="mandala__kalash" id="kalash"></div>
+        </div>
+        <div class="bless__text">
+          <p class="label">Shubh Aarambh</p>
+          <p class="bless__inv" data-k="invocation"></p>
+          <p class="bless__shloka" data-k="shloka"></p>
+          <p class="bless__roman" data-k="shlokaRoman"></p>
+          <p class="bless__line" data-k="blessing"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== THE INVITATION CARD ========== -->
+    <section class="invite" id="invite">
+      <div class="torn" aria-hidden="true"></div>
+      <div class="invite__pattern" aria-hidden="true"></div>
+      <article class="card" id="card">
+        <div class="card__paper">
+          <div class="card__border" aria-hidden="true"></div>
+          <div class="card__corners" id="cardCorners" aria-hidden="true"></div>
+          <div class="card__body">
+            <div class="card__kalash press" id="cardKalash" aria-hidden="true"></div>
+            <p class="card__inv press" data-k="invocation"></p>
+            <p class="card__line press" data-k="inviteLine"></p>
+            <h3 class="card__name press"><span class="foil" data-k="bride"></span></h3>
+            <p class="card__fam press"><b data-f="bride.rel"></b> <span data-f="bride.parents"></span></p>
+            <p class="card__elders press" data-f="bride.elders"></p>
+            <p class="card__weds press"><i></i><span>weds</span><i></i></p>
+            <h3 class="card__name press"><span class="foil" data-k="groom"></span></h3>
+            <p class="card__fam press"><b data-f="groom.rel"></b> <span data-f="groom.parents"></span></p>
+            <p class="card__elders press" data-f="groom.elders"></p>
+            <div class="card__date press">
+              <span data-k="dateDays"></span>
+              <b>14 <em>&amp;</em> 15</b>
+              <span>February 2027</span>
+            </div>
+            <p class="card__venue press"><b data-venue="name"></b><span data-venue="address"></span></p>
+            <p class="card__comp press" data-k="compliments"></p>
+          </div>
+        </div>
+        <div class="band" id="band" aria-hidden="true">
+          <div class="band__strip"></div>
+          <div class="band__seal"><span>M</span><i>✦</i><span>A</span></div>
+        </div>
+      </article>
+      <p class="invite__hint" id="bandHint">Scroll to slip off the ribbon</p>
+    </section>
+
+    <!-- ========== EVENTS · pop-up pages ========== -->
+    <section class="evs" id="events">
+      <div class="torn" aria-hidden="true"></div>
+      <div class="evs__pin" id="evPin">
+        <div class="evs__tint" id="evTint" aria-hidden="true"></div>
+        <header class="sec-head">
+          <p class="label">The Celebrations</p>
+          <h2>Five chapters, <em>one story</em></h2>
+        </header>
+        <div class="ebook" id="ebook">
+          <div class="ebook__left" id="eLeft"></div>
+          <div class="ebook__right" id="eLeaves"></div>
+          <div class="ebook__spine" aria-hidden="true"></div>
+        </div>
+        <div class="evs__dots" id="evDots" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ========== GALLERY · accordion zine ========== -->
+    <section class="zine-sec" id="gallery">
+      <div class="torn" aria-hidden="true"></div>
+      <header class="sec-head">
+        <p class="label">Little Moments</p>
+        <h2>A folded <em>keepsake</em></h2>
+      </header>
+      <div class="zine" id="zine"></div>
+    </section>
+
+    <!-- ========== VENUE · folding map ========== -->
+    <section class="venue" id="venue">
+      <div class="torn" aria-hidden="true"></div>
+      <div class="venue__wrap">
+        <div class="map" id="map"></div>
+        <div class="venue__info">
+          <p class="label">The Venue</p>
+          <h2 data-venue="name"></h2>
+          <p class="venue__addr" data-venue="address"></p>
+          <ul class="venue__facts">
+            <li><b>25 min</b><span>from Udaipur airport</span></li>
+            <li><b>Lakeside</b><span>boat transfers from the ghat</span></li>
+            <li><b>Stay</b><span>rooms reserved for guests</span></li>
+          </ul>
+          <a class="btn" id="dirBtn" href="#" target="_blank" rel="noopener">Get directions <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== RSVP · origami bird ========== -->
+    <section class="rsvp" id="rsvp">
+      <div class="torn" aria-hidden="true"></div>
+      <header class="sec-head">
+        <p class="label">Kindly Reply</p>
+        <h2>Will you <em>join us?</em></h2>
+        <p class="sec-sub">Please reply by <span data-k="rsvpBy"></span></p>
+      </header>
+      <div class="rsvp__stage">
+        <form class="rcard" id="rcard" autocomplete="off">
+          <label class="field"><span>Your name</span><input id="rName" type="text" placeholder="Write your name" maxlength="60" /></label>
+          <div class="field"><span>Will you attend?</span>
+            <div class="chips" id="rAttend">
+              <button type="button" class="chip is-on" data-v="yes">Joyfully accepts</button>
+              <button type="button" class="chip" data-v="no">Regretfully declines</button>
+            </div>
+          </div>
+          <div class="field field--row"><span>Guests</span>
+            <div class="stepper"><button type="button" id="gMinus" aria-label="Fewer guests">−</button><b id="gCount">2</b><button type="button" id="gPlus" aria-label="More guests">+</button></div>
+          </div>
+          <div class="field"><span>Celebrations you'll join</span><div class="chips chips--multi" id="rEvents"></div></div>
+          <label class="field"><span>A blessing for the couple</span><textarea id="rMsg" rows="2" maxlength="200" placeholder="Optional"></textarea></label>
+          <button class="btn btn--send" type="submit">Send with love <span aria-hidden="true">✈</span></button>
+        </form>
+        <div class="crane" id="crane" aria-hidden="true"></div>
+        <div class="thanks" id="thanks" hidden>
+          <p class="label">Received with love</p>
+          <h3>Thank you<span id="tName"></span>!</h3>
+          <p>Your reply is flying to the families. Tap below to send it on WhatsApp.</p>
+          <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <button class="link" id="rAgain" type="button">Edit my reply</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CLOSING · paper baraat ========== -->
+    <section class="fin" id="closing">
+      <div class="torn" aria-hidden="true"></div>
+      <div class="fin__pin" id="finPin">
+        <div class="fin__sky" aria-hidden="true"></div>
+        <div class="fin__moon" aria-hidden="true"></div>
+        <div class="fin__stars" id="finStars" aria-hidden="true"></div>
+        <div class="fin__palace" id="finPalace" aria-hidden="true"></div>
+        <div class="fin__hills" aria-hidden="true"></div>
+        <div class="fin__parade" id="parade" aria-hidden="true"></div>
+        <div class="fin__ground" aria-hidden="true"></div>
+        <div class="fin__strands" id="finStrands" aria-hidden="true"></div>
+        <div class="fin__head" id="finHead">
+          <p class="label label--light">Here comes the baraat</p>
+          <h2>Dance with us all the way<br /><em>to the mandap</em></h2>
+        </div>
+        <div class="fin__end" id="finEnd">
+          <p class="label label--light">See you in Udaipur</p>
+          <h2 class="fin__names"><span class="foil">Meher</span> <em>&amp;</em> <span class="foil">Aarav</span></h2>
+          <p class="fin__date" data-k="dateText"></p>
+          <p class="fin__tag" data-k="hashtag"></p>
+          <button class="btn btn--glow" id="blessBtn" type="button">Shower your blessings ✿</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Made with love · a digital invitation by <a href="../../">KAIRO</a></p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="art.js"></script>
+  <script src="petals.js"></script>
+  <script src="music.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

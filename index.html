@@ -93,6 +93,29 @@
     .row__arr { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .4s, color .4s, transform .5s var(--ease), border-color .4s; }
     .row:hover .row__arr { background: var(--c); border-color: var(--c); color: #111; transform: rotate(-45deg); }
     .row__thumb { display: none; }
+    /* grouped index */
+    .grp__head { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .grp__head .row__arr { font-size: 20px; line-height: 1; }
+    .grp.open .grp__head .row__arr { background: var(--c); border-color: var(--c); color: #111; transform: rotate(45deg); }
+    .grp.open .grp__head .row__name { color: var(--c); }
+    .grp__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s var(--ease); }
+    .grp.open .grp__body { grid-template-rows: 1fr; }
+    .grp__in { overflow: hidden; min-height: 0; }
+    .sub { position: relative; display: grid; grid-template-columns: 130px 1.3fr 1fr 1.2fr 40px; align-items: center; gap: 20px; padding: 16px 0 16px 90px; border-bottom: 1px dashed var(--line); transition: background .4s; }
+    .sub:hover { background: color-mix(in srgb, var(--c) 8%, transparent); }
+    .sub__thumb { aspect-ratio: 16/10; border-radius: 8px; overflow: hidden; }
+    .sub__thumb img { transition: transform .8s var(--ease); }
+    .sub:hover .sub__thumb img { transform: scale(1.06); }
+    .sub .row__name { font-size: clamp(20px, 2vw, 30px); }
+    .sub:hover .row__name { transform: translateX(10px); color: var(--c); }
+    .sub:hover .row__arr { background: var(--c); border-color: var(--c); color: #111; transform: rotate(-45deg); }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+    @media (max-width: 760px) { .pills { gap: 6px; margin: 10px 0 4px; } .pills button { font-size: 12px; padding: 7px 12px; } }
+    .pills button { background: none; border: 1px solid var(--line); color: var(--muted); font: inherit; font-size: 13px; padding: 9px 16px; border-radius: 99px; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+    .pills button:hover { border-color: var(--c); color: var(--ink, #fff); }
+    .pills button.on { background: var(--c); border-color: var(--c); color: #111; font-weight: 600; }
+    .slide .dev, .slide__body { transition: opacity .25s, transform .25s; }
+    .slide.swap .dev, .slide.swap .slide__body { opacity: 0; transform: translateY(12px); }
     .peek { position: fixed; left: 0; top: 0; z-index: 40; width: 380px; aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.6) rotate(-6deg); transition: opacity .35s, transform .5s var(--ease); box-shadow: 0 40px 80px -20px rgba(0,0,0,.9); }
     .peek.on { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-3deg); }
     .peek img { position: absolute; inset: 0; transition: opacity .3s; }
@@ -165,6 +188,13 @@
       .row__cat { grid-column: 1; }
       .row__arr { grid-row: 2 / 4; grid-column: 2; }
       .peek { display: none; }
+      .grp__head .row__arr { grid-row: 1 / 3; }
+      .sub { grid-template-columns: 96px 1fr auto; gap: 4px 14px; padding: 14px 0; }
+      .sub__thumb { grid-row: 1 / 3; }
+      .sub .row__name { grid-column: 2; font-size: 19px; }
+      .sub .row__cat { grid-column: 2; font-size: 11px; }
+      .sub .row__sig { display: none; }
+      .sub .row__arr { grid-column: 3; grid-row: 1 / 3; }
       .slide { grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 26px; padding: 130px 22px 40px; align-content: center; }
       .dev { height: 34vh; }
       .slide p { display: none; }
@@ -215,7 +245,7 @@
 <section class="idx" id="index">
   <div class="sec-top">
     <h2>The <em>index.</em></h2>
-    <p class="fade-up">All the websites in one list. Hover a name to preview it, or click to open the live site.</p>
+    <p class="fade-up">Every website, grouped by industry. Open a category to see its sites, hover a name to preview it, click to open it live.</p>
   </div>
   <div class="rows" id="rows"></div>
   <noscript><p><a href="wedding/radhakrishnam-event-planner/">Radhakrishnam</a> · <a href="wedding/vishal-shrashti/">Vishal &amp; Shrashti</a> · <a href="real-estate/aurelle-estates/">Aurelle</a> · <a href="restaurant/kesar-koyla/">Kesar &amp; Koyla</a> · <a href="salon/velour/">Velour</a> · <a href="clinic/ayana/">Ayana</a> · <a href="clinic/ayana-pulse/">Ayana Pulse</a> · <a href="gym/gravity/">Gravity</a></p></noscript>
@@ -301,15 +331,10 @@ const SITES = [
     desc: 'A loud brutalist gym. Plates slam onto a barbell, the word GRAVITY falls with real physics so you can throw it, the timetable is a split-flap board and you hold a button to lift.',
     tags: ['Barbell loader', 'Physics hero', 'Split-flap', 'Hold to lift'] }
 ];
-const INDS = [
-  ['Weddings & events', 4, 'wedding/radhakrishnam-event-planner/', 'assets/thumbs/wed-radhakrishnam.jpg', '#e8b04a'],
-  ['Real estate', 1, 'real-estate/aurelle-estates/', 'assets/thumbs/re-aurelle.jpg', '#c8a978'],
-  ['Restaurants', 1, 'restaurant/kesar-koyla/', 'assets/thumbs/rest-kesar-koyla.jpg', '#ff7a2f'],
-  ['Salons & spas', 1, 'salon/velour/', 'assets/thumbs/salon-velour.jpg', '#c9a0ff'],
-  ['Clinics', 2, 'clinic/ayana/', 'assets/thumbs/clinic-ayana.jpg', '#8cc8f5'],
-  ['Gyms', 3, 'gym/kinetic/', 'assets/thumbs/gym-kinetic.jpg', '#2346ff'],
-  ['Cafés', 0], ['Coaching institutes', 0]
-];
+const TYPES = [['wedding', 'Weddings & events'], ['real-estate', 'Real estate'], ['restaurant', 'Restaurants'], ['salon', 'Salons & spas'], ['clinic', 'Clinics'], ['gym', 'Gyms']];
+SITES.forEach((s, i) => { s.i = i; s.type = s.url.split('/')[0]; });
+const GROUPS = TYPES.map(([key, label]) => { const sites = SITES.filter(s => s.type === key); return { key, label, sites, c: sites[0].c }; }).filter(g => g.sites.length);
+const pad = n => String(n).padStart(2, '0');
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/&/g, '&amp;');
 
@@ -323,41 +348,76 @@ $('#wall').innerHTML = [0, 1, 2, 3].map(c => {
 }).join('');
 
 
-/* index rows */
-$('#rows').innerHTML = SITES.map((s, i) => `
-  <a class="row fade-up" href="${s.url}" data-i="${i}" style="--c:${s.c}">
-    <span class="row__thumb"><img src="${s.img}" alt="${esc(s.full)} website" loading="lazy"></span>
-    <span class="row__no">${String(i + 1).padStart(2, '0')}</span>
-    <span class="row__name">${esc(s.name)}</span>
-    <span class="row__cat">${s.cat} · ${s.where}</span>
-    <span class="row__sig">${s.sig}</span>
-    <span class="row__arr">→</span>
-  </a>`).join('');
+/* index: one row per industry, opens to show its sites */
+$('#rows').innerHTML = GROUPS.map((g, gi) => `
+  <div class="grp fade-up" id="g-${g.key}" style="--c:${g.c}">
+    <button class="row grp__head" type="button" aria-expanded="false">
+      <span class="row__no">${pad(gi + 1)}</span>
+      <span class="row__name">${esc(g.label)}</span>
+      <span class="row__cat">${g.sites.length} website${g.sites.length > 1 ? 's' : ''}</span>
+      <span class="row__sig">${g.sites.map(s => esc(s.name)).join(' · ')}</span>
+      <span class="row__arr">+</span>
+    </button>
+    <div class="grp__body"><div class="grp__in">${g.sites.map(s => `
+      <a class="sub" href="${s.url}" data-i="${s.i}" style="--c:${s.c}">
+        <span class="sub__thumb"><img src="${s.img}" alt="${esc(s.full)} website" loading="lazy"></span>
+        <span class="row__name">${esc(s.name)}</span>
+        <span class="row__cat">${s.cat} · ${s.where}</span>
+        <span class="row__sig">${s.sig}</span>
+        <span class="row__arr">→</span>
+      </a>`).join('')}</div></div>
+  </div>`).join('');
+const openGrp = (el, force) => {
+  const on = force ?? !el.classList.contains('open');
+  el.classList.toggle('open', on); el.querySelector('.grp__head').setAttribute('aria-expanded', on);
+  setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 750);
+};
+document.querySelectorAll('.grp__head').forEach(b => b.addEventListener('click', () => openGrp(b.parentElement)));
 
-/* showroom slides */
-$('#track').innerHTML = SITES.map((s, i) => `
-  <article class="slide" style="--c:${s.c};--pp:${s.pp}">
-    <span class="slide__big">${String(i + 1).padStart(2, '0')}</span>
+/* showroom: one slide per industry, pills switch between its sites */
+const slideBody = s => `
+  <h3>${esc(s.full)}</h3>
+  <span class="slide__where">${s.cat} · ${s.where}</span>
+  <p>${s.desc}</p>
+  <div class="tags">${s.tags.map(t => `<span>${t}</span>`).join('')}</div>
+  <a class="btn" href="${s.url}">Open website <i>→</i></a>
+  ${s.themes ? `<div class="themes"><span class="lbl" style="align-self:center">Classic themes</span>${s.themes.map(t => `<a href="${t[1]}">${t[0]}</a>`).join('')}</div>` : ''}`;
+const sel = GROUPS.map(() => 0);
+$('#track').innerHTML = GROUPS.map((g, gi) => { const s = g.sites[0]; return `
+  <article class="slide" data-g="${gi}" style="--c:${s.c};--pp:${s.pp}">
+    <span class="slide__big">${pad(gi + 1)}</span>
     <a class="dev" href="${s.url}" aria-label="Open ${esc(s.full)}">
       <div class="laptop"><div class="laptop__scr"><img src="${s.img}" alt="" loading="lazy"></div><div class="laptop__base"></div></div>
       <div class="phone"><img src="${s.img2 || s.img}" alt="" loading="lazy"></div>
     </a>
     <div class="slide__txt">
-      <span class="slide__no">${String(i + 1).padStart(2, '0')} / ${String(SITES.length).padStart(2, '0')}</span>
-      <h3>${esc(s.full)}</h3>
-      <span class="slide__where">${s.cat} · ${s.where}</span>
-      <p>${s.desc}</p>
-      <div class="tags">${s.tags.map(t => `<span>${t}</span>`).join('')}</div>
-      <a class="btn" href="${s.url}">Open website <i>→</i></a>
-      ${s.themes ? `<div class="themes"><span class="lbl" style="align-self:center">Classic themes</span>${s.themes.map(t => `<a href="${t[1]}">${t[0]}</a>`).join('')}</div>` : ''}
+      <span class="slide__no">${pad(gi + 1)} / ${pad(GROUPS.length)} · ${esc(g.label)}</span>
+      ${g.sites.length > 1 ? `<div class="pills">${g.sites.map((x, k) => `<button type="button" data-k="${k}"${k ? '' : ' class="on"'}>${esc(x.name)}</button>`).join('')}</div>` : '<div></div>'}
+      <div class="slide__body">${slideBody(s)}</div>
     </div>
-  </article>`).join('');
-$('#sTot').textContent = String(SITES.length).padStart(2, '0');
+  </article>`; }).join('');
+$('#sTot').textContent = pad(GROUPS.length);
+document.querySelectorAll('.slide').forEach(sl => sl.querySelectorAll('.pills button').forEach(b => b.addEventListener('click', () => {
+  const gi = +sl.dataset.g, k = +b.dataset.k; if (sel[gi] === k) return;
+  sel[gi] = k; const s = GROUPS[gi].sites[k];
+  sl.querySelectorAll('.pills button').forEach(x => x.classList.toggle('on', x === b));
+  sl.classList.add('swap');
+  setTimeout(() => {
+    sl.style.setProperty('--c', s.c); sl.style.setProperty('--pp', s.pp);
+    const dev = sl.querySelector('.dev'); dev.href = s.url; dev.setAttribute('aria-label', 'Open ' + s.full);
+    sl.querySelector('.laptop img').src = s.img; sl.querySelector('.phone img').src = s.img2 || s.img;
+    sl.querySelector('.slide__body').innerHTML = slideBody(s);
+    setAcc(s.c); requestAnimationFrame(() => sl.classList.remove('swap'));
+  }, 260);
+})));
 
 /* industries */
+const INDS = [...GROUPS.map(g => [g.label, g.sites.length, '#g-' + g.key, g.sites[0].img, g.c]), ['Cafés', 0], ['Coaching institutes', 0]];
 $('#inds').innerHTML = INDS.map(([n, k, u, im, c]) => k
   ? `<a class="ind fade-up" href="${u}" style="--c:${c}"><img src="${im}" alt="" loading="lazy"><span>${String(k).padStart(2, '0')} live</span><div><b>${n}</b></div></a>`
   : `<div class="ind ind--soon fade-up"><span>Coming soon</span><div><b>${n}</b></div></div>`).join('');
+
+document.querySelectorAll('.ind[href^="#g-"]').forEach(a => a.addEventListener('click', () => openGrp(document.querySelector(a.getAttribute('href')), true)));
 
 /* counts */
 $('#count1').textContent = SITES.length;
@@ -368,7 +428,7 @@ const start = () => {
   document.body.classList.remove('wait'); document.body.classList.add('go');
   const ld = $('#ld'); if (ld) { ld.style.transition = 'transform 1s cubic-bezier(.76,0,.24,1)'; ld.style.transform = 'translateY(-100%)'; setTimeout(() => ld.remove(), 1100); }
   const cnt = (el, to) => { let t0; const f = t => { t0 ??= t; const p = Math.min((t - t0) / 1600, 1); el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3)))).padStart(2, '0'); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
-  setTimeout(() => { cnt($('#n1'), SITES.length); cnt($('#n2'), 6); }, 700);
+  setTimeout(() => { cnt($('#n1'), SITES.length); cnt($('#n2'), GROUPS.length); }, 700);
 };
 if (reduce) start(); else {
   let p = 0; const t = setInterval(() => { p = Math.min(100, p + 4 + Math.random() * 9); $('#ldn').textContent = String(Math.floor(p)).padStart(2, '0'); $('#ldb').style.transform = `scaleX(${p / 100})`; if (p >= 100) { clearInterval(t); setTimeout(start, 250); } }, 55);
@@ -387,7 +447,7 @@ peek.innerHTML = SITES.map((s, i) => `<img src="${s.img}" alt="" data-i="${i}" s
 let mx = innerWidth / 2, my = innerHeight / 2, px = mx, py = my;
 addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
 (function loop() { px += (mx - px) * .14; py += (my - py) * .14; peek.style.left = px + 'px'; peek.style.top = py + 'px'; requestAnimationFrame(loop); })();
-document.querySelectorAll('.row').forEach(r => {
+document.querySelectorAll('.sub').forEach(r => {
   r.addEventListener('mouseenter', () => { const i = +r.dataset.i; peek.querySelectorAll('img').forEach(im => im.style.opacity = +im.dataset.i === i ? 1 : 0); peek.classList.add('on'); setAcc(SITES[i].c); });
   r.addEventListener('mouseleave', () => peek.classList.remove('on'));
 });
@@ -404,7 +464,7 @@ if (window.gsap && !reduce) {
   const track = $('#track'), slides = [...track.children], dist = () => track.scrollWidth - innerWidth;
   let cur = -1;
   const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#showroom', pin: true, scrub: 1, end: () => '+=' + dist(), invalidateOnRefresh: true,
-    onUpdate: s => { $('#sBar').style.transform = `scaleX(${s.progress})`; const i = Math.round(s.progress * (slides.length - 1)); if (i !== cur) { cur = i; $('#sNo').textContent = String(i + 1).padStart(2, '0'); setAcc(SITES[i].c); } },
+    onUpdate: s => { $('#sBar').style.transform = `scaleX(${s.progress})`; const i = Math.round(s.progress * (slides.length - 1)); if (i !== cur) { cur = i; $('#sNo').textContent = String(i + 1).padStart(2, '0'); setAcc(GROUPS[i].sites[sel[i]].c); } },
     onLeave: () => setAcc('#e8c27a'), onLeaveBack: () => setAcc('#e8c27a') } });
   slides.forEach(sl => {
     const st = { trigger: sl, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true };

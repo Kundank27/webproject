@@ -191,11 +191,6 @@
     .wed h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(42px, 6.2vw, 104px); letter-spacing: -.045em; line-height: .92; margin: 26px 0 22px; }
     .wed h2 em { color: var(--w); }
     .wed__lead { color: var(--muted); line-height: 1.75; max-width: 520px; font-size: 16px; }
-    .wed__price { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin: 34px 0 10px; }
-    .wed__price b { font-family: var(--disp); font-weight: 800; font-size: clamp(64px, 8vw, 120px); line-height: .85; letter-spacing: -.05em; }
-    .wed__price small { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; padding-bottom: 8px; }
-    .wed__free { display: inline-flex; align-items: center; gap: 10px; margin: 8px 0 30px; padding: 12px 18px; border-radius: 14px; background: linear-gradient(90deg, rgba(232,194,122,.18), rgba(214,51,108,.14)); border: 1px solid rgba(232,194,122,.35); font-size: 14px; }
-    .wed__free strong { color: #e8c27a; }
     .wed__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
     .wed__ctas .btn--ghost { --c: var(--w); }
     .wed__vis { position: relative; display: flex; justify-content: center; }
@@ -221,6 +216,21 @@
     .cmp td:last-child { font-weight: 600; }
     .cmp .y { color: #6fdc9c; margin-right: 8px; } .cmp .n { color: #ff7b7b; margin-right: 8px; }
 
+
+    .wcard { margin-top: 34px; max-width: 600px; border-radius: 22px; padding: 26px 28px 28px; border: 1px solid rgba(242,167,189,.3); background: linear-gradient(135deg, rgba(242,167,189,.09), rgba(232,194,122,.05) 60%, rgba(255,255,255,.015)); position: relative; }
+    .wcard::before { content: ""; position: absolute; inset: 7px; border-radius: 16px; border: 1px dashed rgba(232,194,122,.22); pointer-events: none; }
+    .wcard__top { display: flex; justify-content: space-between; gap: 22px 30px; flex-wrap: wrap; align-items: flex-end; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid rgba(242,167,189,.18); }
+    .wcard__lbl { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--w); }
+    .wcard__amt { font-family: var(--serif); font-size: clamp(64px, 7vw, 92px); line-height: .95; margin: 6px 0 4px; background: linear-gradient(100deg, #f7d9a0, #e8c27a 45%, #f2a7bd); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+    .wcard__amt span { font-family: var(--sans); font-weight: 300; font-size: .5em; vertical-align: .55em; margin-right: .06em; }
+    .wcard__sub { font-size: 13px; color: var(--muted); }
+    .wcard__list { list-style: none; display: grid; gap: 10px; font-size: 14.5px; color: rgba(240,236,228,.88); }
+    .wcard__list li { display: flex; gap: 10px; align-items: baseline; }
+    .wcard__list b { color: #e8c27a; font-size: 11px; }
+    .wcard__list em { color: var(--w); font-size: 1.15em; }
+    .btn--rani { background: linear-gradient(100deg, #d6336c, #e8578a); color: #fff; }
+    .btn--rani:hover { box-shadow: 0 16px 40px -12px #d6336c; }
+    .btn--rani .wa-ico { opacity: .9; }
     /* pricing */
     .price { padding: clamp(90px, 12vw, 170px) var(--pad) 0; }
     .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
@@ -292,7 +302,7 @@
       .cmp th, .cmp td { padding: 13px 12px; }
       .cmp th:first-child, .cmp td:first-child { padding-left: 16px; }
     }
-    @media (max-width: 520px) { .wa-float { padding: 13px; } .wa-float svg { width: 30px; height: 30px; } .wed__ctas .btn { flex: 1 1 100%; justify-content: center; } .nav__cta { display: none; } .nums b { font-size: 34px; } }
+    @media (max-width: 520px) { .wa-float { padding: 13px; } .wa-float svg { width: 30px; height: 30px; } .wed__ctas .btn { flex: 1 1 100%; justify-content: center; } .wcard { padding: 22px 20px 22px; } .wcard__top { flex-direction: column; align-items: flex-start; } .nav__cta { display: none; } .nums b { font-size: 34px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .hero h1 .l > span, .fade-up { transform: none; opacity: 1; } }
   </style>
 </head>
@@ -330,11 +340,23 @@
       <span class="wed__badge"><i></i>Shaadi season offer</span>
       <h2>Wedding invite<br />website in <em>48 hours.</em></h2>
       <p class="wed__lead">A beautiful invitation your guests open on their phone: your names, photos and song, a live countdown, every function with timings, venue on Google Maps and RSVP on WhatsApp. Send it as one link to every group.</p>
-      <div class="wed__price"><b>₹1,499</b><small>one-time<br />no hidden charges</small></div>
-      <div class="wed__free">🎬 <span><strong>Video invitation FREE</strong> · a ready-to-share video of your invite for WhatsApp status and family groups</span></div>
-      <div class="wed__ctas">
-        <a class="btn btn--wa" href="https://wa.me/919829183843?text=Hi%20KAIRO%2C%20mujhe%20%E2%82%B91%2C499%20wala%20wedding%20invite%20website%20chahiye%20%28video%20ke%20saath%29." target="_blank" rel="noopener"><span class="wa-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8z"/><path fill="currentColor" transform="translate(6.6 6.6) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>Book on WhatsApp <i>→</i></a>
-        <a class="btn btn--ghost" href="#g-wedding">See 4 sample invites <i>→</i></a>
+      <div class="wcard">
+        <div class="wcard__top">
+          <div>
+            <p class="wcard__lbl">Shaadi season price</p>
+            <p class="wcard__amt"><span>₹</span>1,499</p>
+            <p class="wcard__sub">One-time · no hidden charges</p>
+          </div>
+          <ul class="wcard__list">
+            <li><b>✦</b>Invite website with your photos &amp; song</li>
+            <li><b>✦</b>Video invitation <em>free</em></li>
+            <li><b>✦</b>Ready in 48 hours</li>
+          </ul>
+        </div>
+        <div class="wed__ctas">
+          <a class="btn btn--rani" href="https://wa.me/919829183843?text=Hi%20KAIRO%2C%20mujhe%20%E2%82%B91%2C499%20wala%20wedding%20invite%20website%20chahiye%20%28video%20ke%20saath%29." target="_blank" rel="noopener"><span class="wa-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8z"/><path fill="currentColor" transform="translate(6.6 6.6) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>Book your invite <i>→</i></a>
+          <a class="btn btn--ghost" href="#g-wedding">See 4 sample invites <i>→</i></a>
+        </div>
       </div>
     </div>
     <div class="wed__vis fade-up" style="--d:.15s">

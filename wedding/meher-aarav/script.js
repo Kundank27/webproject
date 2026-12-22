@@ -16,7 +16,8 @@
     lenis = new Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: .9 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
+    // after a dropped frame, continue from where we were instead of jumping ahead (jumps read as glitches)
+    gsap.ticker.lagSmoothing(150, 33);
     lenis.stop();
   }
   // always start at the top
@@ -129,19 +130,26 @@
 
   // mouse / tilt parallax
   let px = 0, py = 0;
+  let qt = null;
   const applyParallax = () => {
-    $$('#heroLayers .ly').forEach(l => { const d = +l.dataset.d || .5; gsap.to(l, { x: px * 26 * d, y: py * 10 * d, duration: 1.2, ease: 'power3.out', overwrite: 'auto' }); });
-    gsap.to('.hero__corner--l', { x: px * 30, duration: 1.2, ease: 'power3.out', overwrite: 'auto' });
-    gsap.to('.hero__corner--r', { x: px * 30, duration: 1.2, ease: 'power3.out', overwrite: 'auto' });
-    gsap.to('.hero__text', { x: px * -8, duration: 1.2, ease: 'power3.out', overwrite: 'auto' });
+    if (!opened) return;
+    if (!qt) {
+      const q = (el, prop) => gsap.quickTo(el, prop, { duration: 1.2, ease: 'power3.out' });
+      qt = $$('#heroLayers .ly').map(l => ({ d: +l.dataset.d || .5, x: q(l, 'x'), y: q(l, 'y') }));
+      qt.cl = q('.hero__corner--l', 'x'); qt.cr = q('.hero__corner--r', 'x'); qt.tx = q('.hero__text', 'x');
+    }
+    qt.forEach(o => { o.x(px * 26 * o.d); o.y(py * 10 * o.d); });
+    qt.cl(px * 30); qt.cr(px * 30); qt.tx(px * -8);
   };
   if (!RM) {
     addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse' || scrollY > innerHeight) return;
       px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; applyParallax();
     }, { passive: true });
+    let lastO = 0;
     addEventListener('deviceorientation', e => {
       if (e.gamma == null || scrollY > innerHeight) return;
+      const now = performance.now(); if (now - lastO < 90) return; lastO = now;
       px = Math.max(-1, Math.min(1, e.gamma / 30)) * .5; py = Math.max(-1, Math.min(1, (e.beta - 45) / 40)) * .3; applyParallax();
     }, { passive: true });
   }
@@ -181,6 +189,19 @@
   }
   mBtn.addEventListener('click', () => (musicOn ? musicStop() : musicStart()));
 
+  /* ---------- pause CSS loops that are off screen ----------
+     infinite animations (stars, fireworks, foil shine, baraat bob…) kept the whole page
+     re-layerizing every frame on phones, even far off screen */
+  // far-off sections are also visibility:hidden (layout untouched, so scroll positions stay right)
+  // which keeps phones from re-processing the whole page every frame
+  let heroLive = false;
+  const near = new Map();
+  const syncOff = () => near.forEach((v, el) => el.classList.toggle('is-off', !v || !heroLive));
+  const offIO = new IntersectionObserver(es => { es.forEach(e => near.set(e.target, e.isIntersecting)); syncOff(); }, { rootMargin: '80% 0px' });
+  $$('#hero, main > section, .foot').forEach(el => { near.set(el, false); el.classList.add('is-off'); offIO.observe(el); });
+  // the hero sits under the intro: keep it out of the paint until the gate glow covers the screen
+  gsap.set('#hero', { visibility: 'hidden' });
+
   /* =========================================================
      INTRO · open the book
      ========================================================= */
@@ -190,26 +211,36 @@
     .from('.hero__corner--r', { xPercent: 60, yPercent: 40, rotate: 20, duration: 1.4, ease: 'power3.out' }, .2)
     .from('#heroToran', { yPercent: -100, duration: 1.2, ease: 'power3.out' }, .1)
     .from('.hero__inv, .hero__pre', { y: 18, opacity: 0, duration: 1, ease: 'power3.out', stagger: .12 }, .35)
-    .from('.hero__names .foil', { y: 50, opacity: 0, scale: .92, filter: 'blur(10px)', duration: 1.4, ease: 'expo.out', stagger: .18, clearProps: 'filter' }, .5)
+    .from('.hero__names .foil', isMob() ? { y: 40, opacity: 0, scale: .94, duration: 1.4, ease: 'expo.out', stagger: .18 } : { y: 50, opacity: 0, scale: .92, filter: 'blur(10px)', duration: 1.4, ease: 'expo.out', stagger: .18, clearProps: 'filter' }, .5)
     .from('.hero__names em', { scale: .3, opacity: 0, duration: 1, ease: 'back.out(2)' }, .8)
     .from('.hero__date', { y: 14, opacity: 0, duration: 1, ease: 'power3.out' }, 1.1)
     .from('.count > div', { y: 40, opacity: 0, duration: .9, ease: 'back.out(1.6)', stagger: .08 }, 1.2);
 
   let opened = false;
   function finishIntro() {
-    $('#intro').remove();
+    heroLive = true; syncOff();
+    const intro = $('#intro'); intro.style.pointerEvents = 'none';
+    // desktop: the scrollbar appears now and changes the width, so re-measure once things are still
+    // (phones have overlay scrollbars, nothing to re-measure, so no refresh freeze there)
+    const drop = () => setTimeout(() => { intro.remove(); if (FINE) ScrollTrigger.refresh(); }, 300);
+    heroIn.isActive() ? heroIn.eventCallback('onComplete', drop) : drop();
     document.body.classList.remove('is-locked');
     mBtn.hidden = false;
     gsap.from(mBtn, { scale: 0, duration: .6, ease: 'back.out(2)' });
     lenis && lenis.start();
-    ScrollTrigger.refresh();
+
   }
   function openBook() {
     if (opened) return; opened = true;
     gsap.killTweensOf('#book');
     musicStart();
-    if (RM) { heroIn.progress(1); gsap.to('#intro', { opacity: 0, duration: .6, onComplete: finishIntro }); return; }
+    if (RM) { heroLive = true; syncOff(); gsap.set('#hero', { visibility: 'visible' }); heroIn.progress(1); gsap.to('#intro', { opacity: 0, duration: .6, onComplete: finishIntro }); return; }
     const layers = $$('#pop .pl');
+    // prep for the dive now (while the cover swings) so the zoom itself has no first-frame stall
+    $('#intro').classList.add('is-off'); // freeze foil shine / ring / wreath / sway loops
+    $$('.ifl').forEach(f => { f.style.animation = 'none'; });
+    gsap.set('#stage', { willChange: 'transform, opacity' });
+    gsap.set('#hero', { scale: 1.14, transformOrigin: '50% 72%', willChange: 'transform' });
     const tl = gsap.timeline();
     const mob = isMob();
     tl.to('#openBtn, .intro__hint', { opacity: 0, y: 16, duration: .45, ease: 'power2.in' }, 0)
@@ -219,7 +250,9 @@
       .add(() => { const r = $('#book').getBoundingClientRect(); Petals.burst(r.left + r.width / 2, r.top + r.height * .3, 36, { up: true, speed: 9 }); }, 1.1)
       .to('#popLake', { opacity: 1, duration: .8, ease: 'power1.out' }, 1.0)
       .fromTo(layers, { rotateX: 0, opacity: 0 }, { rotateX: -57, opacity: 1, duration: 1.25, ease: 'back.out(1.35)', stagger: .16 }, 1.25)
-      .add(dive, '+=1.1');
+      // the still moment after the palace stands up: paint the hero underneath now, so the zoom never stalls
+      .add(() => { heroLive = true; syncOff(); gsap.set('#hero', { visibility: 'visible' }); }, '+=.2')
+      .add(dive, '+=.9');
   }
   function dive() {
     const g = $('#pop .gate-mark').getBoundingClientRect();
@@ -228,9 +261,10 @@
     gsap.set(glow, { left: gx, top: gy });
     $('#stage').style.transformOrigin = `${gx}px ${gy}px`;
     const big = Math.hypot(innerWidth, innerHeight) * 2.3 / 60;
-    gsap.set('#hero', { scale: 1.14, transformOrigin: '50% 72%' });
+    const mob = isMob();
     const tl = gsap.timeline();
-    tl.to('#stage', { scale: 3.2, duration: 1.5, ease: 'power3.in' }, 0)
+    tl.to('#stage', { scale: mob ? 2.4 : 3.2, duration: 1.5, ease: 'power3.in' }, 0)
+      .to('#stage', { opacity: 0, duration: .5, ease: 'power1.in' }, 1.05)
       .to(glow, { scale: big, duration: 1.35, ease: 'power2.in' }, .15)
       .to('.intro__toran', { yPercent: -100, duration: .8, ease: 'power2.in' }, 0)
       .to('.ifl--tl, .ifl--bl', { xPercent: -40, opacity: 0, duration: 1.2, ease: 'power2.in' }, 0)
@@ -251,7 +285,8 @@
   $('#openBtn').addEventListener('pointerdown', () => gsap.killTweensOf('#book'), { once: true });
   $('#stage').addEventListener('pointerdown', () => gsap.killTweensOf('#book'), { once: true });
   const _open = openBook;
-  const showIntro = () => gsap.to('#intro', { opacity: 1, duration: 1, ease: 'power2.out' });
+  // measure all scroll positions once fonts are in, while only the closed book is on screen
+  const showIntro = () => { ScrollTrigger.refresh(); gsap.to('#intro', { opacity: 1, duration: 1, ease: 'power2.out' }); };
   (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(showIntro);
 
   // scroll-out parallax for the hero
@@ -264,7 +299,7 @@
       $('.hero__text').style.opacity = String(1 - p * 1.6);
     }
   });
-  addEventListener('resize', () => { const before = heroMode; buildHero(); if (before !== heroMode) { heroIn.progress(1); } });
+  addEventListener('resize', () => { const before = heroMode; buildHero(); if (before !== heroMode) { qt = null; heroIn.progress(1); } });
 
   /* =========================================================
      BLESSING · kirigami mandala
@@ -315,7 +350,7 @@
       <path d="${A.leafD(22, 12, 26, -8, .32)}" fill="${P.teal}"/><path d="${A.leafD(12, 22, 26, 98, .32)}" fill="${P.tealL}"/>
       ${A.marigold(15, 15, 9)}<circle cx="74" cy="5" r="2.2" fill="${P.gold}"/><circle cx="5" cy="74" r="2.2" fill="${P.gold}"/><circle cx="82" cy="5" r="1.4" fill="${P.rani}"/><circle cx="5" cy="82" r="1.4" fill="${P.rani}"/></svg>`;
     $('#cardCorners').innerHTML = ['tl', 'tr', 'bl', 'br'].map(c => `<div class="cc cc--${c}">${corner}</div>`).join('');
-    $('#cardKalash').innerHTML = '<img src="img/kalash.png" alt="" width="420" height="380" />';
+    $('#cardKalash').innerHTML = '<img src="img/kalash.svg" alt="" width="400" height="440" />';
     if (RM) { $('#band').remove(); $('#bandHint').remove(); return; }
     gsap.set('.press', { opacity: 0, y: 8 });
     const tl = gsap.timeline({ scrollTrigger: { trigger: '#card', start: 'top 78%', end: () => `top ${isMob() ? -10 : 5}%`, scrub: 1.2 } });
@@ -370,7 +405,7 @@
       tl.to(leaves[i], { rotateY: -180, duration: 1, ease: 'power1.inOut' }, t)
         .to($$('.leaf__front .leaf__shade', leaves[i]), { opacity: 1, duration: .5, ease: 'power1.in' }, t)
         .fromTo($$('.leaf__back .leaf__shade', leaves[i]), { opacity: .8 }, { opacity: 0, duration: .5, ease: 'power1.out' }, t + .5)
-        .to(layersOf(i), { rotateX: 70, opacity: .4, duration: .45, ease: 'power1.in', stagger: .05 }, t)
+        .fromTo(layersOf(i), { rotateX: 0, opacity: 1 }, { rotateX: 70, opacity: .4, duration: .45, ease: 'power1.in', stagger: .05, immediateRender: false }, t)
         .to(layersOf(i + 1), { rotateX: 0, opacity: 1, duration: .75, ease: 'back.out(1.5)', stagger: .12 }, t + .35);
       if (mob) tl.to(leaves[i], { opacity: 0, duration: .35 }, t + .55);
       t += 1.35;
@@ -553,8 +588,8 @@
       .fromTo('.fin__moon', { y: 60 }, { y: 0, duration: 1 }, 0);
     let rained = false;
     ScrollTrigger.create({
-      trigger: '#finPin', pin: true, start: 'top top', end: () => `+=${innerHeight * 2.8}`, scrub: 1.2, animation: tl,
-      onUpdate: s => { if (!rained && s.progress > .78) { rained = true; Petals.rain(70); } }
+      trigger: '#finPin', pin: true, start: 'top top', end: () => `+=${innerHeight * (isMob() ? 2 : 2.8)}`, scrub: isMob() ? .6 : 1.2, anticipatePin: 1, animation: tl,
+      onUpdate: s => { if (!rained && s.progress > .78) { rained = true; Petals.rain(isMob() ? 36 : 70); } }
     });
     $('#blessBtn').addEventListener('click', e => {
       const r = e.currentTarget.getBoundingClientRect();

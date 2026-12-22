@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" width="400" height="440">
+  <defs>
+    <linearGradient id="cu" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9C3F1C"/>
+      <stop offset=".22" stop-color="#D2713A"/>
+      <stop offset=".42" stop-color="#F4AE73"/>
+      <stop offset=".62" stop-color="#D77A41"/>
+      <stop offset="1" stop-color="#8E3516"/>
+    </linearGradient>
+    <linearGradient id="au" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A86F17"/>
+      <stop offset=".35" stop-color="#F3CF72"/>
+      <stop offset=".55" stop-color="#FFE9A8"/>
+      <stop offset=".75" stop-color="#E2B24E"/>
+      <stop offset="1" stop-color="#9A6414"/>
+    </linearGradient>
+    <linearGradient id="lf" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2F7A3A"/>
+      <stop offset="1" stop-color="#7DBE5A"/>
+    </linearGradient>
+    <linearGradient id="lf2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1F5E30"/>
+      <stop offset="1" stop-color="#4F9A45"/>
+    </linearGradient>
+    <radialGradient id="nut" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#D59A5C"/>
+      <stop offset=".55" stop-color="#9A6232"/>
+      <stop offset="1" stop-color="#5E3818"/>
+    </radialGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E23D5E"/>
+      <stop offset="1" stop-color="#A3123A"/>
+    </linearGradient>
+    <g id="leafA"><path d="M0 0 C34 -22 86 -22 120 0 C86 16 34 16 0 0Z" fill="url(#lf)"/><path d="M4 0 Q60 -4 116 0" stroke="#D9F0B8" stroke-width="2" fill="none" opacity=".8"/></g>
+    <g id="leafB"><path d="M0 0 C30 -20 78 -20 108 0 C78 14 30 14 0 0Z" fill="url(#lf2)"/><path d="M4 0 Q54 -3 104 0" stroke="#BFE3A0" stroke-width="1.6" fill="none" opacity=".7"/></g>
+    <g id="mg"><circle r="10" fill="#F4A622"/><circle r="6.5" fill="#FFC44D"/><circle r="2.6" fill="#D9761A"/></g>
+    <g id="mgr"><circle r="10" fill="#D6336C"/><circle r="6.5" fill="#F27A9E"/><circle r="2.6" fill="#A3123A"/></g>
+  </defs>
+
+  <!-- brass plate -->
+  <ellipse cx="200" cy="418" rx="168" ry="20" fill="#9A6414"/>
+  <ellipse cx="200" cy="413" rx="168" ry="20" fill="url(#au)"/>
+  <ellipse cx="200" cy="411" rx="138" ry="12" fill="none" stroke="#A86F17" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+
+  <!-- back mango leaves -->
+  <g transform="translate(200 206) scale(1.18)">
+    <use href="#leafB" transform="rotate(-150)"/>
+    <use href="#leafB" transform="rotate(-118)"/>
+    <use href="#leafB" transform="rotate(-62)"/>
+    <use href="#leafB" transform="rotate(-30)"/>
+  </g>
+  <!-- front mango leaves -->
+  <g transform="translate(200 210) scale(1.18)">
+    <use href="#leafA" transform="rotate(-172)"/>
+    <use href="#leafA" transform="rotate(-136)"/>
+    <use href="#leafA" transform="rotate(-44)"/>
+    <use href="#leafA" transform="rotate(-8)"/>
+  </g>
+
+  <!-- coconut -->
+  <ellipse cx="200" cy="150" rx="46" ry="58" fill="url(#nut)"/>
+  <g stroke="#5E3818" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55">
+    <path d="M178 112 Q186 104 196 102"/><path d="M206 100 Q218 104 224 114"/><path d="M170 132 Q176 118 186 112"/>
+    <path d="M214 110 Q228 120 232 134"/><path d="M190 96 Q200 92 210 96"/>
+  </g>
+  <path d="M200 92 L194 80 Q200 74 206 80 Z" fill="#7A4A22"/>
+  <!-- tilak -->
+  <ellipse cx="200" cy="128" rx="4" ry="9" fill="#D6336C"/>
+  <circle cx="200" cy="140" r="3.4" fill="#F4A622"/>
+
+  <!-- red chunri wrapped round the coconut -->
+  <path d="M152 160 Q200 146 248 160 L244 196 Q200 214 156 196 Z" fill="url(#red)"/>
+  <path d="M152 160 Q200 146 248 160" fill="none" stroke="#F3CF72" stroke-width="5"/>
+  <path d="M156 196 Q200 214 244 196" fill="none" stroke="#F3CF72" stroke-width="3"/>
+  <g fill="#FFE9A8">
+    <circle cx="170" cy="176" r="2.4"/><circle cx="185" cy="172" r="2.4"/><circle cx="200" cy="171" r="2.4"/><circle cx="215" cy="172" r="2.4"/><circle cx="230" cy="176" r="2.4"/>
+    <circle cx="178" cy="190" r="2.4"/><circle cx="193" cy="190" r="2.4"/><circle cx="208" cy="190" r="2.4"/><circle cx="222" cy="190" r="2.4"/>
+  </g>
+
+  <!-- pot -->
+  <path d="M150 392 L142 412 L258 412 L250 392 Z" fill="url(#au)"/>
+  <path d="M152 232 C110 244 74 272 74 314 C74 358 112 386 150 394 L250 394 C288 386 326 358 326 314 C326 272 290 244 248 232 Z" fill="url(#cu)"/>
+  <path d="M104 286 C96 304 98 334 112 352" stroke="#FFE3C4" stroke-width="9" fill="none" stroke-linecap="round" opacity=".45"/>
+  <path d="M158 204 C162 218 158 228 152 234 L248 234 C242 228 238 218 242 204 Z" fill="url(#cu)"/>
+  <!-- mauli (sacred thread) on the neck -->
+  <g stroke-linecap="round">
+    <path d="M157 214 Q200 222 243 214" stroke="#C8102E" stroke-width="4.5" fill="none"/>
+    <path d="M157 220 Q200 228 243 220" stroke="#F4C430" stroke-width="3.5" fill="none"/>
+    <path d="M156 226 Q200 234 244 226" stroke="#C8102E" stroke-width="4.5" fill="none"/>
+    <path d="M196 226 Q190 240 186 252" stroke="#C8102E" stroke-width="3" fill="none"/>
+    <path d="M204 226 Q210 240 214 252" stroke="#F4C430" stroke-width="2.6" fill="none"/>
+  </g>
+  <!-- rim -->
+  <ellipse cx="200" cy="204" rx="54" ry="11" fill="url(#au)"/>
+
+  <!-- decorative bands -->
+  <path d="M100 268 Q200 252 300 268" fill="none" stroke="url(#au)" stroke-width="5"/>
+  <path d="M92 372 Q200 392 308 372" fill="none" stroke="url(#au)" stroke-width="5"/>
+  <g fill="#FFE9A8">
+    <circle cx="112" cy="378" r="3"/><circle cx="136" cy="383" r="3"/><circle cx="160" cy="386" r="3"/><circle cx="184" cy="388" r="3"/><circle cx="208" cy="388" r="3"/><circle cx="232" cy="387" r="3"/><circle cx="256" cy="384" r="3"/><circle cx="280" cy="380" r="3"/>
+  </g>
+
+  <!-- swastik medallion -->
+  <circle cx="200" cy="320" r="30" fill="#FFF6E6" stroke="url(#au)" stroke-width="5"/>
+  <g stroke="#C8102E" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M200 302 V338 M182 320 H218"/>
+    <path d="M200 302 H213 M218 320 V333 M200 338 H187 M182 320 V307"/>
+  </g>
+  <g fill="#C8102E"><circle cx="191" cy="311" r="2.6"/><circle cx="209" cy="311" r="2.6"/><circle cx="191" cy="329" r="2.6"/><circle cx="209" cy="329" r="2.6"/></g>
+  <!-- kumkum dots -->
+  <g fill="#C8102E"><circle cx="128" cy="318" r="3.4"/><circle cx="122" cy="330" r="3.4"/><circle cx="134" cy="330" r="3.4"/><circle cx="272" cy="318" r="3.4"/><circle cx="266" cy="330" r="3.4"/><circle cx="278" cy="330" r="3.4"/></g>
+
+  <!-- marigold garland draped on the shoulder -->
+  <g>
+    <use href="#mg" x="96" y="276"/><use href="#mgr" x="108" y="288"/><use href="#mg" x="122" y="297"/><use href="#mg" x="138" y="303"/>
+    <use href="#mgr" x="262" y="303"/><use href="#mg" x="278" y="297"/><use href="#mg" x="292" y="288"/><use href="#mgr" x="304" y="276"/>
+    <use href="#mg" x="152" y="305"/><use href="#mg" x="248" y="305"/>
+  </g>
+
+  <!-- marigolds and rice on the plate -->
+  <g fill="#FFF6E6" opacity=".9">
+    <ellipse cx="78" cy="410" rx="3" ry="1.6"/><ellipse cx="96" cy="416" rx="3" ry="1.6"/><ellipse cx="300" cy="414" rx="3" ry="1.6"/><ellipse cx="320" cy="408" rx="3" ry="1.6"/><ellipse cx="116" cy="420" rx="3" ry="1.6"/><ellipse cx="284" cy="420" rx="3" ry="1.6"/>
+  </g>
+  <use href="#mg" x="60" y="404"/><use href="#mgr" x="86" y="398"/><use href="#mg" x="314" y="398"/><use href="#mgr" x="340" y="404"/>
+</svg>

@@ -229,7 +229,7 @@ window.ART = (() => {
     L.push({ name: 'palace', svg: sv(palace(800, G, k, 'main')) });
     L.push({ name: 'palace-front', svg: sv(palace(800, G + 6, k, 'front'), 'l-gate') });
     L.push({ name: 'water', svg: sv(`<defs><linearGradient id="${g2}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD6CF"/><stop offset="1" stop-color="#4FA7A2"/></linearGradient></defs>
-      <rect x="0" y="${G + 8}" width="${W}" height="${H - G}" fill="url(#${g2})"/>
+      <rect x="0" y="${G + 8}" width="${W}" height="${H - G + 200}" fill="url(#${g2})"/>
       <g opacity=".16" transform="translate(0 ${(G + 8) * 2}) scale(1 -1)">${palace(800, G + 6, k, 'main')}</g>
       ${Array.from({ length: 16 }, (_, i) => `<path d="M${r1(80 + (i * 211) % 1460)} ${G + 30 + (i * 37) % 200} h${60 + (i * 13) % 90}" stroke="#E7F6F3" stroke-width="3" stroke-linecap="round" opacity=".8"/>`).join('')}
       ${boat(380, G + 110, 1.2)}${boat(1230, G + 70, .9, true)}`, 'l-water') });

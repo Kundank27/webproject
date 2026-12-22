@@ -117,9 +117,10 @@
     if (mob === heroMode) return;
     heroMode = mob;
     const span = mob ? 240 : 800;
-    const L = A.scene('0 0 1600 1000', { k: mob ? .9 : .66, span }).filter(l => !(mob && l.name === 'lotus'));
+    const L = A.scene('0 0 1600 1000', { k: mob ? .62 : .66, span: mob ? 420 : span });
     $('#heroLayers').innerHTML = L.map(l => l.svg.replace('<svg class="ly', `<svg data-d="${DEPTH[l.name]}" class="ly`)).join('');
-    if (mob) $$('#heroLayers .ly').forEach(s => s.setAttribute('preserveAspectRatio', 'xMidYMax slice'));
+    // mobile: show the whole palace + lake (fit width) instead of a zoomed crop
+    if (mob) $$('#heroLayers .ly').forEach(s => { s.setAttribute('viewBox', '425 260 750 900'); s.setAttribute('preserveAspectRatio', 'xMidYMax meet'); });
   }
   buildHero();
   $('#heroToran').innerHTML = A.toranStrip();
@@ -539,9 +540,10 @@
       ['p', A.person(1, P.rani, undefined, lanternP)], ['horse', A.horse(1)], ['p', A.person(1, P.mari, undefined, umbrellaP)],
       ['el', A.elephant(1)], ['p', A.person(1, P.teal, undefined, lanternP)], ['doli', A.doli(1)], ['p', A.person(1, P.rani, undefined, dholP)], ['p', A.person(1, P.mari, undefined, lanternP)]
     ];
-    $('#parade').innerHTML = figs.map(([k, s]) => `<div class="fig fig--${k} fig--bob">${s}</div>`).join('');
+    // baraat walks left -> right: leader (first fig) ends up on the right, figures already face right
+    $('#parade').innerHTML = figs.reverse().map(([k, s]) => `<div class="fig fig--${k} fig--bob">${s}</div>`).join('');
     const tl = gsap.timeline({ defaults: { ease: 'none' } });
-    tl.fromTo('#parade', { x: () => innerWidth * 1.02 }, { x: () => innerWidth * .5 - $('#parade').scrollWidth * .82, duration: 1 }, 0)
+    tl.fromTo('#parade', { x: () => -$('#parade').scrollWidth - innerWidth * .02 }, { x: () => innerWidth * .5 - $('#parade').scrollWidth * .18, duration: 1 }, 0)
       .fromTo('#finHead', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .12 }, 0)
       .to('#finHead', { opacity: 0, y: -40, duration: .16 }, .3)
       .fromTo('.fin__day', { opacity: 1 }, { opacity: 0, duration: .55 }, .05)

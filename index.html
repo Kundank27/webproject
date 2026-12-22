@@ -142,7 +142,18 @@
     .show__prog { display: flex; align-items: center; gap: 14px; font-family: var(--disp); font-size: 14px; }
     .show__prog .bar { width: min(220px, 30vw); height: 2px; background: var(--line); position: relative; }
     .show__prog .bar i { position: absolute; inset: 0; background: var(--acc); transform: scaleX(0); transform-origin: left; }
-    .show__track { display: flex; height: 100%; width: max-content; will-change: transform; }
+    .show__track { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; cursor: grab; }
+    .show__track::-webkit-scrollbar { display: none; }
+    .show__track.drag { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+    .show__track.drag a { pointer-events: none; }
+    .slide { scroll-snap-align: start; scroll-snap-stop: always; }
+    .show__ctl { display: flex; align-items: center; gap: 18px; }
+    .show__arr { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: rgba(11,11,12,.5); color: var(--ivory); font-size: 18px; cursor: pointer; display: grid; place-items: center; transition: background .3s, border-color .3s, color .3s, opacity .3s; }
+    .show__arr:hover:not(:disabled) { background: var(--acc); border-color: var(--acc); color: #111; }
+    .show__arr:disabled { opacity: .3; cursor: default; }
+    .show__hint { position: absolute; z-index: 3; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); pointer-events: none; transition: opacity .5s; }
+    .show__hint.off { opacity: 0; }
+    .laptop, .phone, .slide__big { will-change: transform; }
     .slide { position: relative; flex: none; width: 100vw; height: 100%; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(30px, 5vw, 90px); padding: 150px var(--pad) 60px; }
     .slide::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 30% 55%, color-mix(in srgb, var(--c) 26%, transparent), transparent 55%); }
     .slide__big { position: absolute; right: -2vw; bottom: -4vw; font-family: var(--disp); font-weight: 800; font-size: clamp(140px, 24vw, 400px); letter-spacing: -.06em; line-height: .8; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--c) 40%, transparent); pointer-events: none; }
@@ -303,6 +314,7 @@
       .tags { margin-bottom: 20px; } .tags span:nth-child(n+4) { display: none; }
       .show__head { top: 78px; }
       .show__head h2 { font-size: 18px; }
+      .show__arr { display: none; }
       .ind-grid { grid-template-columns: 1fr 1fr; }
       .ind { min-height: 170px; padding: 18px; }
       .ind b { font-size: 22px; }
@@ -327,7 +339,7 @@
 
 <header class="nav">
   <a href="#" class="logo" aria-label="KAIRO home"><img src="assets/brand/kairo-wordmark.png" alt="KAIRO" /></a>
-  <nav class="nav__links"><a href="#wedding-offer">Wedding offer</a><a href="#index">Index</a><a href="#showroom">Showroom</a><a href="#pricing">Pricing</a></nav>
+  <nav class="nav__links"><a href="#index">Index</a><a href="#showroom">Showroom</a><a href="#wedding-offer">Wedding offer</a><a href="#pricing">Pricing</a></nav>
   <a href="#contact" class="nav__cta">Get your website</a>
 </header>
 
@@ -346,6 +358,30 @@
       </div>
     </div>
   </div>
+</section>
+
+
+<section class="idx" id="index">
+  <div class="sec-top">
+    <h2>The <em>index.</em></h2>
+    <p class="fade-up">Every website, grouped by industry. Open a category to see its sites, hover a name to preview it, click to open it live.</p>
+  </div>
+  <div class="rows" id="rows"></div>
+  <noscript><p><a href="wedding/radhakrishnam-event-planner/">Radhakrishnam</a> · <a href="wedding/vishal-shrashti/">Vishal &amp; Shrashti</a> · <a href="real-estate/aurelle-estates/">Aurelle</a> · <a href="restaurant/kesar-koyla/">Kesar &amp; Koyla</a> · <a href="salon/velour/">Velour</a> · <a href="clinic/ayana/">Ayana</a> · <a href="clinic/ayana-pulse/">Ayana Pulse</a> · <a href="gym/gravity/">Gravity</a></p></noscript>
+</section>
+
+<section class="show" id="showroom">
+  <div class="show__head"><h2>Showroom</h2><div class="show__ctl"><button class="show__arr" id="sPrev" type="button" aria-label="Previous industry">←</button><div class="show__prog"><span id="sNo">01</span><div class="bar"><i id="sBar"></i></div><span id="sTot">07</span></div><button class="show__arr" id="sNext" type="button" aria-label="Next industry">→</button></div></div>
+  <p class="show__hint" id="sHint">Swipe sideways to explore ⟷</p>
+  <div class="show__track" id="track"></div>
+</section>
+
+<section class="inds" id="industries">
+  <div class="sec-top">
+    <h2>Every <em>industry.</em></h2>
+    <p class="fade-up">Each industry gets its own design. Next up: real estate brokers, cafés, schools and coaching institutes.</p>
+  </div>
+  <div class="ind-grid" id="inds"></div>
 </section>
 
 <section class="wed" id="wedding-offer">
@@ -383,28 +419,6 @@
     <div class="cmp__title"><h3>Paper card vs <em>KAIRO</em> invite</h3><p>Why more couples are sending a website instead of (or along with) a printed card.</p></div>
     <table><thead><tr><th></th><th>Paper card</th><th>KAIRO invite</th></tr></thead><tbody><tr><td>Cost</td><td>₹5,000 – ₹50,000+</td><td>₹1,499 only</td></tr><tr><td>Ready in</td><td>2 – 4 weeks</td><td>48 hours</td></tr><tr><td>Reaching guests</td><td>Courier or hand delivery</td><td>One link on WhatsApp</td></tr><tr><td>Change date, time or venue</td><td><span class="n">✕</span>Reprint everything</td><td><span class="y">✓</span>We update the same link</td></tr><tr><td>Your song, photos & countdown</td><td><span class="n">✕</span></td><td><span class="y">✓</span>Included</td></tr><tr><td>Venue on Google Maps</td><td><span class="n">✕</span></td><td><span class="y">✓</span>One tap directions</td></tr><tr><td>RSVP from guests</td><td><span class="n">✕</span></td><td><span class="y">✓</span>Straight to your WhatsApp</td></tr><tr><td>Video invite for status & groups</td><td><span class="n">✕</span></td><td><span class="y">✓</span>Free</td></tr><tr><td>Eco-friendly</td><td><span class="n">✕</span>Paper & plastic</td><td><span class="y">✓</span>Zero paper</td></tr></tbody></table>
   </div>
-</section>
-
-<section class="idx" id="index">
-  <div class="sec-top">
-    <h2>The <em>index.</em></h2>
-    <p class="fade-up">Every website, grouped by industry. Open a category to see its sites, hover a name to preview it, click to open it live.</p>
-  </div>
-  <div class="rows" id="rows"></div>
-  <noscript><p><a href="wedding/radhakrishnam-event-planner/">Radhakrishnam</a> · <a href="wedding/vishal-shrashti/">Vishal &amp; Shrashti</a> · <a href="real-estate/aurelle-estates/">Aurelle</a> · <a href="restaurant/kesar-koyla/">Kesar &amp; Koyla</a> · <a href="salon/velour/">Velour</a> · <a href="clinic/ayana/">Ayana</a> · <a href="clinic/ayana-pulse/">Ayana Pulse</a> · <a href="gym/gravity/">Gravity</a></p></noscript>
-</section>
-
-<section class="show" id="showroom">
-  <div class="show__head"><h2>Showroom</h2><div class="show__prog"><span id="sNo">01</span><div class="bar"><i id="sBar"></i></div><span id="sTot">07</span></div></div>
-  <div class="show__track" id="track"></div>
-</section>
-
-<section class="inds" id="industries">
-  <div class="sec-top">
-    <h2>Every <em>industry.</em></h2>
-    <p class="fade-up">Each industry gets its own design. Next up: real estate brokers, cafés, schools and coaching institutes.</p>
-  </div>
-  <div class="ind-grid" id="inds"></div>
 </section>
 
 <section class="price" id="pricing">
@@ -631,23 +645,45 @@ document.querySelectorAll('.sub').forEach(r => {
 const wall = $('#wall');
 addEventListener('mousemove', e => { if (scrollY > innerHeight) return; const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; wall.style.transform = `perspective(1600px) rotateX(${24 - y * 6}deg) rotateY(${-14 + x * 8}deg) rotateZ(10deg)`; });
 
-/* smooth scroll + horizontal showroom */
+/* showroom: sideways only by swipe / drag / arrows; page scroll never moves it */
+(() => {
+  const track = $('#track'), slides = [...track.children], W = () => track.clientWidth;
+  let cur = -1, raf = 0;
+  const update = () => {
+    raf = 0; const x = track.scrollLeft, w = W(), max = track.scrollWidth - w;
+    $('#sBar').style.transform = `scaleX(${max > 0 ? (x / max) * (1 - 1 / slides.length) + 1 / slides.length : 1})`;
+    const i = Math.round(x / w);
+    if (i !== cur) { cur = i; $('#sNo').textContent = pad(i + 1); setAcc(GROUPS[i].sites[sel[i]].c); $('#sPrev').disabled = i === 0; $('#sNext').disabled = i === slides.length - 1; }
+    if (x > 20) $('#sHint').classList.add('off');
+    if (reduce) return;
+    slides.forEach((sl, k) => {
+      const o = Math.max(-1, Math.min(1, (sl.offsetLeft - x) / w));
+      if (Math.abs(o) >= 1) return;
+      sl.querySelector('.laptop').style.transform = `rotateY(${o * 16}deg) translateX(${o * 8}%)`;
+      sl.querySelector('.phone').style.transform = `translateY(${Math.abs(o) * 30}%)`;
+      sl.querySelector('.slide__big').style.transform = `translateX(${o * 40}%)`;
+    });
+  };
+  track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener('resize', () => { track.scrollLeft = cur * W(); update(); });
+  const go = d => track.scrollTo({ left: (Math.round(track.scrollLeft / W()) + d) * W(), behavior: 'smooth' });
+  $('#sPrev').addEventListener('click', () => go(-1)); $('#sNext').addEventListener('click', () => go(1));
+  track.tabIndex = 0; track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  /* mouse drag on desktop */
+  let down = false, sx = 0, sl0 = 0, moved = false;
+  track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button')) return; down = true; moved = false; sx = e.clientX; sl0 = track.scrollLeft; });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('drag'); } if (moved) track.scrollLeft = sl0 - dx; });
+  addEventListener('pointerup', e => { if (!down) return; down = false; if (!moved) return; const dx = e.clientX - sx, i = Math.round(sl0 / W()) + (dx < -60 ? 1 : dx > 60 ? -1 : 0); track.classList.remove('drag'); track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * W(), behavior: 'smooth' }); });
+  track.addEventListener('dragstart', e => e.preventDefault());
+  track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  update();
+})();
+
+/* smooth scroll */
 if (window.gsap && !reduce) {
   gsap.registerPlugin(ScrollTrigger);
   if (window.Lenis) { const lenis = new Lenis({ duration: 1.1 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
     document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href'); if (h.length > 1) { e.preventDefault(); lenis.scrollTo(h, { offset: h.startsWith('#g-') ? -90 : 0 }); } })); }
-  const track = $('#track'), slides = [...track.children], dist = () => track.scrollWidth - innerWidth;
-  let cur = -1;
-  const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#showroom', pin: true, scrub: 1, end: () => '+=' + dist(), invalidateOnRefresh: true,
-    onUpdate: s => { $('#sBar').style.transform = `scaleX(${s.progress})`; const i = Math.round(s.progress * (slides.length - 1)); if (i !== cur) { cur = i; $('#sNo').textContent = String(i + 1).padStart(2, '0'); setAcc(GROUPS[i].sites[sel[i]].c); } },
-    onLeave: () => setAcc('#e8c27a'), onLeaveBack: () => setAcc('#e8c27a') } });
-  slides.forEach(sl => {
-    const st = { trigger: sl, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true };
-    gsap.fromTo(sl.querySelector('.laptop'), { rotateY: 18, xPercent: 10 }, { rotateY: -10, xPercent: -6, ease: 'none', scrollTrigger: st });
-    gsap.fromTo(sl.querySelector('.phone'), { yPercent: 30 }, { yPercent: -12, ease: 'none', scrollTrigger: { ...st } });
-    gsap.fromTo(sl.querySelector('.slide__big'), { xPercent: 40 }, { xPercent: -30, ease: 'none', scrollTrigger: { ...st } });
-    gsap.from(sl.querySelectorAll('.slide__txt > *'), { y: 50, opacity: 0, stagger: .06, ease: 'none', scrollTrigger: { trigger: sl, containerAnimation: tw, start: 'left 80%', end: 'left 30%', scrub: true } });
-  });
   addEventListener('load', () => ScrollTrigger.refresh());
 }
 </script>

@@ -404,18 +404,19 @@
         <div class="leaf__face leaf__back">${i < n - 1 ? info(E[i + 1], i + 1) : ''}<div class="leaf__shade"></div></div>
       </div>`;
     }).join('');
-    $('#evDots').innerHTML = E.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
-    const leaves = $$('#eLeaves .leaf'), dots = $$('#evDots i');
-    const setTint = i => { $('#evTint').style.setProperty('--tint', TINT[E[i].art] || '#FFE9A8'); dots.forEach((d, k) => d.classList.toggle('on', k === i)); };
+    $('#evDots').innerHTML = E.map((e, i) => `<button type="button" class="${i ? '' : 'on'}" aria-label="${e.name}"><i></i></button>`).join('');
+    const leaves = $$('#eLeaves .leaf'), dots = $$('#evDots button');
+    const setTint = i => { $('#evTint').style.setProperty('--tint', TINT[E[i].art] || '#FFE9A8'); dots.forEach((d, k) => d.classList.toggle('on', k === i)); $('#evPrev').disabled = i === 0; $('#evNext').disabled = i === n - 1; };
     setTint(0);
     if (RM) return;
     const mob = isMob();
     const layersOf = i => $$('.dl', leaves[i]);
     gsap.set($$('#eLeaves .dl'), { rotateX: 90, transformPerspective: 900, opacity: 0 });
-    const tl = gsap.timeline({ defaults: { ease: 'none' } });
+    // the page-turn timeline is driven by swipe / drag / arrows only; scrolling the page never turns it
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
     gsap.to(layersOf(0), { rotateX: 0, opacity: 1, ease: 'none', stagger: .15, scrollTrigger: { trigger: '#ebook', start: 'top 90%', end: 'top 30%', scrub: 1 } });
-    tl.to({}, { duration: .25 });
-    let t = .25;
+    const STEP = 1.35, pos = k => k * STEP;
+    let t = 0;
     for (let i = 0; i < n - 1; i++) {
       tl.to(leaves[i], { rotateY: -180, duration: 1, ease: 'power1.inOut' }, t)
         .to($$('.leaf__front .leaf__shade', leaves[i]), { opacity: 1, duration: .5, ease: 'power1.in' }, t)
@@ -423,10 +424,10 @@
         .fromTo(layersOf(i), { rotateX: 0, opacity: 1 }, { rotateX: 70, opacity: .4, duration: .45, ease: 'power1.in', stagger: .05, immediateRender: false }, t)
         .to(layersOf(i + 1), { rotateX: 0, opacity: 1, duration: .75, ease: 'back.out(1.5)', stagger: .12 }, t + .35);
       if (mob) tl.to(leaves[i], { opacity: 0, duration: .35 }, t + .55);
-      t += 1.35;
+      t += STEP;
     }
-    tl.to({}, { duration: .4 });
-    let cur = 0;
+    tl.to({}, { duration: .01 }, pos(n - 1));
+    let cur = 0, page = 0, tw = null;
     const order = () => {
       let turned = 0;
       leaves.forEach((l, i) => {
@@ -438,9 +439,35 @@
       if (idx !== cur) { cur = idx; setTint(idx); }
     };
     tl.eventCallback('onUpdate', order);
-    ScrollTrigger.create({
-      trigger: '#evPin', pin: true, start: 'top top', end: () => `+=${innerHeight * (n * 1.05)}`, scrub: 1.2, animation: tl,
+    const goTo = k => {
+      page = Math.max(0, Math.min(n - 1, k));
+      if (tw) tw.kill();
+      const d = Math.abs(tl.time() - pos(page));
+      tw = gsap.to(tl, { time: pos(page), duration: Math.min(1.6, .35 + d * .55), ease: 'power2.out' });
+      $('#evHint').classList.add('off');
+    };
+    $('#evPrev').addEventListener('click', () => goTo(page - 1));
+    $('#evNext').addEventListener('click', () => goTo(page + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => goTo(k)));
+    // swipe / drag: horizontal moves turn the page live, vertical moves scroll the page as usual
+    const bookEl = $('#ebook');
+    let sx = 0, sy = 0, st = 0, mode = 0, pid = null;
+    bookEl.addEventListener('pointerdown', e => { if (e.button) return; pid = e.pointerId; sx = e.clientX; sy = e.clientY; mode = 0; st = tl.time(); });
+    bookEl.addEventListener('pointermove', e => {
+      if (e.pointerId !== pid) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!mode) { if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { mode = 1; bookEl.classList.add('is-drag'); try { bookEl.setPointerCapture(pid); } catch (_) {} if (tw) tw.kill(); } else if (Math.abs(dy) > 8) { mode = 2; } }
+      if (mode === 1) { const w = bookEl.clientWidth * (mob ? .8 : .5); tl.time(Math.max(0, Math.min(pos(n - 1), st - (dx / w) * STEP))); }
     });
+    const end = e => {
+      if (e.pointerId !== pid) return; pid = null; bookEl.classList.remove('is-drag');
+      if (mode !== 1) return;
+      const dx = e.clientX - sx, base = Math.round(st / STEP);
+      goTo(dx < -40 ? base + 1 : dx > 40 ? base - 1 : base);
+    };
+    bookEl.addEventListener('pointerup', end); bookEl.addEventListener('pointercancel', end);
+    bookEl.addEventListener('keydown', e => { if (e.key === 'ArrowRight') goTo(page + 1); if (e.key === 'ArrowLeft') goTo(page - 1); });
+    bookEl.tabIndex = 0;
     reveal('.ebook', '#events', { y: 80, scale: .96, start: 'top 90%', end: 'top 10%' });
   })();
 

@@ -1,2 +1,6 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /wedding/radhakrishnam-event-planner/stats.html
+Disallow: /wedding/radhakrishnam-event-planner/viewer.html
+
+Sitemap: https://kairo-webs.github.io/sitemap.xml

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, follow" />
+  <title>You're Invited · A Christmas Evening</title>
+  <meta name="description" content="Shake the snow globe to open your Christmas & New Year invitation." />
+  <meta name="theme-color" content="#06231b" />
+  <meta property="og:title" content="You're invited ✨" />
+  <meta property="og:description" content="A little snow globe is waiting for you. Shake it to open your invitation." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='30' r='26' fill='%230B3D2E' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpath d='M32 12l12 22h-6l8 12H18l8-12h-6z' fill='%23D4AF37'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Pinyon+Script&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-locked">
+  <a class="skip" href="#greeting">Skip to invitation</a>
+  <div id="defs"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ================= INTRO · the snow globe ================= -->
+  <div class="intro" id="intro">
+    <div class="intro__bg" aria-hidden="true"></div>
+    <div class="intro__bokeh" id="introBokeh" aria-hidden="true"></div>
+    <img class="intro__garland" id="introGarland" alt="" aria-hidden="true" />
+    <img class="ispray ispray--bl" alt="" aria-hidden="true" /><img class="ispray ispray--br" alt="" aria-hidden="true" />
+    <div class="intro__stage">
+      <p class="intro__kicker" id="introKicker">A little something is waiting for you</p>
+      <div class="globe" id="globe">
+        <div class="globe__shadow" aria-hidden="true"></div>
+        <div class="globe__ball" id="globeBall">
+          <div class="globe__scene" id="globeScene" aria-hidden="true"></div>
+          <canvas class="globe__snow" id="globeSnow" aria-hidden="true"></canvas>
+          <div class="globe__glass" aria-hidden="true"></div>
+        </div>
+        <div class="globe__base" aria-hidden="true">
+          <svg viewBox="0 0 400 150" preserveAspectRatio="none">
+            <defs><linearGradient id="gWood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7a4a2a"/><stop offset="1" stop-color="#3b2212"/></linearGradient></defs>
+            <path d="M60 0H340L372 120H28Z" fill="url(#gWood)"/><path d="M60 0H340L344 14H56Z" fill="url(#gGoldF)"/>
+            <rect x="16" y="116" width="368" height="30" rx="8" fill="url(#gGoldF)"/><rect x="16" y="116" width="368" height="8" rx="4" fill="#fff" opacity=".25"/>
+            <path d="M120 40h160l8 52H112z" fill="url(#gGoldF)"/><path d="M126 46h148l6 40H120z" fill="#2a1a0d"/>
+          </svg>
+          <span class="globe__plaque" id="plaque">For You</span>
+        </div>
+      </div>
+      <button class="intro__cta" id="openBtn" type="button"><span class="intro__cta-ring" aria-hidden="true"></span><span>Tap to shake the globe</span></button>
+      <p class="intro__hint">Sound on for the full experience</p>
+    </div>
+    <div class="intro__flash" id="flash" aria-hidden="true"></div>
+  </div>
+
+  <main id="main">
+    <!-- ================= HERO · inside the globe ================= -->
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="hero__sky" aria-hidden="true">
+        <div class="aurora"><i></i><i></i><i></i></div>
+        <div class="stars" id="heroStars"></div>
+        <div class="moon"></div>
+      </div>
+      <div class="hero__layers" id="heroLayers" aria-hidden="true"></div>
+      <img class="hero__garland" id="heroGarland" alt="" aria-hidden="true" />
+      <div class="hero__text" id="heroText">
+        <p class="kicker" id="kicker"></p>
+        <h1 class="hero__title" id="heroTitle"></h1>
+        <p class="hero__host" id="hostLine"></p>
+        <p class="hero__meta"><span id="metaDate"></span><i aria-hidden="true">✦</i><span id="metaVenue"></span></p>
+        <div class="baubles" id="cd" role="timer" aria-label="Countdown to the event">
+          <div class="bb" style="--d:0s"><span class="bb__str"></span><span class="bb__cap"></span><span class="bb__ball bb--cr"><b data-u="d">00</b><small>Days</small></span></div>
+          <div class="bb" style="--d:.6s"><span class="bb__str"></span><span class="bb__cap"></span><span class="bb__ball bb--go"><b data-u="h">00</b><small>Hours</small></span></div>
+          <div class="bb" style="--d:1.1s"><span class="bb__str"></span><span class="bb__cap"></span><span class="bb__ball bb--em"><b data-u="m">00</b><small>Mins</small></span></div>
+          <div class="bb" style="--d:.3s"><span class="bb__str"></span><span class="bb__cap"></span><span class="bb__ball bb--iv"><b data-u="s">00</b><small>Secs</small></span></div>
+        </div>
+        <p class="hero__cap" id="cdCap"></p>
+      </div>
+      <a class="scroll-hint" href="#greeting"><span>Open your invitation</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- ================= THE CARD · personal letter ================= -->
+    <section class="cardsec" id="greeting" aria-labelledby="salute">
+      <img class="dspray dspray--tl" alt="" aria-hidden="true" /><img class="dspray dspray--br" alt="" aria-hidden="true" />
+      <div class="cardsec__pin">
+        <p class="sec-kicker cardsec__kicker">A note for you</p>
+        <div class="xcard" id="xcard">
+          <div class="xcard__page xcard__inside">
+            <div class="xcard__paper">
+              <span class="xcard__seal" aria-hidden="true">✦</span>
+              <h2 class="salute" id="salute">Dear <span id="guestName">Guest</span>,</h2>
+              <p class="invited">you are invited.</p>
+              <div id="letterBody"></div>
+              <p class="seat" id="seatLine" hidden></p>
+              <p class="sign"><span id="signoff"></span><b id="signature"></b></p>
+            </div>
+          </div>
+          <div class="xcard__cover" id="xcover">
+            <div class="xcard__face xcard__front">
+              <img class="xcard__wreath" id="cardWreath" alt="" aria-hidden="true" />
+              <div class="xcard__fronttext">
+                <p class="xcard__for">For <span id="coverName">you</span></p>
+                <p class="xcard__note" id="cardFront"></p>
+              </div>
+            </div>
+            <div class="xcard__face xcard__back" aria-hidden="true">
+              <img class="xcard__spray" id="cardSpray" alt="" />
+              <p class="xcard__greet">Season’s<br /><em>Greetings</em></p>
+              <p class="xcard__yr" id="cardYear"></p>
+            </div>
+          </div>
+        </div>
+        <p class="pin-hint" aria-hidden="true">Keep scrolling to open the card</p>
+      </div>
+    </section>
+
+    <!-- ================= ADVENT CALENDAR · details ================= -->
+    <section class="advent" id="details" aria-labelledby="adventH">
+      <div class="advent__pin">
+        <div class="sec-head">
+          <p class="sec-kicker">The Details</p>
+          <h2 class="sec-title" id="adventH">Your little <em>advent calendar</em></h2>
+        </div>
+        <div class="advent__board" id="board">
+          <img class="advent__garland" id="boardGarland" alt="" aria-hidden="true" />
+          <div class="advent__grid" id="doors"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= THE CHRISTMAS EXPRESS · agenda ================= -->
+    <section class="express" id="evening" aria-labelledby="expressH">
+      <div class="express__pin">
+        <div class="express__sky" id="exSky" aria-hidden="true"><div class="stars" id="exStars"></div><div class="moon moon--sm"></div></div>
+        <div class="sec-head sec-head--light">
+          <p class="sec-kicker">The Evening</p>
+          <h2 class="sec-title" id="expressH">All aboard the <em>Christmas Express</em></h2>
+        </div>
+        <div class="express__world" id="world">
+          <div class="express__hills" id="exHills" aria-hidden="true"></div>
+          <ol class="express__stops" id="stops"></ol>
+        </div>
+        <div class="express__rail" aria-hidden="true"><i id="rail"></i></div>
+        <div class="express__train" id="train" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ================= MEMORIES · polaroids on fairy lights ================= -->
+    <section class="memories" id="gallery" aria-labelledby="galH">
+      <div class="sec-head">
+        <p class="sec-kicker">Memories</p>
+        <h2 class="sec-title" id="galH"></h2>
+        <p class="sec-lead">Tap a photo to see it bigger.</p>
+      </div>
+      <div class="strings" id="strings"></div>
+    </section>
+
+    <!-- ================= SECRET SANTA · unwrap ================= -->
+    <section class="santa" id="santa" aria-labelledby="santaH" hidden>
+      <div class="santa__pin">
+        <div class="sec-head">
+          <p class="sec-kicker">Just for fun</p>
+          <h2 class="sec-title" id="santaH">Secret <em>Santa</em></h2>
+        </div>
+        <div class="gbox" id="gbox">
+          <div class="gbox__tagwrap" id="gtagwrap"><div class="gbox__tag" id="gtag">
+            <span class="gbox__hole" aria-hidden="true"></span>
+            <p class="gbox__budget" id="santaBudget"></p>
+            <p class="gbox__intro" id="santaIntro"></p>
+            <ol class="gbox__rules" id="santaRules"></ol>
+          </div></div>
+          <div class="gbox__boxwrap" id="gboxwrap"><div class="gbox__base" id="gbase"></div><div class="gbox__lid" id="glid"></div><div class="gbox__bow" id="gbow"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VENUE · the lit doorway ================= -->
+    <section class="venue" id="venue" aria-labelledby="venueH">
+      <div class="sec-head">
+        <p class="sec-kicker">The Venue</p>
+        <h2 class="sec-title" id="venueH">Where the <em>door</em> will be open</h2>
+      </div>
+      <div class="venue__grid">
+        <div class="vdoor" id="vdoor" aria-hidden="true">
+          <div class="vdoor__frame" id="doorFrame"></div>
+          <div class="vdoor__inside" id="doorInside"></div>
+          <div class="vdoor__leaf" id="doorLeaf"></div>
+          <img class="vdoor__wreath" id="doorWreath" alt="" />
+        </div>
+        <div class="vinfo">
+          <div class="vlabel">
+            <p class="vlabel__k">You’ll find us at</p>
+            <h3 id="vName"></h3>
+            <p class="vlabel__addr" id="vAddr"></p>
+            <p class="vlabel__note" id="vNote"></p>
+            <div class="vlabel__btns">
+              <a class="btn btn--gold" id="dirBtn" target="_blank" rel="noopener">Get Directions</a>
+              <button class="btn btn--ghost" id="icsBtn" type="button">Add to Calendar</button>
+            </div>
+          </div>
+          <div class="vmap"><iframe id="mapFrame" title="Map showing the venue" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RSVP · the reply card ================= -->
+    <section class="rsvp" id="rsvp" aria-labelledby="rsvpH">
+      <img class="dspray dspray--tr" alt="" aria-hidden="true" /><img class="dspray dspray--bl" alt="" aria-hidden="true" />
+      <div class="sec-head">
+        <p class="sec-kicker">RSVP</p>
+        <h2 class="sec-title" id="rsvpH">Will you <em>join us?</em></h2>
+        <p class="sec-lead" id="rsvpLead"></p>
+      </div>
+      <div class="reply" id="reply">
+        <div class="env" id="env" aria-hidden="true"><div class="env__back"></div><div class="env__front"></div><div class="env__flap" id="envFlap"></div></div>
+        <form class="rcard" id="rsvpForm" novalidate>
+          <div class="rcard__stamp" id="stamp" aria-hidden="true"></div>
+          <span class="rcard__postmark" aria-hidden="true">NORTH POLE<br />✦ <span id="pmYear"></span> ✦</span>
+          <p class="rcard__to">Reply to <b id="replyTo"></b></p>
+          <div class="rf">
+            <label for="rName">Your name</label>
+            <input id="rName" name="name" autocomplete="name" maxlength="60" placeholder="Write your name" />
+          </div>
+          <fieldset class="rf" id="attendSet">
+            <legend>Will you be there?</legend>
+            <div class="seals">
+              <label class="seal"><input type="radio" name="attend" value="yes" /><span><i aria-hidden="true">✦</i>Joyfully accepts</span></label>
+              <label class="seal seal--no"><input type="radio" name="attend" value="no" /><span><i aria-hidden="true">✧</i>Regretfully declines</span></label>
+            </div>
+          </fieldset>
+          <div class="cond" id="cond"><div>
+            <div class="rf rf--row">
+              <div>
+                <label for="rGuests">Guests (incl. you)</label>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
+                  <input id="rGuests" name="guests" type="number" inputmode="numeric" min="1" max="10" value="1" />
+                  <button type="button" data-step="1" aria-label="More guests">+</button>
+                </div>
+              </div>
+              <div>
+                <label for="rFood">Food preference</label>
+                <select id="rFood" name="food"></select>
+              </div>
+            </div>
+          </div></div>
+          <div class="rf">
+            <label for="rNote">A note for the host <span>(optional)</span></label>
+            <textarea id="rNote" name="note" maxlength="300" rows="2" placeholder="A wish, a song request, or just hello…"></textarea>
+          </div>
+          <p class="rmsg" id="formMsg" role="status" aria-live="polite"></p>
+          <button class="btn btn--gold btn--wide" type="submit">Seal &amp; send on WhatsApp</button>
+          <p class="rfine">Opens WhatsApp with your reply ready to send.</p>
+        </form>
+        <div class="sent" id="sent" hidden>
+          <p class="sent__title" id="sentTitle"></p>
+          <p class="sent__text" id="sentText"></p>
+          <div class="sent__btns"><a class="btn btn--gold" id="waLink" target="_blank" rel="noopener">Open WhatsApp to send</a><button class="btn btn--ghost" id="againBtn" type="button">Edit my reply</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINALE · midnight ================= -->
+    <section class="finale" id="finale" aria-labelledby="finH">
+      <div class="finale__pin">
+        <div class="finale__sky" aria-hidden="true"><div class="stars" id="finStars"></div><div class="aurora aurora--fin"><i></i><i></i><i></i></div></div>
+        <div class="finale__town" id="finTown" aria-hidden="true"></div>
+        <div class="finale__content">
+          <div class="fclock" id="fclock" aria-hidden="true"></div>
+          <h2 class="finale__title" id="finH"><span class="gold">Merry Christmas</span><em>&amp; Happy New Year</em></h2>
+          <p class="years" id="years"><span>Thank you, <b id="yOld"></b></span><span class="years__arrow" aria-hidden="true">→</span><span>Hello, <b class="roll"><span id="yNewHead"></span><span class="roll__win"><span class="roll__reel" id="reel"><span id="yR1"></span><span id="yR2"></span></span></span></b></span></p>
+          <p class="finale__closing" id="closing"></p>
+          <div class="finale__btns">
+            <button class="btn btn--gold" id="wishBtn" type="button">✦ Make a wish</button>
+            <button class="btn btn--ghost" id="shareBtn" type="button">Share invitation</button>
+          </div>
+          <p class="wish" id="wishOut" aria-live="polite"></p>
+          <p class="credit" id="credit"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="Background music is off. Turn on">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicTxt">Music off</span>
+  </button>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <span class="lb__count" id="lbCount"></span>
+    <figure class="lb__fig" id="lbFig"><img id="lbImg" alt="" /><figcaption id="lbCap"></figcaption></figure>
+    <button class="lb__btn lb__close" id="lbClose" type="button" aria-label="Close photo viewer">✕</button>
+    <button class="lb__btn lb__prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+    <button class="lb__btn lb__next" id="lbNext" type="button" aria-label="Next photo">›</button>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="art.js"></script>
+  <script src="fx.js"></script>
+  <script src="music.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

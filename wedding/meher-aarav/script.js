@@ -78,6 +78,27 @@
     $('#popLake').innerHTML = get('water').replace(/<g opacity="\.16"[^>]*>.*?<\/g>/s, '').replace(/viewBox="[^"]*"/, 'viewBox="360 768 880 232"').replace(/preserveAspectRatio="[^"]*"/, 'preserveAspectRatio="xMidYMin slice"');
   })();
 
+  /* ---------- flora everywhere ---------- */
+  const BQ = A.bouquet(), BQ2 = A.bouquet({ pal: 'peach' });
+  (() => {
+    $$('.ifl').forEach((el, i) => { el.innerHTML = i % 2 ? BQ2 : BQ; });
+    const gold = A.goldify(BQ);
+    $('#coverFlora').innerHTML = ['tl', 'tr', 'bl', 'br'].map(c => `<div class="cf cf--${c}">${gold}</div>`).join('');
+    $('#coverWreath').innerHTML = A.wreath(86, true);
+    const R = A.ROSE, one = (inner) => `<svg viewBox="-50 -50 100 100">${inner}</svg>`;
+    const loose = [
+      [-24, 84, 26, A.rose(0, 0, 44, R.rani), -8], [-9, 99, 15, A.marigold(0, 0, 38), 0], [-31, 66, 12, A.jasmine(0, 0, 40), 0], [-16, 72, 9, A.rose(0, 0, 44, R.blush), 0],
+      [100, 82, 23, A.rose(0, 0, 44, R.peach), 6], [93, 100, 13, A.jasmine(0, 0, 40), 0], [113, 64, 13, A.marigold(0, 0, 38, A.P.rani, A.P.raniD), 0], [118, 86, 9, A.rose(0, 0, 44, R.blush), 0]
+    ];
+    $('#loose').innerHTML = loose.map(([x, y, w, svg, r]) => `<i style="left:${x}%;top:${y}%;width:${w}%;transform:rotate(${r}deg)">${one(svg)}</i>`).join('');
+    $$('.card__spray').forEach((el, i) => { el.innerHTML = i ? BQ2 : BQ; });
+    $$('.ebq').forEach((el, i) => { el.innerHTML = i ? BQ2 : BQ; });
+    $$('.fin__bq').forEach((el, i) => { el.innerHTML = i ? BQ2 : BQ; });
+    $('#finFw').innerHTML = A.fireworks();
+    $('#finHedge').innerHTML = A.hedge(1600, 170);
+    $('#finArch').innerHTML = A.floralArch();
+  })();
+
   /* =========================================================
      HERO · paper diorama
      ========================================================= */
@@ -203,6 +224,9 @@
     tl.to('#stage', { scale: 3.2, duration: 1.5, ease: 'power3.in' }, 0)
       .to(glow, { scale: big, duration: 1.35, ease: 'power2.in' }, .15)
       .to('.intro__toran', { yPercent: -100, duration: .8, ease: 'power2.in' }, 0)
+      .to('.ifl--tl, .ifl--bl', { xPercent: -40, opacity: 0, duration: 1.2, ease: 'power2.in' }, 0)
+      .to('.ifl--tr, .ifl--br', { xPercent: 40, opacity: 0, duration: 1.2, ease: 'power2.in' }, 0)
+      .to('#loose', { opacity: 0, duration: .8 }, .2)
       .add(() => { heroIn.play(0); }, 1.4)
       .to('#hero', { scale: 1, duration: 2.2, ease: 'expo.out' }, 1.4)
       .to('#intro', { opacity: 0, duration: 1.1, ease: 'power1.out', onComplete: finishIntro }, 1.45);
@@ -210,6 +234,10 @@
   $('#openBtn').addEventListener('click', openBook);
   $('#stage').addEventListener('click', openBook);
   // idle hint on the cover
+  if (!RM) {
+    gsap.from('.ifl', { scale: .4, opacity: 0, duration: 1.6, ease: 'back.out(1.4)', stagger: .12, delay: .2 });
+    gsap.from('#loose i', { y: -40, opacity: 0, duration: 1, ease: 'bounce.out', stagger: .08, delay: .6 });
+  }
   if (!RM) gsap.to('#book', { rotateY: -8, rotateX: 6, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
   $('#openBtn').addEventListener('pointerdown', () => gsap.killTweensOf('#book'), { once: true });
   $('#stage').addEventListener('pointerdown', () => gsap.killTweensOf('#book'), { once: true });
@@ -301,13 +329,13 @@
         <p class="einfo__no">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</p>
         <p class="einfo__hi">${e.hi}</p><h3>${e.name}</h3><div class="einfo__rule"></div>
         <dl><dt>When</dt><dd>${e.when}<br>${e.time}</dd><dt>Where</dt><dd>${e.venue}</dd>
-        <dt>Wear</dt><dd><span class="sw">${e.sw.map(c => `<i style="background:${c}"></i>`).join('')}</span>${e.dress}</dd></dl></div>`;
+        <dt>Wear</dt><dd><span class="sw">${e.sw.map(c => `<i style="background:${c}"></i>`).join('')}</span>${e.dress}</dd></dl>${cls ? '' : `<div class="pgf">${i % 2 ? BQ2 : BQ}</div>`}</div>`;
     $('#eLeft').innerHTML = info(E[0], 0);
     $('#eLeaves').innerHTML = E.map((e, i) => {
       const d = A.DIORAMA[e.art];
       return `<div class="leaf" style="z-index:${10 + n - i}">
         <div class="leaf__face leaf__front" style="--c1:${d.bg[0]};--c2:${d.bg[1]}">
-          <p class="leaf__word">${e.hi}</p><div class="dio"><div class="dl dl--b">${d.back}</div><div class="dl dl--m">${d.mid}</div><div class="dl dl--f">${d.front}</div></div>
+          <div class="leaf__arch">${A.pageArch()}</div><p class="leaf__word">${e.hi}</p><div class="dio"><div class="dl dl--b">${d.back}</div><div class="dl dl--m">${d.mid}</div><div class="dl dl--f">${d.front}</div><div class="dl dl--x">${A.flowerBed(e.art)}</div></div>
           ${info(e, i, 'einfo--m')}
           <span class="leaf__tag">${e.name}</span>
           <div class="leaf__shade"></div>

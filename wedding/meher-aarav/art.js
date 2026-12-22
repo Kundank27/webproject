@@ -253,6 +253,150 @@ window.ART = (() => {
     return `<svg viewBox="0 0 ${w} 96" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${toran(w, 16, 40)}</svg>`;
   }
 
+  /* =========================================================
+     FLORA · layered paper flowers, bouquets, wreaths, arches
+     ========================================================= */
+  const ROSE = {
+    rani: ['#FF9DBF', '#E2457E', '#B5245A'],
+    blush: ['#FFF1F5', '#F8C9D6', '#E99BB4'],
+    peach: ['#FFEBD9', '#FFC7A3', '#F29A6E'],
+    ivory: ['#FFFFFF', '#FFF3E4', '#EED7BE'],
+    mari: ['#FFE08A', '#FFBE3D', '#EE8E14']
+  };
+  // ranunculus-style paper rose: rings of cupped petals
+  function rose(cx, cy, r, c) {
+    let o = '';
+    const ring = (n, rad, sz, fill, off, edge) => {
+      for (let i = 0; i < n; i++) {
+        const a = off + i / n * Math.PI * 2, x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad;
+        o += `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(sz)}" fill="${fill}"/>`;
+        if (edge) o += `<path d="M${r1(x - Math.cos(a + 1.2) * sz * .8)} ${r1(y - Math.sin(a + 1.2) * sz * .8)} A${r1(sz)} ${r1(sz)} 0 0 1 ${r1(x + Math.cos(a - 1.2) * sz * .8)} ${r1(y + Math.sin(a - 1.2) * sz * .8)}" fill="none" stroke="${edge}" stroke-width="${r1(Math.max(1, r * .03))}" opacity=".55"/>`;
+      }
+    };
+    ring(7, r * .52, r * .48, c[2], .2, c[1]);
+    ring(6, r * .34, r * .4, c[1], .6, c[0]);
+    ring(5, r * .17, r * .3, c[0], 1.1, c[1]);
+    o += `<circle cx="${cx}" cy="${cy}" r="${r1(r * .2)}" fill="${c[1]}"/>`;
+    o += `<path d="M${r1(cx - r * .12)} ${cy} a${r1(r * .12)} ${r1(r * .12)} 0 1 1 ${r1(r * .12)} ${r1(r * .12)}" fill="none" stroke="${c[2]}" stroke-width="${r1(Math.max(1.2, r * .05))}" stroke-linecap="round"/>`;
+    return o;
+  }
+  function jasmine(cx, cy, r, c = '#FFFFFF') {
+    let o = '';
+    for (let i = 0; i < 5; i++) { const a = i / 5 * 360 - 90; o += `<path d="${leafD(cx, cy, r, a, .42)}" fill="${c}"/>`; }
+    return o + `<circle cx="${cx}" cy="${cy}" r="${r1(r * .18)}" fill="${P.mariL}"/>`;
+  }
+  const bud = (x, y, s, ang, c) => `<g transform="translate(${r1(x)} ${r1(y)}) rotate(${ang})"><path d="M0 0 C${r1(-s * .5)} ${r1(-s * .4)} ${r1(-s * .3)} ${r1(-s)} 0 ${r1(-s * 1.15)} C${r1(s * .3)} ${r1(-s)} ${r1(s * .5)} ${r1(-s * .4)} 0 0Z" fill="${c}"/><path d="M0 2 l${r1(-s * .35)} ${r1(-s * .35)} M0 2 l${r1(s * .35)} ${r1(-s * .35)}" stroke="${P.teal}" stroke-width="${r1(s * .16)}" stroke-linecap="round"/></g>`;
+  const vleaf = (x, y, len, ang, f, wid = .3) => {
+    const a = ang * Math.PI / 180;
+    return `<path d="${leafD(x, y, len, ang, wid)}" fill="${f}"/><path d="M${r1(x)} ${r1(y)} L${r1(x + Math.cos(a) * len * .85)} ${r1(y + Math.sin(a) * len * .85)}" stroke="rgba(255,255,255,.35)" stroke-width="${r1(Math.max(1, len * .012))}"/>`;
+  };
+  // a curving stem with little leaves, from (x,y) at angle
+  function sprig(x, y, len, ang, f = P.tealL) {
+    const a = ang * Math.PI / 180, ex = x + Math.cos(a) * len, ey = y + Math.sin(a) * len;
+    const mx = (x + ex) / 2 - Math.sin(a) * len * .12, my = (y + ey) / 2 + Math.cos(a) * len * .12;
+    let o = `<path d="M${r1(x)} ${r1(y)} Q${r1(mx)} ${r1(my)} ${r1(ex)} ${r1(ey)}" stroke="${P.teal}" stroke-width="${r1(len * .02 + 1)}" fill="none" stroke-linecap="round"/>`;
+    for (let i = 1; i <= 5; i++) {
+      const t = i / 6, px = (1 - t) * (1 - t) * x + 2 * (1 - t) * t * mx + t * t * ex, py = (1 - t) * (1 - t) * y + 2 * (1 - t) * t * my + t * t * ey;
+      o += `<path d="${leafD(px, py, len * .2, ang - 40, .4)}" fill="${f}"/><path d="${leafD(px, py, len * .2, ang + 40, .4)}" fill="${f}"/>`;
+    }
+    return o + `<path d="${leafD(ex, ey, len * .22, ang, .4)}" fill="${f}"/>`;
+  }
+  // a corner bouquet that fans up and right from its bottom-left corner
+  function bouquet(o = {}) {
+    const pal = o.pal || 'rani';
+    const main = ROSE[pal], second = pal === 'rani' ? ROSE.peach : ROSE.rani, third = ROSE.blush;
+    let s = '';
+    [[-12, 300, P.teal], [-30, 330, P.tealL], [-50, 320, P.teal], [-70, 290, P.tealL], [-86, 240, P.teal], [-2, 230, P.tealL]].forEach(([a, l, f]) => { s += vleaf(10, 410, l, a, f); });
+    s += sprig(40, 400, 230, -60) + sprig(60, 404, 210, -22, P.teal) + sprig(20, 380, 190, -84, P.teal);
+    s += [[150, 150, -20], [250, 215, 20], [330, 300, 50], [95, 120, -10]].map(([x, y, a]) => bud(x, y, 22, a, third[2])).join('');
+    s += rose(210, 270, 46, third);
+    s += marigold(60, 245, 38);
+    s += rose(250, 368, 56, second);
+    s += rose(112, 322, 80, main);
+    s += marigold(345, 392, 28, P.rani, P.raniD);
+    [[170, 205, 15], [300, 255, 14], [38, 170, 13], [335, 330, 12], [190, 400, 13], [140, 250, 11]].forEach(([x, y, r]) => { s += jasmine(x, y, r); });
+    s += vleaf(150, 400, 120, -8, P.teal, .28) + vleaf(10, 300, 110, -100, P.tealL, .28);
+    return `<svg viewBox="0 0 420 420" aria-hidden="true" class="bq">${s}</svg>`;
+  }
+  // turn any art into gold foil (by lightness)
+  function goldify(svg, golds = ['#FCE7B0', '#E9C46A', '#B98A2C']) {
+    return svg.replace(/#([0-9A-Fa-f]{6})\b/g, (_, h) => {
+      const n = parseInt(h, 16), L = ((n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) / 255;
+      return L > .78 ? golds[0] : L > .5 ? golds[1] : golds[2];
+    }).replace(/rgba\(255,255,255,\.35\)/g, 'rgba(255,240,200,.4)');
+  }
+  // a round wreath of leaves and blossoms
+  function wreath(r = 90, gold = false) {
+    let s = '';
+    const n = 30;
+    for (let i = 0; i < n; i++) {
+      const a = i / n * 360, rad = a * Math.PI / 180, x = 100 + Math.cos(rad) * r, y = 100 + Math.sin(rad) * r;
+      s += `<path d="${leafD(x, y, 16, a + 70, .42)}" fill="${i % 2 ? P.teal : P.tealL}"/><path d="${leafD(x, y, 16, a - 110 + 180, .42)}" fill="${i % 2 ? P.tealL : P.teal}"/>`;
+    }
+    for (let i = 0; i < 8; i++) {
+      const rad = (i / 8 * 360 + 22) * Math.PI / 180, x = 100 + Math.cos(rad) * r, y = 100 + Math.sin(rad) * r;
+      s += i % 2 ? rose(r1(x), r1(y), 10, ROSE.rani) : jasmine(r1(x), r1(y), 8);
+    }
+    const out = `<svg viewBox="0 0 200 200" aria-hidden="true">${s}</svg>`;
+    return gold ? goldify(out) : out;
+  }
+  // garland arch: flowers along a half ellipse (for framing text)
+  function floralArch(w = 1000, h = 560) {
+    const cx = w / 2, rx = w / 2 - 40, ry = h - 60, base = h - 10;
+    let s = `<path d="M${cx - rx} ${base} A${rx} ${ry} 0 0 1 ${cx + rx} ${base}" fill="none" stroke="${P.gold}" stroke-width="3" opacity=".8"/>`;
+    const N = 30;
+    for (let i = 0; i <= N; i++) {
+      const t = Math.PI - i / N * Math.PI, x = cx + Math.cos(t) * rx, y = base - Math.sin(t) * ry, deg = -t * 180 / Math.PI;
+      s += vleaf(x, y, 46, deg + 55, i % 2 ? P.teal : P.tealL, .36) + vleaf(x, y, 40, deg - 125, i % 2 ? P.tealL : P.teal, .36);
+    }
+    for (let i = 0; i <= N; i++) {
+      const t = Math.PI - i / N * Math.PI, x = r1(cx + Math.cos(t) * rx), y = r1(base - Math.sin(t) * ry);
+      const k = i % 6;
+      s += k === 0 ? rose(x, y, 34, ROSE.rani) : k === 1 ? jasmine(x, y, 15) : k === 2 ? marigold(x, y, 24) : k === 3 ? rose(x, y, 26, ROSE.blush) : k === 4 ? jasmine(x, y, 13) : rose(x, y, 24, ROSE.peach);
+    }
+    const ty = base - ry;
+    s += vleaf(cx, ty, 90, -150, P.teal) + vleaf(cx, ty, 90, -30, P.tealL) + vleaf(cx, ty, 70, -90, P.teal);
+    s += rose(cx - 48, ty + 6, 34, ROSE.peach) + rose(cx + 48, ty + 6, 34, ROSE.blush) + rose(cx, ty - 6, 48, ROSE.rani) + jasmine(cx - 84, ty + 20, 15) + jasmine(cx + 84, ty + 20, 15);
+    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${s}</svg>`;
+  }
+  // a low hedge of flowers along the bottom
+  function hedge(w = 1600, h = 120, seed = 3) {
+    let s = '', rnd = seed;
+    const R = () => (rnd = (rnd * 9301 + 49297) % 233280) / 233280;
+    for (let x = -20; x < w + 40; x += 26) s += vleaf(x, h, 80 + R() * 60, -90 + (R() - .5) * 80, R() > .5 ? P.teal : '#2E6F5E', .3);
+    for (let x = 0; x < w; x += 40 + R() * 26) {
+      const y = h - 34 - R() * 60, k = R();
+      s += k < .35 ? rose(r1(x), r1(y), 24 + R() * 12, R() > .5 ? ROSE.rani : ROSE.blush) : k < .65 ? marigold(r1(x), r1(y), 18 + R() * 8) : k < .8 ? rose(r1(x), r1(y), 20, ROSE.peach) : jasmine(r1(x), r1(y), 14);
+    }
+    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}</svg>`;
+  }
+  // a fan of paper fireworks
+  function fireworks() {
+    const fw = (cx, cy, r, c, d) => {
+      let p = '';
+      for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2; p += `M${r1(cx + Math.cos(a) * r * .22)} ${r1(cy + Math.sin(a) * r * .22)} L${r1(cx + Math.cos(a) * r)} ${r1(cy + Math.sin(a) * r)} `; }
+      let dots = '';
+      for (let i = 0; i < 18; i++) { const a = (i + .5) / 18 * Math.PI * 2; dots += `<circle cx="${r1(cx + Math.cos(a) * r * 1.08)}" cy="${r1(cy + Math.sin(a) * r * 1.08)}" r="2.6" fill="${c}"/>`; }
+      return `<g class="fw" style="transform-origin:${cx}px ${cy}px;animation-delay:${d}s"><path d="${p}" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>${dots}</g>`;
+    };
+    return `<svg viewBox="0 0 1600 500" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${fw(220, 150, 80, '#FFD978', 0)}${fw(470, 90, 60, '#FFB3C6', 1.1)}${fw(1120, 120, 70, '#A8DAD3', .5)}${fw(1380, 210, 90, '#FFD978', 1.7)}${fw(820, 60, 50, '#FFFFFF', 2.3)}${fw(640, 230, 44, '#FFC2D3', 2.9)}</svg>`;
+  }
+  // decorative arch frame for event pages
+  function pageArch(c = 'rgba(255,255,255,.55)') {
+    return `<svg viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M40 520 V200 C40 120 110 70 170 58 Q200 30 200 14 Q200 30 230 58 C290 70 360 120 360 200 V520" fill="none" stroke="${c}" stroke-width="3"/>
+      <path d="M56 520 V206 C56 134 120 90 176 78 Q200 56 200 40 Q200 56 224 78 C280 90 344 134 344 206 V520" fill="none" stroke="${c}" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round"/>
+    </svg>`;
+  }
+  function flowerBed(theme = 'rani') {
+    const pals = { haldi: [ROSE.mari, ROSE.ivory], mehendi: [ROSE.rani, ROSE.ivory], sangeet: [ROSE.blush, ROSE.mari], vivah: [ROSE.rani, ROSE.mari], reception: [ROSE.blush, ROSE.ivory] }[theme] || [ROSE.rani, ROSE.peach];
+    let s = '';
+    [[0, -60], [20, -100], [380, -120], [400, -80], [60, -40], [340, -140]].forEach(([x, a], i) => { s += vleaf(x, 300, 70, a, i % 2 ? P.teal : P.tealL); });
+    s += rose(18, 282, 26, pals[0]) + rose(382, 284, 28, pals[1]) + marigold(58, 292, 15) + marigold(342, 294, 14, P.rani, P.raniD);
+    s += jasmine(90, 294, 10) + jasmine(312, 290, 10) + rose(44, 252, 14, pals[1]) + rose(360, 250, 15, pals[0]);
+    return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${s}</svg>`;
+  }
+
   /* ---------- kalash for the blessing ---------- */
   function kalash() {
     return `<svg viewBox="0 0 200 240" aria-hidden="true">
@@ -393,5 +537,5 @@ window.ART = (() => {
     </g></svg>`;
   }
 
-  return { P, scene, corner, toranStrip, strand, marigoldD, boat, pad, palace, kalash, petal, DIORAMA, elephant, horse, person, doli, marigold, flower, leafD, toran, lotus, lantern, dhol, chhatri, domeD, archD, bird };
+  return { P, ROSE, rose, jasmine, bouquet, goldify, wreath, floralArch, hedge, fireworks, pageArch, flowerBed, scene, corner, toranStrip, strand, marigoldD, boat, pad, palace, kalash, petal, DIORAMA, elephant, horse, person, doli, marigold, flower, leafD, toran, lotus, lantern, dhol, chhatri, domeD, archD, bird };
 })();

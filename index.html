@@ -150,6 +150,8 @@
     .cta h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(60px, 13vw, 240px); letter-spacing: -.06em; line-height: .85; }
     .cta p { color: var(--muted); max-width: 440px; margin: 30px auto 40px; line-height: 1.7; }
     .cta .btn { padding: 22px 40px; font-size: 15px; }
+    .cta__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .btn--ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px var(--c, var(--acc)); }
     .foot a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); } .foot a:hover { color: var(--ink, inherit); }
     .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 120px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 
@@ -236,9 +238,12 @@
   <p class="lbl">Like what you see?</p><br />
   <h2>Let's build<br /><em>yours.</em></h2>
   <p>Tell us about your business and we'll design a website people remember, one that brings you enquiries.</p>
-  <a class="btn" href="https://www.instagram.com/kairo_webs/" target="_blank" rel="noopener">DM us on Instagram <i>→</i></a>
+  <div class="cta__btns">
+    <a class="btn" href="https://www.instagram.com/kairo_webs/" target="_blank" rel="noopener">DM us on Instagram <i>→</i></a>
+    <a class="btn btn--ghost" href="tel:+919829183843">Call +91 98291 83843 <i>→</i></a>
+  </div>
   <img class="cta__logo" src="assets/brand/kairo-logo-full.png" alt="KAIRO · Digital Experiences" loading="lazy" />
-  <div class="foot"><span>© 2026 KAIRO</span><span>Weddings · Real Estate · Restaurants · Salons · Clinics · Gyms</span><a href="https://www.instagram.com/kairo_webs/" target="_blank" rel="noopener">Instagram · @kairo_webs</a><span>Made in India</span></div>
+  <div class="foot"><span>© 2026 KAIRO</span><span>Weddings · Real Estate · Restaurants · Salons · Clinics · Gyms</span><a href="https://www.instagram.com/kairo_webs/" target="_blank" rel="noopener">Instagram · @kairo_webs</a><a href="tel:+919829183843">Call · +91 98291 83843</a><span>Made in India</span></div>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

@@ -1,21 +1,21 @@
 # KAIRO · Website Portfolio
 
-🔗 **Live website: [kair-o.github.io](https://kair-o.github.io/)**
+🔗 **Live website: [kairo-webs.github.io](https://kairo-webs.github.io/)**
 
 | Demo | Live link |
 |---|---|
-| Velour (salon) | [kair-o.github.io/salon/velour](https://kair-o.github.io/salon/velour/) |
-| Kesar Koyla (restaurant) | [kair-o.github.io/restaurant/kesar-koyla](https://kair-o.github.io/restaurant/kesar-koyla/) |
-| Aurelle Estates (real estate) | [kair-o.github.io/real-estate/aurelle-estates](https://kair-o.github.io/real-estate/aurelle-estates/) |
-| Ayana (clinic, sun-path version) | [kair-o.github.io/clinic/ayana](https://kair-o.github.io/clinic/ayana/) |
-| Ayana Pulse (clinic, first ECG version) | [kair-o.github.io/clinic/ayana-pulse](https://kair-o.github.io/clinic/ayana-pulse/) |
-| Gravity (gym) | [kair-o.github.io/gym/gravity](https://kair-o.github.io/gym/gravity/) |
-| FORMA (gym) | [kair-o.github.io/gym/forma](https://kair-o.github.io/gym/forma/) |
-| KINETIC (gym) | [kair-o.github.io/gym/kinetic](https://kair-o.github.io/gym/kinetic/) |
-| Radhakrishnam (wedding planner) | [kair-o.github.io/wedding/radhakrishnam-event-planner](https://kair-o.github.io/wedding/radhakrishnam-event-planner/) |
-| Vishal & Shrashti (wedding invite) | [kair-o.github.io/wedding/vishal-shrashti](https://kair-o.github.io/wedding/vishal-shrashti/) |
-| Meher & Aarav (wedding invite) | [kair-o.github.io/wedding/meher-aarav](https://kair-o.github.io/wedding/meher-aarav/) |
-| Saanvi & Vivaan (wedding invite) | [kair-o.github.io/wedding/saanvi-vivaan](https://kair-o.github.io/wedding/saanvi-vivaan/) |
+| Velour (salon) | [kairo-webs.github.io/salon/velour](https://kairo-webs.github.io/salon/velour/) |
+| Kesar Koyla (restaurant) | [kairo-webs.github.io/restaurant/kesar-koyla](https://kairo-webs.github.io/restaurant/kesar-koyla/) |
+| Aurelle Estates (real estate) | [kairo-webs.github.io/real-estate/aurelle-estates](https://kairo-webs.github.io/real-estate/aurelle-estates/) |
+| Ayana (clinic, sun-path version) | [kairo-webs.github.io/clinic/ayana](https://kairo-webs.github.io/clinic/ayana/) |
+| Ayana Pulse (clinic, first ECG version) | [kairo-webs.github.io/clinic/ayana-pulse](https://kairo-webs.github.io/clinic/ayana-pulse/) |
+| Gravity (gym) | [kairo-webs.github.io/gym/gravity](https://kairo-webs.github.io/gym/gravity/) |
+| FORMA (gym) | [kairo-webs.github.io/gym/forma](https://kairo-webs.github.io/gym/forma/) |
+| KINETIC (gym) | [kairo-webs.github.io/gym/kinetic](https://kairo-webs.github.io/gym/kinetic/) |
+| Radhakrishnam (wedding planner) | [kairo-webs.github.io/wedding/radhakrishnam-event-planner](https://kairo-webs.github.io/wedding/radhakrishnam-event-planner/) |
+| Vishal & Shrashti (wedding invite) | [kairo-webs.github.io/wedding/vishal-shrashti](https://kairo-webs.github.io/wedding/vishal-shrashti/) |
+| Meher & Aarav (wedding invite) | [kairo-webs.github.io/wedding/meher-aarav](https://kairo-webs.github.io/wedding/meher-aarav/) |
+| Saanvi & Vivaan (wedding invite) | [kairo-webs.github.io/wedding/saanvi-vivaan](https://kairo-webs.github.io/wedding/saanvi-vivaan/) |
 
 Demo websites grouped by industry. The root `index.html` is the portfolio page that links to each one.
 
@@ -55,3 +55,5 @@ gym/
 3. Add an entry to the `SITES` list in the root `index.html` (and to `INDS` if it is a new industry).
 
 All brand names, prices and contact details are demo content.
+
+Instagram: https://www.instagram.com/kairo_webs/

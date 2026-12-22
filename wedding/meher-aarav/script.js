@@ -237,7 +237,7 @@
     if (RM) { heroLive = true; syncOff(); gsap.set('#hero', { visibility: 'visible' }); heroIn.progress(1); gsap.to('#intro', { opacity: 0, duration: .6, onComplete: finishIntro }); return; }
     const layers = $$('#pop .pl');
     // prep for the dive now (while the cover swings) so the zoom itself has no first-frame stall
-    $('#intro').classList.add('is-off'); // freeze foil shine / ring / wreath / sway loops
+    $('#intro').classList.add('is-paused'); // freeze foil shine / ring / wreath / sway loops
     $$('.ifl').forEach(f => { f.style.animation = 'none'; });
     gsap.set('#stage', { willChange: 'transform, opacity' });
     gsap.set('#hero', { scale: 1.14, transformOrigin: '50% 72%', willChange: 'transform' });

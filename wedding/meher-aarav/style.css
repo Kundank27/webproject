@@ -516,4 +516,4 @@ section { position: relative; }
 
 /* off-screen sections: freeze their CSS loops (toggled by an IntersectionObserver) */
 .is-off { visibility: hidden; }
-.is-off, .is-off * { animation-play-state: paused !important; }
+.is-off, .is-off *, .is-paused, .is-paused * { animation-play-state: paused !important; }

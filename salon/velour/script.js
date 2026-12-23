@@ -152,6 +152,7 @@
     ix.globalCompositeOperation = 'source-over';
     ix.fillStyle = '#0d090b';
     ix.fillRect(0, 0, W, H);
+    loader.style.background = 'none'; // the canvas covers the screen from now on
     const v = [], d = [];
     for (let k = 0; k < BLADES; k++) {
       const a = rot + k / BLADES * Math.PI * 2;

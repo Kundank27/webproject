@@ -53,14 +53,6 @@
     return img;
   };
   $$('[data-photo]').forEach(img => setImg(img, W.photos[img.dataset.photo]));
-  $$('[data-asset]').forEach(img => {
-    const key = img.dataset.asset;
-    setImg(img, W.assets[key], () => {
-      if (key === 'seal') $('#seal').classList.add('has-img');
-      if (key === 'ganesha') img.parentElement.classList.add('has-img');
-      if (key === 'frame') img.parentElement.classList.add('has-custom');
-    });
-  });
 
   /* ---------- background videos (only if the file exists) ---------- */
   function initVideo(v) {
@@ -173,42 +165,28 @@
   });
 
   /* =========================================================
-     ENVELOPE: smooth, transform-only animation
+     OPENING: envelope film, then the flower flood
      ========================================================= */
   const intro = $('#intro');
   let opened = false;
 
   /* opening film: video/intro.mp4 is the opening. The whole screen is an invisible tap target.
-     If the file is missing, the built-in CSS envelope is used instead. */
+     If the film cannot play, the poster stays and a "Tap to open" pill appears. */
   const iv = $('#introVideo');
-  let useFilm = false;
-  if (W.video && W.video.intro) {
-    useFilm = true; intro.classList.add('is-film');
-    const wide = innerWidth > innerHeight && W.video.introWide;
-    if (W.video.introPoster && !wide) iv.poster = W.video.introPoster;
+  let useFilm = !!(W.video && W.video.intro);
+  if (useFilm) {
+    if (W.video.introPoster) iv.poster = W.video.introPoster;
     // laptops: a soft, blurred copy of the film fills the sides so the portrait film sits in its own scene
     const ib = $('#introBlur');
     iv.addEventListener('play', () => { if (ib.src) { ib.currentTime = iv.currentTime; ib.play().catch(() => {}); } });
-    function setupBlur() {
-      if (innerWidth <= innerHeight * .8) return;
+    if (innerWidth > innerHeight * .8) {
       if (W.video.introPoster) ib.poster = W.video.introPoster;
       ib.src = W.video.intro + '#t=0.001'; ib.load();
     }
-    const fallback = () => { if (opened) return; useFilm = false; intro.classList.remove('is-film', 'is-wide'); };
-    if (wide) {
-      intro.classList.add('is-wide');
-      iv.addEventListener('error', () => {
-        intro.classList.remove('is-wide');
-        if (W.video.introPoster) iv.poster = W.video.introPoster;
-        iv.src = W.video.intro + '#t=0.001'; iv.load();
-        iv.addEventListener('error', fallback, { once: true });
-        setupBlur();
-      }, { once: true });
-    } else iv.addEventListener('error', fallback, { once: true });
-    iv.src = (wide || W.video.intro) + '#t=0.001';
+    iv.addEventListener('error', () => { if (opened) return; useFilm = false; intro.classList.add('no-film'); }, { once: true });
+    iv.src = W.video.intro + '#t=0.001';
     iv.load();
-    if (!wide) setupBlur();
-  }
+  } else intro.classList.add('no-film');
 
   /* flower flood: the screen fills with flowers, then they part from the centre to show the website */
   const FLOWERS = ['assets/decor/rose-a.webp', 'assets/decor/peony.webp', 'assets/decor/rose-b.webp', 'assets/decor/rose-c.webp'];
@@ -282,27 +260,11 @@
     if (opened) return; opened = true;
     playSong();
     if (useFilm) { openFilm(); return; }
+    // no film: the opening simply fades into the save-the-date
     if (!hasGsap || reduce) { reveal(); return; }
-    const card = $('#envCard');
-    const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' } });
-    tl.to('#openBtn', { autoAlpha: 0, y: 12, duration: .35, ease: 'power2.out' })
-      // seal (placeholder) breaks and falls away
-      .add(() => $('#seal').classList.add('is-broken'), .1)
-      .to('.seal__half--l', { xPercent: -22, rotate: -20, duration: .45, ease: 'power2.out' }, .1)
-      .to('.seal__half--r', { xPercent: 22, rotate: 18, duration: .45, ease: 'power2.out' }, .1)
-      .to('.seal__half', { y: () => innerHeight * .6, autoAlpha: 0, duration: .9, ease: 'power2.in' }, .45)
-      // flap lifts open
-      .to('#flapShadow', { autoAlpha: 0, duration: .5 }, .55)
-      .to('#flap', { rotateX: 180, duration: 1.25, ease: 'power2.inOut' }, .6)
-      .add(() => burstPetals(60, innerWidth / 2, innerHeight * .4), 1.2)
-      // card slides out of the envelope
-      .to(card, { y: () => -(card.offsetTop - innerHeight * .1), duration: 1.15, ease: 'power3.out' }, 1.55)
-      // envelope drops away, card grows to fill the screen
-      .add(() => { card.style.zIndex = 9; }, 2.55)
-      .to(['#pocket', '.env__back'], { yPercent: 100, duration: 1.1, ease: 'power2.in' }, 2.55)
-      .to(card, { scale: () => Math.max(innerWidth / card.offsetWidth, innerHeight / card.offsetHeight) * 1.08, y: () => innerHeight / 2 - card.offsetTop - card.offsetHeight / 2, duration: 1.1, ease: 'power2.inOut' }, 2.75)
-      .add(reveal, 3.55)
-      .to(intro, { autoAlpha: 0, duration: .7, ease: 'power1.out', onComplete: () => intro.remove() }, 3.6);
+    gsap.to(intro, { autoAlpha: 0, duration: .8, ease: 'power1.out', onComplete: () => intro.remove() });
+    burstPetals(60, innerWidth / 2, innerHeight * .4);
+    reveal();
   }
   function reveal() {
     document.body.classList.remove('is-sealed');
@@ -311,7 +273,6 @@
     if (hasGsap && !reduce) heroIn(); else intro.remove();
     if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 300);
   }
-  $('#seal').addEventListener('click', openInvite);
   $('#envVid').addEventListener('click', openInvite);
   $('#openBtn').addEventListener('click', openInvite);
   let ty = null;
@@ -319,11 +280,6 @@
   intro.addEventListener('touchend', e => { if (ty != null && ty - e.changedTouches[0].clientY > 60) openInvite(); ty = null; });
   addEventListener('keydown', e => { if (!opened && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openInvite(); } });
 
-  if (hasGsap && !reduce) {
-    gsap.from('.flap__names', { y: -20, autoAlpha: 0, duration: 1.4, ease: 'expo.out', delay: .3 });
-    gsap.from('#seal', { scale: .6, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.7)', delay: .5 });
-    gsap.from('#openBtn', { y: 16, autoAlpha: 0, duration: 1, ease: 'expo.out', delay: .9 });
-  }
 
   function heroIn() {
     const tl = gsap.timeline({ delay: .2 });
@@ -463,20 +419,6 @@
   let lx = null;
   lb.addEventListener('touchstart', e => { lx = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', e => { if (lx == null) return; const dx = e.changedTouches[0].clientX - lx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); lx = null; });
-
-  (function film() {
-    const sec = $('#film'), v = $('#filmVideo');
-    if (!W.video || !W.video.film) return;
-    v.preload = 'metadata';
-    v.addEventListener('loadedmetadata', () => { sec.hidden = false; if (window.ScrollTrigger) ScrollTrigger.refresh(); }, { once: true });
-    v.addEventListener('error', () => sec.remove(), { once: true });
-    v.src = W.video.film;
-    let songWasOn = false;
-    $('#filmPlay').addEventListener('click', () => { sec.classList.add('is-playing'); v.play(); });
-    v.addEventListener('play', () => { if (!song.paused) { songWasOn = true; song.pause(); } });
-    v.addEventListener('pause', () => { if (songWasOn) { song.play().catch(() => {}); songWasOn = false; } });
-    v.addEventListener('ended', () => sec.classList.remove('is-playing'));
-  })();
 
   const KEY = 'blessings:' + W.couple.hashtag;
   const wall = $('#blessWall');

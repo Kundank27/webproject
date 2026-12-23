@@ -1,21 +1,17 @@
 /* =========================================================
    WEDDING CONFIG: change every detail of the invite here.
    ---------------------------------------------------------
-   Drop your files in with the same names (see IMAGE-PROMPTS.md):
-     music/song.mp3            background song (starts when the envelope opens)
-     video/hero.mp4            optional background video behind "Save the date"
-     video/closing.mp4         optional background video behind the thank-you
-     video/film.mp4            optional pre-wedding film (plays with sound)
-     assets/seal.png           your wax seal (you said you will make this)
-     assets/envelope-paper.jpg your envelope paper
-     assets/ganesha.png        Ganesh ji artwork for the invitation page
-     assets/invite-frame.png   arch / bells frame for the invitation page
-     images/<name>.jpg         photos (names below)
-   Anything missing falls back to the built-in artwork or a placeholder.
+   Files used:
+     music/song.mp3            background song (starts when the guest taps the film)
+     video/intro.mp4           envelope-opening film (+ intro-poster.jpg, its first frame)
+     video/hero.mp4            background video behind "Save the date"
+   Photos are sample images. To use the couple's own photos, save them as
+   images/<name>.jpg and change a photo's line to its file path.
    ========================================================= */
 (function () {
   const U = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w || 1600}&q=80&auto=format&fit=crop`;
-  const P = (name, fallback) => ({ src: `images/${name}.jpg`, fallback });
+  // P(name, sample): uses the sample photo now; put the real file at images/<name>.jpg and swap it in here
+  const P = (name, sample) => ({ src: sample });
   const DECOR = 'assets/decor/';
 
   window.WEDDING = {
@@ -54,26 +50,16 @@
     },
 
     music: 'music/song.mp3',
-    // intro: the envelope-opening film shown first (portrait 9:16). Remove it to use the built-in envelope.
-    // introWide (optional): a 16:9 version used on laptops/desktops.
-    video: { intro: 'video/intro.mp4', introPoster: 'video/intro-poster.jpg', introWide: 'video/intro-wide.mp4', hero: 'video/hero.mp4', closing: 'video/closing.mp4', film: 'video/film.mp4' },
+    // intro: the envelope-opening film shown first (portrait 9:16)
+    video: { intro: 'video/intro.mp4', introPoster: 'video/intro-poster.jpg', hero: 'video/hero.mp4' },
 
     // RSVP is sent to this WhatsApp number (country code, no +)
     rsvpWhatsApp: '919800000000',
     rsvpBy: '25th January 2027',
 
-    assets: {
-      seal:   { src: 'assets/seal.png' },
-      paper:  { src: 'assets/envelope-paper.jpg', fallback: DECOR + 'envelope-paper.jpg' },
-      liner:  { src: 'assets/envelope-liner.jpg', fallback: DECOR + 'envelope-liner.jpg' },
-      ganesha:{ src: 'assets/ganesha.png' },
-      frame:  { src: 'assets/invite-frame.png' }
-    },
-
     photos: {
       hero:    P('hero-bg', DECOR + 'udaipur-city-palace.jpg'),
-      venue:   P('venue', DECOR + 'jag-mandir-painting.jpg'),
-      filmPoster: P('film-poster', U('1615966650071-855b15f29ad1', 2000))
+      venue:   P('venue', DECOR + 'jag-mandir-painting.jpg')
     },
 
     events: [

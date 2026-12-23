@@ -14,6 +14,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Italiana&family=Jost:wght@300;400;500&family=Marcellus&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script>
+    /* reveal the script heading once its font is in (max 1.5 s), never in a fallback font */
+    (function (d) { var on = function () { d.documentElement.classList.add('fonts-in'); };
+      if (d.fonts && d.fonts.load) { Promise.race([d.fonts.load('40px Allura'), new Promise(function (r) { setTimeout(r, 1500); })]).then(on, on); } else on(); })(document);
+  </script>
 </head>
 <body class="is-closed">
 
@@ -30,7 +35,7 @@
     <img class="gf gf--br" src="img/decor/rose-6.webp" alt="" />
   </div>
   <div class="gift__glow" aria-hidden="true"></div>
-  <p class="gift__k reveal-k">A little something, just for you</p>
+  <p class="gift__k"><span>A little something, just for you</span></p>
 
   <div class="scene" id="scene" role="button" tabindex="0" aria-label="Untie the ribbon to open">
     <div class="box" id="box">

@@ -4,6 +4,7 @@
 
 | Demo | Live link |
 |---|---|
+| Christmas & New Year (party invite) | [kairo-webs.github.io/invitations/christmas-new-year](https://kairo-webs.github.io/invitations/christmas-new-year/) |
 | Velour (salon) | [kairo-webs.github.io/salon/velour](https://kairo-webs.github.io/salon/velour/) |
 | Kesar Koyla (restaurant) | [kairo-webs.github.io/restaurant/kesar-koyla](https://kairo-webs.github.io/restaurant/kesar-koyla/) |
 | Aurelle Estates (real estate) | [kairo-webs.github.io/real-estate/aurelle-estates](https://kairo-webs.github.io/real-estate/aurelle-estates/) |
@@ -22,14 +23,12 @@ Demo websites grouped by industry. The root `index.html` is the portfolio page t
 ```
 index.html                                   Showroom home: 3D thumbnail wall, hover index, horizontal device showroom
 assets/thumbs/                               Screenshots used on the portfolio page
+invitations/
+  christmas-new-year/                        Christmas & New Year party invite (snow-globe intro, advent doors, Christmas Express, Secret Santa, midnight countdown). Edit config.js
 wedding/
   radhakrishnam-event-planner/               Wedding planner site
     index.html, style.css, script.js         Main "Leela" site (diya + curtain intro, jharokha zoom, rasm yatra, rangoli, shagun envelopes)
     assets/img/                              Its photos (credits.json lists the Wikimedia Commons ones)
-    maroon-gold/  emerald/  blush/           The 3 older classic themes
-    theme-switcher.js                        "Change Theme" button shown on every theme
-    track.js, stats.html                     Anonymous visit counter (see stats.html)
-    viewer.html                              Side-by-side theme viewer
   vishal-shrashti/                           Bright pastel wedding invitation (envelope-opening film, scratch-to-reveal date, countdown, shloka invitation page, RSVP)
                                              Edit everything in config.js; image/video/song guide in IMAGE-PROMPTS.md
   meher-aarav/                               Pop-up book wedding invitation (paper-cut lake palace, kirigami mandala, page-turn events, origami RSVP, paper baraat)
@@ -52,7 +51,7 @@ gym/
 ## Adding a new website
 1. Put it in `<category>/<website-name>/` with its own `index.html`.
 2. Save a 1200×750 screenshot in `assets/thumbs/`.
-3. Add an entry to the `SITES` list in the root `index.html` (and to `INDS` if it is a new industry).
+3. Add an entry to the `SITES` list in the root `index.html` (and to `TYPES` if it is a new industry).
 
 All brand names, prices and contact details are demo content.
 

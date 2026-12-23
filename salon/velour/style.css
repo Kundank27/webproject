@@ -41,7 +41,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .pill-btn:hover::before { transform: translateY(0); border-radius: 0; }
 
 /* ================= LOADER ================= */
-.loader { position: fixed; inset: 0; z-index: 100; }
+.loader { position: fixed; inset: 0; z-index: 100; background: #0d090b; } /* solid until the iris canvas draws, so the hero never flashes through */
 .loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .loader__ui { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; pointer-events: none; }
 .loader__issue { font-size: 12px; letter-spacing: .4em; text-transform: uppercase; color: var(--gold); }

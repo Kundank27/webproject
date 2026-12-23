@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Pinyon+Script&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="assets/decor/envelope-paper.jpg" />
+  <link rel="preload" as="image" href="video/intro-poster.jpg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="is-sealed">
@@ -21,43 +21,11 @@
 
 <!-- ================= ENVELOPE ================= -->
 <section class="env" id="intro" aria-label="Your invitation">
-  <div class="env__back"><img data-asset="liner" alt="" /></div>
-
-  <div class="env__card" id="envCard">
-    <div class="ecard">
-      <p class="ecard__k">Together with their families</p>
-      <p class="ecard__n" data-c="groom"></p>
-      <p class="ecard__amp">&amp;</p>
-      <p class="ecard__n" data-c="bride"></p>
-      <p class="ecard__d" data-c="dateText"></p>
-    </div>
-  </div>
-
-  <div class="env__pocket" id="pocket"><img data-asset="paper" alt="" /></div>
-  <svg class="env__shadow" id="flapShadow" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
-    <defs><filter id="fs" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7" /></filter></defs>
-    <polyline id="shadowLine" points="0,375 500,595 1000,375" fill="none" stroke="#6E3946" stroke-width="16" filter="url(#fs)" />
-  </svg>
-
-  <div class="env__flap" id="flap">
-    <div class="flap__face flap__out">
-      <img data-asset="paper" alt="" />
-      <svg class="flap__edge" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><polyline id="edgeLine" points="0,360 500,580 1000,360" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3" vector-effect="non-scaling-stroke" /></svg>
-      <p class="flap__names"><span data-c="groom"></span> <i>&amp;</i> <span data-c="bride"></span></p>
-    </div>
-    <div class="flap__face flap__in"><img data-asset="liner" alt="" /></div>
-  </div>
-
-  <!-- Wax seal: replace with your own artwork at assets/seal.png -->
-  <button class="seal" id="seal" type="button" aria-label="Open the invitation">
-    <span class="seal__half seal__half--l"><span class="seal__wax"><img data-asset="seal" alt="" /><b class="seal__ini"><span data-ini="0"></span><i>&amp;</i><span data-ini="1"></span></b></span></span>
-    <span class="seal__half seal__half--r"><span class="seal__wax"><img data-asset="seal" alt="" /><b class="seal__ini"><span data-ini="0"></span><i>&amp;</i><span data-ini="1"></span></b></span></span>
-  </button>
-  <!-- Opening film (video/intro.mp4). When it loads, it replaces the CSS envelope above. -->
+  <!-- Opening film (video/intro.mp4) -->
   <div class="env__vid" id="envVid" aria-hidden="true">
-    <img class="env__vidbg" data-asset="paper" alt="" />
+    <img class="env__vidbg" src="assets/decor/envelope-paper.jpg" alt="" />
     <video class="env__vidblur" id="introBlur" muted playsinline preload="auto"></video>
-    <video id="introVideo" muted playsinline preload="auto"></video>
+    <video id="introVideo" muted playsinline preload="auto" poster="video/intro-poster.jpg"></video>
     <p class="env__vidnames">
       <span class="vn vn--l"><small>The wedding of</small><b data-c="groom"></b></span>
       <span class="vn vn--r"><b data-c="bride"></b><small data-c="dateText"></small></span>
@@ -118,7 +86,6 @@
     <div class="sheet__under" aria-hidden="true"></div>
     <div class="sheet" id="sheet">
       <div class="sheet__frame" aria-hidden="true">
-        <img class="sheet__custom" data-asset="frame" alt="" />
         <div class="sheet__built">
           <svg class="arch" viewBox="0 0 1000 1400" preserveAspectRatio="none">
             <defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9BE85" /><stop offset=".5" stop-color="#B8924A" /><stop offset="1" stop-color="#E4CC94" /></linearGradient></defs>
@@ -135,7 +102,7 @@
       </div>
 
       <div class="sheet__in">
-        <div class="ganesha"><img data-asset="ganesha" alt="Shree Ganesh" /><span class="ganesha__om">ॐ</span></div>
+        <div class="ganesha"><span class="ganesha__om">ॐ</span></div>
         <p class="pill rv" data-c="invocation.title"></p>
         <div class="shloka rv">
           <p class="shloka__hi" data-c="invocation.shloka"></p>
@@ -179,16 +146,6 @@
         <p class="kick kick--light">Pre-wedding diaries</p>
         <h2 class="title title--light">Frames from <em>our forever</em></h2>
       </div>
-    </div>
-  </section>
-
-  <!-- FILM (shown only if video/film.mp4 exists) -->
-  <section class="film" id="film" hidden>
-    <div class="head"><p class="kick">A short film</p><h2 class="title">Our story, <em>in motion</em></h2></div>
-    <div class="film__frame">
-      <img data-photo="filmPoster" alt="" />
-      <video id="filmVideo" playsinline preload="none" controls></video>
-      <button class="film__play" id="filmPlay" type="button" aria-label="Play our film"><i></i></button>
     </div>
   </section>
 
@@ -273,7 +230,6 @@
 
   <!-- ================= CLOSING ================= -->
   <section class="close" id="closing">
-    <video data-video="closing" muted loop playsinline autoplay preload="none" aria-hidden="true"></video>
     <img class="fl fl--cl" src="assets/decor/rose-c.webp" alt="" />
     <img class="fl fl--cr" src="assets/decor/rose-a.webp" alt="" />
     <div class="close__c">

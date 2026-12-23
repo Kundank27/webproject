@@ -106,7 +106,6 @@
     .row__sig { font-size: 14px; color: var(--muted); line-height: 1.5; }
     .row__arr { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .4s, color .4s, transform .5s var(--ease), border-color .4s; }
     .row:hover .row__arr { background: var(--c); border-color: var(--c); color: #111; transform: rotate(-45deg); }
-    .row__thumb { display: none; }
     /* grouped index */
     .grp { scroll-margin-top: 90px; }
     .grp__head { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); color: inherit; font: inherit; text-align: left; cursor: pointer; }
@@ -176,9 +175,6 @@
     .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 40px -12px var(--c, var(--acc)); }
     .btn i { font-style: normal; transition: transform .4s var(--ease); }
     .btn:hover i { transform: translateX(4px); }
-    .themes { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
-    .themes a { font-size: 12px; color: var(--muted); padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); }
-    .themes a:hover { color: var(--ivory); border-color: var(--ivory); }
 
     /* industries */
     .inds { padding: clamp(90px, 12vw, 170px) var(--pad); }
@@ -293,7 +289,6 @@
       .hero__fade { background: linear-gradient(0deg, var(--bg) 8%, rgba(11,11,12,.75) 45%, rgba(11,11,12,.35) 100%); }
       .row { grid-template-columns: 1fr auto; gap: 10px 14px; padding: 22px 0; }
       .row__no, .row__sig { display: none; }
-      .row__thumb { display: block; grid-column: 1 / -1; order: -1; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; }
       .row__cat { grid-column: 1; }
       .row__arr { grid-row: 2 / 4; grid-column: 2; }
       .peek { display: none; }
@@ -477,8 +472,7 @@ const SITES = [
   { name: 'Radhakrishnam', full: 'Radhakrishnam Event Planner', cat: 'Wedding planner', where: 'Jaipur', url: 'wedding/radhakrishnam-event-planner/', img: 'assets/thumbs/wed-radhakrishnam.jpg', img2: 'assets/thumbs/wed-radhakrishnam-yatra.jpg', c: '#e8b04a', pp: '50%',
     sig: 'Diya and curtain intro, jharokha zoom, rasm yatra',
     desc: 'A diya lights in the dark, the velvet curtains part under a marigold toran, and a jharokha window opens into the wedding. Haldi, mehendi, sangeet, phere and reception each turn the page a different colour, a rangoli draws itself as you scroll, and the packages open like shagun envelopes.',
-    tags: ['Curtain intro', 'Jharokha zoom', 'Rasm yatra', 'Rangoli on scroll', 'Shagun envelopes'],
-    themes: [['Maroon', 'wedding/radhakrishnam-event-planner/maroon-gold/'], ['Emerald', 'wedding/radhakrishnam-event-planner/emerald/'], ['Blush', 'wedding/radhakrishnam-event-planner/blush/']] },
+    tags: ['Curtain intro', 'Jharokha zoom', 'Rasm yatra', 'Rangoli on scroll', 'Shagun envelopes'] },
   { name: 'Vishal & Shrashti', full: 'Vishal & Shrashti', cat: 'Wedding invitation', where: 'Udaipur', url: 'wedding/vishal-shrashti/', img: 'assets/thumbs/wed-vishal-shrashti.jpg', c: '#f2a7bd', pp: '50%',
     sig: 'Envelope-opening film, scratch-to-reveal date',
     desc: 'A pastel digital invitation that opens with a film of an embossed envelope and wax seal. Then a save-the-date over Udaipur, a gold scratch card for the date, a live countdown and a stationery-style invitation page.',
@@ -532,7 +526,7 @@ const $ = s => document.querySelector(s);
 const esc = s => s.replace(/&/g, '&amp;');
 
 /* hero wall */
-const wallImgs = [...SITES.flatMap(s => [s.img, s.img2].filter(Boolean)), 'assets/thumbs/wed-maroon.jpg', 'assets/thumbs/wed-emerald.jpg', 'assets/thumbs/wed-blush.jpg'];
+const wallImgs = [...SITES.flatMap(s => [s.img, s.img2].filter(Boolean))];
 const wallUrl = i => (SITES.find(s => s.img === i || s.img2 === i) || SITES[0]).url;
 $('#wall').innerHTML = [0, 1, 2, 3].map(c => {
   const list = wallImgs.map((_, i) => wallImgs[(i * 3 + c * 2) % wallImgs.length]).slice(0, 6);
@@ -574,7 +568,7 @@ const slideBody = s => `
   <p>${s.desc}</p>
   <div class="tags">${s.tags.map(t => `<span>${t}</span>`).join('')}</div>
   <a class="btn" href="${s.url}">Open website <i>→</i></a>
-  ${s.themes ? `<div class="themes"><span class="lbl" style="align-self:center">Classic themes</span>${s.themes.map(t => `<a href="${t[1]}">${t[0]}</a>`).join('')}</div>` : ''}`;
+`;
 const sel = GROUPS.map(() => 0);
 $('#track').innerHTML = GROUPS.map((g, gi) => { const s = g.sites[0]; return `
   <article class="slide" data-g="${gi}" style="--c:${s.c};--pp:${s.pp}">

@@ -340,25 +340,6 @@ window.ART = (() => {
     const out = `<svg viewBox="0 0 200 200" aria-hidden="true">${s}</svg>`;
     return gold ? goldify(out) : out;
   }
-  // garland arch: flowers along a half ellipse (for framing text)
-  function floralArch(w = 1000, h = 560) {
-    const cx = w / 2, rx = w / 2 - 40, ry = h - 60, base = h - 10;
-    let s = `<path d="M${cx - rx} ${base} A${rx} ${ry} 0 0 1 ${cx + rx} ${base}" fill="none" stroke="${P.gold}" stroke-width="3" opacity=".8"/>`;
-    const N = 30;
-    for (let i = 0; i <= N; i++) {
-      const t = Math.PI - i / N * Math.PI, x = cx + Math.cos(t) * rx, y = base - Math.sin(t) * ry, deg = -t * 180 / Math.PI;
-      s += vleaf(x, y, 46, deg + 55, i % 2 ? P.teal : P.tealL, .36) + vleaf(x, y, 40, deg - 125, i % 2 ? P.tealL : P.teal, .36);
-    }
-    for (let i = 0; i <= N; i++) {
-      const t = Math.PI - i / N * Math.PI, x = r1(cx + Math.cos(t) * rx), y = r1(base - Math.sin(t) * ry);
-      const k = i % 6;
-      s += k === 0 ? rose(x, y, 34, ROSE.rani) : k === 1 ? jasmine(x, y, 15) : k === 2 ? marigold(x, y, 24) : k === 3 ? rose(x, y, 26, ROSE.blush) : k === 4 ? jasmine(x, y, 13) : rose(x, y, 24, ROSE.peach);
-    }
-    const ty = base - ry;
-    s += vleaf(cx, ty, 90, -150, P.teal) + vleaf(cx, ty, 90, -30, P.tealL) + vleaf(cx, ty, 70, -90, P.teal);
-    s += rose(cx - 48, ty + 6, 34, ROSE.peach) + rose(cx + 48, ty + 6, 34, ROSE.blush) + rose(cx, ty - 6, 48, ROSE.rani) + jasmine(cx - 84, ty + 20, 15) + jasmine(cx + 84, ty + 20, 15);
-    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${s}</svg>`;
-  }
   // a low hedge of flowers along the bottom
   function hedge(w = 1600, h = 120, seed = 3) {
     let s = '', rnd = seed;
@@ -537,5 +518,5 @@ window.ART = (() => {
     </g></svg>`;
   }
 
-  return { P, ROSE, rose, jasmine, bouquet, goldify, wreath, floralArch, hedge, fireworks, pageArch, flowerBed, scene, corner, toranStrip, strand, marigoldD, boat, pad, palace, kalash, petal, DIORAMA, elephant, horse, person, doli, marigold, flower, leafD, toran, lotus, lantern, dhol, chhatri, domeD, archD, bird };
+  return { P, ROSE, rose, jasmine, bouquet, goldify, wreath, hedge, fireworks, pageArch, flowerBed, scene, corner, toranStrip, strand, marigoldD, boat, pad, palace, kalash, petal, DIORAMA, elephant, horse, person, doli, marigold, flower, leafD, toran, lotus, lantern, dhol, chhatri, domeD, archD, bird };
 })();

@@ -141,9 +141,6 @@ main{position:relative}
 @keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.35}100%{opacity:0;transform:translate(16px,-60px) scale(2)}}
 .tb,.bulb{animation:bulb 2.6s ease-in-out infinite var(--d,0s)}
 @keyframes bulb{0%,100%{opacity:1}50%{opacity:.35}}
-.orn{animation:bulb 3.4s ease-in-out infinite var(--d,0s)}
-.star-halo{animation:halo 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes halo{50%{opacity:.6;transform:scale(.9)}}
 .lampglow{animation:bulb 5s ease-in-out infinite}
 .tw{animation:tw 3s ease-in-out infinite}
 

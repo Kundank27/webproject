@@ -504,13 +504,10 @@ section { position: relative; }
 .fin__hedge svg { width: 100%; height: 100%; display: block; }
 .fin__bq { position: absolute; bottom: -4%; z-index: 6; width: clamp(160px, 23vw, 360px); pointer-events: none; filter: drop-shadow(0 10px 12px rgba(30, 5, 25, .45)); }
 .fin__bq--l { left: -3%; } .fin__bq--r { right: -3%; } .fin__bq--r svg { transform: scaleX(-1); }
-.fin__arch { position: absolute; left: 50%; bottom: -8%; width: min(1040px, 96vw); transform: translateX(-50%); z-index: -1; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(20, 5, 25, .5)); }
-.fin__arch svg { width: 100%; height: auto; display: block; }
 @media (max-width: 760px) {
   .ifl--bl, .ifl--br { width: 150px; } .ifl--tl, .ifl--tr { width: 104px; }
   .card__spray { width: 120px; } .card__spray--tl { left: -6%; top: -5%; } .card__spray--br { right: -6%; bottom: -4%; }
   .ebq { width: 110px; } .ebq--bl { left: -5%; bottom: -8%; } .ebq--tr { display: none; }
-  .fin__arch { width: 140vw; bottom: -4%; }
   .fin__bq { width: 150px; }
 }
 @media (prefers-reduced-motion: reduce) { .ifl, .loose i, .fin__end { opacity: 1 !important; } .ifl, .cover__wreath, .fw { animation: none !important; } .fw { opacity: .8; } }

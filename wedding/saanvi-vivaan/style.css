@@ -94,6 +94,9 @@ em { font-style: normal; }
   opacity: 0; pointer-events: none;
 }
 .gift__k { font-family: var(--f-s); font-size: clamp(30px, 6vw, 44px); color: var(--plum-2); position: relative; }
+/* the script line waits for its font, so it never flashes in a plain fallback font first */
+.gift__k > span { display: inline-block; opacity: 0; transition: opacity .8s ease; }
+.fonts-in .gift__k > span { opacity: 1; }
 .gift__cta {
   position: relative; display: inline-flex; align-items: center; gap: 12px;
   font-family: var(--f-c); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--plum);

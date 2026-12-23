@@ -2,7 +2,6 @@
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const isMobile = () => matchMedia('(max-width:900px)').matches;
 
 /* ---------- smooth scroll ---------- */
 const lenis = new Lenis({ duration: 1.1, smoothWheel: true });

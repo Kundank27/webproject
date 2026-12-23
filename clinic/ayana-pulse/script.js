@@ -20,10 +20,6 @@
   const g = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s));
   const ecg = p => 0.12 * g(p, .18, .025) - 0.14 * g(p, .285, .008) + 1 * g(p, .31, .011) - 0.3 * g(p, .335, .01) + 0.28 * g(p, .52, .045);
 
-  /* seeded random so the body cloud is identical every visit */
-  let seed = 7;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-
   function fit(canvas) {
     const r = canvas.getBoundingClientRect();
     const d = DPR();

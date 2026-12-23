@@ -106,6 +106,7 @@
   const heroLines = $$('.hero__title .line > span');
 
   gsap.set('.loader__word span', { yPercent: 110 });
+  gsap.set('.loader__word', { visibility: 'visible' });
   gsap.set(heroLines, { yPercent: 115, rotate: 3 });
   gsap.set(heroImg, { scale: 1.45 });
   gsap.set('.hero__media', { clipPath: 'inset(18% 22% 18% 22%)' });

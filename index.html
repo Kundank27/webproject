@@ -152,6 +152,8 @@
     .show__arr:disabled { opacity: .3; cursor: default; }
     .show__hint { position: absolute; z-index: 3; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); pointer-events: none; transition: opacity .5s; }
     .show__hint.off { opacity: 0; }
+    .show__hint i { display: inline-block; font-style: normal; color: var(--acc); animation: hintx 1.4s ease-in-out infinite; }
+    @keyframes hintx { 0%,100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
     .laptop, .phone, .slide__big { will-change: transform; }
     .slide { position: relative; flex: none; width: 100vw; height: 100%; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(30px, 5vw, 90px); padding: 150px var(--pad) 60px; }
     .slide::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 30% 55%, color-mix(in srgb, var(--c) 26%, transparent), transparent 55%); }
@@ -245,6 +247,8 @@
     .wcard__amt { font-family: var(--serif); font-size: clamp(64px, 7vw, 92px); line-height: .95; margin: 6px 0 4px; background: linear-gradient(100deg, #f7d9a0, #e8c27a 45%, #f2a7bd); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
     .wcard__amt span { font-family: var(--sans); font-weight: 300; font-size: .5em; vertical-align: .55em; margin-right: .06em; }
     .wcard__sub { font-size: 13px; color: var(--muted); }
+    .wcard__deal { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 7px 13px; border-radius: 99px; border: 1px dashed rgba(232,194,122,.55); background: rgba(232,194,122,.08); font-size: 12.5px; color: #f7d9a0; }
+    .wcard__deal b { color: var(--w); font-weight: 600; }
     .wcard__list { list-style: none; display: grid; gap: 10px; font-size: 14.5px; color: rgba(240,236,228,.88); }
     .wcard__list li { display: flex; gap: 10px; align-items: baseline; }
     .wcard__list b { color: #e8c27a; font-size: 11px; }
@@ -367,7 +371,7 @@
 
 <section class="show" id="showroom">
   <div class="show__head"><h2>Showroom</h2><div class="show__ctl"><button class="show__arr" id="sPrev" type="button" aria-label="Previous industry">←</button><div class="show__prog"><span id="sNo">01</span><div class="bar"><i id="sBar"></i></div><span id="sTot">07</span></div><button class="show__arr" id="sNext" type="button" aria-label="Next industry">→</button></div></div>
-  <p class="show__hint" id="sHint">Swipe sideways to explore ⟷</p>
+  <p class="show__hint" id="sHint">Swipe sideways to explore <i>→</i></p>
   <div class="show__track" id="track"></div>
 </section>
 
@@ -391,6 +395,7 @@
             <p class="wcard__lbl">Wedding season price</p>
             <p class="wcard__amt"><span>₹</span>1,499</p>
             <p class="wcard__sub">One-time · no hidden charges</p>
+            <p class="wcard__deal">✦ Price negotiable · get up to <b>50% off</b></p>
           </div>
           <ul class="wcard__list">
             <li><b>✦</b>Invite website with your photos &amp; song</li>
@@ -646,13 +651,13 @@ addEventListener('mousemove', e => { if (scrollY > innerHeight) return; const x 
 /* showroom: sideways only by swipe / drag / arrows; page scroll never moves it */
 (() => {
   const track = $('#track'), slides = [...track.children], W = () => track.clientWidth;
-  let cur = -1, raf = 0;
+  let cur = -1, raf = 0, nudging = false, touched = false;
   const update = () => {
     raf = 0; const x = track.scrollLeft, w = W(), max = track.scrollWidth - w;
     $('#sBar').style.transform = `scaleX(${max > 0 ? (x / max) * (1 - 1 / slides.length) + 1 / slides.length : 1})`;
     const i = Math.round(x / w);
     if (i !== cur) { cur = i; $('#sNo').textContent = pad(i + 1); setAcc(GROUPS[i].sites[sel[i]].c); $('#sPrev').disabled = i === 0; $('#sNext').disabled = i === slides.length - 1; }
-    if (x > 20) $('#sHint').classList.add('off');
+    if (x > 20 && !nudging) { $('#sHint').classList.add('off'); touched = true; }
     if (reduce) return;
     slides.forEach((sl, k) => {
       const o = Math.max(-1, Math.min(1, (sl.offsetLeft - x) / w));
@@ -673,6 +678,35 @@ addEventListener('mousemove', e => { if (scrollY > innerHeight) return; const x 
   addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('drag'); } if (moved) track.scrollLeft = sl0 - dx; });
   addEventListener('pointerup', e => { if (!down) return; down = false; if (!moved) return; const dx = e.clientX - sx, i = Math.round(sl0 / W()) + (dx < -60 ? 1 : dx > 60 ? -1 : 0); track.classList.remove('drag'); track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * W(), behavior: 'smooth' }); });
   track.addEventListener('dragstart', e => e.preventDefault());
+  /* peek nudge: when the showroom comes into view, the track slides a little to the right and back,
+     so people see there is more sideways (it never moves on its own once they touch it) */
+  const stopNudge = () => { touched = true; };
+  ['pointerdown', 'touchstart'].forEach(ev => track.addEventListener(ev, () => { if (nudging) stopNudge(); }, { passive: true }));
+  track.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stopNudge(); }, { passive: true });
+  track.addEventListener('keydown', stopNudge);
+  $('#sPrev').addEventListener('click', stopNudge); $('#sNext').addEventListener('click', stopNudge);
+  const nudge = () => new Promise(done => {
+    if (touched || track.scrollLeft > 4) return done();
+    nudging = true; track.style.scrollSnapType = 'none';
+    const dist = Math.min(W() * .16, 220), t0 = performance.now(), dur = 1500;
+    const step = now => {
+      if (touched) { nudging = false; track.style.scrollSnapType = ''; track.scrollTo({ left: 0, behavior: 'smooth' }); return done(); }
+      const p = Math.min(1, (now - t0) / dur), e = Math.sin(Math.PI * p) ** 2; // out and back, eased
+      track.scrollLeft = dist * e;
+      if (p < 1) requestAnimationFrame(step); else { track.scrollLeft = 0; track.style.scrollSnapType = ''; nudging = false; done(); }
+    };
+    requestAnimationFrame(step);
+  });
+  if (!reduce && 'IntersectionObserver' in window) {
+    let shown = 0, timer = 0;
+    const io = new IntersectionObserver(([en]) => {
+      clearTimeout(timer);
+      if (!en.isIntersecting || touched || shown >= 3) return;
+      const run = () => nudge().then(() => { shown++; if (!touched && shown < 3) timer = setTimeout(run, 5000); });
+      timer = setTimeout(run, shown ? 1200 : 500);
+    }, { threshold: .6 });
+    io.observe($('#showroom'));
+  }
   track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   update();
 })();

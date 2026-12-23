@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAAG · DJ & Producer · Melodic techno × Indian classical</title>
+<meta name="description" content="RAAG is a Mumbai DJ and producer blending melodic techno with Indian ragas. Live sets, releases, tour dates and bookings.">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b0b0c'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23222' stroke-width='10'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;800;900&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body class="is-loading">
+
+<!-- loader: needle drop + BPM count -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-deck">
+    <div class="ld-rec"><span></span></div>
+    <div class="ld-arm"></div>
+  </div>
+  <div class="ld-read">
+    <div class="ld-bpm"><b id="ldBpm">000</b><small>BPM</small></div>
+    <div class="ld-line"><i id="ldBar"></i></div>
+    <div class="ld-msg" id="ldMsg">Warming up the decks</div>
+  </div>
+</div>
+
+<div class="cursor-tip" id="cursorTip"><span>Drag to scratch</span></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo" aria-label="RAAG home"><span class="logo-disc"></span>RAAG</a>
+  <nav class="nav-links">
+    <a href="#live">Live</a><a href="#music">Music</a><a href="#tour">Tour</a><a href="#sets">Sets</a><a href="#booth">Booth</a>
+  </nav>
+  <button class="nav-play" id="navPlay" aria-label="Play or pause the mix">
+    <span class="eq"><i></i><i></i><i></i><i></i></span><span class="np-txt">Play mix</span>
+  </button>
+  <a href="#book" class="nav-book">Book<span class="nb-long"> RAAG</span></a>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="heroGl" class="hero-gl"></canvas>
+  <div class="hero-vignette"></div>
+  <div class="hero-copy">
+    <p class="kicker mono"><span class="dot"></span>Mumbai · DJ · Producer · Live act</p>
+    <h1 class="hero-title" aria-label="RAAG">
+      <span class="ht-row"><span class="ht">R</span><span class="ht">A</span><span class="ht">A</span><span class="ht">G</span></span>
+    </h1>
+    <p class="hero-sub">Ancient ragas. Modern bass.<br>One long night.</p>
+    <div class="hero-cta">
+      <button class="btn-drop" id="dropNeedle"><span class="bd-ico"><i></i></span><span class="bd-txt">Drop the needle</span></button>
+      <a class="btn-ghost" href="#book">Book a set</a>
+    </div>
+  </div>
+  <div class="hero-hud mono">
+    <div><small>NOW SPINNING</small><b id="hudTrack">Yaman · Dusk EP</b></div>
+    <div><small>TEMPO</small><b><span id="hudBpm">124</span> BPM</b></div>
+    <div class="hud-hint"><small>TRY IT</small><b class="hint-desk">Drag the record to scratch</b><b class="hint-mob">Swipe the record sideways</b></div>
+  </div>
+  <div class="scroll-cue mono"><span></span>Scroll</div>
+  <div class="mob-cta">
+    <button class="btn-drop" data-drop><span class="bd-ico"><i></i></span><span class="bd-txt">Drop the needle</span></button>
+    <a class="btn-ghost" href="#book">Book</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="sec-tag mono">[01] The selector</div>
+  <div class="about-grid">
+    <figure class="about-photo reveal-img">
+      <img src="img/sm/about-booth.jpg" srcset="img/sm/about-booth.jpg 1400w, img/about-booth.jpg 3840w" sizes="(max-width: 820px) 100vw, 55vw" alt="RAAG at the decks, facing a packed club" loading="lazy">
+      <figcaption class="mono">Room Seventeen, Mumbai · 03:12 AM</figcaption>
+    </figure>
+    <div class="about-copy">
+      <h2 class="h2 split">He plays a club the way a raga is sung.</h2>
+      <div class="about-bio" id="bio"></div>
+      <div class="stats" id="stats"></div>
+      <div class="raga-arc mono">
+        <div><b>Alaap</b><span>Slow intro, pulls the room in</span></div>
+        <div><b>Jod</b><span>The groove finds its feet</span></div>
+        <div><b>Jhala</b><span>Full speed until sunrise</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE TUNNEL -->
+<section class="live" id="live">
+  <div class="live-sticky">
+    <canvas id="tunnelGl" class="tunnel-gl"></canvas>
+    <div class="live-head">
+      <div class="sec-tag mono">[02] Live</div>
+      <h2 class="h2">Ten rooms.<br>Ten nights.</h2>
+    </div>
+    <div class="live-card" id="liveCard">
+      <div class="lc-num mono"><b id="lcNum">01</b> / <span id="lcTot">10</span></div>
+      <h3 id="lcVenue">—</h3>
+      <p class="lc-city" id="lcCity"></p>
+      <dl class="lc-meta mono">
+        <div><dt>Date</dt><dd id="lcDate"></dd></div>
+        <div><dt>Crowd</dt><dd id="lcCrowd"></dd></div>
+        <div><dt>Set</dt><dd id="lcSet"></dd></div>
+      </dl>
+      <p class="lc-note" id="lcNote"></p>
+    </div>
+    <div class="live-progress"><i id="liveBar"></i></div>
+  </div>
+</section>
+
+<!-- RELEASES -->
+<section class="music" id="music">
+  <div class="sec-tag mono">[03] Music</div>
+  <div class="music-head">
+    <h2 class="h2">Ragas, after dark.</h2>
+    <p>Every release is named after the raga it is built on. Tap play: each loop below is made live in your browser from that raga's notes.</p>
+  </div>
+  <div class="releases" id="releases"></div>
+</section>
+
+<!-- TOUR -->
+<section class="tour" id="tour">
+  <div class="sec-tag mono">[04] Tour 2026 – 27</div>
+  <h2 class="h2">Next on the decks.</h2>
+  <div class="cdj">
+    <div class="cdj-top mono">
+      <span>PLAYLIST · TOUR_2027.rekord</span>
+      <span class="cdj-wave"><canvas id="cdjWave" width="600" height="60"></canvas></span>
+      <span id="cdjClock">00:00</span>
+    </div>
+    <div class="cdj-head mono"><span>#</span><span>Date</span><span>City / Venue</span><span>Set time</span><span>BPM</span><span>Key</span><span></span></div>
+    <ol class="cdj-list" id="tourList"></ol>
+  </div>
+</section>
+
+<!-- SETS / MIXER -->
+<section class="sets" id="sets">
+  <div class="sec-tag mono">[05] Book a set</div>
+  <div class="sets-grid">
+    <div class="sets-stage">
+      <div class="sets-photos" id="setPhotos"></div>
+      <div class="sets-info" id="setInfo"></div>
+    </div>
+    <div class="mixer" id="mixer">
+      <div class="mixer-brand mono"><span>RAAG · 5-CH</span><span class="mx-led"></span></div>
+      <div class="mixer-ch" id="mixerCh"></div>
+      <p class="mixer-hint mono">Push a fader to pick the night</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOTH / GEAR -->
+<section class="booth" id="booth">
+  <div class="sec-tag mono">[06] The booth</div>
+  <h2 class="h2">What he travels with.</h2>
+  <div class="gear" id="gear"></div>
+</section>
+
+<!-- WORDS -->
+<section class="words" id="words">
+  <div class="sec-tag mono">[07] Said after the set</div>
+  <div class="words-list" id="wordsList"></div>
+</section>
+
+<!-- BOOK -->
+<section class="book" id="book">
+  <div class="book-bg"><img src="img/sm/book-crowd.jpg" srcset="img/sm/book-crowd.jpg 1400w, img/book-crowd.jpg 3840w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="book-inner">
+    <div class="book-copy">
+      <div class="sec-tag mono">[08] Bookings</div>
+      <h2 class="book-title">Let's make<br>the room <em>move.</em></h2>
+      <p>Clubs, festivals, brand nights, weddings and sangeets across India and abroad. Tell us the date and the city, and the team replies within a day.</p>
+      <ul class="book-contact mono">
+        <li><small>Email</small><a href="#book" id="bookEmail"></a></li>
+        <li><small>Phone</small><span id="bookPhone"></span></li>
+        <li><small>Based in</small><span>Mumbai · Plays worldwide</span></li>
+      </ul>
+    </div>
+    <form class="book-form" id="bookForm" autocomplete="off">
+      <div class="bf-row"><label>Your name<input required placeholder="Ananya Rao"></label><label>Event date<input type="date" required></label></div>
+      <div class="bf-row"><label>City<input required placeholder="Goa"></label><label>Crowd size<input placeholder="800"></label></div>
+      <label>Type of night<select id="bfType"></select></label>
+      <label>Tell us about it<textarea rows="3" placeholder="Beach sunset set, 4 hours, start slow…"></textarea></label>
+      <button class="btn-drop wide" type="submit"><span class="bd-ico"><i></i></span><span class="bd-txt">Send booking request</span></button>
+      <div class="bf-done" id="bfDone">
+        <div class="ticket">
+          <span class="mono">BOOKING REQUEST · DEMO</span>
+          <b>Request received.</b>
+          <p>This is a demo site, so nothing was sent. On a real site this goes straight to the booking team.</p>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-big">RAAG</div>
+  <div class="foot-row mono">
+    <div class="socials" id="socials"></div>
+    <div>© 2026 RAAG Music · Mumbai</div>
+  </div>
+  <p class="foot-note">A demo website by <a href="../../">KAIRO</a>. RAAG is a fictional artist; venues, quotes and dates are illustrative. The music is synthesised in your browser. Photos from Unsplash: <span id="credits"></span>.</p>
+</footer>
+
+<div class="player" id="player">
+  <button class="pl-btn" id="plBtn" aria-label="Pause"><i></i></button>
+  <div class="pl-txt mono"><small>Now playing</small><b id="plTitle">—</b></div>
+  <canvas class="pl-wave" id="plWave" width="320" height="48"></canvas>
+</div>
+</body>
+</html>

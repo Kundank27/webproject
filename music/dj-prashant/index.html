@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DJ Prashant (DJ PRK) · DJ, Producer & Performer · Jaipur</title>
+<meta name="description" content="DJ Prashant (DJ PRK) is a Jaipur DJ, producer and performer: Bollywood, Afro and Arabic house, hip hop, EDM and techno. Nine club residencies, 32+ wedding venues. Book for weddings, clubs, corporate and college events.">
+<meta name="theme-color" content="#060404">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DJ Prashant · DJ, Producer & Performer · Jaipur">
+<meta property="og:description" content="Bollywood to techno. Club residencies, palace weddings and destination nights. Watch the sets and book Prashant.">
+<meta property="og:url" content="https://kairo-webs.github.io/music/dj-prashant/">
+<meta property="og:image" content="https://kairo-webs.github.io/music/dj-prashant/img/og.jpg">
+<link rel="canonical" href="https://kairo-webs.github.io/music/dj-prashant/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060404'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e3131d' stroke-width='5'/%3E%3Cpath d='M26 21h9a7 7 0 0 1 0 14h-5v8h-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Person", "name": "Prashant Kumawat", "alternateName": ["DJ Prashant", "DJ PRK"],
+  "jobTitle": "DJ, Producer & Performer", "address": { "@type": "PostalAddress", "addressLocality": "Jaipur", "addressRegion": "Rajasthan", "addressCountry": "IN" },
+  "email": "mailto:infodjprashant@gmail.com", "telephone": "+919649844666",
+  "sameAs": ["https://www.instagram.com/djprashant_djp/", "https://www.youtube.com/@djprashant_djp", "https://soundcloud.com/djprk1", "https://hearthis.at/djprk1", "https://www.facebook.com/djprk1"] }
+</script>
+</head>
+<body class="is-loading in-hero">
+
+<!-- loader: a jog wheel spins up to tempo -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-jog"><div class="ld-ring"></div><div class="ld-plate"><b>PRK</b></div><i class="ld-mark"></i></div>
+  <div class="ld-read mono">
+    <div class="ld-bpm"><b id="ldBpm">000</b><small>BPM</small></div>
+    <div class="ld-line"><i id="ldBar"></i></div>
+    <div class="ld-msg" id="ldMsg">Plugging in the decks</div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo" aria-label="Prashant, back to top"><img src="img/logo.png" alt="Prashant" width="1448" height="194"></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#music">Music</a><a href="#reels">Reels</a><a href="#nights">Nights</a><a href="#clubs">Clubs</a><a href="#weddings">Weddings</a><a href="#stages">Events</a>
+  </nav>
+  <div class="nav-right">
+    <button class="nav-play" id="navPlay" aria-label="Play or pause the set"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="np-txt">Play set</span></button>
+    <a class="nav-ic" data-wa data-ico="wa" aria-label="WhatsApp Prashant"></a>
+    <a class="nav-ic" data-tel data-ico="call" aria-label="Call Prashant"></a>
+    <a href="#book" class="nav-book">Book now</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="heroGl" class="hero-gl"></canvas>
+  <img class="hero-fallback" src="img/hero-cut-sm.webp" alt="">
+  <div class="hero-shade"></div>
+  <p class="kicker mono"><span class="dot"></span>Jaipur · DJ PRK · On the decks since 2019</p>
+  <div class="hero-copy">
+    <h1 class="hero-title"><img class="hero-logo" src="img/logo.png" alt="Prashant" width="1448" height="194"><span class="sr">DJ Prashant, DJ, producer and performer from Jaipur</span></h1>
+    <p class="hero-role mono"><i></i><span>DJ</span><b>•</b><span>Producer</span><b>•</b><span>Performer</span><i></i></p>
+    <div class="hero-cta">
+      <button class="btn-red" data-play="_Ec0fAXMjVY"><span class="bi" data-ico="play"></span><span class="bt">Play the latest set</span></button>
+      <a class="btn-ghost" href="#book">Book Prashant</a>
+    </div>
+  </div>
+  <div class="hero-hud mono">
+    <div><small>Latest set</small><b id="hudSet">Arabic Bollywood · Live at Kingsman</b></div>
+    <div><small>Tempo</small><b><span id="hudBpm">122</span> BPM</b></div>
+    <div class="hud-hint"><small>Try it</small><b>Drag to spin the chrome</b></div>
+  </div>
+</section>
+
+<div class="tapes" aria-hidden="true">
+  <div class="tape tape-back"><div class="tape-track" id="tkBack"></div></div>
+  <div class="tape tape-front"><div class="tape-track" id="tkTrack"></div></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="sec-tag mono">[01] The artist</div>
+  <div class="about-top">
+    <h2 class="h2 split">Two worlds.<br>One dance floor.</h2>
+    <div class="about-copy">
+      <div class="about-bio" id="bio"></div>
+      <p class="about-quote" id="quote"></p>
+    </div>
+  </div>
+  <div class="looks">
+    <figure class="look"><img src="img/look-hoodie.jpg" alt="Prashant in a black hoodie with DJ headphones" loading="lazy"><figcaption class="mono">01 · The booth</figcaption></figure>
+    <figure class="look"><img src="img/look-leather.jpg" alt="Prashant in a red and black leather jacket" loading="lazy"><figcaption class="mono">02 · The headline</figcaption></figure>
+    <figure class="look"><img src="img/look-denim.jpg" alt="Prashant in a black denim jacket with headphones" loading="lazy"><figcaption class="mono">03 · The after-party</figcaption></figure>
+  </div>
+  <div class="stats" id="stats"></div>
+</section>
+
+<!-- MUSIC -->
+<section class="music" id="music">
+  <div class="sec-tag mono">[02] Press play</div>
+  <div class="music-head">
+    <h2 class="h2 split">Sets &amp;<br>remixes.</h2>
+    <p>Straight from his YouTube channel. Press play, then keep scrolling: the set plays on while you look around.</p>
+  </div>
+  <div class="deck">
+    <div class="deck-main">
+      <div class="deck-screen" id="deckScreen">
+        <img id="deckArt" src="img/yt/_Ec0fAXMjVY.jpg" alt="">
+        <button class="deck-play" id="deckPlay" aria-label="Play"><span data-ico="play"></span></button>
+        <!-- the page's one YouTube player: it plays here, in the deck, and never floats -->
+        <div class="deck-video" id="player"><div id="ytPlayer"></div></div>
+      </div>
+      <div class="deck-meta"><div><small class="mono">Now on deck</small><b id="deckTitle"></b></div><span class="mono" id="deckSub"></span></div>
+    </div>
+    <div class="deck-side">
+      <div class="cdj-top mono"><span>PLAYLIST · YOUTUBE @djprashant_djp</span><span class="clk" id="deckClock">00:00</span></div>
+      <ol class="tracks" id="tracks"></ol>
+      <div class="deck-links mono">
+        <a href="https://www.youtube.com/@djprashant_djp" target="_blank" rel="noopener">All videos on YouTube ↗</a>
+        <a href="https://soundcloud.com/djprk1" target="_blank" rel="noopener">SoundCloud ↗</a>
+        <a href="https://hearthis.at/djprk1" target="_blank" rel="noopener">Downloads on hearthis ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REELS -->
+<section class="reels" id="reels">
+  <div class="sec-tag mono">[03] Reels</div>
+  <div class="reels-head">
+    <h2 class="h2 split">Straight from<br>the booth.</h2>
+    <div class="reels-tools"><div class="chips" id="reelChips"></div>
+      <div class="rail-nav"><button id="railPrev" aria-label="Previous reels">←</button><button id="railNext" aria-label="Next reels">→</button></div></div>
+  </div>
+  <div class="reel-rail" id="reelRail"></div>
+  <div class="ig-bar mono" id="igBar"></div>
+</section>
+
+<!-- FLYERS -->
+<section class="nights" id="nights">
+  <div class="nights-sticky">
+    <canvas id="tunnelGl" class="tunnel-gl"></canvas>
+    <div class="nights-head">
+      <div class="sec-tag mono">[04] On the poster</div>
+      <h2 class="h2">Seventeen nights.<br>One headliner.</h2>
+    </div>
+    <div class="night-card" id="nightCard">
+      <div class="nc-num mono"><b id="ncNum">01</b> / <span id="ncTot">17</span></div>
+      <h3 id="ncNight">—</h3>
+      <p class="nc-venue" id="ncVenue"></p>
+      <p class="nc-date mono" id="ncDate"></p>
+      <p class="nc-note" id="ncNote"></p>
+    </div>
+    <div class="night-progress"><i id="nightBar"></i></div>
+  </div>
+</section>
+
+<!-- CLUBS -->
+<section class="clubs" id="clubs">
+  <div class="sec-tag mono">[05] The clubs</div>
+  <div class="clubs-head">
+    <h2 class="h2 split">Nine residencies.<br>Thirty-plus clubs.</h2>
+    <p>Jaipur's rooftops and basements, Gurugram and Jodhpur. These are the rooms that book him again and again.</p>
+  </div>
+  <div class="cdj">
+    <div class="cdj-top mono"><span>PLAYLIST · RESIDENCIES.rekord</span><span class="cdj-led"><i></i><i></i><i></i></span><span>9 tracks</span></div>
+    <div class="cdj-head mono"><span>#</span><span>Club</span><span>Night</span><span>Status</span><span></span></div>
+    <ol class="cdj-list" id="resList"></ol>
+  </div>
+  <div class="marquees" aria-label="Other clubs he has played">
+    <div class="mq"><div class="mq-row" id="mq1"></div></div>
+    <div class="mq"><div class="mq-row" id="mq2"></div></div>
+  </div>
+</section>
+
+<!-- WEDDINGS -->
+<section class="weddings" id="weddings">
+  <div class="sec-tag mono">[06] Weddings</div>
+  <div class="wed-grid">
+    <div class="wed-copy">
+      <h2 class="h2 split">Palace lawns<br>to the Thai coast.</h2>
+      <p><b id="wedTotal">32</b> wedding venues in <b id="wedCities">13</b> cities: sangeets at ITC Rajputana and Jai Mahal Palace, lake resorts in Udaipur and Gurugram, beach weddings in Goa and Hua Hin. Tap a city on the radar to see where he has played.</p>
+      <div class="wed-watch">
+        <button class="pill" data-reel="HpqlDPtjKIs"><span data-ico="play"></span>Wedding in Thailand</button>
+        <button class="pill" data-reel="kmUgY_OBGGk"><span data-ico="play"></span>Wedding in Goa</button>
+      </div>
+      <div class="venue-list" id="venueList"></div>
+    </div>
+    <div class="radar-wrap" id="radarWrap">
+      <canvas></canvas>
+      <div class="radar-labels"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE & CAMPUS -->
+<section class="stages" id="stages">
+  <div class="sec-tag mono">[07] Corporate &amp; campus</div>
+  <h2 class="h2 split">Brand nights.<br>College fests.</h2>
+  <div class="stage-cols">
+    <div class="stage-col"><h3 class="mono"><i></i>Corporate events</h3><ul id="corpList"></ul></div>
+    <div class="stage-col"><h3 class="mono"><i></i>College events</h3><ul id="collegeList"></ul></div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="book" id="book">
+  <div class="book-photo"><img src="img/booth.jpg" alt="Prashant mixing on a Pioneer DJ controller" loading="lazy"></div>
+  <div class="book-inner">
+    <div class="book-copy">
+      <div class="sec-tag mono">[08] Bookings</div>
+      <h2 class="book-title">Your night.<br><em>His decks.</em></h2>
+      <p>Weddings, sangeets, club nights, corporate events, college fests and private parties, across India and abroad. Call or WhatsApp Prashant directly, or send the details below.</p>
+      <div class="book-btns">
+        <a class="btn-red big" data-tel data-ico="call"><span>Call now</span></a>
+        <a class="btn-wa big" data-wa data-ico="wa"><span>WhatsApp</span></a>
+      </div>
+      <ul class="book-contact mono">
+        <li><small>Phone</small><a id="bkPhone"></a></li>
+        <li><small>Email</small><a id="bkEmail"></a></li>
+        <li><small>Based in</small><span>Jaipur · Plays across India &amp; abroad</span></li>
+      </ul>
+    </div>
+    <form class="book-form" id="bookForm" autocomplete="on">
+      <div class="bf-top mono"><span>BOOKING REQUEST</span><span class="bf-led"></span></div>
+      <div class="bf-row"><label>Your name<input name="name" required placeholder="Aditi Sharma" autocomplete="name"></label><label>Event date<input name="date" type="date" required></label></div>
+      <div class="bf-row"><label>Type of event<select name="type" id="bfType"></select></label><label>Guests<input name="guests" inputmode="numeric" placeholder="300"></label></div>
+      <label>City / venue<input name="city" required placeholder="Jai Mahal Palace, Jaipur"></label>
+      <label>Anything else<textarea name="msg" rows="3" placeholder="Sangeet night, 4 hours, Bollywood with a house finish…"></textarea></label>
+      <button class="btn-wa wide" type="submit"><span data-ico="wa"></span>Send on WhatsApp</button>
+      <button class="bf-mail mono" type="button" id="bfMail">or send it by email</button>
+      <p class="bf-done mono">WhatsApp opened with your details. Just press send.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <img class="foot-logo" src="img/logo.png" alt="Prashant" loading="lazy" width="1448" height="194">
+  <p class="foot-role mono"><i></i>DJ • Producer • Performer · Jaipur<i></i></p>
+  <div class="socials" id="socials"></div>
+  <div class="foot-row mono"><span>© <span id="year">2026</span> DJ Prashant (DJ PRK)</span><span>Website by <a href="../../">KAIRO</a></span></div>
+</footer>
+
+<!-- reels lightbox -->
+<div class="reel-box" id="reelBox" aria-hidden="true" role="dialog" aria-label="Reel">
+  <button class="rb-close" id="rbClose" aria-label="Close">✕</button>
+  <button class="rb-nav rb-prev" id="rbPrev" aria-label="Previous reel">←</button>
+  <div class="rb-stage"><div class="rb-frame" id="rbFrame"></div>
+    <div class="rb-meta"><div><b id="rbTitle"></b><span class="mono" id="rbWhere"></span></div><a class="mono" id="rbYt" target="_blank" rel="noopener">YouTube ↗</a></div></div>
+  <button class="rb-nav rb-next" id="rbNext" aria-label="Next reel">→</button>
+</div>
+
+<!-- phones: call / WhatsApp always one tap away -->
+<div class="quick">
+  <a data-tel data-ico="call"><span>Call</span></a>
+  <a class="q-wa" data-wa data-ico="wa"><span>WhatsApp</span></a>
+  <a href="#book" class="q-book"><span>Book</span></a>
+</div>
+<a class="wa-fab" data-wa data-ico="wa" aria-label="WhatsApp Prashant"><span>Book on WhatsApp</span></a>
+</body>
+</html>

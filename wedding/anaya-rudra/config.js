@@ -59,5 +59,5 @@ window.INVITE = {
   replyBy: "30 January 2027",
   whatsapp: "919829183843",     // country code ke saath, + ke bina
   hashtag: "#AnayaKeRudra",
-  song: "",                     // "song.mp3" daalo. Khaali = built-in music
+  song: "music/song.mp3",       // wahi gaana jo Meher & Aarav aur Saanvi & Vivaan me hai. Gaana badalna ho to music/song.mp3 replace karo. Khaali "" = built-in music
 };

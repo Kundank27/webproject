@@ -18,7 +18,7 @@ I.functions.forEach((f, i) => {
   const l = el("label", "chip"), inp = el("input"); inp.type = "checkbox"; inp.checked = true; inp.value = f.name; inp.id = "f-ev-" + i; l.append(inp, el("span", "", f.name)); $("#f-events").append(l);
 });
 const base = 3 + I.functions.length; ["photos", "details", "rsvp", "end"].forEach((id, i) => ($("#" + id).dataset.stop = base + i));
-I.photos.forEach((p) => { const f = el("figure"), im = el("img"); im.src = p.src; im.alt = p.caption; im.loading = "lazy"; const w = el("div", "arch"); w.append(im); f.append(w, el("figcaption", "", p.caption)); $("#strip").append(f); });
+I.photos.forEach((p) => { const f = el("figure"), im = el("img"); im.src = p.src; im.alt = p.caption; im.decoding = "async"; im.decode?.().catch(() => {}); /* decoded early, not mid-scroll */ const w = el("div", "arch"); w.append(im); f.append(w, el("figcaption", "", p.caption)); $("#strip").append(f); });
 I.travel.forEach(([a, b]) => { const d = el("div"); d.append(el("dt", "", a), el("dd", "", b)); $("#travel").append(d); });
 $("#map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(I.venue.mapsQuery);
 $("#cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(`${I.bride} & ${I.groom} · Wedding`) + `&dates=${I.calendar.start}/${I.calendar.end}&location=` + encodeURIComponent(`${I.venue.name}, ${I.venue.address}`);
@@ -38,7 +38,8 @@ async function boot() {
     const m = await import("./world.js"); progress(.6); await new Promise((r) => setTimeout(r, 40));
     const mobile = matchMedia("(pointer: coarse)").matches || innerWidth < 700;
     world = m.createWorld(canvas, I.functions.map((f) => f.scene), { mobile, reduced, tier: Q.has("tier") ? +Q.get("tier") : undefined, keep: Q.has("still") });
-  } catch (e) { console.warn("3D off:", e.message); document.body.classList.add("flat"); }
+    progress(.7); await world.warm((p) => progress(.7 + p * .3));
+  } catch (e) { console.warn("3D off:", e.message); world = null; document.body.classList.add("flat"); }
   try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]); } catch {}
   progress(1); document.body.classList.add("ready"); measure(); fades(scrollY); if (world && !Q.has("still")) requestAnimationFrame(frame);
 }
@@ -59,13 +60,16 @@ function journey(y) {
   }
   return Math.min(f, stops[stops.length - 1].i);
 }
+// runs every frame, so it only touches the page when a value really changes
 function fades(y) {
+  let tone = "";
   for (const s of stops) {
-    const d = y < s.a ? (s.a - y) / vh : y > s.b ? (y - s.b) / vh : 0, o = Math.max(0, 1 - Math.max(0, d - (s.e.classList.contains("long") ? .45 : .08)) * 2.3);
-    s.pin.style.opacity = o.toFixed(3); s.pin.style.visibility = o < .01 ? "hidden" : "";
-    s.e.classList.toggle("in", o > .45);
-    if (o > .5) document.body.dataset.tone = /haldi|mehendi/.test(s.e.className) ? "day" : "night";
+    const d = y < s.a ? (s.a - y) / vh : y > s.b ? (y - s.b) / vh : 0, o = Math.max(0, 1 - Math.max(0, d - (s.long ??= s.e.classList.contains("long") ? .45 : .08)) * 2.3);
+    const op = o.toFixed(3); if (op !== s.op) { s.op = op; s.pin.style.opacity = op; s.pin.style.visibility = o < .01 ? "hidden" : ""; }
+    if ((o > .45) !== s.on) { s.on = o > .45; s.e.classList.toggle("in", s.on); }
+    if (o > .5) tone = (s.day ??= /fn-(haldi|mehendi)/.test(s.e.className)) ? "day" : "night";
   }
+  if (tone && tone !== document.body.dataset.tone) document.body.dataset.tone = tone;
 }
 
 /* ---------- lighting the diya ---------- */

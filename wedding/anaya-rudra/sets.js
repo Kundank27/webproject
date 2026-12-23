@@ -154,11 +154,18 @@ function sangeet(flames, o) {
   tiles.forEach(([p, t], i) => { d.position.setFromSphericalCoords(R, p, t); d.lookAt(0, 0, 0); d.updateMatrix(); tm.setMatrixAt(i, d.matrix); tm.setColorAt(i, C(["#ffffff", "#ffd9a0", "#ff9ccb", "#c9b0ff"][Math.floor(rnd(4))]).multiplyScalar(rnd(.5, 1.5))); });
   ball.add(tm, new THREE.Mesh(new THREE.SphereGeometry(R - .06, 24, 16), new THREE.MeshStandardMaterial({ color: "#3a1040", metalness: .8, roughness: .4 }))); g.add(ball);
   gold.at(cyl(.07, .07, 9, 8), "#ffc65c", 0, 13, 0); gold.at(lathe([[.001, .9], [.5, .8], [.9, .3], [1, 0]], 20), "#ffc65c", 0, 12.8, 0);
-  // hanging mirrors
-  const mir = []; for (let i = 0; i < 34; i++) { const a = i / 34 * TAU, r = 8.4 + (i % 3) * 1.1, x = Math.cos(a) * r, z = Math.sin(a) * r * .8 - 1; if (z > 5) continue; for (let y = 15 - (i % 2) * .8; y > 4.4 + (i % 4); y -= 1.25) mir.push([x, y, z]); }
-  const mm = new THREE.InstancedMesh(new THREE.CylinderGeometry(.36, .36, .05, 20).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ metalness: .85, roughness: .1, envMapIntensity: 2.8, color: "#ffd890", emissive: "#b0621e", emissiveIntensity: .3 }), mir.length);
-  mir.forEach(([x, y, z], i) => { li.add(x, y, z, 1.1, ["#ff7ac0", "#ffd27a", "#9fd0ff", "#ffffff"][i % 4]); });
-  g.add(mm);
+  // strings of small round mirrors (shisha) in gold rims, each string on its own gold thread
+  const mir = [];
+  for (let i = 0; i < 30; i++) {
+    const a = i / 30 * TAU, r = 8.6 + (i % 3) * 1.1, x = Math.cos(a) * r, z = Math.sin(a) * r * .8 - 1; if (z > 4.5) continue;
+    const top = 16.4 - (i % 2) * .6, n = 4 + (i % 3), low = top - 1.2 - (n - 1) * 1.05;
+    for (let k = 0; k < n; k++) mir.push([x, top - 1.2 - k * 1.05, z]);
+    gold.at(cyl(.016, .016, top - low + .25, 4), "#ffd890", x, low - .25, z);
+  }
+  const mm = new THREE.InstancedMesh(new THREE.CylinderGeometry(.26, .26, .03, 24).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#f6f4ff", metalness: 1, roughness: .05, envMapIntensity: 3.4, emissive: "#ff8ac4", emissiveIntensity: .26 }), mir.length);
+  const rim = new THREE.InstancedMesh(new THREE.TorusGeometry(.28, .035, 6, 28), new THREE.MeshStandardMaterial({ color: "#ffc65c", metalness: .95, roughness: .3, envMapIntensity: 1.5, emissive: "#6b3506", emissiveIntensity: .3 }), mir.length);
+  mir.forEach(([x, y, z], i) => { li.add(x, y, z, .8, ["#ff7ac0", "#ffd27a", "#9fd0ff", "#ffffff"][i % 4]); });
+  g.add(mm, rim);
   // dhols and stage arch
   gold.add(archRing(10.4, 5.6, 11.2, .22, 11), "#ffc65c", new THREE.Matrix4().makeTranslation(0, .4, -5.4));
   for (let i = 0; i <= 60; i++) { const a = Math.PI * i / 60; fairy.add(Math.cos(a) * 5.4, 6 + Math.sin(a) * 5.6, -5, .34, "#ffd08a"); }
@@ -181,7 +188,7 @@ function sangeet(flames, o) {
   finish(g, stone, gold, cl, fl, li, fairy);
   g.userData.tick = (p, t) => {
     ball.rotation.y = t * .35; beams.forEach((b, i) => { b.rotation.z = Math.sin(t * .5 + i * 1.3) * .42; b.rotation.x = Math.cos(t * .37 + i) * .22; });
-    mir.forEach(([x, y, z], i) => { d.position.set(x + Math.sin(t * .8 + i) * .05, y, z); d.rotation.set(0, t * (.5 + (i % 5) * .12) + i, 0); d.updateMatrix(); mm.setMatrixAt(i, d.matrix); }); mm.instanceMatrix.needsUpdate = true;
+    mir.forEach(([x, y, z], i) => { d.position.set(x, y, z); d.rotation.set(0, t * (.5 + (i % 5) * .12) + i, 0); d.updateMatrix(); mm.setMatrixAt(i, d.matrix); rim.setMatrixAt(i, d.matrix); }); mm.instanceMatrix.needsUpdate = rim.instanceMatrix.needsUpdate = true;
   }; return g;
 }
 

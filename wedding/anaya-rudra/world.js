@@ -1,10 +1,6 @@
 // The lake, the palace, the courtyards and the camera's journey.
 import * as THREE from "three";
 import { Reflector } from "three/addons/objects/Reflector.js";
-import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { Bag, Flowers, Flames, Lights, V, C, TAU, rnd, box, cyl, lathe, dome, finial, chhatri, archWall, archFace, archPoints, archRing, stoneMaterial, goldMaterial, clothMaterial, shared, flowerTex, makeSky, waterShader } from "./kit.js";
 import { SETS, fireworks } from "./sets.js";
 
@@ -26,7 +22,6 @@ const cloneMood = (a) => { const o = {}; for (const k in a) o[k] = a[k].clone ? 
 
 export function createWorld(canvas, scenes, opt = {}) {
   const mobile = opt.mobile, still = opt.reduced;
-  let tier = opt.tier ?? (mobile ? 1 : 2);                             // 2 bloom, 1 clean, 0 light
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: !!opt.keep });
   renderer.toneMapping = THREE.CustomToneMapping;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
@@ -34,7 +29,9 @@ export function createWorld(canvas, scenes, opt = {}) {
   const cam = new THREE.PerspectiveCamera(45, 1, .1, 1400); cam.layers.enable(1);
   shared.uPx = shared.uPx || { value: 800 };
 
-  const sky = makeSky(); scene.add(sky.mesh);
+  // the sky, the hills and the water are drawn after everything standing in front of them,
+  // so their shaders only run on the pixels that are really sky, hill or water
+  const sky = makeSky(); sky.mesh.renderOrder = 100; scene.add(sky.mesh);
   const hemi = new THREE.HemisphereLight("#fff", "#000", 1), sun = new THREE.DirectionalLight("#fff", 1), lamp = new THREE.PointLight("#ffa04a", 0, 60, 1.6);
   scene.add(hemi, sun, sun.target, lamp);
   sun.castShadow = true; sun.shadow.mapSize.setScalar(mobile ? 1024 : 2048); sun.shadow.bias = -.0008; sun.shadow.normalBias = .07; sun.shadow.radius = 3; sun.shadow.intensity = .82;
@@ -163,7 +160,7 @@ export function createWorld(canvas, scenes, opt = {}) {
   const hills = [];
   for (const [r, h, k, z0] of [[430, 52, .35, 1], [340, 30, .12, 2.7]]) {
     const pos = [], idx = [], N = 160; for (let i = 0; i <= N; i++) { const a = i / N * TAU, y = h * (.35 + .35 * Math.sin(a * 5 + z0) * Math.sin(a * 3 + z0 * 2) + .2 * Math.sin(a * 13 + z0) + .1 * Math.sin(a * 29)); pos.push(Math.cos(a) * r, -2, Math.sin(a) * r, Math.cos(a) * r, Math.max(1, y), Math.sin(a) * r); if (i < N) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }
-    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, fog: false })); m.userData.k = k; m.frustumCulled = false; hills.push(m); scene.add(m);
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, fog: false })); m.userData.k = k; m.frustumCulled = false; m.renderOrder = 90; hills.push(m); scene.add(m);
   }
 
   /* ---------- courtyards ---------- */
@@ -189,8 +186,8 @@ export function createWorld(canvas, scenes, opt = {}) {
   const NL = mobile ? 130 : 220, lm = lanternMat(true), lg = new THREE.InstancedBufferGeometry().copy(lanternGeo());
   { const a = new Float32Array(NL * 4); for (let i = 0; i < NL; i++) { const near = i < 26; a.set([rnd(-1, 1) * (near ? 26 : 95), near ? rnd(1.1, 1.7) : rnd(1.4, 2.6), near ? -rnd(16, 45) : -rnd(40, 190), rnd()], i * 4); } lg.setAttribute("aL", new THREE.InstancedBufferAttribute(a, 4)); lg.instanceCount = NL; }
   const lanterns = new THREE.Mesh(lg, lm); lanterns.frustumCulled = false; lanterns.position.set(0, 0, END - 30); scene.add(lanterns);
+  // the guest's own lantern glows by itself: a second point light would cost every lit pixel on screen
   const mine = new THREE.Mesh(lanternGeo(), lanternMat(false)); mine.visible = false; mine.material.uniforms.uOn.value = 1; scene.add(mine);
-  const mineGlow = new THREE.PointLight("#ff9a40", 0, 30, 1.6); scene.add(mineGlow);
   let mineT = -1;
 
   /* ---------- petals ---------- */
@@ -214,7 +211,7 @@ export function createWorld(canvas, scenes, opt = {}) {
 
   /* ---------- water ---------- */
   const water = new Reflector(new THREE.PlaneGeometry(1500, 1500), { shader: waterShader, textureWidth: 512, textureHeight: 512, clipBias: .002, multisample: 0 });
-  water.rotation.x = -Math.PI / 2; scene.add(water); const wu = water.material.uniforms; wu.uTime = shared.uTime;
+  water.rotation.x = -Math.PI / 2; water.renderOrder = 80; scene.add(water); const wu = water.material.uniforms; wu.uTime = shared.uTime;
   let rip = 0; const ripple = (x, z, s = 1) => { wu.uRip.value[rip].set(x, z, shared.uTime.value, s); rip = (rip + 1) % 6; };
 
   /* ---------- stops on the journey ---------- */
@@ -228,17 +225,23 @@ export function createWorld(canvas, scenes, opt = {}) {
   const INTRO = { pos: V(0, 2.35, 21.2), look: V(0, 1.5, DZ) };
 
   /* ---------- size and quality ---------- */
-  let W = 1, H = 1, portrait = false, composer, bloom, scale = 1;
+  // Quality is a ladder of render resolutions, sharpest first. It never drops below one pixel per
+  // CSS pixel (lower than that is what made the picture break up); a device that still struggles
+  // there gets a coarser water reflection instead. The scene is drawn straight to the screen with
+  // MSAA: a bloom pass cost an integrated GPU more than the whole scene and was barely visible.
+  const dev = Math.max(.5, Math.min(opt.dpr || devicePixelRatio || 1, 2)), rq = mobile ? .45 : .5;
+  const L = [dev, ...[1.75, 1.5, 1.25, 1.1, 1].filter((d) => d < dev - .02)].map((dpr) => ({ dpr, refl: rq }));
+  L.push({ dpr: L[L.length - 1].dpr, refl: .32 });
+  let W = canvas.clientWidth || innerWidth, H = canvas.clientHeight || innerHeight, portrait = false;
+  // phones start near 1.5x, computers at the sharpest step that stays under about 2.4 megapixels
+  const first = (ok) => { const i = L.findIndex(ok); return i < 0 ? L.length - 2 : i; };
+  let lv = opt.tier === 2 ? 0 : opt.tier === 0 ? L.length - 1 : mobile ? first((q) => q.dpr <= 1.5) : first((q) => W * H * q.dpr * q.dpr <= 2.4e6);
   function size() {
     W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; portrait = W / H < .85;
-    const cap = tier === 2 ? 2 : tier === 1 ? 1.75 : 1.1; const dpr = Math.min(opt.dpr || devicePixelRatio || 1, cap) * scale;
+    const { dpr, refl } = L[lv];
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     cam.aspect = W / H; cam.fov = portrait ? 58 : W / H < 1.3 ? 50 : 42; cam.updateProjectionMatrix(); shared.uPx.value = H * dpr / Math.tan(cam.fov * Math.PI / 360) * .5;
-    const rs = tier === 0 ? .35 : tier === 1 ? .55 : .7; water.getRenderTarget().setSize(Math.round(W * dpr * rs), Math.round(H * dpr * rs));
-    if (tier === 2) {
-      if (!composer) { composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 })); composer.addPass(new RenderPass(scene, cam)); bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .34, .55, .82); composer.addPass(bloom); composer.addPass(new OutputPass()); }
-      composer.setPixelRatio(dpr); composer.setSize(W, H);
-    }
+    water.getRenderTarget().setSize(Math.max(64, Math.round(W * dpr * refl)), Math.max(64, Math.round(H * dpr * refl)));
   }
   size();
 
@@ -271,7 +274,7 @@ export function createWorld(canvas, scenes, opt = {}) {
     hills.forEach((h) => { h.material.color.copy(cur.mid).lerp(cur.hor, h.userData.k).multiplyScalar(.62 + h.userData.k * .6); h.position.set(cam.position.x * .9, 0, cam.position.z * .9); });
     hemi.color.copy(cur.mid).lerp(cur.orbC, .4); hemi.groundColor.copy(cur.ground); hemi.intensity = cur.hemi * 1.5;
     sun.color.copy(cur.orbC); sun.intensity = cur.sun * 1.25; 
-    if (bloom) bloom.strength = .08 + .13 * cur.glow; shared.uGlow.value = cur.glow * .62; renderer.toneMappingExposure = cur.exp;
+    shared.uGlow.value = cur.glow * .62; renderer.toneMappingExposure = cur.exp;
     // warm lamp follows the nearest courtyard, or the first diya
     let best = -1, bd = 1e9; sets.forEach((s, k) => { const d = cam.position.z - s.position.z; s.visible = d > -14 && d < 105; if (Math.abs(d - 20) < bd) { bd = Math.abs(d - 20); best = k; } if (s.visible && s.userData.tick) s.userData.tick(clamp((60 - d) / 34) * (still ? 1 : 1), time); });
     if (cam.position.z > -90) castFrom(99, cam.position.z > -40 ? GATE : GATE, 62, 4.2); else castFrom(best, zOf(best), 27, 4.4);
@@ -283,16 +286,47 @@ export function createWorld(canvas, scenes, opt = {}) {
     petals.material.uniforms.uO.value.copy(cam.position).add(V(0, 2, -12)); petals.material.uniforms.uC.value.copy(cur.petal); petals.material.uniforms.uA.value = clamp((lit - 2.5) / 3); petals.material.uniforms.uL.value = .45 + clamp(cur.sun / 2.4) * .6;
     water.position.set(cam.position.x, 0, cam.position.z);
     hero.visible = cam.position.z > -10; hero.position.y = .06 + Math.sin(time * .9) * .025; hero.rotation.z = Math.sin(time * .7) * .012;
-    if (mineT >= 0) { mineT += dt; const k = mineT; mine.visible = k < 40; const y = -1.2 + 2.6 * ease(clamp(k / 2.2)) + Math.pow(Math.max(0, k - 1.6), 1.45) * .42; mine.position.set(cam.position.x + (portrait ? 0 : 0) + Math.sin(k * .5) * .35, y + 1.2, cam.position.z - 9 - k * .55); mine.rotation.y = Math.sin(k * .6) * .16; mine.scale.setScalar(1.9); mineGlow.position.copy(mine.position); mineGlow.intensity = 30 * clamp(k); }
+    if (mineT >= 0) { mineT += dt; const k = mineT; mine.visible = k < 40; const y = -1.2 + 2.6 * ease(clamp(k / 2.2)) + Math.pow(Math.max(0, k - 1.6), 1.45) * .42; mine.position.set(cam.position.x + (portrait ? 0 : 0) + Math.sin(k * .5) * .35, y + 1.2, cam.position.z - 9 - k * .55); mine.rotation.y = Math.sin(k * .6) * .16; mine.scale.setScalar(1.9); }
   }
-  function render() { tier === 2 && composer ? composer.render() : renderer.render(scene, cam); }
+  function render() { renderer.render(scene, cam); }
 
-  // slow phone? step down quietly
-  let acc = 0, n = 0, calm = 0;
+  // One step down the quality ladder when the middle frame stays slower than 45 fps for two windows
+  // in a row (about 3 s); one-off stalls are ignored. It never steps back up: the start level is
+  // measured in warm(), and every change of resolution itself costs a frame.
+  let win = [], settle = 0, slow = 0;
   function adapt(dt) {
-    if (opt.keep || dt > .25) return; acc += dt; n++;
-    if (n < 50) return; const fps = n / acc; acc = 0; n = 0; if (calm > 0) { calm--; return; }
-    if (fps < 42) { if (tier > 0) tier--; else if (scale > .6) scale -= .15; else return; size(); calm = 1; }
+    if (opt.keep || lv >= L.length - 1) return;
+    if (dt > .25) { win = []; return; }
+    win.push(dt); settle += dt; if (win.length < 90) return;
+    const med = win.sort((a, b) => a - b)[45]; win = [];
+    if (settle < 2) return;
+    if (med > 1 / 45) { if (++slow >= 2) { lv++; size(); settle = 0; slow = 0; } } else slow = 0;
+  }
+
+  // Before the guest sees anything: compile every shader in both forms it is drawn in (on screen,
+  // and into the water's reflection), send every texture to the GPU, and draw one frame from each
+  // stop behind the loading screen, so nothing is built for the first time in the middle of a scroll.
+  async function warm(progress) {
+    renderer.setRenderTarget(water.getRenderTarget()); const a = renderer.compileAsync(scene, cam); renderer.setRenderTarget(null);
+    const b = renderer.compileAsync(scene, cam);
+    await Promise.all([a, b]); progress?.(.35);
+    const up = (t) => t?.isTexture && !t.isRenderTargetTexture && t.image && renderer.initTexture(t);
+    scene.traverse((o) => [].concat(o.material || []).forEach((m) => { Object.values(m).forEach(up); if (m.uniforms) Object.values(m.uniforms).forEach((u) => up(u.value)); }));
+    for (let i = 0; i < P.length; i++) { update(0, i, [], 1, 30); render(); progress?.(.35 + .65 * (i + 1) / P.length); await new Promise((r) => setTimeout(r, 0)); }
+    // Time the heaviest views on the GPU (where the browser allows it) and start at the resolution
+    // this device can really hold, instead of starting high and stuttering while the ladder steps down.
+    const gl = renderer.getContext(), ext = gl.getExtension("EXT_disjoint_timer_query_webgl2");
+    if (!ext || opt.tier !== undefined || opt.keep) return;
+    const qs = [];
+    for (const i of [0, 3, 5].filter((i) => i < P.length)) { update(0, i, [], 1, 30); render(); const q = gl.createQuery(); gl.beginQuery(ext.TIME_ELAPSED_EXT, q); render(); gl.endQuery(ext.TIME_ELAPSED_EXT); qs.push(q); }
+    const t0 = performance.now(), done = (q) => gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE);
+    while (performance.now() - t0 < 1500 && !qs.every(done)) await new Promise((r) => setTimeout(r, 16));
+    const ms = gl.getParameter(ext.GPU_DISJOINT_EXT) ? [] : qs.filter(done).map((q) => gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6);
+    qs.forEach((q) => gl.deleteQuery(q));
+    if (!ms.length) return;
+    const worst = Math.max(...ms), d0 = L[lv].dpr, cost = (i) => worst * (L[i].dpr / d0) ** 2;  // GPU time follows the pixel count
+    let i = lv; while (i < L.length - 2 && cost(i) > 15) i++; while (i > 0 && cost(i - 1) < 10) i--;
+    if (i !== lv) { lv = i; size(); }
   }
   const ray = new THREE.Raycaster(), hit = V(0, 0, 0), plane = new THREE.Plane(V(0, 1, 0), 0);
   function touch(cx, cy) { ray.setFromCamera(new THREE.Vector2(cx / W * 2 - 1, 1 - cy / H * 2), cam); if (ray.ray.intersectPlane(plane, hit) && hit.distanceTo(cam.position) < 70) { ripple(hit.x, hit.z, 1); return true; } }
@@ -303,6 +337,5 @@ export function createWorld(canvas, scenes, opt = {}) {
     lines.forEach((l, i) => x.fillText(l, 256, 280 + (i - (lines.length - 1) / 2) * s * 1.05)); x.font = "90px serif"; x.fillText("❤", 256, 280 + s * lines.length * .9 + 40);
     const u = mine.material.uniforms; u.tName.value?.dispose(); u.tName.value = new THREE.CanvasTexture(c); u.uName.value = 1; mineT = 0;
   }
-  renderer.compile(scene, cam);
-  return { update, render, size, adapt, touch, ripple, releaseLantern, mouse, stops: P.length, DZ, cam, get tier() { return tier; }, renderer };
+  return { update, render, size, adapt, warm, touch, ripple, releaseLantern, mouse, stops: P.length, DZ, cam, get level() { return lv; }, get quality() { return L[lv]; }, renderer };
 }

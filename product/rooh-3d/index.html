@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ROOH · Attar House, Jaipur</title>
+  <meta name="description" content="ROOH, a royal attar house from Jaipur. Four pure attars: Shahi Oud, Gulab-e-Kannauj, Kesar Chandan and Mitti." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#050304" />
+  <link rel="icon" href="../../favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Marcellus&family=Tiro+Devanagari+Hindi&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body class="is-loading">
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="nogl" aria-hidden="true"></div>
+
+<!-- ============ LOADER: the bottle fills ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader__btl" viewBox="0 0 120 220">
+    <defs>
+      <clipPath id="ldClip"><path d="M60 92 L90 104 L104 132 L106 160 L96 188 L76 206 L44 206 L24 188 L14 160 L16 132 L30 104 Z" /></clipPath>
+      <linearGradient id="ldGold" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3d48c" /><stop offset="1" stop-color="#9a6a24" /></linearGradient>
+    </defs>
+    <path d="M60 4 L64 24 L70 34 L66 44 L72 56 L62 70 L58 70 L48 56 L54 44 L50 34 L56 24 Z" fill="url(#ldGold)" />
+    <rect x="50" y="70" width="20" height="18" rx="2" fill="none" stroke="url(#ldGold)" stroke-width="1.4" />
+    <g clip-path="url(#ldClip)"><rect id="ldFill" x="0" y="0" width="120" height="220" fill="#c8841f" /></g>
+    <path d="M60 92 L90 104 L104 132 L106 160 L96 188 L76 206 L44 206 L24 188 L14 160 L16 132 L30 104 Z M30 104 L60 120 L90 104 M16 132 L60 150 L104 132 M14 160 L60 176 L106 160 M24 188 L60 206 L96 188 M60 92 L60 206"
+      fill="none" stroke="url(#ldGold)" stroke-width="1.1" stroke-linejoin="round" />
+  </svg>
+  <p class="loader__name">ROOH</p>
+  <p class="loader__hi">रूह · روح</p>
+  <p class="loader__num"><span id="ldNum">000</span></p>
+  <p class="loader__st" id="ldStatus">Warming the copper deg</p>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <a class="nav__logo" href="#top" aria-label="ROOH home"><b>ROOH</b><span>रूह</span></a>
+  <nav class="nav__links">
+    <a href="#scents">Attars</a>
+    <a href="#collection">Collection</a>
+    <a href="#craft">Craft</a>
+    <a href="#quiz">Find yours</a>
+    <a href="#gift">Gift</a>
+  </nav>
+  <a class="nav__bag" href="#gift" aria-label="Bag"><span>Bag</span><i id="bagN">0</i></a>
+</header>
+
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em>Drag</em></span></div>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero__l">
+      <p class="kick"><span class="ln"></span>Attar House · Jaipur · Since 1891</p>
+      <h1 class="hero__title"><span class="ln"><span>The soul</span></span><span class="ln"><span>of India,</span></span><span class="ln"><span><em>in a drop.</em></span></span></h1>
+    </div>
+    <div class="hero__r">
+      <p class="hero__sub">Four pure attars, distilled in Kannauj copper and aged in leather kuppis. No alcohol. Only the flower, the wood and the earth.</p>
+      <a class="btn btn--gold magnet" href="#scents"><span>Meet the four attars</span></a>
+    </div>
+    <div class="hero__foot">
+      <span>Drag the bottle</span>
+      <span class="scrollcue"><i></i>Scroll</span>
+      <span>4 attars · 4 worlds</span>
+    </div>
+  </section>
+
+  <!-- ============ THE FOUR ATTARS (sticky stage, 3D does the rest) ============ -->
+  <section class="scents" id="scents">
+    <div class="scents__stage">
+      <div class="scents__rail" aria-hidden="true">
+        <span style="--c:#c48a3a"><i></i>Oud</span><span style="--c:#d0163c"><i></i>Gulab</span><span style="--c:#f08a12"><i></i>Kesar</span><span style="--c:#3fb6a8"><i></i>Mitti</span>
+      </div>
+      <div class="chaps" id="chaps"></div>
+    </div>
+  </section>
+
+  <!-- ============ COLLECTION (bottles are 3D, labels follow them) ============ -->
+  <section class="collection" id="collection">
+    <div class="sec-head">
+      <p class="kick"><span class="ln"></span>The collection</p>
+      <h2 data-split>Four drops, <em>four worlds.</em></h2>
+    </div>
+    <div class="colLabels" id="colLabels"></div>
+  </section>
+
+  <!-- ============ CRAFT ============ -->
+  <section class="craft" id="craft">
+    <div class="sec-head">
+      <p class="kick"><span class="ln"></span>The deg-bhapka way</p>
+      <h2 data-split>Distilled slowly, <em>in Kannauj copper.</em></h2>
+      <p class="sec-sub reveal">The same method attar makers have used for 400 years: copper pots over wood fire, bamboo pipes and patience. One batch takes up to fifteen days.</p>
+    </div>
+    <ol class="steps">
+      <li class="step reveal">
+        <svg viewBox="0 0 120 120" class="step__ic"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="60" cy="52" r="10" /><path d="M60 42c-14-14-30-6-26 8 3 10 16 12 26 2M60 42c14-14 30-6 26 8-3 10-16 12-26 2M50 60c-12 10-8 26 6 24M70 60c12 10 8 26-6 24M60 62v44M60 92c-10-6-20-4-26 2M60 98c10-6 20-4 26 2" /></g></svg>
+        <span class="step__n">01</span>
+        <h3>Picked before sunrise</h3>
+        <p>Roses, saffron and vetiver are gathered by hand at dawn, when the oils are strongest.</p>
+      </li>
+      <li class="step reveal">
+        <svg viewBox="0 0 120 120" class="step__ic"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18 64c0-16 10-26 26-26s26 10 26 26v14c0 10-8 18-26 18S18 88 18 78z" /><path d="M30 38c4-6 24-6 28 0M44 30v8M66 50c14-10 26-16 36-12M96 44v34c0 8 6 14 6 14H86s6-6 6-14V44M22 104h46M28 96l-4 8M60 96l4 8" /><path d="M36 112c2-6 6-8 6-14M46 112c2-6 6-8 6-14" opacity=".6" /></g></svg>
+        <span class="step__n">02</span>
+        <h3>The copper deg</h3>
+        <p>The petals steam over a wood fire. Their vapour travels through bamboo into sandalwood oil, drop by drop.</p>
+      </li>
+      <li class="step reveal">
+        <svg viewBox="0 0 120 120" class="step__ic"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M52 18h16v12l10 10c8 8 12 18 12 30 0 20-14 34-30 34S30 90 30 70c0-12 4-22 12-30l10-10z" /><path d="M48 18h24M38 60c8 4 36 4 44 0M34 76c10 5 42 5 52 0" /><path d="M60 46v8" /></g></svg>
+        <span class="step__n">03</span>
+        <h3>Aged in leather</h3>
+        <p>The attar rests a full year in camel-leather kuppis, which breathe and soften it until it is round and deep.</p>
+      </li>
+    </ol>
+    <div class="facts">
+      <div class="fact reveal"><b data-count="400">0</b><span>years of the deg-bhapka method</span></div>
+      <div class="fact reveal"><b data-count="15">0</b><span>days for one batch</span></div>
+      <div class="fact reveal"><b data-count="0">0</b><span>drops of alcohol</span></div>
+      <div class="fact reveal"><b data-count="12">0</b><span>hours one drop lasts on skin</span></div>
+    </div>
+  </section>
+
+  <!-- ============ FIND YOUR ATTAR ============ -->
+  <section class="quiz" id="quiz">
+    <div class="quiz__box">
+      <p class="kick"><span class="ln"></span>Find your attar</p>
+      <h2 class="quiz__h">Three taps. <em>One soul.</em></h2>
+      <div class="quiz__steps" id="quizSteps"></div>
+      <div class="quiz__q" id="quizQ"></div>
+      <div class="quiz__res" id="quizRes" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ GIFT ============ -->
+  <section class="gift" id="gift">
+    <div class="gift__art" aria-hidden="true">
+      <svg class="gbox" viewBox="0 0 520 440">
+        <defs>
+          <linearGradient id="gWood" x1="0" x2="1"><stop offset="0" stop-color="#3b1a0a" /><stop offset=".5" stop-color="#6b3517" /><stop offset="1" stop-color="#341607" /></linearGradient>
+          <linearGradient id="gWoodTop" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7a4220" /><stop offset="1" stop-color="#4a220d" /></linearGradient>
+          <linearGradient id="gGold" x1="0" x2="1"><stop offset="0" stop-color="#8a5d1e" /><stop offset=".5" stop-color="#f3d48c" /><stop offset="1" stop-color="#8a5d1e" /></linearGradient>
+          <linearGradient id="gShine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".05" /><stop offset=".35" stop-color="#fff" stop-opacity=".45" /><stop offset=".5" stop-color="#fff" stop-opacity=".05" /><stop offset="1" stop-color="#000" stop-opacity=".25" /></linearGradient>
+          <radialGradient id="gGlow"><stop offset="0" stop-color="#f3d48c" stop-opacity=".55" /><stop offset="1" stop-color="#f3d48c" stop-opacity="0" /></radialGradient>
+          <pattern id="gJali" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 7h14M7 0v14" stroke="#d9a94e" stroke-width="1" opacity=".55" /><circle cx="7" cy="7" r="2" fill="#d9a94e" opacity=".5" /></pattern>
+          <pattern id="gGrain" width="60" height="8" patternUnits="userSpaceOnUse"><path d="M0 4c15-3 30 3 60 0" stroke="#000" stroke-opacity=".18" fill="none" /></pattern>
+        </defs>
+        <ellipse cx="260" cy="388" rx="230" ry="26" fill="#000" opacity=".6" />
+        <ellipse class="gglow" cx="260" cy="170" rx="210" ry="130" fill="url(#gGlow)" opacity="0" />
+        <g class="glid">
+          <polygon id="gLid" points="60,230 110,190 410,190 460,230" fill="url(#gWoodTop)" stroke="#2a1206" stroke-width="2" />
+          <polygon id="gLidIn" points="80,226 120,196 400,196 440,226" fill="url(#gJali)" stroke="url(#gGold)" stroke-width="1.5" />
+        </g>
+        <polygon points="60,230 110,190 410,190 460,230" fill="#4a0a14" />
+        <polygon points="75,228 116,196 404,196 445,228" fill="#6e0f20" opacity=".7" />
+        <g class="gv" transform="translate(165 0)"><g class="gv__in">
+          <path d="M0 152 L-17 158 L-24 176 L-24 196 L-16 212 L16 212 L24 196 L24 176 L17 158 Z" fill="#5a2a0a" />
+          <path d="M0 152 L-17 158 L-24 176 L-24 196 L-16 212 L16 212 L24 196 L24 176 L17 158 Z M-24 176 L0 184 L24 176 M-24 196 L0 204 L24 196 M0 152 L0 212" fill="url(#gShine)" stroke="rgba(255,240,210,.45)" stroke-width=".8" />
+          <rect x="-6" y="140" width="12" height="13" fill="url(#gGold)" />
+          <path d="M0 104 L4 116 L8 122 L5 130 L9 136 L-9 136 L-5 130 L-8 122 L-4 116 Z" fill="url(#gGold)" />
+          <rect x="-9" y="135" width="18" height="6" rx="1.5" fill="url(#gGold)" />
+        </g></g>
+        <g class="gv" transform="translate(228 0)"><g class="gv__in">
+          <path d="M0 152 L-17 158 L-24 176 L-24 196 L-16 212 L16 212 L24 196 L24 176 L17 158 Z" fill="#a3112b" />
+          <path d="M0 152 L-17 158 L-24 176 L-24 196 L-16 212 L16 212 L24 196 L24 176 L17 158 Z M-24 176 L0 184 L24 176 M-24 196 L0 204 L24 196 M0 152 L0 212" fill="url(#gShine)" stroke="rgba(255,240,210,.45)" stroke-width=".8" />
+          <rect x="-6" y="140" width="12" height="13" fill="url(#gGold)" />
+          <path d="M0 104 L4 116 L8 122 L5 130 L9 136 L-9 136 L-5 130 L-8 122 L-4 116 Z" fill="url(#gGold)" />
+          <rect x="-9" y="135" width="18" height="6" rx="1.5" fill="url(#gGold)" />
+        </g></g>
+        <g class="gv" transform="translate(292 0)"><g class="gv__in">
+          <path d="M0 152 L-17 158 L-24 176 L-24 196 L-16 212 L16 212 L24 196 L24 176 L17 158 Z" fill="#f08a12" />
+          <path d="M0 152 L-17 158 L-24 176 L-24 196 L-16 212 L16 212 L24 196 L24 176 L17 158 Z M-24 176 L0 184 L24 176 M-24 196 L0 204 L24 196 M0 152 L0 212" fill="url(#gShine)" stroke="rgba(255,240,210,.45)" stroke-width=".8" />
+          <rect x="-6" y="140" width="12" height="13" fill="url(#gGold)" />
+          <path d="M0 104 L4 116 L8 122 L5 130 L9 136 L-9 136 L-5 130 L-8 122 L-4 116 Z" fill="url(#gGold)" />
+          <rect x="-9" y="135" width="18" height="6" rx="1.5" fill="url(#gGold)" />
+        </g></g>
+        <g class="gv" transform="translate(355 0)"><g class="gv__in">
+          <path d="M0 152 L-17 158 L-24 176 L-24 196 L-16 212 L16 212 L24 196 L24 176 L17 158 Z" fill="#1d8a80" />
+          <path d="M0 152 L-17 158 L-24 176 L-24 196 L-16 212 L16 212 L24 196 L24 176 L17 158 Z M-24 176 L0 184 L24 176 M-24 196 L0 204 L24 196 M0 152 L0 212" fill="url(#gShine)" stroke="rgba(255,240,210,.45)" stroke-width=".8" />
+          <rect x="-6" y="140" width="12" height="13" fill="url(#gGold)" />
+          <path d="M0 104 L4 116 L8 122 L5 130 L9 136 L-9 136 L-5 130 L-8 122 L-4 116 Z" fill="url(#gGold)" />
+          <rect x="-9" y="135" width="18" height="6" rx="1.5" fill="url(#gGold)" />
+        </g></g>
+        <rect class="gfront" x="60" y="230" width="400" height="140" fill="url(#gWood)" />
+        <rect x="60" y="230" width="400" height="140" fill="url(#gGrain)" />
+        <rect x="76" y="244" width="368" height="112" fill="none" stroke="url(#gGold)" stroke-width="1.6" />
+        <rect x="84" y="252" width="352" height="96" fill="none" stroke="#d9a94e" stroke-opacity=".35" />
+        <path d="M180 300c20-28 60-28 80 0c20-28 60-28 80 0M180 300c20 28 60 28 80 0c20 28 60 28 80 0" fill="none" stroke="#d9a94e" stroke-opacity=".55" stroke-width="1.4" />
+        <circle cx="260" cy="300" r="9" fill="none" stroke="url(#gGold)" stroke-width="2" />
+        <rect x="246" y="226" width="28" height="30" rx="4" fill="url(#gGold)" />
+        <circle cx="260" cy="244" r="3.5" fill="#3b1a0a" />
+        <rect x="60" y="370" width="400" height="10" fill="#2a1206" />
+      </svg>
+    </div>
+    <div class="gift__txt">
+      <p class="kick"><span class="ln"></span>The Diwan discovery set</p>
+      <h2 data-split>All four attars, <em>in carved sheesham.</em></h2>
+      <p class="sec-sub reveal">Four 3 ml attars with glass daubers, resting in a hand-carved sheesham box with a brass latch. Wrapped in block-printed cotton from Sanganer.</p>
+      <ul class="gift__list reveal">
+        <li>Shahi Oud · Gulab-e-Kannauj · Kesar Chandan · Mitti</li>
+        <li>Handwritten note in Hindi, Urdu or English</li>
+        <li>Free delivery across India</li>
+      </ul>
+      <div class="gift__buy reveal"><span class="price">₹3,900 <small>4 × 3 ml</small></span><button class="btn btn--gold add magnet" type="button"><span>Add the set</span></button></div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="reviews">
+    <div class="sec-head">
+      <p class="kick"><span class="ln"></span>Worn by</p>
+      <h2 data-split>Words from <em>our wearers.</em></h2>
+    </div>
+    <div class="revs">
+      <figure class="rev reveal"><blockquote>“One drop of Shahi Oud on my wrist and my whole wedding sherwani smelled royal till midnight.”</blockquote><figcaption>Arjun · Udaipur</figcaption></figure>
+      <figure class="rev reveal"><blockquote>“Mitti made me cry a little. It is exactly my nani's courtyard after the first rain.”</blockquote><figcaption>Sana · Lucknow</figcaption></figure>
+      <figure class="rev reveal"><blockquote>“Kesar Chandan is my everyday now. Warm, soft and people always ask what I am wearing.”</blockquote><figcaption>Meera · Bengaluru</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__big">रूह</p>
+  <div class="foot__row">
+    <div><b>ROOH Attar House</b><span>Johari Bazaar, Jaipur 302003</span></div>
+    <div><b>Visit</b><span>Mon to Sat · 11 AM to 8 PM</span></div>
+    <div><b>Write</b><span>namaste@rooh.example</span></div>
+  </div>
+  <p class="foot__note">A KAIRO showcase. ROOH is a fictional brand made for this demo. <a href="../../">See more work by KAIRO</a></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+<script>
+  // safety net: never leave a visitor stuck on the loader
+  setTimeout(function () {
+    var l = document.getElementById('loader');
+    if (l && !window.__roohReady) { if (!window.__roohBoot) document.documentElement.classList.add('no-gl'); l.remove(); document.body.classList.remove('is-loading'); }
+  }, 20000);
+</script>
+</body>
+</html>

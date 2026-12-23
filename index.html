@@ -474,6 +474,10 @@ const SITES = [
     sig: 'Shake the snow globe, advent doors, Christmas Express',
     desc: 'A Christmas and New Year party invitation. Guests shake a snow globe and fly into a snowy village, open a card with a personal note, and open advent doors to find the details. The Christmas Express carries the evening from 7 PM to midnight, a Secret Santa tag rises out of a gift box, and the town clock strikes twelve under fireworks.',
     tags: ['Snow-globe intro', 'Advent calendar', 'Christmas Express', 'Secret Santa', 'Midnight countdown', 'Song', 'RSVP'] },
+  { name: 'RAAG', full: 'RAAG · DJ & Producer', cat: 'DJ portfolio', where: 'Mumbai', url: 'music/raag/', img: 'assets/thumbs/music-raag.jpg', img2: 'assets/thumbs/music-raag-2.jpg', c: '#ff5a1f', pp: '60%',
+    sig: '3D turntable you can scratch, laser stage, photo tunnel',
+    desc: 'A DJ and producer who mixes melodic techno with Indian ragas. A 3D turntable spins on a festival stage under lasers that pulse to the beat, and visitors drag the record to scratch. The camera flies through a tunnel of ten gigs with their details, every release plays a loop built live from its raga, the tour reads like a CDJ playlist and the booking types sit on a 5-channel mixer.',
+    tags: ['3D turntable', 'Scratch the record', 'Beat-synced lasers', 'Photo tunnel', 'Raga loops', 'CDJ tour list', 'Mixer booking'] },
   { name: 'Radhakrishnam', full: 'Radhakrishnam Event Planner', cat: 'Wedding planner', where: 'Jaipur', url: 'wedding/radhakrishnam-event-planner/', img: 'assets/thumbs/wed-radhakrishnam.jpg', img2: 'assets/thumbs/wed-radhakrishnam-yatra.jpg', c: '#e8b04a', pp: '50%',
     sig: 'Diya and curtain intro, jharokha zoom, rasm yatra',
     desc: 'A diya lights in the dark, the velvet curtains part under a marigold toran, and a jharokha window opens into the wedding. Haldi, mehendi, sangeet, phere and reception each turn the page a different colour, a rangoli draws itself as you scroll, and the packages open like shagun envelopes.',
@@ -523,7 +527,7 @@ const SITES = [
     desc: 'A loud brutalist gym. Plates slam onto a barbell, the word GRAVITY falls with real physics so you can throw it, the timetable is a split-flap board and you hold a button to lift.',
     tags: ['Barbell loader', 'Physics hero', 'Split-flap', 'Hold to lift'] }
 ];
-const TYPES = [['invitations', 'Christmas & New Year'], ['wedding', 'Weddings & events'], ['real-estate', 'Real estate'], ['restaurant', 'Restaurants'], ['salon', 'Salons & spas'], ['clinic', 'Clinics'], ['gym', 'Gyms']];
+const TYPES = [['invitations', 'Christmas & New Year'], ['wedding', 'Weddings & events'], ['real-estate', 'Real estate'], ['restaurant', 'Restaurants'], ['salon', 'Salons & spas'], ['clinic', 'Clinics'], ['gym', 'Gyms'], ['music', 'DJs & artists']];
 SITES.forEach((s, i) => { s.i = i; s.type = s.url.split('/')[0]; });
 const GROUPS = TYPES.map(([key, label]) => { const sites = SITES.filter(s => s.type === key); return { key, label, sites, c: sites[0].c }; }).filter(g => g.sites.length);
 const pad = n => String(n).padStart(2, '0');

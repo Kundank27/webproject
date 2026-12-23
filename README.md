@@ -5,6 +5,7 @@
 | Demo | Live link |
 |---|---|
 | Christmas & New Year (party invite) | [kairo-webs.github.io/invitations/christmas-new-year](https://kairo-webs.github.io/invitations/christmas-new-year/) |
+| RAAG (DJ portfolio) | [kairo-webs.github.io/music/raag](https://kairo-webs.github.io/music/raag/) |
 | Velour (salon) | [kairo-webs.github.io/salon/velour](https://kairo-webs.github.io/salon/velour/) |
 | Kesar Koyla (restaurant) | [kairo-webs.github.io/restaurant/kesar-koyla](https://kairo-webs.github.io/restaurant/kesar-koyla/) |
 | Aurelle Estates (real estate) | [kairo-webs.github.io/real-estate/aurelle-estates](https://kairo-webs.github.io/real-estate/aurelle-estates/) |
@@ -37,6 +38,8 @@ real-estate/
   aurelle-estates/                           Luxury real estate landing page (GSAP, ScrollTrigger, Lenis)
 restaurant/
   kesar-koyla/                               Modern Indian fire-kitchen restaurant (GSAP, canvas embers, burn intro)
+music/
+  raag/                                      DJ & producer portfolio (three.js turntable you can scratch, beat-synced lasers, 3D photo tunnel, raga loops synthesised in the browser). Edit js/config.js; photos in img/ (4K), img/md, img/sm; credits in img/credits.json
 salon/
   velour/                                    Luxury hair, skin & bridal salon (comb intro, vanity mirror, colour fan)
 clinic/

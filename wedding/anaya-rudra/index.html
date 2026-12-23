@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anaya &amp; Rudra · Lake of Diyas</title>
+<meta name="claude:search" content="A 3D Indian wedding invitation set on a lake at night. The guest lights one diya, hundreds more light up a Rajasthani palace, and scrolling flies the camera through its gate into haldi, mehendi, sangeet, pheras and reception courtyards. Includes a countdown, venue map, travel details and an RSVP that releases a named sky lantern.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050a1f">
+<!-- WhatsApp preview: change these three for every client -->
+<meta property="og:title" content="Anaya & Rudra are getting married">
+<meta property="og:description" content="19, 20 & 21 February 2027 · Udaipur. Tap to light the diya.">
+<meta property="og:image" content="https://kairo-webs.github.io/wedding/anaya-rudra/photos/preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body data-tone="night">
+<canvas id="lake" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+
+<div id="intro"><i class="bloom b-mari tl"></i><i class="bloom b-mari tr"></i>
+  <div class="top"><p id="guest" hidden></p><p class="sub">You are invited to the wedding of</p><p class="couple"><span data-t="bride"></span> &amp; <span data-t="groom"></span></p></div>
+  <div class="bottom">
+    <button id="light" class="btn">Light the diya</button>
+    <button id="skip" class="link">Go straight to the details</button>
+  </div>
+  <div id="loading" role="status"><i></i><span>Filling the lake</span></div>
+</div>
+
+<nav id="bar" aria-label="Invitation controls">
+  <button id="jump">Details</button>
+  <button id="sound" aria-pressed="false" aria-label="Music"><i></i><i></i><i></i><i></i></button>
+</nav>
+
+<main>
+  <section class="stop" id="hero" data-stop="0"><div class="pin">
+    <div class="names">
+      <p class="hi">॥ श्री गणेशाय नमः ॥</p>
+      <h1><span data-t="bride"></span><em>&amp;</em><span data-t="groom"></span></h1>
+      <p class="when"><span data-t="dateLine"></span><br><span data-t="city"></span></p>
+    </div>
+    <p class="cue">Scroll to cross the lake</p>
+  </div></section>
+
+  <section class="stop" id="bless" data-stop="1"><div class="pin"><i class="bloom b-rose tl"></i><i class="bloom b-rose tr"></i>
+    <div class="verse">
+      <p class="shlok" lang="sa">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+      <p>With the blessings of our elders, we invite you and your family to the wedding of</p>
+      <div class="two">
+        <div><h2 data-t="bride"></h2><p>Daughter of <b data-t="brideFamily.parents"></b></p><p>Granddaughter of <b data-t="brideFamily.grandparents"></b></p></div>
+        <div><h2 data-t="groom"></h2><p>Son of <b data-t="groomFamily.parents"></b></p><p>Grandson of <b data-t="groomFamily.grandparents"></b></p></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="stop" id="gate" data-stop="2"><div class="pin"><p class="padharo" lang="hi">पधारो सा</p><p class="padharo-en">Welcome. Come on in.</p></div></section>
+
+  <div id="functions"></div>
+
+  <section class="stop long" id="photos"><div class="pin">
+    <h2>Our little moments</h2>
+    <div id="strip" tabindex="0" aria-label="Photos"></div>
+    <div class="arrows"><button id="strip-prev" aria-label="Previous photo">←</button><p class="note" data-t="photosNote"></p><button id="strip-next" aria-label="Next photo">→</button></div>
+  </div></section>
+
+  <section class="stop long" id="details"><div class="pin panel"><i class="bloom b-red tl"></i><i class="bloom b-red br"></i>
+    <h2 data-t="venue.name"></h2>
+    <p class="addr" data-t="venue.address"></p>
+    <div class="count" role="timer" aria-label="Time left until the pheras"><div><b id="c-d"></b>days</div><div><b id="c-h"></b>hours</div><div><b id="c-m"></b>minutes</div><div><b id="c-s"></b>seconds</div></div>
+    <div class="row"><a class="btn" id="map" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn ghost" id="cal" target="_blank" rel="noopener">Add to calendar</a></div>
+    <dl id="travel"></dl>
+  </div></section>
+
+  <section class="stop long" id="rsvp"><div class="pin panel"><i class="bloom b-pink tl"></i><i class="bloom b-pink br"></i>
+    <form id="form">
+      <h2>Will you be there?</h2>
+      <p>Please reply by <span data-t="replyBy"></span>. A lantern will rise with your name on it.</p>
+      <label class="field" for="f-name">Your name</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" maxlength="40" required placeholder="Name or family name">
+      <div class="yesno"><label><input type="radio" id="f-yes" name="going" value="yes" checked><span>Yes, we're coming</span></label><label><input type="radio" id="f-no" name="going" value="no"><span>Sorry, can't make it</span></label></div>
+      <div id="f-more">
+        <div class="guests"><span>Guests</span><button type="button" id="f-minus" aria-label="One guest fewer">−</button><output id="f-count">2</output><button type="button" id="f-plus" aria-label="One guest more">+</button></div>
+        <div id="f-events" role="group" aria-label="Functions you will attend"></div>
+      </div>
+      <button class="btn" type="submit">Release my lantern</button>
+    </form>
+    <div id="sent" hidden>
+      <h2><span id="sent-name"></span>, look up.</h2>
+      <p>Your lantern is on its way. One last tap sends your reply to the family.</p>
+      <a class="btn" id="send" target="_blank" rel="noopener">Send reply on WhatsApp</a>
+      <button class="link" id="again" type="button">Change my reply</button>
+    </div>
+  </div></section>
+
+  <section class="stop" id="end"><div class="pin"><i class="bloom b-mari tl"></i><i class="bloom b-mari tr"></i>
+    <p class="hi big" lang="hi">आपका इंतज़ार रहेगा</p>
+    <p class="endline">We'll keep a diya lit for you.</p>
+    <p class="tag" data-t="hashtag"></p>
+    <button class="link" id="replay">Back to the lake</button>
+    <p class="credit">A KAIRO demo invitation. Names and details are sample.</p>
+  </div></section>
+</main>
+<script src="config.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

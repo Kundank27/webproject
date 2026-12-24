@@ -17,6 +17,10 @@ const SITES = [
     sig: 'Diya and curtain intro, jharokha zoom, rasm yatra',
     desc: 'A diya lights in the dark, the velvet curtains part under a marigold toran, and a jharokha window opens into the wedding. Haldi, mehendi, sangeet, phere and reception each turn the page a different colour, a rangoli draws itself as you scroll, and the packages open like shagun envelopes.',
     tags: ['Curtain intro', 'Jharokha zoom', 'Rasm yatra', 'Rangoli on scroll', 'Shagun envelopes'] },
+  { name: 'Anaya & Rudra', full: 'Anaya & Rudra', cat: 'Wedding invitation', where: 'Udaipur', url: 'wedding/anaya-rudra/', img: 'assets/thumbs/wed-anaya-rudra.jpg', img2: 'assets/thumbs/wed-anaya-rudra-2.jpg', c: '#f08a4b',
+    sig: 'Light one diya, a 3D lake palace wakes up',
+    desc: 'A 3D wedding invitation on a lake at night. The guest lights one diya and hundreds more light up a Rajasthani palace. Scrolling floats through its gate into haldi, mehendi, sangeet, pheras and reception, each a scene of its own, and an RSVP sends up a sky lantern with the guest\'s name on it.',
+    tags: ['3D palace', 'Light the diya', 'Photo gallery', 'Venue map', 'Blessings wall', 'Lantern RSVP'] },
   { name: 'Vishal & Shrashti', full: 'Vishal & Shrashti', cat: 'Wedding invitation', where: 'Udaipur', url: 'wedding/vishal-shrashti/', img: 'assets/thumbs/wed-vishal-shrashti.jpg', c: '#f2a7bd',
     sig: 'Envelope-opening film, scratch-to-reveal date',
     desc: 'A pastel digital invitation that opens with a film of an embossed envelope and wax seal. Then a save-the-date over Udaipur, a gold scratch card for the date, a live countdown and a stationery-style invitation page.',
@@ -200,13 +204,13 @@ addEventListener('mousemove', e => { if (scrollY > innerHeight) return; const x 
 /* showroom: sideways only by swipe / drag / arrows; page scroll never moves it */
 (() => {
   const track = $('#track'), slides = [...track.children], W = () => track.clientWidth;
-  let cur = -1, raf = 0, nudging = false, touched = false;
+  let cur = -1, raf = 0, hintFrom = 0;
   const update = () => {
     raf = 0; const x = track.scrollLeft, w = W(), max = track.scrollWidth - w;
     $('#sBar').style.transform = `scaleX(${max > 0 ? (x / max) * (1 - 1 / slides.length) + 1 / slides.length : 1})`;
     const i = Math.round(x / w);
     if (i !== cur) { cur = i; $('#sNo').textContent = pad(i + 1); setAcc(GROUPS[i].sites[sel[i]].c); $('#sPrev').disabled = i === 0; $('#sNext').disabled = i === slides.length - 1; }
-    if (x > 20 && !nudging) { $('#sHint').classList.add('off'); touched = true; }
+    if (Math.abs(x - hintFrom) > 20) $('#sHint').classList.add('off');
     if (reduce) return;
     slides.forEach((sl, k) => {
       const o = Math.max(-1, Math.min(1, (sl.offsetLeft - x) / w));
@@ -227,35 +231,8 @@ addEventListener('mousemove', e => { if (scrollY > innerHeight) return; const x 
   addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('drag'); } if (moved) track.scrollLeft = sl0 - dx; });
   addEventListener('pointerup', e => { if (!down) return; down = false; if (!moved) return; const dx = e.clientX - sx, i = Math.round(sl0 / W()) + (dx < -60 ? 1 : dx > 60 ? -1 : 0); track.classList.remove('drag'); track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * W(), behavior: 'smooth' }); });
   track.addEventListener('dragstart', e => e.preventDefault());
-  /* peek nudge: when the showroom comes into view, the track slides a little to the right and back,
-     so people see there is more sideways (it never moves on its own once they touch it) */
-  const stopNudge = () => { touched = true; };
-  ['pointerdown', 'touchstart'].forEach(ev => track.addEventListener(ev, () => { if (nudging) stopNudge(); }, { passive: true }));
-  track.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stopNudge(); }, { passive: true });
-  track.addEventListener('keydown', stopNudge);
-  $('#sPrev').addEventListener('click', stopNudge); $('#sNext').addEventListener('click', stopNudge);
-  const nudge = () => new Promise(done => {
-    if (touched || track.scrollLeft > 4) return done();
-    nudging = true; track.style.scrollSnapType = 'none';
-    const dist = Math.min(W() * .16, 220), t0 = performance.now(), dur = 1500;
-    const step = now => {
-      if (touched) { nudging = false; track.style.scrollSnapType = ''; return done(); }
-      const p = Math.min(1, (now - t0) / dur), e = Math.sin(Math.PI * p) ** 2; // out and back, eased
-      track.scrollLeft = dist * e;
-      if (p < 1) requestAnimationFrame(step); else { track.scrollLeft = 0; track.style.scrollSnapType = ''; nudging = false; done(); }
-    };
-    requestAnimationFrame(step);
-  });
-  if (!reduce && 'IntersectionObserver' in window) {
-    let shown = 0, timer = 0;
-    const io = new IntersectionObserver(([en]) => {
-      clearTimeout(timer);
-      if (!en.isIntersecting || touched || shown >= 3) return;
-      const run = () => nudge().then(() => { shown++; if (!touched && shown < 3) timer = setTimeout(run, 5000); });
-      timer = setTimeout(run, shown ? 1200 : 500);
-    }, { threshold: .6 });
-    io.observe($('#showroom'));
-  }
+  /* side-nudge.js moves the slides a little on every visit; bring the written hint back with it */
+  if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { if (en.isIntersecting) { hintFrom = track.scrollLeft; $('#sHint').classList.toggle('off', cur === slides.length - 1); } }, { rootMargin: '-25% 0px -15% 0px' }).observe(track);
   track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   update();
 })();

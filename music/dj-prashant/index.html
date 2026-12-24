@@ -24,6 +24,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script type="module" src="js/main.js"></script>
+<script src="../../assets/side-nudge.js" defer></script>
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "Person", "name": "Prashant Kumawat", "alternateName": ["DJ Prashant", "DJ PRK"],
   "jobTitle": "DJ, Producer & Performer", "address": { "@type": "PostalAddress", "addressLocality": "Jaipur", "addressRegion": "Rajasthan", "addressCountry": "IN" },
@@ -137,7 +138,7 @@
     <div class="reels-tools"><div class="chips" id="reelChips"></div>
       <div class="rail-nav"><button id="railPrev" aria-label="Previous reels">←</button><button id="railNext" aria-label="Next reels">→</button></div></div>
   </div>
-  <div class="reel-rail" id="reelRail"></div>
+  <div class="reel-rail" id="reelRail" data-nudge></div>
   <div class="ig-bar mono" id="igBar"></div>
 </section>
 

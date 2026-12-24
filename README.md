@@ -17,6 +17,7 @@
 | KINETIC (gym) | [kairo-webs.github.io/gym/kinetic](https://kairo-webs.github.io/gym/kinetic/) |
 | Radhakrishnam (wedding planner) | [kairo-webs.github.io/wedding/radhakrishnam-event-planner](https://kairo-webs.github.io/wedding/radhakrishnam-event-planner/) |
 | Vishal & Shrashti (wedding invite) | [kairo-webs.github.io/wedding/vishal-shrashti](https://kairo-webs.github.io/wedding/vishal-shrashti/) |
+| Anaya & Rudra (wedding invite) | [kairo-webs.github.io/wedding/anaya-rudra](https://kairo-webs.github.io/wedding/anaya-rudra/) |
 | Meher & Aarav (wedding invite) | [kairo-webs.github.io/wedding/meher-aarav](https://kairo-webs.github.io/wedding/meher-aarav/) |
 | Saanvi & Vivaan (wedding invite) | [kairo-webs.github.io/wedding/saanvi-vivaan](https://kairo-webs.github.io/wedding/saanvi-vivaan/) |
 
@@ -38,6 +39,7 @@ wedding/
     assets/img/                              Its photos (credits.json lists the Wikimedia Commons ones)
   vishal-shrashti/                           Bright pastel wedding invitation (envelope-opening film, scratch-to-reveal date, countdown, shloka invitation page, RSVP)
                                              Edit everything in config.js; image/video/song guide in IMAGE-PROMPTS.md
+  anaya-rudra/                               3D lake palace wedding invitation (light the diya, function scenes, gallery, venue map, blessings, lantern RSVP)
   meher-aarav/                               Pop-up book wedding invitation (paper-cut lake palace, kirigami mandala, page-turn events, origami RSVP, paper baraat)
   saanvi-vivaan/                             Lavender wedding invitation (3D keepsake box intro, wax-sealed calendar, vellum lift, sunrise-to-night events, RSVP card)
 real-estate/

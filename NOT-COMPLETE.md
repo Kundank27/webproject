@@ -25,7 +25,7 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Where:** `Products/rooh/` on `dev`. Open it with `python -m http.server 8471`, then `http://127.0.0.1:8471/Products/rooh/`. Blender scenes are in `blender/`, all steps in `final.sh` (one render at a time; Blender's Python module `bpy` is needed only to render again, not to work on the site).
 
-**Direction the owner chose:** the palace story with smoke, rose and gold mist, sea and rain between scents, very smooth; the bottle makes its full turn; the ROOH plate is part of the 3D bottle on the front and the back only, never the sides; rain has sound and no sound button; drops on the glass run down. Last page: carved gold doors open into a calm, classy marble palace with the live bottle, always sharp. No full-screen flower fill.
+**Direction the owner chose:** the palace story with smoke, rose and gold mist, sea and rain between scents, very smooth; the bottle makes its full turn; the ROOH plate is part of the 3D bottle on the front and the back only, never the sides; every scent has its own soft sound and there is no sound button (tanpura, coal, birds, temple bells, sea, rain; `TRACK` and `soundMaker` in `main.js`, `rms` sets how loud); the hall behind the bottle stays dark so the bottle stands out (`WT` in `stage.js`); drops on the glass run down. Last page: carved gold doors open into a calm, classy marble palace with the live bottle, always sharp. No full-screen flower fill.
 
 **Left to do**
 1. 4K pictures for the collection: `img/w-*.webp` must be 3840 px wide. If they are smaller, render `cards.py` as in `final.sh`, then `pack3.py cards`. (The last page is already 4K.)

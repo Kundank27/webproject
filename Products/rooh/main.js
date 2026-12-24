@@ -17,7 +17,7 @@ const SC=[
  {k:'kesar',at:6.35,till:7.05,w:3,lq:3,zoom:1.07,smc:[1,.80,.48],dc:[1,.74,.26],ak:'mari',amb:.018,dust:1.4,sm:.32,tx:'gold'},
  {k:'neel',at:8.55,till:9.25,w:4,lq:4,zoom:1.09,smc:[.50,.64,1],dc:[.70,.82,1],ak:'lotus',amb:.016,dust:.9,sm:.22,tx:'sea'},
  {k:'mitti',at:10.75,till:11.55,w:5,lq:5,zoom:1.07,smc:[.66,.92,.86],dc:[.60,.90,.80],ak:'leaf',amb:.018,dust:.15,sm:.26,rain:1,tx:'cloud'},
- {k:'bottle',at:13.1,till:15.2,w:1,lq:0,zoom:1.04,smc:[1,.78,.60],dc:[1,.70,.32],amb:0,dust:.6,ex:1,tx:'smoke',la:.40,ma:0,sm:.5,gr:'dim',nofg:1},
+ {k:'bottle',at:13.1,till:15.2,w:1,lq:0,zoom:1.04,smc:[1,.78,.60],dc:[1,.70,.32],amb:0,dust:.6,ex:1,tx:'smoke',la:.66,ma:0,sm:.5,gr:'dim',nofg:1},
  {k:'ingredients',at:16.7,till:17.5,w:6,lq:0,zoom:1.04,smc:[1,.84,.72],dc:[1,.70,.32],amb:0,dust:.6,bo:0,tx:'gold',sm:.38,gr:'dim'},
  {k:'set',at:19,till:20.7,w:7,lq:0,zoom:1.04,smc:[1,.84,.72],dc:[1,.70,.32],amb:0,dust:1,bo:0,tx:'gold',sm:.34,gr:'dim'}],END=21;
 // ---------- words on top
@@ -98,29 +98,56 @@ const state=(x,o)=>{let i=0;while(i<SC.length-1&&x>=SC[i+1].at)i++;let A=SC[i],B
  S.bo=mix(val(A,'bo',1),val(B,'bo',1),sm((u-.30)/.42));const xb=x>11.6&&x<16.1?win(x,11.9,13.3,15.1,16.0):0;S.bs=mix(1,T?.585:.70,xb)*(1+.07*S.surge)*(1-(1-S.bo)*.12);S.bx=0;S.by=mix(0,T?-.02:.075,xb)+(1-S.bo)*.05;
  S.words=SC.slice(0,6).map((s,j)=>[j,j===i?1-sm((u-.10)/.34):j===i+1?sm((u-.60)/.34):0]);if(u>=1)S.words=[];S.wa=T?(x<1.2?1:0):.95;S.ww=T?[1.02,1]:[.94,.88];S.wy=T?.63:.50;
  S.sm=mix(val(A,'sm',1),val(B,'sm',1),e)*(T?.8:1);S.smc=mx(A.smc,B.smc,e);S.dc=mx(A.dc,B.dc,e);S.dust=mix(A.dust,B.dust,e);{const Q=u<.5?A:B;S.ak=Q.ak;S.amb=(Q.amb||0)*(T?1.5:1)*(u<=0?1:u<.5?1-sm(u/.30):sm((u-.68)/.32))}S.rain=mix(val(A,'rain',0),val(B,'rain',0),e);const ga=GR[A.gr||A.k],gb=GR[B.gr||B.k];S.gsh=mx(ga.sh,gb.sh,e);S.ghi=mx(ga.hi,gb.hi,e);S.gg=mx(ga.g,gb.g,e);if(T){S.gg[0]*=.6;S.gg[1]*=.6}S.gg[0]*=1-.6*S.surge;S.gg[1]+=.25*S.surge;S.cl=[];if(CL[A.k])S.cl.push([CL[A.k],1-sm(u/.30)]);if(u>.5&&CL[B.k])S.cl.push([CL[B.k],sr((u-.58)/.42)]);S.dim=T?0:.42*mix(A.w>5?0:1,B.w>5?0:1,sm((u-.4)/.4));return{S,i,u}};
-// ---------- the sound of the rain: made here, no file, no button. Browsers allow sound only after the first tap or key press
-const rainSound=(()=>{let ac=null,out,src,vol=0,idle=0,building=false;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return()=>{};
- // made in slices of 5 ms, so the page never stops while it is worked out
- const make=function*(){const R=ac.sampleRate,n=R*9|0,b=ac.createBuffer(2,n,R),x=R*.5|0;for(let c=0;c<2;c++){const d=b.getChannelData(c);let lo=0,a0=0,a1=0,a2=0,g=.8,gt=.8;for(let i=0;i<n;i++){const w=Math.random()*2-1;a0=.99765*a0+w*.099;a1=.963*a1+w*.2965;a2=.57*a2+w*1.0527;const pink=(a0+a1+a2+w*.1848)*.11;lo+=(w-lo)*.018;if(i%2048===0){gt=.72+Math.random()*.34;yield}g+=(gt-g)*.00006;d[i]=(pink*.62+lo*.9)*g}
-   // single drops: a tick, then a small falling ring
-   for(let k=0;k<620;k++){yield;const at=Math.random()*(n-R*.12)|0,f=900+Math.random()**2*4200,am=.012+.075*Math.random()**4,de=.004+.016*Math.random(),len=R*de*6|0,sw=.6+Math.random()*.9;for(let i=0;i<len&&at+i<n;i++){const q=i/R;d[at+i]+=Math.sin(6.283*f*q*(1+sw*q*6))*Math.exp(-q/de)*am*Math.min(1,i/12)}}
-   for(let i=0;i<x;i++){const k=i/x;d[i]=d[i]*Math.sqrt(k)+d[n-x+i]*Math.sqrt(1-k)}}
-  src=ac.createBufferSource();src.buffer=b;src.loop=true;src.loopEnd=(n-x)/R;const hp=ac.createBiquadFilter(),lp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=110;lp.type='lowpass';lp.frequency.value=8200;out=ac.createGain();out.gain.value=0;src.connect(hp).connect(lp).connect(out).connect(ac.destination);src.start()},build=()=>{const g=make(),go=()=>{const t=performance.now();while(performance.now()-t<5)if(g.next().done)return;setTimeout(go,10)};go()};
- const wake=()=>{if(!ac){try{ac=new AC}catch{return}}if(ac.state==='suspended'&&vol>.002)ac.resume()};['pointerdown','touchend','click','keydown'].forEach(n=>addEventListener(n,()=>{if(!ac)try{ac=new AC}catch{return}ac.resume();idle=0},{passive:true}));
- wake(); // the sound system takes a moment to start: do it behind the loading screen, not in the middle of the scroll
- document.addEventListener('visibilitychange',()=>{if(ac&&document.hidden)ac.suspend();else wake()});
- const f=(r,dt)=>{const to=document.hidden?0:.42*Math.pow(clamp(r),1.25);vol+=(to-vol)*(1-Math.exp(-dt*2.2));if(r>.02&&!ac)wake();if(!ac)return;if(!out){if(ac.state!=='running'&&r<.02||building)return;building=true;build();return}out.gain.setTargetAtTime(vol,ac.currentTime,.05);if(vol<.002){idle+=dt;if(idle>2&&ac.state==='running')ac.suspend()}else{idle=0;if(ac.state==='suspended')ac.resume()}};
- f.info=()=>({state:ac&&ac.state,ready:!!out,vol});return f})();
+// ---------- the sound of each world: made here, no files, no button. Browsers allow sound only after the first tap or key press
+const TRACK={hero:'raag',oud:'fire',gulab:'birds',kesar:'bells',neel:'sea',mitti:'rain',bottle:'raag',ingredients:'raag',set:'raag'};
+// runs in a worker, so the page never waits for it. len: seconds of the loop, rms: how loud it is kept, bed: steady part, ev: single sounds that wrap round the loop
+const soundMaker=()=>{const rnd=(a,b)=>a+Math.random()*(b-a);
+ const pink=()=>{let a=0,b=0,c=0;return()=>{const w=Math.random()*2-1;a=.99765*a+w*.099;b=.963*b+w*.2965;c=.57*c+w*1.0527;return(a+b+c+w*.1848)*.11}};
+ const low=k=>{let y=0;return x=>y+=(x-y)*k};
+ // one struck or plucked note: partials [ratio, level, decay per second]
+ const note=function(add,R,at,f,parts,am,atk){for(const[r,l,dc]of parts){const w=6.28318*f*r/R;if(w>2.6)continue;const c=2*Math.cos(w),g=Math.exp(-dc/R),N=Math.min(R*11,R*5.5/dc)|0;let y1=0,y2=-Math.sin(w),e=am*l;for(let i=0;i<N;i++){const y=c*y1-y2;y2=y1;y1=y;e*=g;add(at+i,y*e*(i<R*atk*7?1-Math.exp(-i/(R*atk)):1))}}};
+ const DEF={
+  rain:{len:9,rms:.036,bed:R=>{const p=pink(),l=low(.018);let g=.8,gt=.8;return i=>{if(i%2048===0)gt=.72+Math.random()*.34;g+=(gt-g)*.00006;return(p()*.62+l(Math.random()*2-1)*.9)*g}},
+   ev:function(add,R,n){for(let k=0;k<620;k++){const at=rnd(0,n)|0,f=900+Math.random()**2*4200,am=.012+.075*Math.random()**4,de=.004+.016*Math.random(),L=R*de*6|0,sw=.6+Math.random()*.9;for(let i=0;i<L;i++){const q=i/R;add(at+i,Math.sin(6.283*f*q*(1+sw*q*6))*Math.exp(-q/de)*am*Math.min(1,i/12))}}}},
+  // tanpura: Pa, Sa, Sa, low Sa, again and again
+  raag:{len:12,rms:.017,ev:function(add,R,n){const P=[];for(let h=1;h<15;h++)P.push([h*(1+rnd(-.0006,.0006)),(h===1?.8:1)/Math.pow(h,.95)*(h%5===0?1.4:1),.42+h*.085]);for(let k=0;k<8;k++)note(add,R,(k*1.5+rnd(0,.03))*R|0,[103.83,138.59,138.59,69.3][k%4]*(1+rnd(-.0008,.0008)),P,k%4===3?.13:.09,.018)}},
+  // coal: a low breath and small cracks
+  fire:{len:10,rms:.015,bed:()=>{const p=pink(),l=low(.03);let g=.6,gt=.6;return i=>{if(i%1500===0)gt=rnd(.35,1);g+=(gt-g)*.0003;return l(p())*1.5*g+p()*.035}},
+   ev:function(add,R,n){for(let k=0;k<190;k++){const at=rnd(0,n)|0,am=.02+.26*Math.random()**5,de=rnd(.0012,.007),L=R*de*6|0,l=low(rnd(.25,.8));for(let i=0;i<L;i++)add(at+i,l(Math.random()*2-1)*Math.exp(-i/R/de)*am)}}},
+  // garden: a light breeze and a few birds, far away
+  birds:{len:14,rms:.0085,bed:()=>{const p=pink(),l=low(.10);let g=.5,gt=.5;return i=>{if(i%6000===0)gt=rnd(.3,.9);g+=(gt-g)*.00008;return l(p())*.16*g}},
+   ev:function(add,R,n){for(let k=0;k<9;k++){let at=(k+rnd(.1,.8))/9*n|0;const f=rnd(2300,3900),am=rnd(.012,.05),m=2+rnd(0,4)|0,up=Math.random()<.5?1:-1;for(let j=0;j<m;j++){const L=R*rnd(.06,.15)|0,f0=f*rnd(.94,1.08);let ph=0;for(let i=0;i<L;i++){const u=i/L;ph+=6.283*f0*(1+up*.16*Math.sin(u*3.1)+.02*Math.sin(u*40))/R;add(at+i,Math.sin(ph)*Math.sin(3.1416*u)**2*am)}at+=L+R*rnd(.04,.12)|0}}}},
+  // temple bells in the distance, over warm air
+  bells:{len:14,rms:.0095,bed:()=>{const p=pink(),l=low(.04);return()=>l(p())*.07},
+   ev:function(add,R,n){const P=[[.5,.35,.5],[1,1,.55],[1.003,.6,.6],[2.0,.5,.9],[2.76,.32,1.5],[4.1,.14,2.4],[5.4,.09,3.6]];for(const[s,f,a]of[[.4,554.4,.050],[3.3,830.6,.026],[5.9,622.3,.040],[8.6,415.3,.050],[11.2,740,.024]])note(add,R,s*R|0,f,P,a,.004)}},
+  // sea: two slow waves in each loop
+  sea:{len:14,rms:.024,bed:R=>{const p=pink(),a=low(.05),b=low(.35);return i=>{const w=i/R/7%1,s=Math.pow(Math.sin(3.1416*Math.pow(w,.62)),2.4),x=p();return a(x)*(.75+1.1*s)+b(x)*.55*s*s}}}};
+ onmessage=({data:key})=>{const d=DEF[key],R=key==='rain'?44100:22050,n=R*d.len|0,x=R*.5|0,A=[new Float32Array(n),new Float32Array(n)];
+  if(d.bed)for(const o of A){const f=d.bed(R),tail=new Float32Array(x);for(let i=0;i<n+x;i++){const v=f(i);if(i<n)o[i]=v;else tail[i-n]=v}for(let i=0;i<x;i++){const k=i/x;o[i]=o[i]*Math.sqrt(k)+tail[i]*Math.sqrt(1-k)}}
+  // each single sound sits a little to the left or right
+  if(d.ev){let l=1,r=1,la=-9;d.ev((i,v)=>{if(i!==la+1){const p=rnd(.25,.75);l=Math.cos(p*1.5708)*1.414;r=Math.sin(p*1.5708)*1.414}la=i;const j=i%n;A[0][j]+=v*l;A[1][j]+=v*r},R,n)}
+  let s=0,pk=0;for(const o of A)for(let i=0;i<n;i++){s+=o[i]*o[i];pk=Math.max(pk,Math.abs(o[i]))}
+  postMessage({key,R,A,k:Math.min(d.rms/Math.sqrt(s/n/2),.30/pk)},A.map(o=>o.buffer))}};
+const ambience=(()=>{let ac=null,bus,wk=null,idle=0;const AC=window.AudioContext||window.webkitAudioContext;if(!AC||!window.Worker)return()=>{};const T={};for(const k of ['raag','fire','birds','bells','sea','rain'])T[k]={v:0};
+ const start=()=>{if(ac)return;try{ac=new AC}catch{return}const hp=ac.createBiquadFilter(),lp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=60;lp.type='lowpass';lp.frequency.value=8200;bus=ac.createGain();bus.connect(hp).connect(lp).connect(ac.destination)};
+ start(); // the sound system takes a moment to start: do it behind the loading screen, not in the middle of the scroll
+ const ask=()=>{if(wk)return;wk=true;try{const u=URL.createObjectURL(new Blob([`(${soundMaker})()`],{type:'text/javascript'}));wk=new Worker(u);wk.onmessage=({data:{key,R,A,k}})=>{const d=T[key],b=ac.createBuffer(2,A[0].length,R);A.forEach((o,c)=>b.copyToChannel(o,c));d.k=k;d.g=ac.createGain();d.g.gain.value=0;d.g.connect(bus);const q=ac.createBufferSource();q.buffer=b;q.loop=true;q.connect(d.g);q.start();if(Object.values(T).every(x=>x.g)){wk.terminate();URL.revokeObjectURL(u)}};for(const k in T)wk.postMessage(k)}catch(e){console.warn(e)}};
+ ['pointerdown','touchend','click','keydown'].forEach(n=>addEventListener(n,()=>{start();if(ac&&!document.hidden)ac.resume();idle=0},{passive:true}));
+ document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else ac.resume()});
+ const f=(to,dt)=>{if(!ac)return;ask();let any=0;for(const k in T){const d=T[k],w=clamp(to[k]||0);d.v+=(w-d.v)*(1-Math.exp(-dt*1.8));any=Math.max(any,d.v,w);if(d.g)d.g.gain.setTargetAtTime(d.v*d.k,ac.currentTime,.06)}
+  if(any<.003){idle+=dt;if(idle>2&&ac.state==='running')ac.suspend()}else if(idle){idle=0;if(ac.state==='suspended')ac.resume()}};
+ f.info=()=>({state:ac&&ac.state,tracks:Object.fromEntries(Object.entries(T).map(([k,d])=>[k,{ready:!!d.g,v:+d.v.toFixed(2),k:d.k&&+d.k.toFixed(2)}]))});return f})();
+const heard=(i,u,g)=>{const o={};if(g>=END+.4){o.raag=.45;return o}const put=(s,k)=>{if(!s||k<=0)return;const n=TRACK[s.k];o[n]=Math.max(o[n]||0,k*(SC.indexOf(s)>5?.7:1))};put(SC[i],1-sm(u/.62));put(SC[i+1],sm((u-.38)/.62));return o};
 // ---------- run
 const veil=$('#veil');let stage=null,cur=0,vel=0,px=0,py=0,mx_=0,my=0,time=0,last=0,slow=0,cnt=0,shown=-1,navk='';
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx_=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
 const step=dt=>{time+=dt;const g=scrollY/vh(),tg=Math.min(g,END);const p=cur;cur=still?tg:cur+(tg-cur)*(1-Math.exp(-dt*3.6));if(Math.abs(tg-cur)<1e-4)cur=tg;vel+=((cur-p)/Math.max(dt,.001)-vel)*Math.min(1,dt*6);px+=(mx_-px)*(1-Math.exp(-dt*3));py+=(my-py)*(1-Math.exp(-dt*3));
- const{S,i,u}=state(cur,{px,py,t:time,v:vel});rainSound(g<END?S.rain:0,dt);if(g<END+1.1){const r=stage.draw(S,dt);$('#shade').style.opacity=(.3+.7*sm(clamp(Math.abs(S.ph)*1.6-.5))).toFixed(3);if(cur>12.4&&cur<15.6){const W=innerWidth,H=stage.H/stage.W*innerWidth,uy=r.bh/2.89,Y=[.955,.83,.60,.638,.30],O=[1.36,1.36,.86,.09,0],T=tall(),hw=[.05,.33,.24,.14,.50];PT.forEach((el,k)=>{const e=clamp(S.ex*1.6-.5-k*.1),y=(r.base-r.bh*Y[k]-O[k]*uy)*H,x=r.cx*W,half=(T&&k===4?.36:hw[k])*r.bw*W+(T?24:100);el.style.opacity=e;el.style.top=y+'px';if(k%2||k===4){el.style.left=x+half+'px';el.style.right='auto'}else{el.style.right=W-x+half+'px';el.style.left='auto'}el.style.setProperty('--l',(T?18:80)+'px')})}}
+ const{S,i,u}=state(cur,{px,py,t:time,v:vel});ambience(heard(i,u,g),dt);if(g<END+1.1){const r=stage.draw(S,dt);$('#shade').style.opacity=(.3+.7*sm(clamp(Math.abs(S.ph)*1.6-.5))).toFixed(3);if(cur>12.4&&cur<15.6){const W=innerWidth,H=stage.H/stage.W*innerWidth,uy=r.bh/2.89,Y=[.955,.83,.60,.638,.30],O=[1.36,1.36,.86,.09,0],T=tall(),hw=[.05,.33,.24,.14,.50];PT.forEach((el,k)=>{const e=clamp(S.ex*1.6-.5-k*.1),y=(r.base-r.bh*Y[k]-O[k]*uy)*H,x=r.cx*W,half=(T&&k===4?.36:hw[k])*r.bw*W+(T?24:100);el.style.opacity=e;el.style.top=y+'px';if(k%2||k===4){el.style.left=x+half+'px';el.style.right='auto'}else{el.style.right=W-x+half+'px';el.style.left='auto'}el.style.setProperty('--l',(T?18:80)+'px')})}}
  for(const q of pan){const o=win(cur,...q.w);if(o===q.o)continue;q.o=o;q.s.style.opacity=o;q.s.style.visibility=o>.01?'visible':'hidden';if(!q.s.classList.contains('parts'))q.c.forEach((c,k)=>{if(!c.matches('.hint,.tc'))c.style.transform=`translate3d(0,${((cur<(q.w[1]+q.w[2])/2?1:-1)*(1-o)*(46+k*22)).toFixed(1)}px,0)`})}
  root.classList.toggle('past',g>END+.6);const nk=cur<1?'home':cur<12?'scents':cur<15.8?'bottle':cur<17.9?'ingredients':g<END+.1?'set':$('#blend').getBoundingClientRect().top<innerHeight*.5&&$('#blend').getBoundingClientRect().bottom>innerHeight*.3?'blend':'collection';if(nk!==navk){navk=nk;$$('#menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+nk))}const d=u>.5?i+1:i;if(d!==shown){shown=d;$$('#dots li').forEach((l,k)=>l.classList.toggle('on',k===d-1))}$('#dots').style.opacity=cur>1&&cur<12?1:0;$('#dots').style.pointerEvents=cur>1&&cur<12?'':'none'};
 const loop=n=>{const raw=Math.max(0,n-last),dt=Math.min(.05,raw/1000);last=n;if(!window.__hold){step(dt);blendStep(dt);finStep(dt);drift()}if(raw<250){slow+=raw;if(++cnt===80){if(slow/cnt>27&&scrollY<(END+1)*vh())stage.lower();slow=cnt=0}}requestAnimationFrame(loop)};
 const oneTall=lite&&innerWidth<innerHeight*.62;addEventListener('orientationchange',()=>{if(oneTall)setTimeout(()=>location.reload(),200)});
-window.__rooh={rainSound,blendStep,finStep,F,drift,at:(x,n=30)=>{root.style.scrollBehavior='auto';scrollTo(0,x*vh());cur=x;for(let i=0;i<n;i++){step(.03);cur=x}},get stage(){return stage},get cur(){return cur}};
+window.__rooh={ambience,blendStep,finStep,F,drift,at:(x,n=30)=>{root.style.scrollBehavior='auto';scrollTo(0,x*vh());cur=x;for(let i=0;i<n;i++){step(.03);cur=x}},get stage(){return stage},get cur(){return cur}};
 (async()=>{try{stage=await RoohStage($('#gl'),{lite,still,titles:[['RO','OH',lite?.15:.115],...C.perfumes.map(p=>[...p.split,.138,.60])],onProgress:p=>veil.style.setProperty('--p',p*100+'%')});if('scrollRestoration'in history&&!location.hash)cur=scrollY/vh();else cur=scrollY/vh();addEventListener('resize',()=>stage.size());
  $('#gl').addEventListener('webglcontextlost',e=>{e.preventDefault();location.reload()});step(.016);veil.classList.add('off');last=performance.now();requestAnimationFrame(loop)}
  catch(e){console.warn(e);root.classList.add('flat');veil.classList.add('off');const f=()=>{const g=Math.min(scrollY/vh(),END),{i,u}=state(g,{px:0,py:0,t:0,v:0}),k=u>.5?i+1:i;$('#gl').style.background=`url(img/${k<1?'w-hero':k<6?'w-'+C.perfumes[k-1].id:k===6?'w-hero':k===7?'ing':'five'}.webp) center/cover no-repeat #0a0503`;pan.forEach(q=>{const o=win(g,...q.w);q.s.style.opacity=o;q.s.style.visibility=o>.01?'visible':'hidden'})};addEventListener('scroll',f,{passive:true});f()}})();

@@ -16,6 +16,7 @@
 | FORMA (gym) | [kairo-webs.github.io/gym/forma](https://kairo-webs.github.io/gym/forma/) |
 | KINETIC (gym) | [kairo-webs.github.io/gym/kinetic](https://kairo-webs.github.io/gym/kinetic/) |
 | Radhakrishnam (wedding planner) | [kairo-webs.github.io/wedding/radhakrishnam-event-planner](https://kairo-webs.github.io/wedding/radhakrishnam-event-planner/) |
+| Shubh (wedding planner) | [kairo-webs.github.io/wedding/shubh](https://kairo-webs.github.io/wedding/shubh/) |
 | Vishal & Shrashti (wedding invite) | [kairo-webs.github.io/wedding/vishal-shrashti](https://kairo-webs.github.io/wedding/vishal-shrashti/) |
 | Anaya & Rudra (wedding invite) | [kairo-webs.github.io/wedding/anaya-rudra](https://kairo-webs.github.io/wedding/anaya-rudra/) |
 | Meher & Aarav (wedding invite) | [kairo-webs.github.io/wedding/meher-aarav](https://kairo-webs.github.io/wedding/meher-aarav/) |
@@ -37,6 +38,7 @@ wedding/
   radhakrishnam-event-planner/               Wedding planner site
     index.html, style.css, script.js         Main "Leela" site (diya + curtain intro, jharokha zoom, rasm yatra, rangoli, shagun envelopes)
     assets/img/                              Its photos (credits.json lists the Wikimedia Commons ones)
+  shubh/                                     Wedding planner site with a swipe stage (one scene per function, price planner, film). Text and prices in js/data.js
   vishal-shrashti/                           Bright pastel wedding invitation (envelope-opening film, scratch-to-reveal date, countdown, shloka invitation page, RSVP)
                                              Edit everything in config.js; image/video/song guide in IMAGE-PROMPTS.md
   anaya-rudra/                               3D lake palace wedding invitation (light the diya, function scenes, gallery, venue map, blessings, lantern RSVP)

@@ -10,7 +10,7 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ## 1. Shubh: add Reception, the sixth function
 
-**Where:** `wedding/shubh/` on `dev`. A wedding planner site with a swipe stage. Haldi, Mehendi, Sangeet, Baraat and Pheras work. Reception's text, colours and price are written, but its picture was never made because the computer ran out of memory. It needs a computer with 16 GB of RAM; the 8 GB laptop cannot do it.
+**Where:** `wedding/shubh/`. The site is live with five functions (not yet tried on a real phone). Add Reception on `dev`, then ask the owner before it goes to `main`. A wedding planner site with a swipe stage. Haldi, Mehendi, Sangeet, Baraat and Pheras work. Reception's text, colours and price are written, but its picture was never made because the computer ran out of memory. It needs a computer with 16 GB of RAM; the 8 GB laptop cannot do it.
 
 **Left to do**
 1. Make the pictures: `make.py tools\ai-images\prompts\shubh.json h-reception b-reception` (commands in `tools/README.md`).
@@ -21,11 +21,7 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Check:** six dots on the stage, the cake is not cut off on a phone, and the chooser shows six cards on one row on a computer.
 
-## 2. Shubh: owner's review, then live
-
-The owner has not yet said whether Shubh is at the level they want. Show it, make their changes, and only after their OK follow "To go live" in `CLAUDE.md`. Not yet tried on a real phone.
-
-## 3. ROOH perfume site
+## 2. ROOH perfume site
 
 **Where:** `Products/rooh/` on `dev`. Open it with `python -m http.server 8471`, then `http://127.0.0.1:8471/Products/rooh/`. Blender scenes are in `blender/`, all steps in `final.sh` (one render at a time; Blender's Python module `bpy` is needed only to render again, not to work on the site).
 
@@ -37,7 +33,7 @@ The owner has not yet said whether Shubh is at the level they want. Show it, mak
 3. The owner's review. They still have to give the real WhatsApp number, prices and reviews (the reviews are marked samples).
 4. `Products/rooh-3d-landing/` and `Products/rooh-website/` are the two versions ROOH was merged from. Ask the owner before deleting them.
 
-## 4. Parked: start only when the owner asks
+## 3. Parked: start only when the owner asks
 
 - `landing/` on `wip/home`: KAIRO's own 3D landing page. Two centrepieces (a liquid blob and a camera lens) were rejected. Agree on a new one with pictures first.
 - `product/vera/` and `product/rooh-3d/` on `wip/home`: older perfume tries, both rejected. The owner still wants two more perfume moods one day: quiet Paris luxury, and bold single colours.

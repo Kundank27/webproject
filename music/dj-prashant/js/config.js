@@ -26,7 +26,7 @@ export const ARTIST = {
     { n: 32, s: '+', l: 'Wedding venues' },
     { n: 93, s: 'K+', l: 'Views on YouTube' }
   ],
-  // Instagram numbers, shown in the Reels section and on the tape under the hero.
+  // Instagram numbers, shown in the Reels section.
   // views: total reel views (e.g. '1.2M'); leave '' to hide it. Followers/posts as of Dec 2026.
   instagram: { handle: '@djprashant_djp', url: 'https://www.instagram.com/djprashant_djp/', followers: '2,357', posts: '249', views: '' },
   socials: [

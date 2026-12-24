@@ -30,18 +30,10 @@ function render() {
   $('#bkPhone').textContent = ARTIST.phone; $('#bkPhone').href = tel;
   $('#bkEmail').textContent = ARTIST.email; $('#bkEmail').href = 'mailto:' + ARTIST.email;
 
-  // the tapes: genres on the red one (every other word outlined, a spinning record between),
-  // his residencies and reach on the dark one running the other way
+  // the tape: genres, every other word outlined, a spinning record between
   const vinyl = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="#160204"/><circle cx="12" cy="12" r="8.6" fill="none" stroke="#45090e" stroke-width=".7"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="#45090e" stroke-width=".7"/><circle cx="12" cy="12" r="3.6" fill="#fff"/><path d="M12 8.4a3.6 3.6 0 0 1 3.6 3.6" stroke="#e3131d" stroke-width="1.4" fill="none"/><circle cx="12" cy="12" r="1" fill="#160204"/></svg>';
   const tk = GENRES.map((g, i) => `<span class="${i % 2 ? 'o' : ''}">${g}</span><i>${vinyl}</i>`).join('');
   $('#tkTrack').innerHTML = tk + tk + tk;
-  const reach = [
-    ...RESIDENCIES.map(r => `<b>Resident</b>${r.club} \u00b7 ${r.city}`),
-    '<b>Weddings</b>Jaipur \u00b7 Udaipur \u00b7 Goa \u00b7 Hua Hin',
-    `<b>Instagram</b>${ARTIST.instagram.followers} followers`
-  ];
-  const tb = reach.map(t => `<span>${t}</span><i></i>`).join('');
-  $('#tkBack').innerHTML = tb + tb + tb;
 
   $('#bio').innerHTML = ARTIST.bio.map(p => `<p>${p}</p>`).join('');
   $('#quote').textContent = `\u201c${ARTIST.quote}\u201d`;
@@ -309,17 +301,14 @@ function scrollFx(hero) {
   ScrollTrigger.create({ trigger: '#book', start: 'top 75%', end: 'max', onToggle: s => document.body.classList.toggle('at-book', s.isActive) });
   gsap.to('.hero-copy', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 25%', scrub: true } });
 
-  // the tapes run opposite ways and speed up with the scroll (and the kick, while a set plays)
-  const tkTrack = $('#tkTrack'), tkBack = $('#tkBack'); let tkX = 0, tbX = null, tkV = 0;
+  // the tape speeds up with the scroll (and the kick, while a set plays)
+  const tkTrack = $('#tkTrack'); let tkX = 0, tkV = 0;
   lenis.on('scroll', ({ velocity }) => { tkV = velocity; });
   gsap.ticker.add(() => {
     const boost = Math.min(12, Math.abs(tkV) * 0.35);
     tkX -= 0.6 + boost + Player.level() * 2;
     const w = tkTrack.scrollWidth / 3; if (-tkX > w) tkX += w;
     tkTrack.style.transform = `translate3d(${tkX}px,0,0)`;
-    const wb = tkBack.scrollWidth / 3; if (tbX === null) tbX = -wb;
-    tbX += 0.4 + boost * 0.6; if (tbX > 0) tbX -= wb;
-    tkBack.style.transform = `translate3d(${tbX}px,0,0)`;
   });
 
   $$('.split').forEach(el => gsap.from($$('.w > span', el), { yPercent: 115, duration: 1.1, stagger: 0.05, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 86%' } }));

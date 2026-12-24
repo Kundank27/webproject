@@ -115,7 +115,7 @@ body.no-gl .hero { background: radial-gradient(ellipse at 50% 60%, #7a0610, #120
 .hero-hud b { font-weight: 500; color: var(--soft); }
 .scroll-cue { display: none; }
 
-/* ---------- tapes: two crossed strips under the hero ---------- */
+/* ---------- tape: the red strip under the hero ---------- */
 .tapes { position: relative; z-index: 3; height: 150px; margin: -78px 0 -34px; pointer-events: none; }
 .tape { position: absolute; left: -4%; width: 108%; top: 50%; overflow: hidden; }
 .tape-track { display: flex; align-items: center; width: max-content; will-change: transform; }
@@ -126,11 +126,6 @@ body.no-gl .hero { background: radial-gradient(ellipse at 50% 60%, #7a0610, #120
 .tape-front i { width: clamp(22px, 2.3vw, 30px); aspect-ratio: 1; flex: none; display: block; }
 .tape-front i svg { width: 100%; height: 100%; display: block; animation: spin 3.2s linear infinite; }
 body.playing .tape-front i svg { animation-duration: 1s; }
-.tape-back { z-index: 1; background: #0e0506; padding: 11px 0; transform: translateY(-50%) rotate(2.8deg); border-block: 1px solid rgba(255, 60, 70, .38); }
-.tape-back .tape-track { gap: 22px; }
-.tape-back span { font: 500 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: var(--soft); }
-.tape-back span b { font-weight: 500; color: var(--red2); margin-right: .6em; }
-.tape-back i { width: 5px; height: 5px; border-radius: 50%; background: var(--red); flex: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- sections ---------- */
@@ -449,10 +444,7 @@ body.in-hero .wa-fab, body.at-book .wa-fab { transform: translateY(120px); opaci
   .tape-front span { font-size: 20px; }
   .tape-front .tape-track { gap: 16px; }
   .tape-front i { width: 20px; }
-  .tape-back { padding: 8px 0; transform: translateY(-50%) rotate(7deg); }
   .tape-front { transform: translateY(-50%) rotate(-3.5deg); }
-  .tape-back span { font-size: 10px; letter-spacing: .14em; }
-  .tape-back .tape-track { gap: 14px; }
   .about-top { grid-template-columns: 1fr; }
   .looks { margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); }
   .look figcaption { font-size: 9px; left: 16%; bottom: 10px; letter-spacing: .08em; }

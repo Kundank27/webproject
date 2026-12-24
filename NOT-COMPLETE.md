@@ -10,7 +10,7 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ## 1. Shubh: add Reception, the sixth function
 
-**Where:** `wedding/shubh/` on `dev`. A wedding planner site with a swipe stage. Haldi, Mehendi, Sangeet, Baraat and Pheras work. Reception's text, colours and price are written, but its picture was never made because the computer ran out of memory.
+**Where:** `wedding/shubh/` on `dev`. A wedding planner site with a swipe stage. Haldi, Mehendi, Sangeet, Baraat and Pheras work. Reception's text, colours and price are written, but its picture was never made because the computer ran out of memory. It needs a computer with 16 GB of RAM; the 8 GB laptop cannot do it.
 
 **Left to do**
 1. Make the pictures: `make.py tools\ai-images\prompts\shubh.json h-reception b-reception` (commands in `tools/README.md`).
@@ -33,7 +33,7 @@ The owner has not yet said whether Shubh is at the level they want. Show it, mak
 
 **Left to do**
 1. 4K pictures for the collection: `img/w-*.webp` must be 3840 px wide. If they are smaller, render `cards.py` as in `final.sh`, then `pack3.py cards`. (The last page is already 4K.)
-2. Measure smoothness on a normal laptop and a phone. The owner does not want a slow site.
+2. Measure smoothness on a real phone. Measured on an i3 laptop with Intel graphics: 60 fps almost everywhere, and the stop in the middle of the scroll (rain sound) is fixed. Still there on a first visit: one stop of 0.15 to 0.18 s just before the Blend Table, when its bottle (`RoohBottle` in `stage.js`) prepares its shaders. The owner does not want a slow site.
 3. The owner's review. They still have to give the real WhatsApp number, prices and reviews (the reviews are marked samples).
 4. `Products/rooh-3d-landing/` and `Products/rooh-website/` are the two versions ROOH was merged from. Ask the owner before deleting them.
 

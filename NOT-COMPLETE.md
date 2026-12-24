@@ -33,6 +33,20 @@ To carry on from any computer, open the repo in Claude Code and paste:
 3. The owner's review. They still have to give the real WhatsApp number, prices and reviews (the reviews are marked samples).
 4. `Products/rooh-3d-landing/` and `Products/rooh-website/` are the two versions ROOH was merged from. Ask the owner before deleting them.
 
-## 3. Parked: start only when the owner asks
+## 3. Hotel Celebrations, Mandawa
+
+**Where:** `hotel/celebrations-mandawa/` on `dev`. **The owner said: do not make it live.** Open `http://127.0.0.1:8471/hotel/celebrations-mandawa/`. A real hotel, so nothing is invented: the facts come from its Instagram (`hotelcelebrationsmandawa`), its flyer there and its Agoda page.
+
+**How it works:** `house.js` lights the hotel's own front photo again (dusk, night, lamps, fireworks); `main.js` moves the camera with the scroll and runs the "Who is coming?" planner; `config.js` holds what the hotel may want to change. In the front photo the electric wires were removed and two closed doors were opened by photo editing.
+
+**Left to do**
+1. The owner's review.
+2. The contact numbers. They are left out because this repo is public. The hotel shows them on its Instagram flyer. With the hotel's OK put them in `people` in `config.js`; the WhatsApp button and the phone list then use them. Until then WhatsApp opens with the message ready and the guest picks the contact.
+3. Ask the hotel: may its photos be used; is it 7 rooms (flyer, used on the site) or 4 bedrooms (Agoda); are Wi-Fi and the 11 am to 6 pm check-in (both from Agoda) right. Better photos of the Deluxe and Twin rooms would help, the present ones are only about 530 px wide.
+4. Try it on a real phone. Measured only in a desktop browser: 58 fps, short stops up to 0.15 s near the town photos.
+
+**Check:** `node tools/check/check.js hotel/celebrations-mandawa`.
+
+## 4. Parked: start only when the owner asks
 
 - `product/vera/` and `product/rooh-3d/` on `wip/home`: older perfume tries, both rejected. The owner still wants two more perfume moods one day: quiet Paris luxury, and bold single colours.

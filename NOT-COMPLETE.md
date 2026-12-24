@@ -1,0 +1,39 @@
+# Not complete
+
+Unfinished work only. **When a task is finished, delete it from this file in the same commit.** Follow `CLAUDE.md`.
+
+To carry on from any computer, open the repo in Claude Code and paste:
+
+> Read CLAUDE.md and NOT-COMPLETE.md. Switch to the dev branch, install the tools if this computer does not have them, then do the first task. Show me the result on a local link before anything goes live.
+
+---
+
+## 1. Shubh: add Reception, the sixth function
+
+**Where:** `wedding/shubh/` on `dev`. A wedding planner site with a swipe stage. Haldi, Mehendi, Sangeet, Baraat and Pheras work. Reception's text, colours and price are written, but its picture was never made because the computer ran out of memory.
+
+**Left to do**
+1. Make the pictures: `make.py tools\ai-images\prompts\shubh.json h-reception b-reception` (commands in `tools/README.md`).
+2. Cut them out: `cut.py hero tools\out\h-reception.png wedding\shubh\img\h-reception`, then `cut.py pieces tools\out\b-reception.png wedding\shubh\img\s-reception`. Look at each piece and delete the bad ones.
+3. In `wedding/shubh/img/bits.json` add `"reception": ["s-reception-0", ...]` with the good pieces.
+4. In `wedding/shubh/js/data.js` take `wait: true` off Reception, and remove the `wait` filter and its comment.
+5. In `wedding/shubh/js/main.js` the Reception photo in the "real weddings" list has empty strings for the cut-out's width and position. Give it values like the others (`'30%', '-8%'`).
+
+**Check:** six dots on the stage, the cake is not cut off on a phone, and the chooser shows six cards on one row on a computer.
+
+## 2. Shubh: owner's review, then live
+
+The owner has not yet said whether Shubh is at the level they want. Show it, make their changes, and only after their OK follow "To go live" in `CLAUDE.md`. Not yet tried on a real phone.
+
+## 3. ROOH perfume site
+
+**Where:** branch `wip/rooh`, folder `Products/rooh/` (Blender scenes in `blender/`, steps in `final.sh`). Work in progress, not reviewed as finished.
+
+**Direction the owner chose:** the palace story with smoke, sea and rain between scents, very smooth; the bottle makes its full turn; the ROOH plate shows on all four sides; the last page is carved gold doors opening into a marble palace. No full-screen flower fill. Run one Blender render at a time.
+
+**Next:** open it, ask the owner what still feels wrong, then finish and merge into `dev`.
+
+## 4. Parked: start only when the owner asks
+
+- `landing/` on `wip/home`: KAIRO's own 3D landing page. Two centrepieces (a liquid blob and a camera lens) were rejected. Agree on a new one with pictures first.
+- `product/vera/` and `product/rooh-3d/` on `wip/home`: older perfume tries, both rejected. The owner still wants two more perfume moods one day: quiet Paris luxury, and bold single colours.

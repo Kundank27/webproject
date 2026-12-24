@@ -1,0 +1,5 @@
+numpy>=2
+pillow>=11
+scipy>=1.14
+onnxruntime>=1.20
+opencv-python-headless>=4.10

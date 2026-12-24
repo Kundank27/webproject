@@ -1,0 +1,29 @@
+# Tools
+
+Everything here is free and runs on your own computer. Needs Windows; the image maker also needs a graphics card with about 4 GB of memory, 16 GB of RAM and 7 GB of disk.
+
+## Install (new computer)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\setup.ps1
+```
+
+Run it again any time: it skips what is already installed. `-NoImageAI` leaves out the 6.5 GB image maker. The models go to an `ai-studio` folder next to this repo, or to the folder in the `AI_STUDIO` environment variable.
+
+| Tool | What it does | Command |
+|---|---|---|
+| Image maker | Makes product-style pictures from text with Z-Image-Turbo (Apache 2.0), about 3 minutes each on a GTX 1650 | `tools\.venv\Scripts\python tools\ai-images\make.py tools\ai-images\prompts\shubh.json h-reception` |
+| Cut-out | Removes the background, saves WebP | `tools\.venv\Scripts\python tools\ai-images\cut.py hero tools\out\h-reception.png wedding\shubh\img\h-reception` |
+| Site checker | Opens a site at five sizes, reports script errors, missing files, sideways scroll and broken pictures, saves screenshots | `node tools\check\check.js wedding/shubh` |
+
+To look at a site: `python -m http.server 8471` in the repo folder, then open `http://127.0.0.1:8471/wedding/shubh/`.
+
+## Good to know
+
+- **Memory:** on the first computer, every finished image run kept about 4.4 GB of memory until a restart. `make.py` stops by itself when less than 8 GB is free. Restart, run the same command, and it carries on.
+- Close heavy programs before making pictures. Do not run two at once, and do not run Blender at the same time.
+- **Prompt that works for cut-outs:** describe one object, then add "high-end commercial product photography, seen from slightly above at a three-quarter angle, whole object fully inside the frame, isolated on a plain seamless light grey background, no text, no people".
+- Pale objects on a pale stand: use `cut.py stand` instead of `hero`.
+- Hugging Face Spaces (Z-Image-Turbo, FLUX.1-schnell) make the same quality online, but only two or three pictures a day without an account.
+- Free video: none found that is free, has no watermark and allows business use. Mixkit clips marked "Free License" are fine; "Restricted" ones are not.
+- Higgsfield connects to Claude but needs a paid plan.

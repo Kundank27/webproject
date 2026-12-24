@@ -32,7 +32,7 @@ The owner has not yet said whether Shubh is at the level they want. Show it, mak
 **Direction the owner chose:** the palace story with smoke, rose and gold mist, sea and rain between scents, very smooth; the bottle makes its full turn; the ROOH plate is part of the 3D bottle on the front and the back only, never the sides; rain has sound and no sound button; drops on the glass run down. Last page: carved gold doors open into a calm, classy marble palace with the live bottle, always sharp. No full-screen flower fill.
 
 **Left to do**
-1. 4K pictures: `img/hall.webp` and `img/m/hall.webp` (last page) and `img/w-*.webp` (the collection) must be 3840 px wide, the phone palace 1440. If they are smaller, render `mahal.py` and `cards.py` as in `final.sh`, then `pack3.py mahal` and `pack3.py cards`.
+1. 4K pictures for the collection: `img/w-*.webp` must be 3840 px wide. If they are smaller, render `cards.py` as in `final.sh`, then `pack3.py cards`. (The last page is already 4K.)
 2. Measure smoothness on a normal laptop and a phone. The owner does not want a slow site.
 3. The owner's review. They still have to give the real WhatsApp number, prices and reviews (the reviews are marked samples).
 4. `Products/rooh-3d-landing/` and `Products/rooh-website/` are the two versions ROOH was merged from. Ask the owner before deleting them.

@@ -98,37 +98,32 @@ const state=(x,o)=>{let i=0;while(i<SC.length-1&&x>=SC[i+1].at)i++;let A=SC[i],B
  S.bo=mix(val(A,'bo',1),val(B,'bo',1),sm((u-.30)/.42));const xb=x>11.6&&x<16.1?win(x,11.9,13.3,15.1,16.0):0;S.bs=mix(1,T?.585:.70,xb)*(1+.07*S.surge)*(1-(1-S.bo)*.12);S.bx=0;S.by=mix(0,T?-.02:.075,xb)+(1-S.bo)*.05;
  S.words=SC.slice(0,6).map((s,j)=>[j,j===i?1-sm((u-.10)/.34):j===i+1?sm((u-.60)/.34):0]);if(u>=1)S.words=[];S.wa=T?(x<1.2?1:0):.95;S.ww=T?[1.02,1]:[.94,.88];S.wy=T?.63:.50;
  S.sm=mix(val(A,'sm',1),val(B,'sm',1),e)*(T?.8:1);S.smc=mx(A.smc,B.smc,e);S.dc=mx(A.dc,B.dc,e);S.dust=mix(A.dust,B.dust,e);{const Q=u<.5?A:B;S.ak=Q.ak;S.amb=(Q.amb||0)*(T?1.5:1)*(u<=0?1:u<.5?1-sm(u/.30):sm((u-.68)/.32))}S.rain=mix(val(A,'rain',0),val(B,'rain',0),e);const ga=GR[A.gr||A.k],gb=GR[B.gr||B.k];S.gsh=mx(ga.sh,gb.sh,e);S.ghi=mx(ga.hi,gb.hi,e);S.gg=mx(ga.g,gb.g,e);if(T){S.gg[0]*=.6;S.gg[1]*=.6}S.gg[0]*=1-.6*S.surge;S.gg[1]+=.25*S.surge;S.cl=[];if(CL[A.k])S.cl.push([CL[A.k],1-sm(u/.30)]);if(u>.5&&CL[B.k])S.cl.push([CL[B.k],sr((u-.58)/.42)]);S.dim=T?0:.42*mix(A.w>5?0:1,B.w>5?0:1,sm((u-.4)/.4));return{S,i,u}};
-// ---------- the sound of each world: made here, no files, no button. Browsers allow sound only after the first tap or key press
-const TRACK={hero:'raag',oud:'fire',gulab:'birds',kesar:'bells',neel:'sea',mitti:'rain',bottle:'raag',ingredients:'raag',set:'raag'};
+// ---------- the sound of nature, only while a scent is on screen: made here, no files, no button. Browsers allow sound only after the first tap or key press
+const TRACK={oud:'fire',gulab:'birds',kesar:'wind',neel:'sea',mitti:'rain'};
 // runs in a worker, so the page never waits for it. len: seconds of the loop, rms: how loud it is kept, bed: steady part, ev: single sounds that wrap round the loop
 const soundMaker=()=>{const rnd=(a,b)=>a+Math.random()*(b-a);
  const pink=()=>{let a=0,b=0,c=0;return()=>{const w=Math.random()*2-1;a=.99765*a+w*.099;b=.963*b+w*.2965;c=.57*c+w*1.0527;return(a+b+c+w*.1848)*.11}};
  const low=k=>{let y=0;return x=>y+=(x-y)*k};
- // one struck or plucked note: partials [ratio, level, decay per second]
- const note=function(add,R,at,f,parts,am,atk){for(const[r,l,dc]of parts){const w=6.28318*f*r/R;if(w>2.6)continue;const c=2*Math.cos(w),g=Math.exp(-dc/R),N=Math.min(R*11,R*5.5/dc)|0;let y1=0,y2=-Math.sin(w),e=am*l;for(let i=0;i<N;i++){const y=c*y1-y2;y2=y1;y1=y;e*=g;add(at+i,y*e*(i<R*atk*7?1-Math.exp(-i/(R*atk)):1))}}};
  const DEF={
-  rain:{len:9,rms:.036,bed:R=>{const p=pink(),l=low(.018);let g=.8,gt=.8;return i=>{if(i%2048===0)gt=.72+Math.random()*.34;g+=(gt-g)*.00006;return(p()*.62+l(Math.random()*2-1)*.9)*g}},
+  rain:{len:9,rms:.022,bed:R=>{const p=pink(),l=low(.018);let g=.8,gt=.8;return i=>{if(i%2048===0)gt=.72+Math.random()*.34;g+=(gt-g)*.00006;return(p()*.62+l(Math.random()*2-1)*.9)*g}},
    ev:function(add,R,n){for(let k=0;k<620;k++){const at=rnd(0,n)|0,f=900+Math.random()**2*4200,am=.012+.075*Math.random()**4,de=.004+.016*Math.random(),L=R*de*6|0,sw=.6+Math.random()*.9;for(let i=0;i<L;i++){const q=i/R;add(at+i,Math.sin(6.283*f*q*(1+sw*q*6))*Math.exp(-q/de)*am*Math.min(1,i/12))}}}},
-  // tanpura: Pa, Sa, Sa, low Sa, again and again
-  raag:{len:12,rms:.017,ev:function(add,R,n){const P=[];for(let h=1;h<15;h++)P.push([h*(1+rnd(-.0006,.0006)),(h===1?.8:1)/Math.pow(h,.95)*(h%5===0?1.4:1),.42+h*.085]);for(let k=0;k<8;k++)note(add,R,(k*1.5+rnd(0,.03))*R|0,[103.83,138.59,138.59,69.3][k%4]*(1+rnd(-.0008,.0008)),P,k%4===3?.13:.09,.018)}},
   // coal: a low breath and small cracks
-  fire:{len:10,rms:.015,bed:()=>{const p=pink(),l=low(.03);let g=.6,gt=.6;return i=>{if(i%1500===0)gt=rnd(.35,1);g+=(gt-g)*.0003;return l(p())*1.5*g+p()*.035}},
+  fire:{len:10,rms:.011,bed:()=>{const p=pink(),l=low(.03);let g=.6,gt=.6;return i=>{if(i%1500===0)gt=rnd(.35,1);g+=(gt-g)*.0003;return l(p())*1.5*g+p()*.035}},
    ev:function(add,R,n){for(let k=0;k<190;k++){const at=rnd(0,n)|0,am=.02+.26*Math.random()**5,de=rnd(.0012,.007),L=R*de*6|0,l=low(rnd(.25,.8));for(let i=0;i<L;i++)add(at+i,l(Math.random()*2-1)*Math.exp(-i/R/de)*am)}}},
   // garden: a light breeze and a few birds, far away
-  birds:{len:14,rms:.0085,bed:()=>{const p=pink(),l=low(.10);let g=.5,gt=.5;return i=>{if(i%6000===0)gt=rnd(.3,.9);g+=(gt-g)*.00008;return l(p())*.16*g}},
+  birds:{len:14,rms:.0065,bed:()=>{const p=pink(),l=low(.10);let g=.5,gt=.5;return i=>{if(i%6000===0)gt=rnd(.3,.9);g+=(gt-g)*.00008;return l(p())*.16*g}},
    ev:function(add,R,n){for(let k=0;k<9;k++){let at=(k+rnd(.1,.8))/9*n|0;const f=rnd(2300,3900),am=rnd(.012,.05),m=2+rnd(0,4)|0,up=Math.random()<.5?1:-1;for(let j=0;j<m;j++){const L=R*rnd(.06,.15)|0,f0=f*rnd(.94,1.08);let ph=0;for(let i=0;i<L;i++){const u=i/L;ph+=6.283*f0*(1+up*.16*Math.sin(u*3.1)+.02*Math.sin(u*40))/R;add(at+i,Math.sin(ph)*Math.sin(3.1416*u)**2*am)}at+=L+R*rnd(.04,.12)|0}}}},
-  // temple bells in the distance, over warm air
-  bells:{len:14,rms:.0095,bed:()=>{const p=pink(),l=low(.04);return()=>l(p())*.07},
-   ev:function(add,R,n){const P=[[.5,.35,.5],[1,1,.55],[1.003,.6,.6],[2.0,.5,.9],[2.76,.32,1.5],[4.1,.14,2.4],[5.4,.09,3.6]];for(const[s,f,a]of[[.4,554.4,.050],[3.3,830.6,.026],[5.9,622.3,.040],[8.6,415.3,.050],[11.2,740,.024]])note(add,R,s*R|0,f,P,a,.004)}},
+  // saffron field: slow wind and dry leaves
+  wind:{len:14,rms:.010,bed:R=>{const p=pink(),a=low(.035),h=low(.45);let g=.5,gt=.5,q=0;return i=>{if(i%9000===0)gt=rnd(.15,1);g+=(gt-g)*.00007;if(i%700===0)q=Math.random();const x=p();return a(x)*1.5*g+(h(x)-x*.12)*.22*g*g*(.5+q*.5)}}},
   // sea: two slow waves in each loop
-  sea:{len:14,rms:.024,bed:R=>{const p=pink(),a=low(.05),b=low(.35);return i=>{const w=i/R/7%1,s=Math.pow(Math.sin(3.1416*Math.pow(w,.62)),2.4),x=p();return a(x)*(.75+1.1*s)+b(x)*.55*s*s}}}};
+  sea:{len:14,rms:.015,bed:R=>{const p=pink(),a=low(.05),b=low(.35);return i=>{const w=i/R/7%1,s=Math.pow(Math.sin(3.1416*Math.pow(w,.62)),2.4),x=p();return a(x)*(.75+1.1*s)+b(x)*.55*s*s}}}};
  onmessage=({data:key})=>{const d=DEF[key],R=key==='rain'?44100:22050,n=R*d.len|0,x=R*.5|0,A=[new Float32Array(n),new Float32Array(n)];
   if(d.bed)for(const o of A){const f=d.bed(R),tail=new Float32Array(x);for(let i=0;i<n+x;i++){const v=f(i);if(i<n)o[i]=v;else tail[i-n]=v}for(let i=0;i<x;i++){const k=i/x;o[i]=o[i]*Math.sqrt(k)+tail[i]*Math.sqrt(1-k)}}
   // each single sound sits a little to the left or right
   if(d.ev){let l=1,r=1,la=-9;d.ev((i,v)=>{if(i!==la+1){const p=rnd(.25,.75);l=Math.cos(p*1.5708)*1.414;r=Math.sin(p*1.5708)*1.414}la=i;const j=i%n;A[0][j]+=v*l;A[1][j]+=v*r},R,n)}
   let s=0,pk=0;for(const o of A)for(let i=0;i<n;i++){s+=o[i]*o[i];pk=Math.max(pk,Math.abs(o[i]))}
   postMessage({key,R,A,k:Math.min(d.rms/Math.sqrt(s/n/2),.30/pk)},A.map(o=>o.buffer))}};
-const ambience=(()=>{let ac=null,bus,wk=null,idle=0;const AC=window.AudioContext||window.webkitAudioContext;if(!AC||!window.Worker)return()=>{};const T={};for(const k of ['raag','fire','birds','bells','sea','rain'])T[k]={v:0};
+const ambience=(()=>{let ac=null,bus,wk=null,idle=0;const AC=window.AudioContext||window.webkitAudioContext;if(!AC||!window.Worker)return()=>{};const T={};for(const k of ['fire','birds','wind','sea','rain'])T[k]={v:0};
  const start=()=>{if(ac)return;try{ac=new AC}catch{return}const hp=ac.createBiquadFilter(),lp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=60;lp.type='lowpass';lp.frequency.value=8200;bus=ac.createGain();bus.connect(hp).connect(lp).connect(ac.destination)};
  start(); // the sound system takes a moment to start: do it behind the loading screen, not in the middle of the scroll
  const ask=()=>{if(wk)return;wk=true;try{const u=URL.createObjectURL(new Blob([`(${soundMaker})()`],{type:'text/javascript'}));wk=new Worker(u);wk.onmessage=({data:{key,R,A,k}})=>{const d=T[key],b=ac.createBuffer(2,A[0].length,R);A.forEach((o,c)=>b.copyToChannel(o,c));d.k=k;d.g=ac.createGain();d.g.gain.value=0;d.g.connect(bus);const q=ac.createBufferSource();q.buffer=b;q.loop=true;q.connect(d.g);q.start();if(Object.values(T).every(x=>x.g)){wk.terminate();URL.revokeObjectURL(u)}};for(const k in T)wk.postMessage(k)}catch(e){console.warn(e)}};
@@ -137,7 +132,7 @@ const ambience=(()=>{let ac=null,bus,wk=null,idle=0;const AC=window.AudioContext
  const f=(to,dt)=>{if(!ac)return;ask();let any=0;for(const k in T){const d=T[k],w=clamp(to[k]||0);d.v+=(w-d.v)*(1-Math.exp(-dt*1.8));any=Math.max(any,d.v,w);if(d.g)d.g.gain.setTargetAtTime(d.v*d.k,ac.currentTime,.06)}
   if(any<.003){idle+=dt;if(idle>2&&ac.state==='running')ac.suspend()}else if(idle){idle=0;if(ac.state==='suspended')ac.resume()}};
  f.info=()=>({state:ac&&ac.state,tracks:Object.fromEntries(Object.entries(T).map(([k,d])=>[k,{ready:!!d.g,v:+d.v.toFixed(2),k:d.k&&+d.k.toFixed(2)}]))});return f})();
-const heard=(i,u,g)=>{const o={};if(g>=END+.4){o.raag=.45;return o}const put=(s,k)=>{if(!s||k<=0)return;const n=TRACK[s.k];o[n]=Math.max(o[n]||0,k*(SC.indexOf(s)>5?.7:1))};put(SC[i],1-sm(u/.62));put(SC[i+1],sm((u-.38)/.62));return o};
+const heard=(i,u,g)=>{const o={};if(g>=END)return o;const put=(s,k)=>{const n=s&&TRACK[s.k];if(n&&k>0)o[n]=k};put(SC[i],1-sm(u/.62));put(SC[i+1],sm((u-.38)/.62));return o};
 // ---------- run
 const veil=$('#veil');let stage=null,cur=0,vel=0,px=0,py=0,mx_=0,my=0,time=0,last=0,slow=0,cnt=0,shown=-1,navk='';
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx_=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});

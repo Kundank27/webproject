@@ -35,5 +35,4 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ## 3. Parked: start only when the owner asks
 
-- `landing/` on `wip/home`: KAIRO's own 3D landing page. Two centrepieces (a liquid blob and a camera lens) were rejected. Agree on a new one with pictures first.
 - `product/vera/` and `product/rooh-3d/` on `wip/home`: older perfume tries, both rejected. The owner still wants two more perfume moods one day: quiet Paris luxury, and bold single colours.

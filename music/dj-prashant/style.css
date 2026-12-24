@@ -113,7 +113,6 @@ body.no-gl .hero { background: radial-gradient(ellipse at 50% 60%, #7a0610, #120
 .hero-hud > div:first-child { margin-right: auto; }
 .hero-hud small { color: var(--red2); text-transform: uppercase; letter-spacing: .16em; font-size: 10px; }
 .hero-hud b { font-weight: 500; color: var(--soft); }
-.scroll-cue { display: none; }
 
 /* ---------- tape: the red strip under the hero ---------- */
 .tapes { position: relative; z-index: 3; height: 150px; margin: -78px 0 -34px; pointer-events: none; }
@@ -195,7 +194,6 @@ body.playing .trk.on .eqm { display: flex; }
 .trk .tt small { color: var(--mute); font-size: 12px; margin-top: 3px; line-height: 1.35; }
 .trk .tt small em { font-style: normal; color: var(--red2); font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
 .trk .du { font-size: 12px; color: var(--soft); text-align: right; }
-.trk .vw { display: none; }
 .trk .dl { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--soft); font-size: 17px; transition: background .3s, color .3s; }
 .trk a.dl { border: 1px solid var(--line); }
 .trk a.dl:hover { background: #fff; color: #000; }

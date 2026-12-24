@@ -23,7 +23,12 @@
 Demo websites grouped by industry. The root `index.html` is the portfolio page that links to each one.
 
 ```
-index.html                                   Showroom home: 3D thumbnail wall, hover index, horizontal device showroom
+index.html                                   Home page: tilted wall, index by industry, showroom, industries, how it works, wedding offer, pricing, questions, contact
+privacy.html, terms.html                     Privacy policy and terms of service (payment, cancellation, refunds)
+assets/site.css, assets/site.js              Styles and script for home and policy pages; the SITES list is in site.js
+assets/phones/                               390x844 phone screenshots of every demo, named after its folder
+assets/fonts/                                Syne + Instrument Serif (main headings), Unbounded + Imperial Script (newer sections), Inter Tight (text); OFL licences
+assets/lenis.min.js                          Smooth scrolling (Lenis 1.1.13, MIT)
 assets/thumbs/                               Screenshots used on the portfolio page
 invitations/
   christmas-new-year/                        Christmas & New Year party invite (snow-globe intro, advent doors, Christmas Express, Secret Santa, midnight countdown). Edit config.js
@@ -55,8 +60,8 @@ gym/
 
 ## Adding a new website
 1. Put it in `<category>/<website-name>/` with its own `index.html`.
-2. Save a 1200×750 screenshot in `assets/thumbs/`.
-3. Add an entry to the `SITES` list in the root `index.html` (and to `TYPES` if it is a new industry).
+2. Save a 1200×750 screenshot in `assets/thumbs/` and a 390×844 phone screenshot in `assets/phones/<website-name>.jpg`.
+3. Add an entry to the `SITES` list in `assets/site.js` (and to `TYPES` if it is a new industry), and to the `<noscript>` list in `index.html`.
 
 All brand names, prices and contact details are demo content.
 

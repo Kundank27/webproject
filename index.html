@@ -7,7 +7,7 @@
   <meta name="description" content="KAIRO designs premium animated websites for weddings, restaurants, salons, clinics & gyms. Wedding invite ₹1,499 in 48 hrs, business sites from ₹2,999." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://kairo-webs.github.io/" />
-  <meta name="theme-color" content="#0b0b0c" />
+  <meta name="theme-color" content="#0e0e10" />
   <link rel="icon" type="image/png" href="assets/brand/kairo-icon.png" />
   <link rel="apple-touch-icon" href="assets/brand/kairo-icon.png" />
   <meta property="og:type" content="website" />
@@ -24,332 +24,31 @@
   <meta name="twitter:description" content="Wedding invite website ₹1,499 in 48 hrs. Business websites from ₹2,999." />
   <meta name="twitter:image" content="https://kairo-webs.github.io/assets/brand/og-cover.jpg" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "KAIRO", "alternateName": "KAIRO Webs", "description": "KAIRO designs premium animated websites for weddings, restaurants, salons, clinics & gyms. Wedding invite ₹1,499 in 48 hrs, business sites from ₹2,999.", "url": "https://kairo-webs.github.io/", "logo": "https://kairo-webs.github.io/assets/brand/kairo-logo.png", "image": "https://kairo-webs.github.io/assets/brand/og-cover.jpg", "telephone": "+91-9829183843", "areaServed": {"@type": "Country", "name": "India"}, "priceRange": "₹1,499 – ₹14,999+", "sameAs": ["https://www.instagram.com/kairo_webs/"], "contactPoint": {"@type": "ContactPoint", "telephone": "+91-9829183843", "contactType": "sales", "availableLanguage": ["English", "Hindi"]}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Website packages", "itemListElement": [{"@type": "Offer", "name": "Wedding invite website + free video invitation", "price": "1499", "priceCurrency": "INR"}, {"@type": "Offer", "name": "Starter website", "price": "2999", "priceCurrency": "INR"}, {"@type": "Offer", "name": "Business website", "price": "6999", "priceCurrency": "INR"}, {"@type": "Offer", "name": "Premium website", "price": "14999", "priceCurrency": "INR"}]}}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0b0b0c; --bg2: #141416; --line: rgba(240,236,228,.1); --ivory: #f0ece4; --muted: rgba(240,236,228,.55);
-      --acc: #e8c27a;
-      --disp: "Syne", system-ui, sans-serif; --sans: "Inter Tight", system-ui, sans-serif; --serif: "Instrument Serif", Georgia, serif;
-      --ease: cubic-bezier(.22,1,.36,1); --pad: clamp(20px, 4.5vw, 72px);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { overflow-x: clip; }
-    body { background: var(--bg); color: var(--ivory); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-    body.wait { overflow: hidden; }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--acc); transition: color .6s; }
-    .lbl { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
-
-    /* loader */
-    #ld { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: grid; place-items: center; }
-    #ld .n { font-family: var(--disp); font-weight: 800; font-size: clamp(90px, 18vw, 260px); line-height: 1; letter-spacing: -.04em; }
-    #ld .n small { font-size: .2em; vertical-align: top; color: var(--acc); margin-left: .1em; }
-    #ld .bar { position: absolute; left: var(--pad); right: var(--pad); bottom: 50px; height: 1px; background: var(--line); }
-    #ld .bar i { position: absolute; inset: 0; background: var(--acc); transform: scaleX(0); transform-origin: left; }
-    #ld .t { position: absolute; left: var(--pad); bottom: 66px; }
-    #ld .brand { position: absolute; left: var(--pad); top: 26px; height: 24px; width: auto; }
-    .logo img { height: 26px; width: auto; display: block; }
-    .cta__logo { display: block; width: min(560px, 82vw); height: auto; margin: 110px auto 0; opacity: .92; }
-
-    /* nav */
-    .nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--pad); mix-blend-mode: difference; }
-    .logo { font-family: var(--disp); font-weight: 700; font-size: 20px; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
-    .logo i { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: pulse 2s infinite; }
-    @keyframes pulse { 50% { transform: scale(.55); } }
-    .nav__links { display: flex; gap: 30px; font-size: 13px; }
-    .nav__links a { opacity: .8; } .nav__links a:hover { opacity: 1; }
-    .nav__cta { font-size: 13px; font-weight: 500; padding: 11px 20px; border-radius: 99px; border: 1px solid #fff; }
-
-    /* hero */
-    .hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; display: flex; align-items: flex-end; }
-    .wall { position: absolute; inset: -30% -20% -30% 18%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; transform: perspective(1600px) rotateX(24deg) rotateY(-14deg) rotateZ(10deg); transform-origin: 50% 50%; }
-    .wall__col { display: flex; flex-direction: column; gap: 18px; animation: up 46s linear infinite; }
-    .wall__col:nth-child(2n) { animation-name: down; animation-duration: 54s; }
-    .wall__col:nth-child(3) { animation-duration: 60s; }
-    @keyframes up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
-    @keyframes down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
-    .wall a { display: block; aspect-ratio: 16/10; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); transition: transform .5s var(--ease), border-color .4s; }
-    .wall a:hover { transform: scale(1.06); border-color: var(--acc); }
-    .hero__fade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--bg) 0%, rgba(11,11,12,.92) 30%, rgba(11,11,12,.3) 62%, rgba(11,11,12,.55) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 35%, transparent 80%, rgba(11,11,12,.7) 100%); }
-    .hero__in { position: relative; z-index: 2; padding: 0 var(--pad) clamp(40px, 8vh, 90px); width: 100%; pointer-events: none; }
-    .hero__in a { pointer-events: auto; }
-    .hero h1 { font-family: var(--disp); font-weight: 800; font-size: clamp(54px, 9.4vw, 168px); line-height: .9; letter-spacing: -.045em; max-width: 11ch; }
-    .hero h1 .l { display: block; overflow: hidden; }
-    .hero h1 .l > span { display: inline-block; transform: translateY(105%); transition: transform 1.3s var(--ease); }
-    .go .hero h1 .l > span { transform: none; }
-    .hero h1 em { font-size: 1.08em; letter-spacing: -.02em; }
-    .hero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-top: 34px; flex-wrap: wrap; }
-    .hero__row p { max-width: 380px; color: var(--muted); line-height: 1.7; font-size: 15px; }
-    .nums { display: flex; gap: clamp(24px, 4vw, 60px); }
-    .nums b { display: block; font-family: var(--disp); font-weight: 700; font-size: clamp(38px, 4vw, 60px); letter-spacing: -.04em; line-height: 1; }
-    .nums span { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--acc); }
-    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); transition-delay: var(--d, 0s); }
-    .go .fade-up, .fade-up.in { opacity: 1; transform: none; }
-
-
-    /* index list */
-    .idx { padding: clamp(90px, 12vw, 170px) var(--pad) clamp(60px, 8vw, 110px); }
-    .sec-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 44px; }
-    .sec-top h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(44px, 7vw, 120px); letter-spacing: -.045em; line-height: .92; }
-    .sec-top p { max-width: 340px; color: var(--muted); line-height: 1.7; font-size: 15px; }
-    .rows { border-top: 1px solid var(--line); }
-    .row { position: relative; display: grid; grid-template-columns: 70px 1.3fr 1fr 1.2fr 40px; align-items: center; gap: 20px; padding: 30px 0; border-bottom: 1px solid var(--line); overflow: hidden; }
-    .row::before { content: ""; position: absolute; inset: 0; background: var(--c); transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--ease); z-index: -1; opacity: .12; }
-    .row:hover::before { transform: scaleY(1); }
-    .row__no { font-family: var(--disp); font-size: 14px; color: var(--muted); }
-    .row__name { font-family: var(--disp); font-weight: 700; font-size: clamp(28px, 3.4vw, 54px); letter-spacing: -.035em; line-height: 1; transition: transform .6s var(--ease), color .4s; }
-    .row:hover .row__name { transform: translateX(16px); color: var(--c); }
-    .row__cat { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-    .row__sig { font-size: 14px; color: var(--muted); line-height: 1.5; }
-    .row__arr { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .4s, color .4s, transform .5s var(--ease), border-color .4s; }
-    .row:hover .row__arr { background: var(--c); border-color: var(--c); color: #111; transform: rotate(-45deg); }
-    /* grouped index */
-    .grp { scroll-margin-top: 90px; }
-    .grp__head { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); color: inherit; font: inherit; text-align: left; cursor: pointer; }
-    .grp__head .row__arr { font-size: 20px; line-height: 1; }
-    .grp.open .grp__head .row__arr { background: var(--c); border-color: var(--c); color: #111; transform: rotate(45deg); }
-    .grp.open .grp__head .row__name { color: var(--c); }
-    .grp__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s var(--ease); }
-    .grp.open .grp__body { grid-template-rows: 1fr; }
-    .grp__in { overflow: hidden; min-height: 0; }
-    .sub { position: relative; display: grid; grid-template-columns: 130px 1.3fr 1fr 1.2fr 40px; align-items: center; gap: 20px; padding: 16px 0 16px 90px; border-bottom: 1px dashed var(--line); transition: background .4s; }
-    .sub:hover { background: color-mix(in srgb, var(--c) 8%, transparent); }
-    .sub__thumb { aspect-ratio: 16/10; border-radius: 8px; overflow: hidden; }
-    .sub__thumb img { transition: transform .8s var(--ease); }
-    .sub:hover .sub__thumb img { transform: scale(1.06); }
-    .sub .row__name { font-size: clamp(20px, 2vw, 30px); }
-    .sub:hover .row__name { transform: translateX(10px); color: var(--c); }
-    .sub:hover .row__arr { background: var(--c); border-color: var(--c); color: #111; transform: rotate(-45deg); }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
-    @media (max-width: 760px) { .pills { gap: 6px; margin: 10px 0 4px; } .pills button { font-size: 12px; padding: 7px 12px; } }
-    .pills button { background: none; border: 1px solid var(--line); color: var(--muted); font: inherit; font-size: 13px; padding: 9px 16px; border-radius: 99px; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
-    .pills button:hover { border-color: var(--c); color: var(--ink, #fff); }
-    .pills button.on { background: var(--c); border-color: var(--c); color: #111; font-weight: 600; }
-    .slide .dev, .slide__fade { transition: opacity .25s, translate .25s; }
-    .slide.swap .dev, .slide.swap .slide__fade { opacity: 0; translate: 0 12px; }
-    .peek { position: fixed; left: 0; top: 0; z-index: 40; width: 380px; aspect-ratio: 16/10; border-radius: 14px; overflow: hidden; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.6) rotate(-6deg); transition: opacity .35s, transform .5s var(--ease); box-shadow: 0 40px 80px -20px rgba(0,0,0,.9); }
-    .peek.on { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-3deg); }
-    .peek img { position: absolute; inset: 0; transition: opacity .3s; }
-
-    /* showroom (horizontal) */
-    .show { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
-    .show__head { position: absolute; z-index: 3; top: 92px; left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; align-items: center; }
-    .show__head h2 { font-family: var(--disp); font-weight: 700; font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -.03em; }
-    .show__prog { display: flex; align-items: center; gap: 14px; font-family: var(--disp); font-size: 14px; }
-    .show__prog .bar { width: min(220px, 30vw); height: 2px; background: var(--line); position: relative; }
-    .show__prog .bar i { position: absolute; inset: 0; background: var(--acc); transform: scaleX(0); transform-origin: left; }
-    .show__track { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; cursor: grab; }
-    .show__track::-webkit-scrollbar { display: none; }
-    .show__track.drag { scroll-snap-type: none; cursor: grabbing; user-select: none; }
-    .show__track.drag a { pointer-events: none; }
-    .slide { scroll-snap-align: start; scroll-snap-stop: always; }
-    .show__ctl { display: flex; align-items: center; gap: 18px; }
-    .show__arr { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: rgba(11,11,12,.5); color: var(--ivory); font-size: 18px; cursor: pointer; display: grid; place-items: center; transition: background .3s, border-color .3s, color .3s, opacity .3s; }
-    .show__arr:hover:not(:disabled) { background: var(--acc); border-color: var(--acc); color: #111; }
-    .show__arr:disabled { opacity: .3; cursor: default; }
-    .show__hint { position: absolute; z-index: 3; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); pointer-events: none; transition: opacity .5s; }
-    .show__hint.off { opacity: 0; }
-    .show__hint i { display: inline-block; font-style: normal; color: var(--acc); animation: hintx 1.4s ease-in-out infinite; }
-    @keyframes hintx { 0%,100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
-    .laptop, .phone, .slide__big { will-change: transform; }
-    .slide { position: relative; flex: none; width: 100vw; height: 100%; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(30px, 5vw, 90px); padding: 150px var(--pad) 60px; }
-    .slide::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 30% 55%, color-mix(in srgb, var(--c) 26%, transparent), transparent 55%); }
-    .slide__big { position: absolute; right: -2vw; bottom: -4vw; font-family: var(--disp); font-weight: 800; font-size: clamp(140px, 24vw, 400px); letter-spacing: -.06em; line-height: .8; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--c) 40%, transparent); pointer-events: none; }
-    .dev { position: relative; display: block; height: min(62vh, 560px); perspective: 1400px; }
-    .laptop { position: absolute; left: 0; top: 4%; width: 86%; }
-    .laptop__scr { position: relative; aspect-ratio: 16/10; border-radius: 14px 14px 0 0; border: 10px solid #1d1d20; border-bottom-width: 14px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px #2c2c30; }
-    .laptop__scr img { object-position: top; transform: scale(1.12); }
-    .laptop__base { height: 14px; margin: 0 -7%; border-radius: 0 0 16px 16px; background: linear-gradient(#3a3a3f, #1b1b1e); position: relative; }
-    .laptop__base::after { content: ""; position: absolute; left: 42%; right: 42%; top: 0; height: 5px; border-radius: 0 0 6px 6px; background: #111; }
-    .phone { position: absolute; right: 0; bottom: 0; width: 25%; aspect-ratio: 9/19; border-radius: 30px; border: 7px solid #1d1d20; overflow: hidden; background: #000; box-shadow: 0 0 0 1px #2c2c30, 0 40px 60px -20px rgba(0,0,0,.9); }
-    .phone::before { content: ""; position: absolute; top: 7px; left: 50%; width: 34%; height: 14px; margin-left: -17%; border-radius: 10px; background: #000; z-index: 2; }
-    .phone img { object-position: var(--pp, 30%) 0; }
-    .slide__no { font-family: var(--disp); font-size: 14px; color: var(--c); }
-    .slide h3 { font-family: var(--disp); font-weight: 800; font-size: clamp(42px, 5.2vw, 90px); letter-spacing: -.045em; line-height: .92; margin: 14px 0 8px; }
-    .slide__where { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-    .slide p { color: var(--muted); line-height: 1.75; font-size: 15px; margin: 22px 0 22px; max-width: 440px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
-    .tags span { font-size: 12px; padding: 7px 13px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); color: color-mix(in srgb, var(--c) 70%, #fff); }
-    .btn { display: inline-flex; align-items: center; gap: 12px; padding: 17px 28px; border-radius: 99px; background: var(--c, var(--acc)); color: #111; font-weight: 600; font-size: 14px; transition: transform .4s var(--ease), box-shadow .4s; }
-    .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 40px -12px var(--c, var(--acc)); }
-    .btn i { font-style: normal; transition: transform .4s var(--ease); }
-    .btn:hover i { transform: translateX(4px); }
-
-    /* industries */
-    .inds { padding: clamp(90px, 12vw, 170px) var(--pad); }
-    .ind-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .ind { position: relative; border: 1px solid var(--line); border-radius: 18px; padding: 26px; min-height: 230px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transition: border-color .4s, transform .5s var(--ease); }
-    .ind:hover { border-color: var(--c, var(--acc)); transform: translateY(-6px); }
-    .ind b { font-family: var(--disp); font-weight: 700; font-size: 30px; letter-spacing: -.03em; line-height: 1; }
-    .ind small { font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
-    .ind span { font-family: var(--disp); font-size: 14px; color: var(--c, var(--acc)); }
-    .ind img { position: absolute; inset: 0; opacity: .32; transition: opacity .6s, transform 1s var(--ease); transform: scale(1.1); z-index: -1; filter: brightness(.35); }
-    .ind:hover img { opacity: 1; transform: scale(1); filter: brightness(.45); }
-    .ind::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(11,11,12,.85), transparent 70%); }
-    .ind--soon { border-style: dashed; }
-    .ind--soon b { color: var(--muted); }
-
-
-    /* WhatsApp */
-    .wa-ico svg, .wa-float svg { width: 1.25em; height: 1.25em; display: block; }
-    .btn--wa { background: #25d366; color: #0b2614; }
-    .btn--wa:hover { box-shadow: 0 16px 40px -12px #25d366; }
-    .wa-float { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 90; display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 99px; background: #25d366; color: #0b2614; font-weight: 600; font-size: 14px; box-shadow: 0 14px 34px -10px rgba(37,211,102,.7), 0 4px 14px rgba(0,0,0,.4); transition: transform .4s var(--ease), opacity .5s; }
-    .wa-float svg { width: 30px; height: 30px; }
-    .wa-float span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .5s var(--ease), margin .5s var(--ease); }
-    .wa-float:hover { transform: translateY(-3px); } .wa-float:hover span { max-width: 160px; margin-right: 6px; }
-    .wa-float::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid #25d366; animation: waPing 2.4s var(--ease) infinite; pointer-events: none; }
-    @keyframes waPing { 0% { transform: scale(1); opacity: .8; } 80%, 100% { transform: scale(1.45); opacity: 0; } }
-    body.wait .wa-float { opacity: 0; pointer-events: none; }
-
-    /* wedding offer */
-    .wed { position: relative; padding: clamp(90px, 12vw, 170px) var(--pad); overflow: hidden; --w: #f2a7bd; }
-    .wed::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 50% at 80% 30%, rgba(214,51,108,.22), transparent 70%), radial-gradient(50% 40% at 10% 90%, rgba(232,176,74,.14), transparent 70%); }
-    .wed__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(30px, 6vw, 100px); align-items: center; }
-    .wed__badge { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 99px; border: 1px solid rgba(242,167,189,.4); background: rgba(242,167,189,.08); color: var(--w); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
-    .wed__badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--w); animation: pulse 1.6s infinite; }
-    .wed h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(42px, 6.2vw, 104px); letter-spacing: -.045em; line-height: .92; margin: 26px 0 22px; }
-    .wed h2 em { color: var(--w); }
-    .wed__lead { color: var(--muted); line-height: 1.75; max-width: 520px; font-size: 16px; }
-    .wed__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-    .wed__ctas .btn--ghost { --c: var(--w); }
-    .wed__vis { position: relative; display: flex; justify-content: center; }
-    .wed__phone { position: relative; width: min(300px, 70vw); aspect-ratio: 9/19; border-radius: 40px; padding: 10px; background: #1b1b1e; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 60px 100px -30px rgba(214,51,108,.45), 0 30px 60px -20px rgba(0,0,0,.9); transform: rotate(4deg); }
-    .wed__phone img { border-radius: 30px; object-position: top; }
-    .wed__phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 30%; height: 18px; margin-left: -15%; border-radius: 10px; background: #000; z-index: 2; }
-    .wed__chip { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 16px; background: rgba(20,20,22,.88); border: 1px solid var(--line); backdrop-filter: blur(10px); font-size: 13px; box-shadow: 0 20px 40px -15px rgba(0,0,0,.8); }
-    .wed__chip b { font-family: var(--disp); color: var(--w); }
-    .wed__chip--a { left: 0; top: 18%; } .wed__chip--b { right: 0; bottom: 16%; }
-    .wed__play { width: 30px; height: 30px; border-radius: 50%; background: var(--w); color: #111; display: grid; place-items: center; font-size: 11px; }
-    .cmp { margin-top: clamp(60px, 8vw, 110px); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: rgba(255,255,255,.02); }
-    .cmp__title { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; padding: 28px clamp(18px, 3vw, 36px); border-bottom: 1px solid var(--line); }
-    .cmp__title h3 { font-family: var(--disp); font-weight: 700; font-size: clamp(24px, 2.6vw, 38px); letter-spacing: -.03em; }
-    .cmp__title p { color: var(--muted); font-size: 14px; max-width: 360px; line-height: 1.6; }
-    .cmp table { width: 100%; border-collapse: collapse; font-size: 15px; }
-    .cmp th, .cmp td { padding: 16px clamp(14px, 3vw, 36px); text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
-    .cmp tr:last-child td { border-bottom: 0; }
-    .cmp th { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
-    .cmp th:last-child, .cmp td:last-child { background: rgba(242,167,189,.07); }
-    .cmp th:last-child { color: var(--w); }
-    .cmp td:first-child { color: var(--ivory); }
-    .cmp td:nth-child(2) { color: var(--muted); }
-    .cmp td:last-child { font-weight: 600; }
-    .cmp .y { color: #6fdc9c; margin-right: 8px; } .cmp .n { color: #ff7b7b; margin-right: 8px; }
-
-
-    .wcard { margin-top: 34px; max-width: 600px; border-radius: 22px; padding: 26px 28px 28px; border: 1px solid rgba(242,167,189,.3); background: linear-gradient(135deg, rgba(242,167,189,.09), rgba(232,194,122,.05) 60%, rgba(255,255,255,.015)); position: relative; }
-    .wcard::before { content: ""; position: absolute; inset: 7px; border-radius: 16px; border: 1px dashed rgba(232,194,122,.22); pointer-events: none; }
-    .wcard__top { display: flex; justify-content: space-between; gap: 22px 30px; flex-wrap: wrap; align-items: flex-end; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid rgba(242,167,189,.18); }
-    .wcard__lbl { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--w); }
-    .wcard__amt { font-family: var(--serif); font-size: clamp(64px, 7vw, 92px); line-height: .95; margin: 6px 0 4px; background: linear-gradient(100deg, #f7d9a0, #e8c27a 45%, #f2a7bd); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
-    .wcard__amt span { font-family: var(--sans); font-weight: 300; font-size: .5em; vertical-align: .55em; margin-right: .06em; }
-    .wcard__sub { font-size: 13px; color: var(--muted); }
-    .wcard__deal { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 7px 13px; border-radius: 99px; border: 1px dashed rgba(232,194,122,.55); background: rgba(232,194,122,.08); font-size: 12.5px; color: #f7d9a0; }
-    .wcard__deal b { color: var(--w); font-weight: 600; }
-    .wcard__list { list-style: none; display: grid; gap: 10px; font-size: 14.5px; color: rgba(240,236,228,.88); }
-    .wcard__list li { display: flex; gap: 10px; align-items: baseline; }
-    .wcard__list b { color: #e8c27a; font-size: 11px; }
-    .wcard__list em { color: var(--w); font-size: 1.15em; }
-    .btn--rani { background: linear-gradient(100deg, #d6336c, #e8578a); color: #fff; }
-    .btn--rani:hover { box-shadow: 0 16px 40px -12px #d6336c; }
-    .btn--rani .wa-ico { opacity: .9; }
-    /* pricing */
-    .price { padding: clamp(90px, 12vw, 170px) var(--pad) 0; }
-    .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
-    .plan { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 24px; padding: clamp(24px, 2.6vw, 36px); background: rgba(255,255,255,.02); transition: transform .5s var(--ease), border-color .4s; }
-    .plan:hover { transform: translateY(-6px); border-color: rgba(232,194,122,.45); }
-    .plan--hot { border-color: rgba(232,194,122,.6); background: linear-gradient(180deg, rgba(232,194,122,.12), rgba(232,194,122,.02) 60%); }
-    .plan__tag { position: absolute; top: -13px; left: 28px; padding: 6px 14px; border-radius: 99px; background: #e8c27a; color: #111; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-    .plan h3 { font-family: var(--disp); font-weight: 700; font-size: 26px; letter-spacing: -.02em; }
-    .plan__for { color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.5; min-height: 42px; }
-    .plan__from { margin-top: 26px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
-    .plan__amt { font-family: var(--disp); font-weight: 800; font-size: clamp(46px, 4.6vw, 66px); letter-spacing: -.05em; line-height: 1; margin: 6px 0 4px; }
-    .plan__days { font-size: 13px; color: #e8c27a; }
-    .plan ul { list-style: none; margin: 26px 0 30px; display: grid; gap: 12px; flex: 1; }
-    .plan li { display: flex; gap: 12px; font-size: 14.5px; line-height: 1.5; color: rgba(240,236,228,.85); }
-    .plan li::before { content: "✓"; color: #e8c27a; flex: none; }
-    .plan .btn { justify-content: center; }
-    .plan:not(.plan--hot) .btn { background: transparent; color: var(--ivory); box-shadow: inset 0 0 0 1px var(--line); }
-    .plan:not(.plan--hot) .btn:hover { box-shadow: inset 0 0 0 1px #e8c27a; }
-    .price__note { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 22px; padding: 20px 26px; border-radius: 18px; border: 1px dashed rgba(242,167,189,.4); font-size: 14px; color: var(--muted); }
-    .price__note a { color: #f2a7bd; font-weight: 600; }
-    .price__fine { margin-top: 16px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
-    /* cta */
-    .cta { padding: clamp(100px, 14vw, 200px) var(--pad) 40px; text-align: center; position: relative; overflow: hidden; }
-    .cta h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(60px, 13vw, 240px); letter-spacing: -.06em; line-height: .85; }
-    .cta p { color: var(--muted); max-width: 440px; margin: 30px auto 40px; line-height: 1.7; }
-    .cta .btn { padding: 22px 40px; font-size: 15px; }
-    .cta__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-    .btn--ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px var(--c, var(--acc)); }
-    .foot a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); } .foot a:hover { color: var(--ink, inherit); }
-    .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 120px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-
-    @media (max-width: 900px) {
-      .nav__links { display: none; }
-      .wall { inset: -20% -60% -20% -10%; opacity: .55; }
-      .hero__fade { background: linear-gradient(0deg, var(--bg) 8%, rgba(11,11,12,.75) 45%, rgba(11,11,12,.35) 100%); }
-      .row { grid-template-columns: 1fr auto; gap: 10px 14px; padding: 22px 0; }
-      .row__no, .row__sig { display: none; }
-      .row__cat { grid-column: 1; }
-      .row__arr { grid-row: 2 / 4; grid-column: 2; }
-      .peek { display: none; }
-      .grp__head .row__arr { grid-row: 1 / 3; }
-      .sub { grid-template-columns: 96px 1fr auto; gap: 4px 14px; padding: 14px 0; }
-      .sub__thumb { grid-row: 1 / 3; }
-      .sub .row__name { grid-column: 2; font-size: 19px; }
-      .sub .row__cat { grid-column: 2; font-size: 11px; }
-      .sub .row__sig { display: none; }
-      .sub .row__arr { grid-column: 3; grid-row: 1 / 3; }
-      .slide { grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 26px; padding: 130px 22px 40px; align-content: center; }
-      .dev { height: 34vh; }
-      .slide p { display: none; }
-      .slide h3 { font-size: 30px; overflow-wrap: anywhere; }
-      .hero h1 { font-size: 11.6vw; }
-      .laptop { width: 82%; }
-      .phone { width: 24%; }
-      .tags { margin-bottom: 20px; } .tags span:nth-child(n+4) { display: none; }
-      .show__head { top: 78px; }
-      .show__head h2 { font-size: 18px; }
-      .show__arr { display: none; }
-      .ind-grid { grid-template-columns: 1fr 1fr; }
-      .ind { min-height: 170px; padding: 18px; }
-      .ind b { font-size: 22px; }
-      .wed__grid { grid-template-columns: 1fr; }
-      .wed__vis { margin-top: 30px; }
-      .wed__phone { width: 190px; }
-      .wed__chip { font-size: 12px; padding: 9px 12px; } .wed__chip--a { left: -4px; } .wed__chip--b { right: -4px; }
-      .plans { grid-template-columns: 1fr; gap: 26px; }
-      .plan__for { min-height: 0; }
-      .cmp table { font-size: 13px; }
-      .cmp th, .cmp td { padding: 13px 12px; }
-      .cmp th:first-child, .cmp td:first-child { padding-left: 16px; }
-    }
-    @media (max-width: 520px) { .wa-float { padding: 13px; } .wa-float svg { width: 30px; height: 30px; } .wed__ctas .btn { flex: 1 1 100%; justify-content: center; } .wcard { padding: 22px 20px 22px; } .wcard__top { flex-direction: column; align-items: flex-start; } .nav__cta { display: none; } .nums b { font-size: 34px; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .hero h1 .l > span, .fade-up { transform: none; opacity: 1; } }
-  </style>
+  <link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body class="wait">
-
+<svg hidden><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8z"/><path fill="currentColor" transform="translate(6.6 6.6) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
 <div id="ld" aria-hidden="true"><img class="brand" src="assets/brand/kairo-wordmark.png" alt="" /><div class="n"><span id="ldn">00</span><small>%</small></div><span class="lbl t">Opening the showroom</span><div class="bar"><i id="ldb"></i></div></div>
 <div class="peek" id="peek" aria-hidden="true"></div>
 
 <header class="nav">
-  <a href="#" class="logo" aria-label="KAIRO home"><img src="assets/brand/kairo-wordmark.png" alt="KAIRO" /></a>
-  <nav class="nav__links"><a href="#index">Index</a><a href="#showroom">Showroom</a><a href="#wedding-offer">Wedding offer</a><a href="#pricing">Pricing</a></nav>
-  <a href="#contact" class="nav__cta">Get your website</a>
+  <a href="#main" class="nav__logo"><img src="assets/brand/kairo-wordmark.png" alt="KAIRO home" width="911" height="171" /></a>
+  <nav class="nav__links" id="links" aria-label="Main"><a href="#index">Our work</a><a href="#showroom">Showroom</a><a href="#wedding-offer">Wedding invites</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
+  <a class="btn btn--wa" href="https://wa.me/919829183843?text=Hi%2C%20mujhe%20website%20chahiye" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+  <button class="nav__menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
 </header>
-
+<main id="main">
 <section class="hero">
   <div class="wall" id="wall" aria-hidden="true"></div>
   <div class="hero__fade"></div>
   <div class="hero__in">
-    <p class="lbl fade-up" style="--d:.1s">KAIRO · website showroom · <span id="count1">7</span> live demos</p><br />
+    <p class="lbl fade-up" style="--d:.1s">Website showroom, <span id="count1">15</span> live demos</p>
     <h1><span class="l"><span>Websites</span></span><span class="l"><span style="transition-delay:.08s">people <em>stop</em></span></span><span class="l"><span style="transition-delay:.16s">scrolling for.</span></span></h1>
     <div class="hero__row">
-      <p class="fade-up" style="--d:.5s">Every site here has its own idea: a jharokha that opens, plates that slam onto a barbell, a heartbeat that draws itself. Open one, scroll, and see.</p>
+      <div class="hero__say"><p class="fade-up" style="--d:.5s">Stunning websites for your business, and invitations for your big day.</p><div class="btns fade-up" style="--d:.58s"><a class="btn btn--wa" href="https://wa.me/919829183843?text=Hi%2C%20mujhe%20website%20chahiye" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Get my website</a><a class="btn btn--line" href="#index">See our work</a></div></div>
       <div class="nums fade-up" style="--d:.65s">
         <div><b id="n1">0</b><span>Websites</span></div>
         <div><b id="n2">0</b><span>Industries</span></div>
@@ -363,10 +62,10 @@
 <section class="idx" id="index">
   <div class="sec-top">
     <h2>The <em>index.</em></h2>
-    <p class="fade-up">Every website, grouped by industry. Open a category to see its sites, hover a name to preview it, click to open it live.</p>
+    <p class="fade-up">Every website, grouped by industry. Tap a category to see its websites, then open any one live.</p>
   </div>
   <div class="rows" id="rows"></div>
-  <noscript><p><a href="invitations/christmas-new-year/">Merry Christmas</a> · <a href="wedding/radhakrishnam-event-planner/">Radhakrishnam</a> · <a href="wedding/vishal-shrashti/">Vishal &amp; Shrashti</a> · <a href="real-estate/aurelle-estates/">Aurelle</a> · <a href="restaurant/kesar-koyla/">Kesar &amp; Koyla</a> · <a href="salon/velour/">Velour</a> · <a href="clinic/ayana/">Ayana</a> · <a href="clinic/ayana-pulse/">Ayana Pulse</a> · <a href="gym/gravity/">Gravity</a></p></noscript>
+  <noscript><p><a href="invitations/christmas-new-year/">Merry Christmas</a> · <a href="wedding/meher-aarav/">Meher &amp; Aarav</a> · <a href="restaurant/kesar-koyla/">Kesar &amp; Koyla</a> · <a href="salon/velour/">Velour Studio</a> · <a href="real-estate/aurelle-estates/">Aurelle Estates</a> · <a href="gym/kinetic/">KINETIC</a> · <a href="clinic/ayana/">Ayana Clinic</a> · <a href="music/dj-prashant/">DJ Prashant</a> · <a href="wedding/radhakrishnam-event-planner/">Radhakrishnam</a> · <a href="wedding/saanvi-vivaan/">Saanvi &amp; Vivaan</a> · <a href="wedding/vishal-shrashti/">Vishal &amp; Shrashti</a> · <a href="gym/forma/">FORMA</a> · <a href="gym/gravity/">Gravity</a> · <a href="clinic/ayana-pulse/">Ayana Pulse</a> · <a href="music/raag/">RAAG</a></p></noscript>
 </section>
 
 <section class="show" id="showroom">
@@ -378,354 +77,96 @@
 <section class="inds" id="industries">
   <div class="sec-top">
     <h2>Every <em>industry.</em></h2>
-    <p class="fade-up">Each industry gets its own design. Next up: real estate brokers, cafés, schools and coaching institutes.</p>
+    <p class="fade-up">Each industry gets its own design. Do not see yours? Ask us, we will make the first one.</p>
   </div>
   <div class="ind-grid" id="inds"></div>
 </section>
 
+<section class="how" id="how">
+  <h2>From one message to a <em>live</em> website</h2>
+  <ol>
+    <li><div class="scene" aria-hidden="true"><p class="bub bub--me">Hi! I need a website for my restaurant</p><p class="bub">Lovely! Send us your menu and a few photos.</p><p class="bub bub--me">Sending now</p></div><h3>Message us</h3><p>Tell us what you need on WhatsApp. You get an exact quote the same day.</p></li>
+    <li><div class="scene scene--win" aria-hidden="true"><i></i><img src="assets/thumbs/rest-kesar-koyla.jpg" alt="" width="1200" height="750" loading="lazy"></div><h3>See your design</h3><p>We build it from your photos and details, then send you a link to check.</p></li>
+    <li><div class="scene scene--live" aria-hidden="true"><img src="assets/phones/kesar-koyla.jpg" alt="" width="585" height="1266" loading="lazy"><p class="bub bub--me">Your website is live!</p></div><h3>Go live</h3><p>Approve it, then share your link with every customer or guest.</p></li>
+  </ol>
+</section>
+
 <section class="wed" id="wedding-offer">
+  <img class="rose rose--a" src="wedding/vishal-shrashti/assets/decor/rose-a.webp" alt="" loading="lazy" width="753" height="1000" /><img class="rose rose--b" src="wedding/vishal-shrashti/assets/decor/rose-c.webp" alt="" loading="lazy" width="756" height="1000" />
   <div class="wed__grid">
-    <div class="fade-up">
-      <span class="wed__badge"><i></i>Wedding season offer</span>
-      <h2>Wedding invite<br />website in <em>48 hours.</em></h2>
-      <p class="wed__lead">A beautiful invitation your guests open on their phone: your names, photos and song, a live countdown, every function with timings, venue on Google Maps and RSVP on WhatsApp. Send it as one link to every group.</p>
-      <div class="wcard">
-        <div class="wcard__top">
-          <div>
-            <p class="wcard__lbl">Wedding season price</p>
-            <p class="wcard__amt"><span>₹</span>1,499</p>
-            <p class="wcard__sub">One-time · no hidden charges</p>
-            <p class="wcard__deal">✦ Price negotiable · get up to <b>50% off</b></p>
-          </div>
-          <ul class="wcard__list">
-            <li><b>✦</b>Invite website with your photos &amp; song</li>
-            <li><b>✦</b>Video invitation <em>free</em></li>
-            <li><b>✦</b>Ready in 48 hours</li>
-          </ul>
+    <div>
+      <h2>A wedding invite they will never <em>forget</em></h2>
+      <p class="wed__lead">Guests open it on their phone and see your names, photos and song, a live countdown, every function with timings, the venue on Google Maps and RSVP on WhatsApp. You send one link to every group.</p>
+      <div class="offer">
+        <div class="offer__row">
+          <div><p>Wedding season price</p><p class="offer__amt">₹1,499</p><p>One-time, no hidden charges</p><p class="offer__deal">Price negotiable, get up to 50% off</p></div>
+          <ul><li>Invite website with your photos and song</li><li>Free video invitation</li><li>Ready in 48 hours</li></ul>
         </div>
-        <div class="wed__ctas">
-          <a class="btn btn--rani" href="https://wa.me/919829183843?text=Hi%20KAIRO%2C%20mujhe%20%E2%82%B91%2C499%20wala%20wedding%20invite%20website%20chahiye%20%28video%20ke%20saath%29." target="_blank" rel="noopener"><span class="wa-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8z"/><path fill="currentColor" transform="translate(6.6 6.6) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>Book your invite <i>→</i></a>
-          <a class="btn btn--ghost" href="#g-wedding">See 4 sample invites <i>→</i></a>
-        </div>
+        <div class="btns"><a class="btn btn--rani" href="https://wa.me/919829183843?text=Hi%20KAIRO%2C%20mujhe%20%E2%82%B91%2C499%20wala%20wedding%20invite%20website%20chahiye%20%28video%20ke%20saath%29." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Book your invite</a><a class="btn btn--line" href="#g-wedding">See sample invites</a></div>
       </div>
     </div>
-    <div class="wed__vis fade-up" style="--d:.15s">
-      <a class="wed__phone" href="wedding/meher-aarav/" aria-label="Open the Meher &amp; Aarav sample invite"><img src="assets/thumbs/wed-meher-aarav-phone.jpg" alt="Wedding invite website on a phone" loading="lazy" /></a>
-      <div class="wed__chip wed__chip--a"><span class="wed__play">▶</span><span><b>Video invite</b><br />free with every site</span></div>
-      <div class="wed__chip wed__chip--b"><span><b>48 hrs</b><br />from photos to live link</span></div>
+    <div class="fan">
+      <a class="ph" href="wedding/vishal-shrashti/"><img src="assets/phones/vishal-shrashti.jpg" alt="Open the Vishal and Shrashti sample invite" loading="lazy" width="585" height="1266" /></a>
+      <a class="ph" href="wedding/saanvi-vivaan/"><img src="assets/phones/saanvi-vivaan.jpg" alt="Open the Saanvi and Vivaan sample invite" loading="lazy" width="585" height="1266" /></a>
+      <a class="ph" href="wedding/meher-aarav/"><img src="assets/phones/meher-aarav.jpg" alt="Open the Meher and Aarav sample invite" loading="lazy" width="585" height="1266" /></a>
     </div>
   </div>
   <div class="cmp fade-up">
     <div class="cmp__title"><h3>Paper card vs <em>KAIRO</em> invite</h3><p>Why more couples are sending a website instead of (or along with) a printed card.</p></div>
-    <table><thead><tr><th></th><th>Paper card</th><th>KAIRO invite</th></tr></thead><tbody><tr><td>Cost</td><td>₹5,000 – ₹50,000+</td><td>₹1,499 only</td></tr><tr><td>Ready in</td><td>2 – 4 weeks</td><td>48 hours</td></tr><tr><td>Reaching guests</td><td>Courier or hand delivery</td><td>One link on WhatsApp</td></tr><tr><td>Change date, time or venue</td><td><span class="n">✕</span>Reprint everything</td><td><span class="y">✓</span>We update the same link</td></tr><tr><td>Your song, photos & countdown</td><td><span class="n">✕</span></td><td><span class="y">✓</span>Included</td></tr><tr><td>Venue on Google Maps</td><td><span class="n">✕</span></td><td><span class="y">✓</span>One tap directions</td></tr><tr><td>RSVP from guests</td><td><span class="n">✕</span></td><td><span class="y">✓</span>Straight to your WhatsApp</td></tr><tr><td>Video invite for status & groups</td><td><span class="n">✕</span></td><td><span class="y">✓</span>Free</td></tr><tr><td>Eco-friendly</td><td><span class="n">✕</span>Paper & plastic</td><td><span class="y">✓</span>Zero paper</td></tr></tbody></table>
+    <table><thead><tr><th></th><th>Paper card</th><th>KAIRO invite</th></tr></thead><tbody><tr><td>Cost</td><td>₹5,000 – ₹50,000+</td><td>₹1,499 only</td></tr><tr><td>Ready in</td><td>2 – 4 weeks</td><td>48 hours</td></tr><tr><td>Reaching guests</td><td>Courier or hand delivery</td><td>One link on WhatsApp</td></tr><tr><td>Change date, time or venue</td><td><span class="n">✕</span>Reprint everything</td><td><span class="y">✓</span>We update the same link</td></tr><tr><td>Your song, photos &amp; countdown</td><td><span class="n">✕</span></td><td><span class="y">✓</span>Included</td></tr><tr><td>Venue on Google Maps</td><td><span class="n">✕</span></td><td><span class="y">✓</span>One tap directions</td></tr><tr><td>RSVP from guests</td><td><span class="n">✕</span></td><td><span class="y">✓</span>Straight to your WhatsApp</td></tr><tr><td>Video invite for status &amp; groups</td><td><span class="n">✕</span></td><td><span class="y">✓</span>Free</td></tr><tr><td>Eco-friendly</td><td><span class="n">✕</span>Paper &amp; plastic</td><td><span class="y">✓</span>Zero paper</td></tr></tbody></table>
   </div>
 </section>
 
 <section class="price" id="pricing">
-  <div class="sec-top">
-    <h2>Simple <em>pricing.</em></h2>
-    <p class="fade-up">Clear starting prices, no surprises. Tell us what you need on WhatsApp and we'll send an exact quote the same day.</p>
-  </div>
+  <div class="sec-top"><h2>Simple, clear <em>pricing</em></h2><p>Clear starting prices, no surprises. Tell us what you need on WhatsApp and we'll send an exact quote the same day.</p></div>
   <div class="plans">
-    <div class="plan fade-up">
-      <h3>Starter</h3><p class="plan__for">For a shop or service that just needs to be online</p>
-      <p class="plan__from">Starting at</p><p class="plan__amt">₹2,999</p><p class="plan__days">Ready in 3 days</p>
-      <ul><li>One-page website</li><li>Looks perfect on mobile</li><li>WhatsApp & call buttons</li><li>Google Maps location</li><li>Your photos, services & timings</li></ul>
-      <a class="btn" href="https://wa.me/919829183843?text=Hi%20KAIRO%2C%20mujhe%20website%20chahiye.%20Starter%20package%20%28%E2%82%B92%2C999%29%20ke%20baare%20me%20batao." target="_blank" rel="noopener">Choose Starter <i>→</i></a>
+    <div class="plan">
+      <div class="mini mini--starter" aria-hidden="true"><span class="ph"><img src="assets/phones/ayana.jpg" alt="" width="585" height="1266" loading="lazy"></span></div><h3>Starter</h3><p class="plan__for">For a shop or service that just needs to be online</p>
+      <p class="plan__amt"><small>Starting at</small>₹2,999</p><p class="plan__days">Ready in 3 days</p>
+      <ul><li>One-page website</li><li>Looks right on every phone</li><li>WhatsApp and call buttons</li><li>Google Maps location</li><li>Your photos, services and timings</li></ul>
+      <a class="btn btn--line" href="https://wa.me/919829183843?text=Hi%20KAIRO%2C%20mujhe%20website%20chahiye.%20Starter%20package%20%28%E2%82%B92%2C999%29%20ke%20baare%20me%20batao." target="_blank" rel="noopener">Choose Starter</a>
     </div>
-    <div class="plan plan--hot fade-up"><span class="plan__tag">Most popular</span>
-      <h3>Business</h3><p class="plan__for">For restaurants, salons, clinics and gyms that want enquiries</p>
-      <p class="plan__from">Starting at</p><p class="plan__amt">₹6,999</p><p class="plan__days">Ready in 7 days</p>
-      <ul><li>Up to 5 pages</li><li>Custom design with smooth animations</li><li>Menu, services or price list</li><li>Photo gallery</li><li>Enquiries & bookings on WhatsApp</li><li>Google search basics (SEO)</li></ul>
-      <a class="btn" href="https://wa.me/919829183843?text=Hi%20KAIRO%2C%20mujhe%20website%20chahiye.%20Business%20package%20%28%E2%82%B96%2C999%29%20ke%20baare%20me%20batao." target="_blank" rel="noopener">Choose Business <i>→</i></a>
+    <div class="plan plan--hot">
+      <div class="mini mini--business" aria-hidden="true"><span class="lap"><span class="lap__scr"><img src="assets/thumbs/salon-velour.jpg" alt="" width="1200" height="750" loading="lazy"></span><span class="lap__base"></span></span></div><p class="plan__tag">Most popular</p><h3>Business</h3><p class="plan__for">For restaurants, salons, clinics and gyms that want enquiries</p>
+      <p class="plan__amt"><small>Starting at</small>₹6,999</p><p class="plan__days">Ready in 7 days</p>
+      <ul><li>Up to 5 pages</li><li>Custom design with smooth animations</li><li>Menu, services or price list</li><li>Photo gallery</li><li>Enquiries and bookings on WhatsApp</li><li>Google search basics (SEO)</li></ul>
+      <a class="btn btn--wa" href="https://wa.me/919829183843?text=Hi%20KAIRO%2C%20mujhe%20website%20chahiye.%20Business%20package%20%28%E2%82%B96%2C999%29%20ke%20baare%20me%20batao." target="_blank" rel="noopener">Choose Business</a>
     </div>
-    <div class="plan fade-up">
-      <h3>Premium</h3><p class="plan__for">For brands that want a signature website like our demos</p>
-      <p class="plan__from">Starting at</p><p class="plan__amt">₹14,999</p><p class="plan__days">Ready in 10–14 days</p>
-      <ul><li>Fully custom, one-of-a-kind design</li><li>Signature animations & interactions</li><li>Up to 10 pages</li><li>Booking flow or calculator</li><li>Instagram-ready video of your website</li><li>1 month of free changes</li></ul>
-      <a class="btn" href="https://wa.me/919829183843?text=Hi%20KAIRO%2C%20mujhe%20website%20chahiye.%20Premium%20package%20%28%E2%82%B914%2C999%29%20ke%20baare%20me%20batao." target="_blank" rel="noopener">Choose Premium <i>→</i></a>
+    <div class="plan">
+      <div class="mini mini--premium" aria-hidden="true"><span class="lap"><span class="lap__scr"><img src="assets/thumbs/gym-kinetic.jpg" alt="" width="1200" height="750" loading="lazy"></span><span class="lap__base"></span></span><span class="ph"><img src="assets/phones/kinetic.jpg" alt="" width="585" height="1266" loading="lazy"></span></div><h3>Premium</h3><p class="plan__for">For brands that want a signature website like our demos</p>
+      <p class="plan__amt"><small>Starting at</small>₹14,999</p><p class="plan__days">Ready in 10–14 days</p>
+      <ul><li>Fully custom, one-of-a-kind design</li><li>Signature animations and interactions</li><li>Up to 10 pages</li><li>Booking flow or calculator</li><li>Instagram-ready video of your website</li><li>1 month of free changes</li></ul>
+      <a class="btn btn--line" href="https://wa.me/919829183843?text=Hi%20KAIRO%2C%20mujhe%20website%20chahiye.%20Premium%20package%20%28%E2%82%B914%2C999%29%20ke%20baare%20me%20batao." target="_blank" rel="noopener">Choose Premium</a>
     </div>
   </div>
-  <div class="price__note fade-up"><span>💍 Getting married? Wedding invite website + free video invitation</span><a href="#wedding-offer">₹1,499 · Wedding season offer →</a></div>
-  <p class="price__fine">Prices are starting prices; the final quote depends on pages and features. Domain name (about ₹800/year) is extra if you want your own .com or .in.</p>
+  <a class="price__wed" href="#wedding-offer"><span>Getting married? Invite website with a free video invitation</span><b>₹1,499, see the offer</b></a>
+  <p class="price__note">The final quote depends on pages and features. Your own .com or .in domain name is about ₹800 a year extra.</p>
+</section>
+
+<section class="faq" id="faq">
+  <div class="faq__side"><h2>Common <em>questions</em></h2><div class="faq__ask"><p><b>Still not sure?</b> Send us your question. A real person will reply.</p><a class="btn btn--wa" href="https://wa.me/919829183843?text=Hi%2C%20mujhe%20website%20chahiye" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Ask on WhatsApp</a></div></div>
+  <div><details name="faq" open><summary>How long does a website take?</summary><p>A wedding invite is ready in 48 hours. Business websites take 3 days (Starter), 7 days (Business) or 10 to 14 days (Premium), counted from when we have your photos and details.</p></details><details name="faq"><summary>What do I need to send you?</summary><p>Your name or business name, photos, timings, address and phone number. For an invite, send the names, dates, venues, photos and song. WhatsApp is fine for everything.</p></details><details name="faq"><summary>Is the price fixed?</summary><p>The prices here are starting prices. The final quote depends on the pages and features you need, and you get it before any work starts. Wedding invite prices are negotiable.</p></details><details name="faq"><summary>Do I need my own domain name?</summary><p>No. We can give you a free link. If you want your own .com or .in address, it costs about ₹800 a year extra.</p></details><details name="faq"><summary>Can you change something after it goes live?</summary><p>Yes. Message us on WhatsApp. Premium includes 1 month of free changes. For other packages, ask us and we will tell you the cost first, if there is one.</p></details><details name="faq"><summary>Are the websites shown here real businesses?</summary><p>Most are sample websites we designed to show what is possible, with made-up names, prices and contact details. Your website will be built around your own business or event.</p></details></div>
 </section>
 
 <section class="cta" id="contact">
-  <p class="lbl">Like what you see?</p><br />
+  <p class="lbl">Like what you see?</p>
   <h2>Let's build<br /><em>yours.</em></h2>
-  <p>Tell us about your business and we'll design a website people remember, one that brings you enquiries.</p>
-  <div class="cta__btns">
-    <a class="btn btn--wa" href="https://wa.me/919829183843?text=Hi%2C%20mujhe%20website%20chahiye" target="_blank" rel="noopener"><span class="wa-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8z"/><path fill="currentColor" transform="translate(6.6 6.6) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>Chat on WhatsApp <i>→</i></a>
-    <a class="btn btn--ghost" href="https://www.instagram.com/kairo_webs/" target="_blank" rel="noopener">DM us on Instagram <i>→</i></a>
-    <a class="btn btn--ghost" href="tel:+919829183843">Call +91 98291 83843 <i>→</i></a>
-  </div>
-  <img class="cta__logo" src="assets/brand/kairo-logo-full.png" alt="KAIRO · Digital Experiences" loading="lazy" />
-  <div class="foot"><span>© 2026 KAIRO</span><span>Weddings · Real Estate · Restaurants · Salons · Clinics · Gyms</span><a href="https://www.instagram.com/kairo_webs/" target="_blank" rel="noopener">Instagram · @kairo_webs</a><a href="tel:+919829183843">Call · +91 98291 83843</a><a href="https://wa.me/919829183843?text=Hi%2C%20mujhe%20website%20chahiye" target="_blank" rel="noopener">WhatsApp</a><span>Made in India</span></div>
+  <p>Tell us about your business or event and we'll design a website people remember.</p>
+  <div class="contact__btns"><a class="btn btn--wa" href="https://wa.me/919829183843?text=Hi%2C%20mujhe%20website%20chahiye" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg>Chat on WhatsApp</a><a class="btn btn--line" href="tel:+919829183843">Call +91 98291 83843</a><a class="btn btn--line" href="https://www.instagram.com/kairo_webs/" target="_blank" rel="noopener">Message on Instagram</a></div>
+  <img class="cta__logo" src="assets/brand/kairo-logo-full.png" alt="KAIRO, Digital Experiences" width="911" height="256" loading="lazy" />
 </section>
-
-<a class="wa-float" href="https://wa.me/919829183843?text=Hi%2C%20mujhe%20website%20chahiye" target="_blank" rel="noopener" aria-label="Chat with KAIRO on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8z"/><path fill="currentColor" transform="translate(6.6 6.6) scale(.45)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>Chat on WhatsApp</span></a>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script>
-const SITES = [
-  { name: 'Merry Christmas', full: 'Merry Christmas', cat: 'Office party invitation', where: 'New Delhi', url: 'invitations/christmas-new-year/', img: 'assets/thumbs/inv-christmas.jpg', img2: 'assets/thumbs/inv-christmas-2.jpg', c: '#e0434f', pp: '50%',
-    sig: 'Shake the snow globe, advent doors, Christmas Express',
-    desc: 'A Christmas and New Year party invitation. Guests shake a snow globe and fly into a snowy village, open a card with a personal note, and open advent doors to find the details. The Christmas Express carries the evening from 7 PM to midnight, a Secret Santa tag rises out of a gift box, and the town clock strikes twelve under fireworks.',
-    tags: ['Snow-globe intro', 'Advent calendar', 'Christmas Express', 'Secret Santa', 'Midnight countdown', 'Song', 'RSVP'] },
-  { name: 'DJ Prashant', full: 'DJ Prashant · DJ PRK', cat: 'DJ portfolio', where: 'Jaipur', url: 'music/dj-prashant/', img: 'assets/thumbs/music-dj-prashant.jpg', img2: 'assets/thumbs/music-dj-prashant-2.jpg', c: '#e3131d', pp: '50%',
-    sig: 'Red chrome hero, his YouTube sets, poster tunnel, wedding radar',
-    desc: 'A Jaipur DJ who takes a room from Bollywood into house and techno. He stands in a red room under chrome loops you can spin, his own YouTube sets and remixes play on a deck in the page while the lights pulse to the beat, and the camera flies through seventeen of his event posters. Nine club residencies read like a CDJ playlist, a radar maps 32 wedding venues from Jaipur to Hua Hin, and visitors call, WhatsApp or send a booking in one tap.',
-    tags: ['Chrome 3D hero', 'YouTube sets', 'Reels', 'Poster tunnel', 'Residency playlist', 'Wedding radar', 'WhatsApp booking'] },
-  { name: 'RAAG', full: 'RAAG · DJ & Producer', cat: 'DJ portfolio', where: 'Mumbai', url: 'music/raag/', img: 'assets/thumbs/music-raag.jpg', img2: 'assets/thumbs/music-raag-2.jpg', c: '#ff5a1f', pp: '60%',
-    sig: '3D turntable you can scratch, laser stage, photo tunnel',
-    desc: 'A DJ and producer who mixes melodic techno with Indian ragas. A 3D turntable spins on a festival stage under lasers that pulse to the beat, and visitors drag the record to scratch. The camera flies through a tunnel of ten gigs with their details, every release plays a loop built live from its raga, the tour reads like a CDJ playlist and the booking types sit on a 5-channel mixer.',
-    tags: ['3D turntable', 'Scratch the record', 'Beat-synced lasers', 'Photo tunnel', 'Raga loops', 'CDJ tour list', 'Mixer booking'] },
-  { name: 'Radhakrishnam', full: 'Radhakrishnam Event Planner', cat: 'Wedding planner', where: 'Jaipur', url: 'wedding/radhakrishnam-event-planner/', img: 'assets/thumbs/wed-radhakrishnam.jpg', img2: 'assets/thumbs/wed-radhakrishnam-yatra.jpg', c: '#e8b04a', pp: '50%',
-    sig: 'Diya and curtain intro, jharokha zoom, rasm yatra',
-    desc: 'A diya lights in the dark, the velvet curtains part under a marigold toran, and a jharokha window opens into the wedding. Haldi, mehendi, sangeet, phere and reception each turn the page a different colour, a rangoli draws itself as you scroll, and the packages open like shagun envelopes.',
-    tags: ['Curtain intro', 'Jharokha zoom', 'Rasm yatra', 'Rangoli on scroll', 'Shagun envelopes'] },
-  { name: 'Vishal & Shrashti', full: 'Vishal & Shrashti', cat: 'Wedding invitation', where: 'Udaipur', url: 'wedding/vishal-shrashti/', img: 'assets/thumbs/wed-vishal-shrashti.jpg', c: '#f2a7bd', pp: '50%',
-    sig: 'Envelope-opening film, scratch-to-reveal date',
-    desc: 'A pastel digital invitation that opens with a film of an embossed envelope and wax seal. Then a save-the-date over Udaipur, a gold scratch card for the date, a live countdown and a stationery-style invitation page.',
-    tags: ['Envelope film', 'Scratch to reveal', 'Countdown', 'Song', 'RSVP'] },
-  { name: 'Meher & Aarav', full: 'Meher & Aarav', cat: 'Wedding invitation', where: 'Udaipur', url: 'wedding/meher-aarav/', img: 'assets/thumbs/wed-meher-aarav.jpg', img2: 'assets/thumbs/wed-meher-aarav-2.jpg', c: '#d6336c', pp: '50%',
-    sig: 'Pop-up book invite, paper-cut lake palace',
-    desc: 'A handmade pop-up storybook invitation. The rani-pink cover swings open and a paper-cut lake palace rises layer by layer before the camera dives through its gate. A kirigami mandala unfolds, a silk band slips off a letterpress card, five celebrations pop up as pages turn, and a paper baraat dances past at the end.',
-    tags: ['Pop-up book', 'Paper diorama', 'Kirigami mandala', 'Page-turn events', 'Origami RSVP'] },
-  { name: 'Saanvi & Vivaan', full: 'Saanvi & Vivaan', cat: 'Wedding invitation', where: 'Jaipur', url: 'wedding/saanvi-vivaan/', img: 'assets/thumbs/wed-saanvi-vivaan.jpg', img2: 'assets/thumbs/wed-saanvi-vivaan-2.jpg', c: '#b8a4e3', pp: '50%',
-    sig: '3D keepsake box, wax-sealed calendar, vellum lift',
-    desc: 'A lavender digital invitation. Untie the satin ribbon on a 3D keepsake box, the lid floats away and the card rises out. Wax seals press onto the dates, a vellum sheet lifts off the invitation as you scroll, and the celebrations run from sunrise to starlight.',
-    tags: ['3D gift box', 'Wax-seal calendar', 'Vellum lift', 'Day-to-night events', 'RSVP card'] },
-  { name: 'Aurelle', full: 'Aurelle Estates', cat: 'Luxury real estate', where: 'Mumbai · Goa', url: 'real-estate/aurelle-estates/', img: 'assets/thumbs/re-aurelle.jpg', c: '#c8a978', pp: '35%',
-    sig: 'Masked reveals, pinned architecture scene',
-    desc: 'An award-style landing page for a luxury property brand, with a page-load intro, masked text reveals, a pinned architecture scene and images that scale as you scroll.',
-    tags: ['GSAP', 'Smooth scroll', 'Editorial', 'Custom cursor'] },
-  { name: 'Kesar & Koyla', full: 'Kesar & Koyla', cat: 'Restaurant', where: 'Mumbai', url: 'restaurant/kesar-koyla/', img: 'assets/thumbs/rest-kesar-koyla.jpg', c: '#ff7a2f', pp: '40%',
-    sig: 'Burn-through intro, ember cursor, cuisine wheel',
-    desc: 'A fiery multi-cuisine restaurant. The screen burns open, embers follow the cursor, the menu is a wheel of plates from 8 countries and the booking form fills in a ticket live.',
-    tags: ['Burn intro', 'Ember particles', 'Cuisine wheel', 'Booking ticket'] },
-  { name: 'Velour', full: 'Velour Studio', cat: 'Salon & spa', where: 'Bandra, Mumbai', url: 'salon/velour/', img: 'assets/thumbs/salon-velour.jpg', c: '#c9a0ff', pp: '45%',
-    sig: 'Camera-iris intro, WebGL liquid portrait',
-    desc: 'A dark fashion-magazine salon. A camera iris snaps open, the portrait ripples like liquid under your finger, a 3D lookbook ring spins and the booking ends with a gold invitation card.',
-    tags: ['Iris intro', 'WebGL liquid', '3D lookbook', 'Invite card'] },
-  { name: 'Ayana', full: 'Ayana Clinic', cat: 'Multispeciality clinic', where: 'Pune', url: 'clinic/ayana/', img: 'assets/thumbs/clinic-ayana.jpg', c: '#8cc8f5', pp: '50%',
-    sig: 'Slide the sun, see which doctor is in',
-    desc: 'A bright, friendly clinic site. Slide the sun along its path and the windows of the doctors who are in at that hour light up, while the sky turns from morning to night. Patients pick a complaint in English or Hindi to find the right doctor, see the fees and book a slot.',
-    tags: ['Sun-path timetable', 'Live OPD hours', 'English + Hindi', 'Slot booking'] },
-  { name: 'Ayana Pulse', full: 'Ayana Clinic · Pulse edition', cat: 'Multispeciality clinic', where: 'Pune', url: 'clinic/ayana-pulse/', img: 'assets/thumbs/clinic-ayana-pulse.jpg', c: '#2fc4a6', pp: '40%',
-    sig: 'ECG intro, X-ray lens, 3D point-cloud body',
-    desc: 'The first Ayana design: a calm, light clinic site. A heartbeat draws the intro, an X-ray lens scans the doctor, a 3D point-cloud body lights up each organ and the booking writes a prescription slip.',
-    tags: ['ECG intro', 'X-ray lens', '3D body', 'Rx pad'] },
-  { name: 'KINETIC', full: 'KINETIC Performance & Health Club', cat: 'Performance & health club', where: 'Hyderabad', url: 'gym/kinetic/', img: 'assets/thumbs/gym-kinetic.jpg', img2: 'assets/thumbs/gym-kinetic-2.jpg', c: '#2346ff', pp: '50%',
-    sig: '3-2-1-GO loader, runner laps a track, live health calculator',
-    desc: 'A bright, sporty club site. A countdown on running-track lanes opens the page, a runner laps a stadium as you scroll through the four programs, and a working health calculator shows BMI, calories, body fat, ideal weight, water and heart-rate zones as you move the sliders.',
-    tags: ['Countdown loader', 'Stadium lap', 'Health calculator', 'Day timetable', 'Stacked stories'] },
-  { name: 'FORMA', full: 'FORMA Private Club', cat: 'Luxury fitness club', where: 'Gurugram', url: 'gym/forma/', img: 'assets/thumbs/gym-forma.jpg', img2: 'assets/thumbs/gym-forma-2.jpg', c: '#a9bb9d', pp: '50%',
-    sig: 'Breath loader, zoom through the letters, 60-minute dial',
-    desc: 'A calm, premium club site. A circle breathes in and out to open the page, the camera flies through the letters of FORMA into the club, a 60-minute dial turns through each part of a session, and a blueprint floor plan draws itself so you can step into every space.',
-    tags: ['Breath loader', 'Letter zoom hero', '60-minute dial', 'Floor plan', 'Price toggle'] },
-  { name: 'Gravity', full: 'Gravity Club', cat: 'Gym & fitness', where: 'Bengaluru', url: 'gym/gravity/', img: 'assets/thumbs/gym-gravity.jpg', c: '#d4ff3a', pp: '40%',
-    sig: 'Barbell loader, physics hero, split-flap board',
-    desc: 'A loud brutalist gym. Plates slam onto a barbell, the word GRAVITY falls with real physics so you can throw it, the timetable is a split-flap board and you hold a button to lift.',
-    tags: ['Barbell loader', 'Physics hero', 'Split-flap', 'Hold to lift'] }
-];
-const TYPES = [['invitations', 'Christmas & New Year'], ['wedding', 'Weddings & events'], ['real-estate', 'Real estate'], ['restaurant', 'Restaurants'], ['salon', 'Salons & spas'], ['clinic', 'Clinics'], ['gym', 'Gyms'], ['music', 'DJs & artists']];
-SITES.forEach((s, i) => { s.i = i; s.type = s.url.split('/')[0]; });
-const GROUPS = TYPES.map(([key, label]) => { const sites = SITES.filter(s => s.type === key); return { key, label, sites, c: sites[0].c }; }).filter(g => g.sites.length);
-const pad = n => String(n).padStart(2, '0');
-const $ = s => document.querySelector(s);
-const esc = s => s.replace(/&/g, '&amp;');
-
-/* hero wall */
-const wallImgs = [...SITES.flatMap(s => [s.img, s.img2].filter(Boolean))];
-const wallUrl = i => (SITES.find(s => s.img === i || s.img2 === i) || SITES[0]).url;
-$('#wall').innerHTML = [0, 1, 2, 3].map(c => {
-  const list = wallImgs.map((_, i) => wallImgs[(i * 3 + c * 2) % wallImgs.length]).slice(0, 6);
-  const tiles = [...list, ...list].map(i => `<a href="${wallUrl(i)}" tabindex="-1"><img src="${i}" alt="" loading="${c < 2 ? 'eager' : 'lazy'}"></a>`).join('');
-  return `<div class="wall__col">${tiles}</div>`;
-}).join('');
-
-
-/* index: one row per industry, opens to show its sites */
-$('#rows').innerHTML = GROUPS.map((g, gi) => `
-  <div class="grp fade-up" id="g-${g.key}" style="--c:${g.c}">
-    <button class="row grp__head" type="button" aria-expanded="false">
-      <span class="row__no">${pad(gi + 1)}</span>
-      <span class="row__name">${esc(g.label)}</span>
-      <span class="row__cat">${g.sites.length} website${g.sites.length > 1 ? 's' : ''}</span>
-      <span class="row__sig">${g.sites.map(s => esc(s.name)).join(' · ')}</span>
-      <span class="row__arr">+</span>
-    </button>
-    <div class="grp__body"><div class="grp__in">${g.sites.map(s => `
-      <a class="sub" href="${s.url}" data-i="${s.i}" style="--c:${s.c}">
-        <span class="sub__thumb"><img src="${s.img}" alt="${esc(s.full)} website" loading="lazy"></span>
-        <span class="row__name">${esc(s.name)}</span>
-        <span class="row__cat">${s.cat} · ${s.where}</span>
-        <span class="row__sig">${s.sig}</span>
-        <span class="row__arr">→</span>
-      </a>`).join('')}</div></div>
-  </div>`).join('');
-const openGrp = (el, force) => {
-  const on = force ?? !el.classList.contains('open');
-  el.classList.toggle('open', on); el.querySelector('.grp__head').setAttribute('aria-expanded', on);
-  setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 750);
-};
-document.querySelectorAll('.grp__head').forEach(b => b.addEventListener('click', () => openGrp(b.parentElement)));
-
-/* showroom: one slide per industry, pills switch between its sites */
-const slideBody = s => `
-  <h3>${esc(s.full)}</h3>
-  <span class="slide__where">${s.cat} · ${s.where}</span>
-  <p>${s.desc}</p>
-  <div class="tags">${s.tags.map(t => `<span>${t}</span>`).join('')}</div>
-  <a class="btn" href="${s.url}">Open website <i>→</i></a>
-`;
-const sel = GROUPS.map(() => 0);
-$('#track').innerHTML = GROUPS.map((g, gi) => { const s = g.sites[0]; return `
-  <article class="slide" data-g="${gi}" style="--c:${s.c};--pp:${s.pp}">
-    <span class="slide__big">${pad(gi + 1)}</span>
-    <a class="dev" href="${s.url}" aria-label="Open ${esc(s.full)}">
-      <div class="laptop"><div class="laptop__scr"><img src="${s.img}" alt="" loading="lazy"></div><div class="laptop__base"></div></div>
-      <div class="phone"><img src="${s.img2 || s.img}" alt="" loading="lazy"></div>
-    </a>
-    <div class="slide__txt">
-      <span class="slide__no">${pad(gi + 1)} / ${pad(GROUPS.length)} · ${esc(g.label)}</span>
-      ${g.sites.length > 1 ? `<div class="pills">${g.sites.map((x, k) => `<button type="button" data-k="${k}"${k ? '' : ' class="on"'}>${esc(x.name)}</button>`).join('')}</div>` : '<div></div>'}
-      <div class="slide__body"><div class="slide__fade">${slideBody(s)}</div></div>
-    </div>
-  </article>`; }).join('');
-$('#sTot').textContent = pad(GROUPS.length);
-document.querySelectorAll('.slide').forEach(sl => sl.querySelectorAll('.pills button').forEach(b => b.addEventListener('click', () => {
-  const gi = +sl.dataset.g, k = +b.dataset.k; if (sel[gi] === k) return;
-  sel[gi] = k; const s = GROUPS[gi].sites[k];
-  sl.querySelectorAll('.pills button').forEach(x => x.classList.toggle('on', x === b));
-  sl.classList.add('swap');
-  setTimeout(() => {
-    sl.style.setProperty('--c', s.c); sl.style.setProperty('--pp', s.pp);
-    const dev = sl.querySelector('.dev'); dev.href = s.url; dev.setAttribute('aria-label', 'Open ' + s.full);
-    sl.querySelector('.laptop img').src = s.img; sl.querySelector('.phone img').src = s.img2 || s.img;
-    sl.querySelector('.slide__fade').innerHTML = slideBody(s);
-    setAcc(s.c); requestAnimationFrame(() => sl.classList.remove('swap'));
-  }, 260);
-})));
-
-/* industries */
-const INDS = [...GROUPS.map(g => [g.label, g.sites.length, '#g-' + g.key, g.sites[0].img, g.c]), ['Cafés', 0], ['Coaching institutes', 0]];
-$('#inds').innerHTML = INDS.map(([n, k, u, im, c]) => k
-  ? `<a class="ind fade-up" href="${u}" style="--c:${c}"><img src="${im}" alt="" loading="lazy"><span>${String(k).padStart(2, '0')} live</span><div><b>${n}</b></div></a>`
-  : `<div class="ind ind--soon fade-up"><span>Coming soon</span><div><b>${n}</b></div></div>`).join('');
-
-document.querySelectorAll('.ind[href^="#g-"], .wed__ctas a[href^="#g-"]').forEach(a => a.addEventListener('click', () => openGrp(document.querySelector(a.getAttribute('href')), true)));
-
-/* counts */
-$('#count1').textContent = SITES.length;
-
-/* loader */
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const start = () => {
-  document.body.classList.remove('wait'); document.body.classList.add('go');
-  const ld = $('#ld'); if (ld) { ld.style.transition = 'transform 1s cubic-bezier(.76,0,.24,1)'; ld.style.transform = 'translateY(-100%)'; setTimeout(() => ld.remove(), 1100); }
-  const cnt = (el, to) => { let t0; const f = t => { t0 ??= t; const p = Math.min((t - t0) / 1600, 1); el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3)))).padStart(2, '0'); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
-  setTimeout(() => { cnt($('#n1'), SITES.length); cnt($('#n2'), GROUPS.length); }, 700);
-};
-if (reduce) start(); else {
-  let p = 0; const t = setInterval(() => { p = Math.min(100, p + 4 + Math.random() * 9); $('#ldn').textContent = String(Math.floor(p)).padStart(2, '0'); $('#ldb').style.transform = `scaleX(${p / 100})`; if (p >= 100) { clearInterval(t); setTimeout(start, 250); } }, 55);
-}
-
-/* reveal */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
-
-/* accent colour follows what you're looking at */
-const setAcc = c => document.documentElement.style.setProperty('--acc', c);
-
-/* hover preview on index rows */
-const peek = $('#peek');
-peek.innerHTML = SITES.map((s, i) => `<img src="${s.img}" alt="" data-i="${i}" style="opacity:0">`).join('');
-let mx = innerWidth / 2, my = innerHeight / 2, px = mx, py = my;
-addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-(function loop() { px += (mx - px) * .14; py += (my - py) * .14; peek.style.left = px + 'px'; peek.style.top = py + 'px'; requestAnimationFrame(loop); })();
-document.querySelectorAll('.sub').forEach(r => {
-  r.addEventListener('mouseenter', () => { const i = +r.dataset.i; peek.querySelectorAll('img').forEach(im => im.style.opacity = +im.dataset.i === i ? 1 : 0); peek.classList.add('on'); setAcc(SITES[i].c); });
-  r.addEventListener('mouseleave', () => peek.classList.remove('on'));
-});
-
-/* hero wall tilts with the mouse */
-const wall = $('#wall');
-addEventListener('mousemove', e => { if (scrollY > innerHeight) return; const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; wall.style.transform = `perspective(1600px) rotateX(${24 - y * 6}deg) rotateY(${-14 + x * 8}deg) rotateZ(10deg)`; });
-
-/* showroom: sideways only by swipe / drag / arrows; page scroll never moves it */
-(() => {
-  const track = $('#track'), slides = [...track.children], W = () => track.clientWidth;
-  let cur = -1, raf = 0, nudging = false, touched = false;
-  const update = () => {
-    raf = 0; const x = track.scrollLeft, w = W(), max = track.scrollWidth - w;
-    $('#sBar').style.transform = `scaleX(${max > 0 ? (x / max) * (1 - 1 / slides.length) + 1 / slides.length : 1})`;
-    const i = Math.round(x / w);
-    if (i !== cur) { cur = i; $('#sNo').textContent = pad(i + 1); setAcc(GROUPS[i].sites[sel[i]].c); $('#sPrev').disabled = i === 0; $('#sNext').disabled = i === slides.length - 1; }
-    if (x > 20 && !nudging) { $('#sHint').classList.add('off'); touched = true; }
-    if (reduce) return;
-    slides.forEach((sl, k) => {
-      const o = Math.max(-1, Math.min(1, (sl.offsetLeft - x) / w));
-      if (Math.abs(o) >= 1) return;
-      sl.querySelector('.laptop').style.transform = `rotateY(${o * 16}deg) translateX(${o * 8}%)`;
-      sl.querySelector('.phone').style.transform = `translateY(${Math.abs(o) * 30}%)`;
-      sl.querySelector('.slide__big').style.transform = `translateX(${o * 40}%)`;
-    });
-  };
-  track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-  addEventListener('resize', () => { track.scrollLeft = cur * W(); update(); });
-  const go = d => track.scrollTo({ left: (Math.round(track.scrollLeft / W()) + d) * W(), behavior: 'smooth' });
-  $('#sPrev').addEventListener('click', () => go(-1)); $('#sNext').addEventListener('click', () => go(1));
-  track.tabIndex = 0; track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
-  /* mouse drag on desktop */
-  let down = false, sx = 0, sl0 = 0, moved = false;
-  track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button')) return; down = true; moved = false; sx = e.clientX; sl0 = track.scrollLeft; });
-  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('drag'); } if (moved) track.scrollLeft = sl0 - dx; });
-  addEventListener('pointerup', e => { if (!down) return; down = false; if (!moved) return; const dx = e.clientX - sx, i = Math.round(sl0 / W()) + (dx < -60 ? 1 : dx > 60 ? -1 : 0); track.classList.remove('drag'); track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * W(), behavior: 'smooth' }); });
-  track.addEventListener('dragstart', e => e.preventDefault());
-  /* peek nudge: when the showroom comes into view, the track slides a little to the right and back,
-     so people see there is more sideways (it never moves on its own once they touch it) */
-  const stopNudge = () => { touched = true; };
-  ['pointerdown', 'touchstart'].forEach(ev => track.addEventListener(ev, () => { if (nudging) stopNudge(); }, { passive: true }));
-  track.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stopNudge(); }, { passive: true });
-  track.addEventListener('keydown', stopNudge);
-  $('#sPrev').addEventListener('click', stopNudge); $('#sNext').addEventListener('click', stopNudge);
-  const nudge = () => new Promise(done => {
-    if (touched || track.scrollLeft > 4) return done();
-    nudging = true; track.style.scrollSnapType = 'none';
-    const dist = Math.min(W() * .16, 220), t0 = performance.now(), dur = 1500;
-    const step = now => {
-      if (touched) { nudging = false; track.style.scrollSnapType = ''; track.scrollTo({ left: 0, behavior: 'smooth' }); return done(); }
-      const p = Math.min(1, (now - t0) / dur), e = Math.sin(Math.PI * p) ** 2; // out and back, eased
-      track.scrollLeft = dist * e;
-      if (p < 1) requestAnimationFrame(step); else { track.scrollLeft = 0; track.style.scrollSnapType = ''; nudging = false; done(); }
-    };
-    requestAnimationFrame(step);
-  });
-  if (!reduce && 'IntersectionObserver' in window) {
-    let shown = 0, timer = 0;
-    const io = new IntersectionObserver(([en]) => {
-      clearTimeout(timer);
-      if (!en.isIntersecting || touched || shown >= 3) return;
-      const run = () => nudge().then(() => { shown++; if (!touched && shown < 3) timer = setTimeout(run, 5000); });
-      timer = setTimeout(run, shown ? 1200 : 500);
-    }, { threshold: .6 });
-    io.observe($('#showroom'));
-  }
-  track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-  update();
-})();
-
-/* smooth scroll */
-if (window.gsap && !reduce) {
-  gsap.registerPlugin(ScrollTrigger);
-  if (window.Lenis) { const lenis = new Lenis({ duration: 1.1 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
-    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const h = a.getAttribute('href'); if (h.length > 1) { e.preventDefault(); lenis.scrollTo(h, { offset: h.startsWith('#g-') ? -90 : 0 }); } })); }
-  addEventListener('load', () => ScrollTrigger.refresh());
-}
-</script>
+</main>
+<footer class="foot">
+  <div><img src="assets/brand/kairo-wordmark.png" alt="KAIRO" width="911" height="171" loading="lazy" />© 2026 KAIRO. Made in India.</div>
+  <ul>
+    <li><a href="tel:+919829183843">+91 98291 83843</a></li>
+    <li><a href="https://www.instagram.com/kairo_webs/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="privacy.html">Privacy policy</a></li>
+    <li><a href="terms.html">Terms of service</a></li>
+  </ul>
+</footer>
+<a class="wa-float" aria-label="Chat with KAIRO on WhatsApp" href="https://wa.me/919829183843?text=Hi%2C%20mujhe%20website%20chahiye" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#wa"/></svg></a>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>

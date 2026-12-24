@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ROOH Attar House</title>
+<meta name="claude:search" content="Animated 3D website for ROOH Attar House, a sample attar brand from Jaipur. A dark gold hero with a cut glass bottle that turns in 3D, drifting smoke and rose petals, four perfume cards, ingredients, a scent quiz, a gift set and a WhatsApp order bag.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ROOH Attar House, Jaipur. Four attars: Shahi Oud, Gulab-e-Kannauj, Kesar Chandan and Mitti.">
+<meta name="theme-color" content="#0a0503">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 80%27%3E%3Crect width=%27100%27 height=%2780%27 rx=%2714%27 fill=%27%23120905%27/%3E%3Cpath d=%27M50.0 62.0Q33.0 41.3 50.0 16.0Q67.0 41.3 50.0 62.0M50.0 62.0Q49.0 37.5 75.0 27.0Q73.5 55.0 50.0 62.0M50.0 62.0Q26.5 55.0 25.0 27.0Q51.0 37.5 50.0 62.0M50.0 62.0Q62.6 42.6 89.6 42.8Q73.1 64.2 50.0 62.0M50.0 62.0Q26.9 64.2 10.4 42.8Q37.4 42.6 50.0 62.0%27 fill=%27none%27 stroke=%27%23efb469%27 stroke-width=%275%27/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="lotus" viewBox="0 10 100 58"><path d="M50.0 62.0Q33.0 41.3 50.0 16.0Q67.0 41.3 50.0 62.0M50.0 62.0Q49.0 37.5 75.0 27.0Q73.5 55.0 50.0 62.0M50.0 62.0Q26.5 55.0 25.0 27.0Q51.0 37.5 50.0 62.0M50.0 62.0Q62.6 42.6 89.6 42.8Q73.1 64.2 50.0 62.0M50.0 62.0Q26.9 64.2 10.4 42.8Q37.4 42.6 50.0 62.0"/></symbol>
+<symbol id="ar" viewBox="0 0 24 12"><path d="M0 6h22M17 1l5 5-5 5"/></symbol>
+</defs></svg>
+<div id="veil" aria-hidden="true"><svg><use href="#lotus"/></svg><i></i></div>
+<header id="nav">
+  <a class="logo" href="#home" aria-label="ROOH Attar House, home"><svg aria-hidden="true"><use href="#lotus"/></svg><b>ROOH</b><small>ATTAR HOUSE</small></a>
+  <nav id="menu" aria-label="Main"><a href="#home" class="on">Home</a><a href="#collection">Collection</a><a href="#ingredients">Ingredients</a><a href="#about">About</a><a href="#reviews">Reviews</a></nav>
+  <div class="tools">
+    <button id="bs" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l6 6"/></svg></button>
+    <button id="bb" type="button" aria-label="Open bag"><svg viewBox="0 0 24 24"><path d="M4 8h16v13H4zM8.5 8V6a3.5 3.5 0 0 1 7 0v2"/></svg><span id="bn" hidden></span></button>
+    <a class="pill" href="#collection">Explore Collection <svg><use href="#ar"/></svg></a>
+    <button id="bm" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+  </div>
+</header>
+<main>
+<section id="home">
+  <canvas data-p="hero" role="img" aria-label="A cut glass attar bottle with a gold filigree cap, roses, saffron and a lamp in front of a carved arch"></canvas>
+  <div class="ht">
+    <p class="it">Timeless Fragrance,<br>Forever Yours</p>
+    <h1>ROOH</h1>
+    <p class="sub"><span>ATTAR HOUSE, JAIPUR</span></p>
+    <p class="ln">An aromatic journey through<br>India's royal heritage.</p>
+    <a class="pill" href="#collection">Explore Collection <svg><use href="#ar"/></svg></a>
+  </div>
+  <a class="sc" href="#collection"><i></i>Scroll<br>to explore</a>
+</section>
+<section id="collection" aria-label="Collection"></section>
+<section id="ingredients">
+  <div class="ing"><canvas data-p="ing" role="img" aria-label="Rose, oud wood, saffron in a bowl, jasmine and sandalwood on dark stone"></canvas>
+    <div class="tx"><p class="ey">Our ingredients</p><h2>Nature's Finest<br>in Every Drop</h2><p>From rare oud to fresh roses,<br>each ingredient is handpicked<br>for a timeless fragrance.</p><button class="lk" id="craft" type="button">Our Craft <svg><use href="#ar"/></svg></button></div></div>
+  <div class="quiz"><div class="tx"><p class="ey">Find your scent</p><h2>A Perfect Match<br>for Your Mood</h2><p>Tell us what you feel, and we'll<br>suggest your ideal fragrance.</p><button class="pill" id="qz" type="button">Start Quiz <svg><use href="#ar"/></svg></button></div>
+    <div class="moods"><button type="button" data-m="mitti"><span><svg><use href="#lotus"/></svg></span>Calm</button><button type="button" data-m="kesar"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.600 4.600l2 2M17.400 17.400l2 2M19.400 4.600l-2 2M6.600 17.400l-2 2"/></svg></span>Energetic</button><button type="button" data-m="gulab"><span><svg viewBox="0 0 24 24"><path d="M19.5 15.500A9 9 0 1 1 10 3.5a7.200 7.200 0 0 0 9.500 12z"/></svg></span>Romantic</button></div></div>
+</section>
+<section id="about">
+  <canvas data-p="box" role="img" aria-label="Black ROOH gift box holding four small attar bottles"></canvas>
+  <div class="tx"><h2>The ROOH Collection</h2><p>Four fragrances. One timeless experience.</p><button class="pill" id="set" type="button">Get Discovery Set <svg><use href="#ar"/></svg></button></div>
+  <div id="reviews"><blockquote aria-live="polite"></blockquote><div class="rb"><button type="button" id="rp" aria-label="Previous review"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" id="rx" aria-label="Next review"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div></div>
+</section>
+</main>
+<footer><a class="fl" href="#home"><svg><use href="#lotus"/></svg><b>ROOH</b></a><p>Crafted in Jaipur <i></i> Inspired by Tradition</p><div class="so"><a data-s="Instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a data-s="YouTube" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a data-s="Pinterest" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a><a data-s="Facebook" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></div><p class="lg"><button type="button" data-i="Privacy">Privacy</button><button type="button" data-i="Terms">Terms</button><button type="button" data-i="Contact">Contact</button></p></footer>
+<dialog id="dg"><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></button><div id="db"></div></dialog>
+<script src="config.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

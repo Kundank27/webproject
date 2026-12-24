@@ -98,7 +98,7 @@ def turn(spp,sc=1.0):
     for o in K: o.visible_camera=False
     b=bottle('#ffffff',.0001); v=[n for n in D.materials['lq'].node_tree.nodes if n.type=='VOLUME_ABSORPTION'][0]; v.inputs['Color'].default_value=(1,1,0,1); v.inputs['Density'].default_value=1.15
     q=D.materials['sap'].node_tree.nodes['Principled BSDF']; q.inputs['Base Color'].default_value=(.8,.8,.8,1); q.inputs['Emission Color'].default_value=(1,1,1,1); q.inputs['Emission Strength'].default_value=.35
-    L=label(sides=True); P=set(b)|set(L); e=place(P); base_=link(D.objects.new('static',None)); relight(base_,'#ffffff',1.0,.5,.72); studio(1.0,srgb('#ffffff'),srgb('#ffffff'),fill=0)
+    L=label(); P=set(b)|set(L); e=place(P); base_=link(D.objects.new('static',None)); relight(base_,'#ffffff',1.0,.5,.72); studio(1.0,srgb('#ffffff'),srgb('#ffffff'),fill=0)
     s.render.film_transparent=True; s.cycles.film_transparent_glass=False; s.render.image_settings.file_format='OPEN_EXR'; s.render.image_settings.color_mode='RGBA'; s.render.image_settings.color_depth='16'; rooh.stagecam(22).data.dof.use_dof=False; C.view_layer.update()
     from bpy_extras.object_utils import world_to_camera_view as wv
     B=[wv(s,s.camera,Vector((x,y,z))) for x in(-.74,.74) for y in(-.5,.5) for z in(-.09,2.80)]; r=s.render; r.use_border=r.use_crop_to_border=True; r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=min(b.x for b in B),max(b.x for b in B),min(b.y for b in B),max(b.y for b in B); s.render.use_persistent_data=True
@@ -142,7 +142,7 @@ def turntable2(out,spp,sc,frames,parts):
             f=f'{R_}{out}lm{i:02d}.exr'
             if exists(f): continue
             e.rotation_euler=(0,0,math.pi*i/30)
-            for o in A: o.hide_render=o.name[:4] not in ('lab0' if math.cos(math.pi*i/30)>0 else 'lab1','lab3' if i%60 and i else 'none')
+            for o in A: o.hide_render=o.name[:4] !=('lab0' if math.cos(math.pi*i/30)>0 else 'lab1')
             render(f)
         C.scene.cycles.samples=sv
     for o in S: o.hide_render=True

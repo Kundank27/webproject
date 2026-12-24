@@ -3,7 +3,7 @@ import palace
 from studio import *
 LQ=[('#ffa628',4.0,'#ffb850',1.6)]+[tuple(l) for l in L5]
 def card(k):
-    l=LQ[k]; b=set(bottle(l[0],l[1]))|set(label(sides=True)); e=place(b,0,0,0,0); relight(e,l[2],l[3],.50,.72); gemcol(e,l[2])
+    l=LQ[k]; b=set(bottle(l[0],l[1]))|set(label()); e=place(b,0,0,0,0); relight(e,l[2],l[3],.50,.72); gemcol(e,l[2])
 palace.CARD=card
 if __name__=='__main__':
     import time; a=sys.argv[1:]

@@ -39,11 +39,11 @@ def chandelier(x,y,z,s,Au,fl,wax,Cg):
     l=D.lights.new('p','POINT'); l.energy=210*s*s; l.color=(1,.66,.34); l.shadow_soft_size=.5; p=link(D.objects.new('p',l)); p.location=(x,y,z+.2*s); p.visible_glossy=False; p.visible_transmission=False
 def hall(port=False):
     s,bg=begin((2560,1440),16); bg.inputs[0].default_value=srgb('#2a1420'); bg.inputs[1].default_value=.10; rnd=random.Random(9); s.cycles.sample_clamp_indirect=5
-    Au=metal('goldp','#f2b455',.20); Ah=metal('gh','#ffd58c',.10); mb=stone('mb','#c8a680','#ecd8b8','#fff6e6',.18); mw=stone('mw','#b08a62','#dcbf98','#f6e8d0',.30); red=mat('red',Base_Color=srgb('#3a060c'),Roughness=.42,Coat_Weight=.35,Coat_Roughness=.2); bumped(red,30,.04,4,.004); sh=sheesh('sh','#ffd9a0','#f0a850',7.5); sh2=sheesh('sh2','#ffe9cc','#e8b070',11,.5); fl=flame_mats(); wax=mat('wax',Base_Color=srgb('#fff0d8'),Roughness=.5,Subsurface_Weight=.4,Subsurface_Radius=(.1,.06,.03),Emission_Color=(1,.55,.25,1),Emission_Strength=.25); Cg=glass('cg',(1,.99,.97,1),shadow=.96)
+    Au=metal('goldp','#f2b455',.20); Ah=metal('gh','#ffd58c',.10); mb=stone('mb','#cfbda6','#ebdfcd','#fffaf2',.14); mw=stone('mw','#b9a48c','#dccdb8','#f4ebdd',.26); red=mat('red',Base_Color=srgb('#30050c'),Roughness=.40,Coat_Weight=.35,Coat_Roughness=.2); bumped(red,30,.04,4,.004); sh=sheesh('sh','#ffd9a0','#f0a850',7.5); sh2=sheesh('sh2','#ffe9cc','#e8b070',11,.5); fl=flame_mats(); wax=mat('wax',Base_Color=srgb('#fff0d8'),Roughness=.5,Subsurface_Weight=.4,Subsurface_Radius=(.1,.06,.03),Emission_Color=(1,.55,.25,1),Emission_Strength=.25); Cg=glass('cg',(1,.99,.97,1),shadow=.96)
     # floor: black marble like still water, gold inlay
     fm=mat('fm',Base_Color=srgb('#160608'),Roughness=.05,Coat_Weight=1,Coat_Roughness=.02,Specular_IOR_Level=.8)
     mesh('fl',[(-14,-16,0),(14,-16,0),(14,18,0),(-14,18,0)],[(0,1,2,3)],fm,False)
-    for R,st,dp in((1.72,0,0),(1.80,0,0),(2.55,16,.26),(2.62,0,0),(3.30,24,.16),(3.40,0,0)): ringline(R,.001,Au,.011,768 if st else 200,st,dp)
+    for R,st,dp in((1.66,0,0),(1.74,0,0),(2.70,0,0)): ringline(R,.001,Au,.011,768 if st else 200,st,dp)
     for x in(-1.52,1.52):
         for y0,y1 in((-13,-3.4),(3.4,17)): c=D.curves.new('ln','CURVE'); c.dimensions='3D'; c.bevel_depth=.012; q=c.splines.new('POLY'); q.points.add(1); q.points[0].co=(x,y0,.001,1); q.points[1].co=(x,y1,.001,1); c.materials.append(Au); link(D.objects.new('ln',c))
     # five mirror arches, one behind another
@@ -56,7 +56,7 @@ def hall(port=False):
             box(sx*2.80-.40,sx*2.80+.40,y-1.02,y-.05,2.60,2.74,mw,.02); box(sx*2.80-.42,sx*2.80+.42,y-1.04,y-.05,2.655,2.685,Au,.004)
         if i<2:
             if i==0: # gold jaal on the red lacquer: two families of waves make pointed cells, a flower in each
-                p,q=.62,.86; c=D.curves.new('jl','CURVE'); c.dimensions='3D'; c.bevel_depth=.0115; fc=[]; cb=lambda x,z:(abs(x)<2.62 and z<2.75) or (z>=2.6 and (x/2.66)**2+((z-2.6)/2.75)**2<1)
+                p,q=.62,.86; c=D.curves.new('jl','CURVE'); c.dimensions='3D'; c.bevel_depth=.0075; fc=[]; cb=lambda x,z:(abs(x)<2.62 and z<2.75) or (z>=2.6 and (x/2.66)**2+((z-2.6)/2.75)**2<1)
                 for sx in(-1,1):
                     for k in range(-2,16):
                         for h in(-1,1):
@@ -71,13 +71,13 @@ def hall(port=False):
                             for of in(0,1):
                                 X,Z=sx*(1.6+k*p+of*p/2),(m_*2+of)*q/1+ (0 if of else 0); 
                                 if not cb(X*.95,Z-.1) and abs(X)<8: fc.append((X,Z))
-                gl=mat('gjl',Base_Color=srgb('#f0b860'),Roughness=.38,Metallic=.45,Emission_Color=srgb('#ffb050'),Emission_Strength=.05); c.materials.append(gl); link(D.objects.new('jl',c)); Q=[]
+                gl=mat('gjl',Base_Color=srgb('#a87434'),Roughness=.36,Metallic=.70,Emission_Color=srgb('#c08040'),Emission_Strength=.012); c.materials.append(gl); link(D.objects.new('jl',c)); Q=[]
                 for X,Z in fc:
-                    for g in range(8): a=TAU*g/8; Q.append([(X+.17*(u*math.cos(a)-v*math.sin(a)),Z+.17*(u*math.sin(a)+v*math.cos(a))) for u,v in((.22,0),(.5,.17),(.78,.15),(1,0),(.78,-.15),(.5,-.17))])
+                    for g in range(8): a=TAU*g/8; Q.append([(X+.115*(u*math.cos(a)-v*math.sin(a)),Z+.115*(u*math.sin(a)+v*math.cos(a))) for u,v in((.22,0),(.5,.17),(.78,.15),(1,0),(.78,-.15),(.5,-.17))])
                 poly('jf',Q,.012,.007,gl,y-.125)
-        a=area((0,y+1.4,5.2),(0,y+1.2,0),2.6,.8,(190,190,170,150,130)[i],srgb('#ffd6a0')); a.visible_glossy=False
+        a=area((0,y+1.4,5.2),(0,y+1.2,0),2.6,.8,(125,120,115,120,130)[i],srgb('#ffe6c8')); a.visible_glossy=False
         for sx in(-1,1): a=area((sx*3.6,y-1.4,3.8),(sx*2.9,y,1.6),.5,.5,38,srgb('#ffa858')); a.visible_glossy=False
-    backdrop('#a04a10','#ffe6b4',0,1.8,3.4,17.4,1.7); farjali(mw,16.2,.62)
+    backdrop('#8a4a1c','#fff0d2',0,1.8,3.0,17.4,1.25); farjali(mw,16.2,.62)
     # side walls of mirror
     for sx in(-1,1):
         o=box(sx*7.6-.05,sx*7.6+.05,-10,18,0,9.5,red,.01)
@@ -96,13 +96,13 @@ def hall(port=False):
     # roses, petals, lamps
     rm=rosem(); lm=leafm2(); dm=dewmat()
     for sx in(-1,1):
-        for i,(x,y,z,sc) in enumerate(((1.22,-.62,.20,.46),(1.52,-.30,.05,.54),(.98,-1.02,.06,.40),(1.42,-.92,.02,.36),(1.70,.15,.04,.42))):
+        for i,(x,y,z,sc) in enumerate(((1.50,-.34,.05,.46),(1.30,-.84,.03,.36),(1.68,.12,.04,.36))):
             rose2(rm,(sx*x,y,z),sc,(.85,sx*.18,sx*(.3+i)),60+i+(5 if sx>0 else 0),44,1,10,dm)
             for q in range(4): a=rnd.random()*TAU; leaf2(lm,(sx*x+.2*sc*math.cos(a),y+.08,z+.02),sc*.8,sc*.28,(.35,0,a),q,.1)
-    for i in range(46): r=rnd.uniform(1.5,3.6); a=rnd.uniform(math.pi*1.02,math.pi*1.98); o=loosepetal(rm,(r*math.cos(a),r*math.sin(a),.02),rnd.uniform(.10,.16),(rnd.uniform(-.2,.4),rnd.uniform(-.3,.3),rnd.random()*6),i); attr(o,'u',[0]*len(o.data.vertices))
+    for i in range(20): r=rnd.uniform(1.6,3.0); a=rnd.uniform(math.pi*1.02,math.pi*1.98); o=loosepetal(rm,(r*math.cos(a),r*math.sin(a),.02),rnd.uniform(.10,.16),(rnd.uniform(-.2,.4),rnd.uniform(-.3,.3),rnd.random()*6),i); attr(o,'u',[0]*len(o.data.vertices))
     for sx in(-1,1):
-        for i in range(9): y=-6.4+i*.85+(3.4 if i>6 else 0); candle((sx*(1.86 if not port else 1.36),y,.03),(.17,.27,.21)[i%3],fl,wax,Au,1.25,3.5 if i%2 else 0)
-        for i in range(4): a=math.pi*1.5+sx*(.42+i*.24); candle((1.0*math.cos(a),1.0*math.sin(a),.43),(.12,.17,.10,.14)[i],fl,wax,Au,.85,2.2 if i%2 else 0)
+        for i in range(0,9,2): y=-6.4+i*.85+(3.4 if i>6 else 0); candle((sx*(1.86 if not port else 1.36),y,.03),(.17,.27,.21)[i%3],fl,wax,Au,1.25,3.5 if i%2 else 0)
+        for i in range(2): a=math.pi*1.5+sx*(.62+i*.30); candle((1.0*math.cos(a),1.0*math.sin(a),.43),(.12,.17,.10,.14)[i],fl,wax,Au,.85,2.2 if i%2 else 0)
         for i in range(5): y=3.4+i*3; candle((sx*1.45,y,.03),.34,fl,wax,Au,1.3,6)
     # flames nobody sees directly, only in the mirrors
     for i in range(190):
@@ -110,7 +110,7 @@ def hall(port=False):
     chandelier(0,.9,4.36 if not port else 4.45,.90 if not port else .74,Au,fl,wax,Cg)
     for y,sc in((6.9,.62),(12.9,.6)): chandelier(0,y,3.75,sc,Au,fl,wax,Cg)
     spot((0,-5.6,4.6),(0,0,.8),700,'#fff0d8',30,.3); area((0,-5.5,3.6),(0,0,.8),2.6,.5,130,srgb('#fff2dc')); area((-2.6,-3.2,1.6),(0,0,.8),.25,1.6,60,srgb('#ffe0b0')); area((2.6,-3.2,1.6),(0,0,.8),.25,1.6,60,srgb('#ffe0b0')); spot((-4,-4,4),(-.9,-.4,.3),260,'#ffb878',36,.2); spot((4,-4,4),(.9,-.4,.3),260,'#ffb878',36,.2)
-    for sx in(-1,1): spot((sx*1.4,-4.5,3.2),(sx*3.6,2.3,3.0),1150,'#ffd8a6',78,.3); spot((sx*3.6,.2,.3),(sx*3.4,2.4,4.6),320,'#ffb870',70,.2)
+    for sx in(-1,1): spot((sx*1.4,-4.5,3.2),(sx*3.6,2.3,3.0),820,'#ffe4c4',78,.3); spot((sx*3.6,.2,.3),(sx*3.4,2.4,4.6),320,'#ffb870',70,.2)
     cam=camera(44.5,5.6); aim(cam,(0,-13.0,1.95),(0,0,2.42),(0,0,1.3)); r=s.render; r.resolution_x,r.resolution_y=3840,2160
     if port: cam.data.sensor_fit='HORIZONTAL'; cam.data.lens=112; cam.data.shift_y=-.12; r.resolution_x,r.resolution_y=1440,2880
     C.view_layer.update(); a=wv(s,cam,Vector((0,-.30,1.012))); b=wv(s,cam,Vector((0,0,1.012+2.80*.82))); e=wv(s,cam,Vector((.70,0,1.012))); print('PLACE','port' if port else 'land','base',round(1-a.y,4),'top',round(1-b.y,4),'halfw',round(e.x-.5,4),flush=True); return s

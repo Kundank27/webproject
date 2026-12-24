@@ -27,11 +27,15 @@ The owner has not yet said whether Shubh is at the level they want. Show it, mak
 
 ## 3. ROOH perfume site
 
-**Where:** branch `wip/rooh`, folder `Products/rooh/` (Blender scenes in `blender/`, steps in `final.sh`). Work in progress, not reviewed as finished.
+**Where:** `Products/rooh/` on `dev`. Open it with `python -m http.server 8471`, then `http://127.0.0.1:8471/Products/rooh/`. Blender scenes are in `blender/`, all steps in `final.sh` (one render at a time; Blender's Python module `bpy` is needed only to render again, not to work on the site).
 
-**Direction the owner chose:** the palace story with smoke, sea and rain between scents, very smooth; the bottle makes its full turn; the ROOH plate shows on all four sides; the last page is carved gold doors opening into a marble palace. No full-screen flower fill. Run one Blender render at a time.
+**Direction the owner chose:** the palace story with smoke, rose and gold mist, sea and rain between scents, very smooth; the bottle makes its full turn; the ROOH plate is part of the 3D bottle on the front and the back only, never the sides; rain has sound and no sound button; drops on the glass run down. Last page: carved gold doors open into a calm, classy marble palace with the live bottle, always sharp. No full-screen flower fill.
 
-**Next:** open it, ask the owner what still feels wrong, then finish and merge into `dev`.
+**Left to do**
+1. 4K pictures: `img/hall.webp` and `img/m/hall.webp` (last page) and `img/w-*.webp` (the collection) must be 3840 px wide, the phone palace 1440. If they are smaller, render `mahal.py` and `cards.py` as in `final.sh`, then `pack3.py mahal` and `pack3.py cards`.
+2. Measure smoothness on a normal laptop and a phone. The owner does not want a slow site.
+3. The owner's review. They still have to give the real WhatsApp number, prices and reviews (the reviews are marked samples).
+4. `Products/rooh-3d-landing/` and `Products/rooh-website/` are the two versions ROOH was merged from. Ask the owner before deleting them.
 
 ## 4. Parked: start only when the owner asks
 

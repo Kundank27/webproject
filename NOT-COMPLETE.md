@@ -45,5 +45,5 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ## 5. Parked: start only when the owner asks
 
-- Shubh is live with five functions. Reception, the sixth, is finished on `dev` and waits for the owner's OK to go to `main`. Not yet tried on a real phone.
+- Shubh is live with all six functions. Not yet tried on a real phone.
 - `product/vera/` and `product/rooh-3d/` on `wip/home`: older perfume tries, both rejected. The owner still wants two more perfume moods one day: quiet Paris luxury, and bold single colours.

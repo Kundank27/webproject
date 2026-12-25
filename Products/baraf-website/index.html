@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BARAF | Handmade ice bars, Jaipur</title>
+<meta name="description" content="Real fruit and fresh malai, frozen on a stick. Five handmade ice bars, boxes of six and a cart for parties in Jaipur.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#f59a00">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%279%27 y=%272%27 width=%2714%27 height=%2720%27 rx=%277%27 fill=%27%23e8263f%27/%3E%3Crect x=%2714%27 y=%2722%27 width=%274%27 height=%278%27 rx=%272%27 fill=%27%23d9a566%27/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/bar-mango.webp">
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header><a class="logo" href="#stage">BARAF</a><nav aria-label="Main"><a href="#made">How it's made</a><a href="#party">Parties</a><a href="#visit">Visit</a></nav><a class="btn" href="#box">Your box <b id="n">0</b></a></header>
+<main>
+<section id="stage" aria-roledescription="carousel" aria-label="Our five ice bars">
+  <h1 class="sr">Handmade ice bars in Jaipur</h1>
+  <div class="skies" aria-hidden="true"></div><canvas id="back" aria-hidden="true"></canvas><div class="words" aria-hidden="true"></div><div class="things"></div><canvas id="front" aria-hidden="true"></canvas><div class="copy"></div>
+  <div class="turn"><button data-turn="-1" aria-label="Previous flavour"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><div class="names"></div><button data-turn="1" aria-label="Next flavour"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
+</section>
+
+<section id="box">
+  <div class="top"><h2>Fill a box of <span data-t="boxSize"></span></h2><p>Mix any flavours. A full box is <span data-t="boxDiscount"></span>% off and comes packed in dry ice.</p></div>
+  <div class="pick"></div>
+  <div class="order"><div id="tray" aria-label="Your box"></div>
+    <div class="sum"><p id="msg" aria-live="polite"></p><p id="tot"></p><a id="wa" class="btn dark" target="_blank" rel="noopener">Order on WhatsApp</a><div><button id="mix" type="button">Mix one for me</button><button id="clr" type="button">Empty the box</button></div></div></div>
+</section>
+
+<section id="made">
+  <img src="img/make.webp" width="1344" height="768" alt="Moulds filled with mango pulp, fruit and milk on a marble counter" loading="lazy">
+  <div class="how"><h2>Made this morning, by hand</h2><ol><li><h3>Cut the fruit</h3><p>Washed and sliced the same day. Nothing comes out of a tin.</p></li><li><h3>Cook the malai</h3><p>Milk goes down slowly until it is thick and sweet by itself.</p></li><li><h3>Freeze it</h3><p>Six hours in the mould with a wooden stick, and it is ready.</p></li></ol></div>
+</section>
+
+<section id="party"><img src="img/cart.webp" width="2400" height="1371" alt="A wooden ice bar cart with a striped awning at an evening wedding" loading="lazy">
+  <div><h2>We bring the cart</h2><p>Weddings, birthdays, office Fridays. Tell us the date and how many guests. We come with the freezer, the bars and someone to serve them.</p><a class="btn" id="wp" target="_blank" rel="noopener">Ask about a date</a></div></section>
+
+<section id="visit"><h2>Come and get one</h2><dl><div><dt>Shop</dt><dd data-v="address"></dd></div><div><dt>Open</dt><dd data-v="hours"></dd></div></dl><a class="btn dark" id="map" target="_blank" rel="noopener">Open in Maps</a></section>
+</main>
+<footer><div class="giant" aria-hidden="true">BARAF</div><div class="row"></div><p>Sample website by <a href="https://kairo-webs.github.io/">KAIRO</a>. The business, prices and address are made up. The pictures are AI made.</p></footer>
+</body>
+</html>

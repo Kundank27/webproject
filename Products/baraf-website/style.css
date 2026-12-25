@@ -22,6 +22,10 @@ header { position: absolute; z-index: 20; inset: 0 0 auto; display: flex; align-
 .turn { position: absolute; z-index: 8; left: 50%; bottom: clamp(14px, 3vh, 32px); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; } .turn button { background: none; border: 0; } .turn > button { width: 50px; height: 50px; border-radius: 14px; background: var(--cream); color: var(--ink); display: grid; place-items: center; } .turn svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 .names { display: flex; gap: 2px; } .names button { width: 28px; height: 44px; padding: 0; position: relative; } .names button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 22px; margin: -11px -4.5px; border-radius: 6px 6px 2px 2px; background: var(--cream); opacity: .45; transition: .3s; } .names button[aria-current=true]::after { opacity: 1; transform: scale(1.35); }
 
+/* with the milk: its pool runs along the bottom, so what stands on it is dark */
+.milky .copy > div { bottom: calc(7.5vh + 34px); } .milky .turn { color: var(--ink); } .milky .turn > button { background: var(--ink); color: var(--cream); } .milky .names button::after { background: var(--ink); opacity: .32; } .milky .names button[aria-current=true]::after { opacity: 1; }
+@media (max-width: 800px), (max-aspect-ratio: 1/1) { .milky .copy > div { bottom: 86px; color: var(--ink); } .milky .copy li { border-color: rgba(22, 32, 46, .35); } .milky .copy .btn { background: var(--ink); color: var(--cream); } }
+
 /* ---------- the box ---------- */
 #box { padding: clamp(70px, 9vw, 150px) var(--pad); } .top { display: flex; flex-wrap: wrap; gap: 14px 50px; align-items: end; justify-content: space-between; } .top p { font-size: 21px; max-width: 24em; }
 .pick { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(8px, 1.2vw, 20px); margin: clamp(90px, 9vw, 150px) 0 clamp(40px, 5vw, 80px); }

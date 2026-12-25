@@ -5,6 +5,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), smooth = (t) => 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let seed = 5; const rnd = (a = 1, b) => { seed = seed * 16807 % 2147483647; const r = seed / 2147483647; return b === undefined ? r * a : a + r * (b - a); };
 
+import { createMilk, rgb } from './milk.js';
 export async function createStage(root, bits, FN, C) {
   const N = FN.length, mod = (v) => ((v % N) + N) % N, near = (i, p) => { let d = mod(i - p); return d > N / 2 ? d - N : d; };
   const skies = $('.skies', root), words = $('.words', root), things = $('.things', root), copy = $('.copy', root), names = $('.names', root);
@@ -28,12 +29,14 @@ export async function createStage(root, bits, FN, C) {
   const STORM = Array.from({ length: 84 }, (_, k) => ({ y: rnd(-.1, 1.1), o: rnd(-.42, .42), size: k % 7 === 0 ? rnd(.22, .4) : rnd(.05, .15), z: k % 7 === 0 ? 'l' : k % 3 === 0 ? 'm' : 's', w: rnd(.03, .16), ph: rnd(TAU), spin: rnd(-7, 7), k }));
 
   const back = $('#back', root), front = $('#front', root), gb = back.getContext('2d'), gf = front.getContext('2d');
-  let W, H, dpr, phone, cx, cy, box;
+  let W, H, dpr, phone, cx, cy, box, milk = null, pool = 0, born = -9, was = -1; const MILK = FN.map((f) => f.milk.map(rgb));
+  createMilk([$('#milk', root), $('#milk2', root)], 'img/milk.webp').then((m) => { milk = m; root.classList.add('milky'); W = 0; size(); }).catch(() => {});   // without WebGL the page simply has no milk
   const size = () => {
     const w = root.clientWidth, h = root.clientHeight; if (w === W && Math.abs(h - H) < 90 && w < 800) return; W = w; H = h; phone = W < 800; dpr = Math.min(devicePixelRatio || 1, phone ? 1.6 : 1.5);
     for (const c of [back, front]) { c.width = W * dpr; c.height = H * dpr; }
     box = S[0].thing.offsetWidth; cx = W / 2; cy = S[0].thing.offsetTop + box / 2;
     for (const s of S) { s.word.style.fontSize = '100px'; const w100 = s.letters.reduce((a, l) => a + l.parentNode.getBoundingClientRect().width, 0); s.word.style.fontSize = Math.min(100 * W * (phone ? .9 : .9) / w100, H * (phone ? .26 : .52)) + 'px'; }
+    if (milk) { milk.size(W * dpr, H * dpr); pool = phone || W < H ? Math.min(...S.map((s) => s.text.offsetTop)) - 26 : H * .925; }
     dirty = true;
   };
 
@@ -80,6 +83,12 @@ export async function createStage(root, bits, FN, C) {
       for (const p of STORM) { const q = f * 1.5 - .25 + p.o * .5; if (q < -.2 || q > 1.2) continue; const L = p.k % 5 < 2 ? A : B; if (!L.length) continue; const x = mix(W * 1.2, -W * .2, q), y = p.y * H + Math.sin(q * 6 + p.ph) * p.w * H - (q - .5) * H * .16; stamp(gf, L[p.k % L.length][p.z], x, y, p.size * u, p.ph + q * p.spin, 1); }
     }
   }
+  function pour(t) {                             // the splash belongs to the flavour nearest the middle: up when it arrives, down before it leaves
+    const lo = Math.floor(pos), f = pos - lo, i = mod(Math.round(pos)), out = Math.abs(near(i, pos)); if (i !== was) { was = i; born = t; }
+    const age = still ? 9 : t - born, jump = 1 - Math.exp(-age * 3.1) * Math.cos(age * 4.6), up = jump * smooth(clamp((.5 - out) / .34)) * (i === 0 && pos === 0 ? clamp(intro * 1.1) : 1);
+    const A = MILK[mod(lo)], B = MILK[mod(lo + 1)], q = smooth(clamp((f - .3) / .4)), two = (k) => A[k].map((v, j) => mix(v, B[k][j], q));
+    milk.draw({ at: [(cx + tx * -10) * dpr, pool * dpr, (phone || W < H ? Math.min(W * 1.12, H * .62) : Math.min(W * .62, H * .86)) * dpr], lo: two(0), hi: two(1), up, t, flip: i % 2 ? -1 : 1, sway: still ? 0 : 1 });
+  }
   let last = performance.now(), idle = 0; const t0 = last;
   function frame(n) {
     if (!on) return; const dt = Math.min(.05, (n - last) / 1000); last = n; const t = (n - t0) / 1000;
@@ -89,7 +98,7 @@ export async function createStage(root, bits, FN, C) {
       idle += dt; if (idle > CALM) { idle = 0; go(goal + 1); }
     }
     tx += (px - tx) * (1 - Math.exp(-dt * 5)); ty += (py - ty) * (1 - Math.exp(-dt * 5));
-    const e = intro; intro = 1 - Math.pow(1 - e, 3); layout(t); draw(t); intro = e; requestAnimationFrame(frame);
+    const e = intro; intro = 1 - Math.pow(1 - e, 3); layout(t); draw(t); if (milk) pour(t); intro = e; requestAnimationFrame(frame);
   }
   /* hands */
   let sx = 0, sy = 0, sp = 0, vx = 0, lx = 0, lt = 0, mode = '';

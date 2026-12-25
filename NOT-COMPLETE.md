@@ -8,19 +8,29 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ---
 
-## 1. ROOH perfume site
+## 1. Radhakrishnam: owner's review, then live
 
-**Where:** `Products/rooh/` on `dev`. Open it with `python -m http.server 8471`, then `http://127.0.0.1:8471/Products/rooh/`. Blender scenes are in `blender/`, all steps in `final.sh` (one render at a time; Blender's Python module `bpy` is needed only to render again, not to work on the site).
+**Where:** `wedding/radhakrishnam-event-planner/` on `dev`. The old version is still live on `main`. New idea: one courtyard, one day. It opens on the finished mandap at night, goes back to an empty courtyard at 6 am, and the scroll builds the wedding again until night. Everything in the courtyard follows one number `s` in `js/main.js`; `OB` says where each thing stands and when it comes in. Pictures were made with `tools/ai-images/prompts/radhakrishnam.json`.
+
+**Left to do:** the owner's review, a try on a real phone, then "To go live" in `CLAUDE.md` (the hub text and pictures are already changed on `dev`).
+
+## 2. BARAF: owner's review
+
+**Where:** `Products/baraf-website/` on `dev`. If the 3D canvas cannot start it tries once more and then shows a flat page with pictures. "Mix one for me" fills the box. **Left to do:** the owner's review, a try on a real phone.
+
+## 3. ROOH perfume site
+
+**Where:** `Products/rooh/` on `dev`. Open it with `python tools/serve.py`, then `http://127.0.0.1:8471/Products/rooh/`. Blender scenes are in `blender/`, all steps in `final.sh` (one render at a time; Blender's Python module `bpy` is needed only to render again, not to work on the site).
 
 **Direction the owner chose:** the palace story with smoke, rose and gold mist, sea and rain between scents, very smooth; the bottle makes its full turn; the ROOH plate is part of the 3D bottle on the front and the back only, never the sides; only the five scents have sound, always low and always nature, never music or bells, and the rest of the page is silent; no sound button (burning coal, birds, wind, sea, rain; `TRACK` and `soundMaker` in `main.js`, `rms` sets how loud); the hall behind the bottle stays dark so the bottle stands out (`WT` in `stage.js`); drops on the glass run down. Last page: carved gold doors open into a calm, classy marble palace with the live bottle, always sharp. No full-screen flower fill.
 
 **Left to do**
 1. 4K pictures for the collection: `img/w-*.webp` must be 3840 px wide. If they are smaller, render `cards.py` as in `final.sh`, then `pack3.py cards`. (The last page is already 4K.)
-2. Measure smoothness on a real phone. Measured on an i3 laptop with Intel graphics: 60 fps almost everywhere, and the stop in the middle of the scroll (rain sound) is fixed. Still there on a first visit: one stop of 0.15 to 0.18 s just before the Blend Table, when its bottle (`RoohBottle` in `stage.js`) prepares its shaders. The owner does not want a slow site.
+2. Try it on a real phone. On a computer with a GTX 1650 it runs at about 110 fps. Still there on a first visit: two stops of about 0.2 s near the Blend Table and one of 0.2 to 0.3 s when the gold doors (`door.webp`, `hall.webp`, 3840 px) first appear; a second pass has none. The Blend Table bottle is not the cause. The owner does not want a slow site.
 3. The owner's review. They still have to give the real WhatsApp number, prices and reviews (the reviews are marked samples).
 4. `Products/rooh-3d-landing/` and `Products/rooh-website/` are the two versions ROOH was merged from. Ask the owner before deleting them.
 
-## 2. Hotel Celebrations, Mandawa
+## 4. Hotel Celebrations, Mandawa
 
 **Where:** `hotel/celebrations-mandawa/` on `dev`. **The owner said: do not make it live.** Open `http://127.0.0.1:8471/hotel/celebrations-mandawa/`. A real hotel, so nothing is invented: the facts come from its Instagram (`hotelcelebrationsmandawa`), its flyer there and its Agoda page.
 
@@ -34,7 +44,7 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Check:** `node tools/check/check.js hotel/celebrations-mandawa`.
 
-## 3. Parked: start only when the owner asks
+## 5. Parked: start only when the owner asks
 
 - Shubh is live with five functions. Reception, the sixth, is finished on `dev` and waits for the owner's OK to go to `main`. Not yet tried on a real phone.
 - `product/vera/` and `product/rooh-3d/` on `wip/home`: older perfume tries, both rejected. The owner still wants two more perfume moods one day: quiet Paris luxury, and bold single colours.

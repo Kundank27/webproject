@@ -16,7 +16,7 @@ Run it again any time: it skips what is already installed. `-NoImageAI` leaves o
 | Cut-out | Removes the background, saves WebP | `tools\.venv\Scripts\python tools\ai-images\cut.py hero tools\out\h-reception.png wedding\shubh\img\h-reception` |
 | Site checker | Opens a site at five sizes, reports script errors, missing files, sideways scroll and broken pictures, saves screenshots | `node tools\check\check.js wedding/shubh` |
 
-To look at a site: `python -m http.server 8471` in the repo folder, then open `http://127.0.0.1:8471/wedding/shubh/`.
+To look at a site: `python tools/serve.py` in the repo folder, then open `http://127.0.0.1:8471/wedding/shubh/`.
 
 ## Good to know
 

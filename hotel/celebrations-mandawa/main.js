@@ -56,9 +56,9 @@
   }).catch((e) => { console.warn(e); box.style.height = 'auto'; });
 
   const caps = [0, 1, 2, 3].map((i) => $('.c' + i));
-  film($('#cv'), $('#home'), { at: 0, pics: { a: `img/gate1${S}.webp`, b: `img/gate2${S}.webp`, yard: 'img/yard.webp' } }, (F, p, t, W, h, px, py) => {
+  film($('#cv'), $('#home'), { at: 0, pics: { a: `img/gate1${S}.webp`, b: `img/gate2${S}.webp`, court: 'img/haveli.webp' } }, (F, p, t, W, h, px, py) => {
     const tall = W < h * .8, asp = W / h;
-    // 1: through the first gate to the front of the hotel, 2: night, 3: in at the door and through the second gate, 4: the courtyard
+    // 1: through the first gate to the front of the hotel, 2: night, 3: in at the door and through the second gate, 4: a haveli courtyard in the town
     const k1 = cl(p / .24), g1 = grow(1, past('a', F, W, h), sm(k1)), A = gate(F, 'a', W, h, g1, .5 - px * .012, mix(G.a.cy, .5, k1) - py * .008);
     const roof = h * (tall ? .25 : .34), S0 = Math.max(W / 1200, (h - roof) / (tall ? 900 : 845)), z0 = Math.max(A.open[2] * W * 1.2 / 1200 / g1, .1);
     const k = sm(p / .26), dive = cl((p - .46) / .20), zz = Math.max(grow(z0, S0 * 1.03, k), Math.min(1, A.open[2]) * W * 1.03 / 1200) * grow(1, 5.5, dive * dive * (3 - 2 * dive)), A1 = gate(F, 'a', W, h, 1, .5, G.a.cy).open, ground = Math.min(A1[1] + A1[3], tall ? .70 : .74);
@@ -66,9 +66,9 @@
     const wake = (i) => sm((t - .5 - i * .28) / .9), on = [0, 1, 2, 3, 4, 5, 6].map((i) => still ? 1 : wake(i)), night = still ? .6 : mix(.22, 1, sm((p - .12) / .16));
     if (dive < .995) F.front({ cam, night, on, sign: still ? 1 : sm((t - .3) / 1.2), bulbs: still ? 1 : sm((t - 1.6) / 2.2), fire: still ? 0 : sm((t - 2.4) / 1.5) * mix(.45, 1, sm((p - .03) / .1)) * (1 - sm((p - .47) / .06)) }, t);
     if (dive > .2) {
-      const k2 = cl((p - .68) / .17), full = past('b', F, W, h), nest = zz / (S0 * 1.03 * 5.5), g = dive < 1 ? nest : grow(1, full, k2 * k2 * (3 - 2 * k2)), dx = .5 + (594 - cam[0]) * zz / W, dy = mix(.5 + (612 - cam[1]) * zz / h, G.b.cy, dive < 1 ? sm(dive) : 1), B = gate(F, 'b', W, h, g, dx, mix(dy, .5, k2)), o = sm((dive - .2) / .32), clip = B.box, soft = dive < 1 ? .16 * (1 - sm((dive - .7) / .25)) : 0, r = F.ratio('yard');
-      const cover = Math.max(W, h / r) * 1.04, w0 = Math.max(B.open[2] * W / g * 1.2, B.open[3] * h / g / r * 1.08), w = dive < 1 ? w0 * g : Math.max(grow(w0, Math.max(cover, w0), sm(k2)), Math.min(1, B.open[2]) * W * 1.05), cx = dx - px * .02, H = w * r, bottom = mix(B.open[1] + B.open[3] + .02, 1 + Math.max(0, (H / h - 1) * .42), sm(k2)), warm = [.27, .195, .16, .55, .72, .195, .16, .55, .34, .30, .08, .3, .39, .24, .08, .3, .75, .17, .10, .3].map((v, i) => i % 4 === 3 ? v * (.93 + .07 * Math.sin(t * 2.3 + i)) : v);
-      F.pic('yard', [cx - w / W / 2, bottom - H / h, w / W, H / h], { o, clip, soft, tint: [.80, .70, .70], lamps: new Float32Array(warm) });
+      const k2 = cl((p - .68) / .17), full = past('b', F, W, h), nest = zz / (S0 * 1.03 * 5.5), g = dive < 1 ? nest : grow(1, full, k2 * k2 * (3 - 2 * k2)), dx = .5 + (594 - cam[0]) * zz / W, dy = mix(.5 + (612 - cam[1]) * zz / h, G.b.cy, dive < 1 ? sm(dive) : 1), B = gate(F, 'b', W, h, g, dx, mix(dy, .5, k2)), o = sm((dive - .2) / .32), clip = B.box, soft = dive < 1 ? .16 * (1 - sm((dive - .7) / .25)) : 0, r = F.ratio('court');
+      const cover = Math.max(W, h / r) * 1.04, w0 = Math.max(B.open[2] * W / g * 1.2, B.open[3] * h / g / r * 1.08), w = dive < 1 ? w0 * g : Math.max(grow(w0, Math.max(cover, w0), sm(k2)), Math.min(1, B.open[2]) * W * 1.05, (Math.min(1, B.open[1] + B.open[3]) - Math.max(0, B.open[1])) * 1.06 * h / r), cx = dx - px * .02, H = w * r, bottom = mix(dive < 1 ? B.open[1] + B.open[3] + .02 : Math.min(1.02, B.open[1] + B.open[3] + .02), 1 + Math.max(0, (H / h - 1) * .42), sm(k2)), warm = [.27, .195, .16, .55, .72, .195, .16, .55, .34, .30, .08, .3, .39, .24, .08, .3, .75, .17, .10, .3].map((v, i) => i % 4 === 3 ? v * (.93 + .07 * Math.sin(t * 2.3 + i)) : v);
+      F.pic('court', [cx - w / W / 2, bottom - H / h, w / W, H / h], { o, clip, soft, tint: [1.08, 1.02, .96] });
       if (k2 < 1) wall(F, 'b', B, { o, clip, soft, tint: [.98, .90, .84] });
     }
     if (k1 < 1) wall(F, 'a', A, { tint: [1, .93, .86] });
@@ -76,7 +76,7 @@
   }, 'ready')
 
   .then(() => film($('#cv2'), $('#terrace'), { house: false, at: .8, pics: { c: `img/gate3${S}.webp`, terrace: lite ? 'img/terrace-m.webp' : 'img/terrace-4k.webp' } }, (F, p, t, W, h, px, py) => {
-    const k = cl(p / .55), full = past('c', F, W, h), C3 = gate(F, 'c', W, h, grow(1, full, k * k * (3 - 2 * k)), .5 - px * .012, mix(G.c.cy, .5, k) - py * .008), r = F.ratio('terrace'), cover = Math.max(W, h / r) * 1.02, floor = Math.min(1.01, C3.open[1] + C3.open[3] + .01), w = Math.max(grow(cover * .7, cover, sm(k)), (floor - Math.max(0, C3.open[1])) * 1.02 * h / r), night = still ? 1 : sm((p - .30) / .38), H = w * r, x = (.5 - w / W * (port ? .345 : .43)) - px * .02;
+    const k = cl(p / .55), full = past('c', F, W, h), C3 = gate(F, 'c', W, h, grow(1, full, k * k * (3 - 2 * k)), .5 - px * .012, mix(G.c.cy, .5, k) - py * .008), r = F.ratio('terrace'), cover = Math.max(W, h / r) * 1.02, floor = Math.min(1.01, C3.open[1] + C3.open[3] + .01), w = Math.max(grow(cover * .7, cover, sm(k)), (floor - Math.max(0, C3.open[1])) * 1.02 * h / r), night = still ? 1 : sm((p - .30) / .38), H = w * r, x = (.5 - w / W * (port ? .315 : .43)) - px * .02;
     const lamp = (i) => sm((night - .30 - i * .10) / .18) * (.94 + .06 * Math.sin(t * (2 + i * .3) + i * 2)), L = [[.271, .29, .17, .95], [.616, .30, .17, .95], [.369, .485, .05, .5], [.592, .485, .05, .5], [.710, .49, .045, .5]].flatMap(([a, b, c, d], i) => [a, b, c, lamp(i) * d]);
     F.pic('terrace', [x, floor - H / h, w / W, H / h], { tint: [mix(1, .23, night), mix(.97, .21, night), mix(.93, .40, night)], lamps: new Float32Array(L) });
     if (k < 1) wall(F, 'c', C3, { tint: [mix(1, .86, night), mix(.95, .72, night), mix(.9, .62, night)] });

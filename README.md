@@ -18,6 +18,7 @@
 | Gulmohar (wedding planner) | [kairo-webs.github.io/wedding/gulmohar](https://kairo-webs.github.io/wedding/gulmohar/) |
 | ROOH (perfume brand) | [kairo-webs.github.io/Products/rooh](https://kairo-webs.github.io/Products/rooh/) |
 | BARAF (ice bar brand) | [kairo-webs.github.io/Products/baraf-website](https://kairo-webs.github.io/Products/baraf-website/) |
+| Hotel Celebrations (hotel, design proposal) | [kairo-webs.github.io/hotel/celebrations-mandawa](https://kairo-webs.github.io/hotel/celebrations-mandawa/) |
 | Vishal & Shrashti (wedding invite) | [kairo-webs.github.io/wedding/vishal-shrashti](https://kairo-webs.github.io/wedding/vishal-shrashti/) |
 | Anaya & Rudra (wedding invite) | [kairo-webs.github.io/wedding/anaya-rudra](https://kairo-webs.github.io/wedding/anaya-rudra/) |
 | Meher & Aarav (wedding invite) | [kairo-webs.github.io/wedding/meher-aarav](https://kairo-webs.github.io/wedding/meher-aarav/) |
@@ -45,6 +46,8 @@ wedding/
 Products/
   rooh/                                      ROOH attar house (WebGL bottle that turns through five scent halls, blend table, moods, bag, palace ending). Words and prices in config.js
   baraf-website/                             BARAF ice bars (scroll story with milk splashes, box of six, WhatsApp order). Flavours and prices in config.js
+hotel/
+  celebrations-mandawa/                      Hotel Celebrations, Mandawa, a real hotel: design proposal (scroll film through painted gates, rooms, reels, WhatsApp booking). Rooms, contacts, reviews and reels in config.js
 real-estate/
   aurelle-estates/                           Luxury real estate landing page (GSAP, ScrollTrigger, Lenis)
 restaurant/
@@ -68,6 +71,6 @@ gym/
 2. Save a 1200×750 screenshot in `assets/thumbs/` and a 390×844 phone screenshot in `assets/phones/<website-name>.jpg`.
 3. Add an entry to the `SITES` list in `assets/site.js` (and to `TYPES` if it is a new industry), and to the `<noscript>` list in `index.html`.
 
-All brand names, prices and contact details are demo content.
+All brand names, prices and contact details are demo content, except DJ Prashant and Hotel Celebrations, which are real.
 
 Instagram: https://www.instagram.com/kairo_webs/

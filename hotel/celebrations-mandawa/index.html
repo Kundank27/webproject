@@ -10,20 +10,17 @@
 <link rel="icon" href="../../favicon.ico">
 <link rel="preload" href="fonts/gilda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script src="config.js" defer></script><script src="house.js" defer></script><script src="main.js" defer></script>
+<script src="config.js" defer></script><script src="main.js" defer></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="arch" clipPathUnits="objectBoundingBox"><path/></clipPath><clipPath id="archw" clipPathUnits="objectBoundingBox"><path/></clipPath></defs></svg>
 <header id="top"><a class="logo" href="#home">Hotel Celebrations</a><nav aria-label="Main"><a href="#house">The house</a><a href="#rooms">Rooms</a><a href="#top-floor">Terrace</a><a href="#town">Mandawa</a><a href="#find">Find us</a></nav><a class="btn" href="#plan">Book your stay</a></header>
 <main>
-<section id="home"><div class="pin">
-  <canvas id="cv" role="img" aria-label="The front of Hotel Celebrations at dusk, its windows lighting up one by one"></canvas><div class="foot"></div>
-  <div class="cap c0"><h1>A seven-room hotel in Mandawa, booked whole by one family</h1>
+<section id="home">
+  <picture class="a"><source media="(max-aspect-ratio: 4/5)" srcset="img/front-tall-a.webp"><img src="img/front-wide-a.webp" width="2560" height="1440" alt="The front of Hotel Celebrations in the evening" fetchpriority="high"></picture><picture class="b"><source media="(max-aspect-ratio: 4/5)" srcset="img/front-tall-b.webp"><img src="img/front-wide-b.webp" width="2560" height="1440" alt=""></picture><picture class="c"><source media="(max-aspect-ratio: 4/5)" srcset="img/front-tall-c.webp"><img src="img/front-wide-c.webp" width="2560" height="1440" alt=""></picture>
+  <div class="cap"><h1>A seven-room hotel in Mandawa, booked whole by one family</h1>
     <form class="book" id="quick" aria-label="Check dates"><label>Arrive<input type="date" id="qa"></label><label>Leave<input type="date" id="qb"></label><label>Guests<select id="qn"></select></label><button class="btn">Ask for these dates</button></form></div>
-  <div class="cap c1"><h2>Seven rooms.<br>Every light is yours.</h2><p>The house is booked whole, by one family or one group at a time.</p></div>
-  <div class="cap c2"><h2>Birthdays, New Year,<br>a small wedding.</h2><p>There is a private terrace on top, and a kitchen for the midnight snacks.</p></div>
-  <div class="glow"></div>
-</div></section>
+</section>
 
 <section id="house">
   <div class="txt"><h2>Come in. Put the bags down.</h2><p>A home away from home. There are lanterns and chairs in the courtyard, stairs up to the rooms, and the only people you meet on the way are your own.</p>
@@ -40,8 +37,8 @@
 </section>
 
 <section id="top-floor">
-  <div class="stay"><div class="wide"><div class="tv"><img src="img/terrace.webp" width="1792" height="683" alt="The covered terrace with hanging lanterns, a checked floor and a view over trees" loading="lazy"><b></b><i style="left:25.95%;top:26%;width:2.3%;--at:.45"></i><i style="left:60.6%;top:27%;width:2.1%;--at:.55"></i><i style="left:36.1%;top:45.5%;width:1.5%;--at:.62"></i><i style="left:58.5%;top:45.5%;width:1.4%;--at:.68"></i><i style="left:70.3%;top:46.6%;width:1.3%;--at:.74"></i></div>
-  <div class="over"><h2>The terrace is for late nights</h2><p>Covered on one side, open on the other, with lanterns overhead and trees beyond the railing.</p></div></div></div>
+  <div class="over"><h2>The terrace is for late nights</h2><p>Covered on one side, open on the other, with lanterns overhead and trees beyond the railing.</p></div>
+  <div class="wide"><div class="tv"><img src="img/terrace.webp" width="1792" height="683" alt="The covered terrace with hanging lanterns, a checked floor and a view over trees" loading="lazy"><b></b><i style="left:25.95%;top:26%;width:2.3%;--at:.45"></i><i style="left:60.6%;top:27%;width:2.1%;--at:.55"></i><i style="left:36.1%;top:45.5%;width:1.5%;--at:.62"></i><i style="left:58.5%;top:45.5%;width:1.4%;--at:.68"></i><i style="left:70.3%;top:46.6%;width:1.3%;--at:.74"></i></div></div>
   <div class="cook"><figure><img src="img/kitchen.webp" width="1664" height="637" alt="The kitchen with a long black counter and a fridge" loading="lazy"></figure><div><h3>Your own kitchen</h3><p>A long counter and a fridge. Make breakfast at eleven if you like.</p></div></div>
 </section>
 
@@ -78,15 +75,16 @@
   <a class="btn" href="#plan">Tell us your dates</a>
 </section>
 
-<section id="find">
-  <h2>The gate opens at eleven</h2>
+<section id="find"><div class="card">
+  <svg viewBox="0 0 120 74" aria-hidden="true"><path d="M8 74V46C8 30 24 28 32 20 42 12 54 12 60 2 66 12 78 12 88 20 96 28 112 30 112 46V74M20 74V49C20 38 34 36 42 28 50 22 56 22 60 16 64 22 70 22 78 28 86 36 100 38 100 49V74"/></svg>
+  <h2>See you in Mandawa</h2>
   <div class="cols">
-    <div><h3>Where</h3><address>Ward no. 06, near Pitrani Mata Mandir and Jodhpur Safa House, Mandawa, Jhunjhunu district, Rajasthan 333704</address><p>500 metres from Gulab Haveli</p></div>
-    <div><h3>When</h3><p>Check-in from 11 am to 6 pm</p><p>Check-out by 11 am</p></div>
-    <div><h3>Book</h3><p><a id="mmt" target="_blank" rel="noopener">MakeMyTrip</a></p><p><a href="https://www.instagram.com/hotelcelebrationsmandawa/" target="_blank" rel="noopener">Instagram</a></p><ul id="tel"></ul></div>
+    <div><h3>Address</h3><address>Ward no. 06, near Pitrani Mata Mandir and Jodhpur Safa House, Mandawa, Jhunjhunu district, Rajasthan 333704</address></div>
+    <div><h3>Arrival</h3><p>Check-in 11 am to 6 pm</p><p>Check-out by 11 am</p></div>
+    <div><h3>Booking</h3><p><a id="mmt" target="_blank" rel="noopener">MakeMyTrip</a></p><p><a href="https://www.instagram.com/hotelcelebrationsmandawa/" target="_blank" rel="noopener">Instagram</a></p><ul id="tel"></ul></div>
   </div>
   <div class="go"><a class="btn" href="#plan">Book your stay</a><a class="btn line" id="map" target="_blank" rel="noopener">Open in Maps</a></div>
-</section>
+</div></section>
 </main>
-<footer><p class="big">Hotel Celebrations</p><p class="place">Mandawa, Rajasthan</p><nav aria-label="Footer"><a href="#house">The house</a><a href="#rooms">Rooms</a><a href="#top-floor">Terrace</a><a href="#town">Mandawa</a><a href="#plan">Book</a></nav><p class="fine">Website draft by <a href="https://kairo-webs.github.io/">KAIRO</a>. Town photos from Wikimedia Commons, Creative Commons licences: <a href="img/credits.json">names and links</a></p></footer>
+<footer><p class="logo">Hotel Celebrations</p><nav aria-label="Footer"><a href="#house">The house</a><a href="#rooms">Rooms</a><a href="#top-floor">Terrace</a><a href="#town">Mandawa</a><a href="#plan">Book</a></nav><p class="fine">Website draft by <a href="https://kairo-webs.github.io/">KAIRO</a>. Town photos from Wikimedia Commons, Creative Commons licences: <a href="img/credits.json">names and links</a></p></footer>
 </body></html>

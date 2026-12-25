@@ -10,7 +10,7 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ## 1. Radhakrishnam: owner's review, then live
 
-**Where:** `wedding/radhakrishnam-event-planner/` on `dev`. An older version is still live on `main`. The animated courtyard story was rejected ("it does not make sense"). It is now a clear planner site in the order real planners use, with real photos and no 3D or heavy animation.
+**Where:** `wedding/radhakrishnam-event-planner/` on `dev`. An older version is still live on `main`. The animated courtyard story was rejected ("it does not make sense"). It is now a clear planner site in the order real planners use, with real photos. The one special moment is `curtain.js`: strings of real-looking flowers part to show the bride and sway when touched.
 
 **Left to do:** the owner's review, a try on a real phone, then "To go live" in `CLAUDE.md` (the hub text and pictures are already changed on `dev`).
 
@@ -38,13 +38,13 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Where:** `hotel/celebrations-mandawa/` on `dev`. **The owner said: do not make it live.** Open `http://127.0.0.1:8471/hotel/celebrations-mandawa/`. A real hotel, so nothing is invented: the facts come from its Instagram (`hotelcelebrationsmandawa`), its flyer there and its Agoda page.
 
-**How it works:** `house.js` lights the hotel's own front photo again (dusk, night, lamps, fireworks); `main.js` moves the camera with the scroll and runs the "Who is coming?" planner; `config.js` holds what the hotel may want to change. In the front photo the electric wires were removed and two closed doors were opened by photo editing.
+**How it works:** the opening is three still pictures of the hotel's own front (`img/front-*`: evening, windows on, all lights on) that fade into each other. The owner rejected the moving 3D camera: it went up and down, and zooming made the photo blurry. `main.js` runs the "Who is coming?" planner; `config.js` holds what the hotel may want to change. In the front photo the electric wires were removed and two closed doors were opened by photo editing.
 
 **Left to do**
 1. The owner's review.
 2. The contact numbers. They are left out because this repo is public. The hotel shows them on its Instagram flyer. With the hotel's OK put them in `people` in `config.js`; the WhatsApp button and the phone list then use them. Until then WhatsApp opens with the message ready and the guest picks the contact.
 3. Ask the hotel: may its photos be used; is it 7 rooms (flyer, used on the site) or 4 bedrooms (Agoda); are Wi-Fi and the 11 am to 6 pm check-in (both from Agoda) right. Ask for the original photos of the Deluxe and Twin rooms: ours were about 530 px wide and are only enlarged and cleaned, so no real detail was added.
-4. Try it on a real phone. Measured only in a desktop browser: 58 fps, short stops up to 0.15 s near the town photos.
+4. Try it on a real phone.
 
 **Check:** `node tools/check/check.js hotel/celebrations-mandawa`.
 

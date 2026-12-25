@@ -39,8 +39,8 @@ export async function createStage(root, bits) {
   };
 
   let pos = 0, goal = 0, held = false, touched = false, dirty = true, on = true, px = 0, py = 0, tx = 0, ty = 0, now = -1, intro = still ? 1 : 0;
-  // it turns by itself: one slow round through all the functions on arrival (4 seconds), then one function every 5 seconds. A visitor's own swipe ends the round and starts the 5 seconds again
-  let tour = 0; const SPIN = 4, CALM = 5, hand = () => { root.classList.remove('hint'); if (tour > 0 && tour < 1) goal = Math.round(pos); tour = 1; idle = 0; copy.setAttribute('aria-live', 'polite'); };
+  // it turns by itself, one function every 5 seconds. A visitor's own swipe starts the 5 seconds again
+  const CALM = 5, hand = () => { idle = 0; copy.setAttribute('aria-live', 'polite'); };
   copy.setAttribute('aria-live', 'off');
   const go = (p) => { goal = Math.round(p); loadArt(mod(goal)); loadArt(mod(goal + 1)); loadArt(mod(goal - 1)); };
 
@@ -78,24 +78,23 @@ export async function createStage(root, bits) {
     }
     if (f > .015 && f < .985 && !still) {         // the storm that carries one function into the next
       const A = art[mod(lo)], B = art[mod(lo + 1)];
-      for (const p of STORM) { if (tour > 0 && tour < 1 && (p.k % 3 || p.z === 'l')) continue; const q = f * 1.5 - .25 + p.o * .5; if (q < -.2 || q > 1.2) continue; const L = p.k % 5 < 2 ? A : B; if (!L.length) continue; const x = mix(W * 1.2, -W * .2, q), y = p.y * H + Math.sin(q * 6 + p.ph) * p.w * H - (q - .5) * H * .16; stamp(gf, L[p.k % L.length][p.z], x, y, p.size * u, p.ph + q * p.spin, 1); }
+      for (const p of STORM) { const q = f * 1.5 - .25 + p.o * .5; if (q < -.2 || q > 1.2) continue; const L = p.k % 5 < 2 ? A : B; if (!L.length) continue; const x = mix(W * 1.2, -W * .2, q), y = p.y * H + Math.sin(q * 6 + p.ph) * p.w * H - (q - .5) * H * .16; stamp(gf, L[p.k % L.length][p.z], x, y, p.size * u, p.ph + q * p.spin, 1); }
     }
   }
   let last = performance.now(), idle = 0; const t0 = last;
   function frame(n) {
     if (!on) return; const dt = Math.min(.05, (n - last) / 1000); last = n; const t = (n - t0) / 1000;
     if (intro < 1 && art[0].length) intro = Math.min(1, intro + dt / 1.5);
-    if (!held && !(tour > 0 && tour < 1)) { const v = goal - pos; pos += v * (1 - Math.exp(-dt * (still ? 60 : 3.6))); if (Math.abs(v) < .0012) pos = goal; }
+    if (!held) { const v = goal - pos; pos += v * (1 - Math.exp(-dt * (still ? 60 : 3.6))); if (Math.abs(v) < .0012) pos = goal; }
     if (!touched && !held && !still && intro === 1) { 
-      if (tour >= 1) { idle += dt; if (idle > CALM) { idle = 0; go(goal + 1); } }
-      else if (tour > 0 || (idle += dt) > 4 || S.filter((s, i) => { if (!art[i].length) loadArt(i); return !s.img.complete || !art[i].length; }).length === 0) { tour = Math.min(1, tour + dt / SPIN); pos = goal = tour < 1 ? N * (tour * tour * tour * (tour * (tour * 6 - 15) + 10) * .55 + smooth(tour) * .45) : N; if (tour === 1) { idle = 0; root.classList.add('hint'); } }
+      idle += dt; if (idle > CALM) { idle = 0; go(goal + 1); }
     }
     tx += (px - tx) * (1 - Math.exp(-dt * 5)); ty += (py - ty) * (1 - Math.exp(-dt * 5));
     const e = intro; intro = 1 - Math.pow(1 - e, 3); layout(t); draw(t); intro = e; requestAnimationFrame(frame);
   }
   /* hands */
   let sx = 0, sy = 0, sp = 0, vx = 0, lx = 0, lt = 0, mode = '';
-  root.addEventListener('pointerdown', (e) => { if (e.target.closest('button, a') || e.button) return; if (tour > 0 && tour < 1) hand(); mode = '?'; sx = lx = e.clientX; sy = e.clientY; sp = pos; vx = 0; lt = e.timeStamp; });
+  root.addEventListener('pointerdown', (e) => { if (e.target.closest('button, a') || e.button) return; mode = '?'; sx = lx = e.clientX; sy = e.clientY; sp = pos; vx = 0; lt = e.timeStamp; });
   addEventListener('pointermove', (e) => {
     if (e.pointerType === 'mouse') { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; } if (!mode) return;
     const dx = e.clientX - sx, dy = e.clientY - sy; if (mode === '?') { if (Math.hypot(dx, dy) < 7) return; if (Math.abs(dy) > Math.abs(dx) && e.pointerType !== 'mouse') { mode = ''; return; } mode = 'drag'; held = true; hand(); root.classList.add('held'); loadArt(mod(Math.round(pos) + 1)); loadArt(mod(Math.round(pos) - 1)); }

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gulmohar | Wedding planners in Rajasthan</title>
+<meta name="description" content="Gulmohar plans Indian weddings in Udaipur, Jaipur and Jodhpur, from haldi to reception.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#f0a000">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/h-haldi.webp">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="#stage">Gulmohar</a>
+  <nav aria-label="Main"><a href="#yours">Your functions</a><a href="#real">Real weddings</a></nav>
+  <a class="btn" href="#talk">Plan my wedding</a>
+</header>
+
+<main>
+<section id="stage" aria-roledescription="carousel" aria-label="The functions of a wedding">
+  <div class="skies" aria-hidden="true"></div>
+  <canvas id="back" aria-hidden="true"></canvas>
+  <div class="words" aria-hidden="true"></div>
+  <div class="things"></div>
+  <canvas id="front" aria-hidden="true"></canvas>
+  <div class="copy" aria-live="polite"></div>
+  <div class="turn">
+    <button data-turn="-1" aria-label="Previous function"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+    <div class="names"></div>
+    <button data-turn="1" aria-label="Next function"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+  </div>
+</section>
+
+<section id="yours">
+  <div class="top"><h1>Which ones are yours?</h1><p>Tap the functions you want us to plan.</p></div>
+  <div class="pick"></div>
+  <div class="sum">
+    <label for="guests"><span>Guests</span><b id="gOut">250</b><input id="guests" type="range" min="50" max="1000" step="25" value="250"></label>
+    <div class="total"><p id="list"></p><p class="money"><small>Planning and decor from</small><b id="money"></b></p></div>
+    <a class="btn dark" href="#talk">Ask for this plan</a>
+  </div>
+</section>
+
+<section id="film"><div class="frame"><video muted loop playsinline preload="none" poster="video/film.webp" aria-label="Scenes from an Indian wedding"></video><h2>It all goes by<br>in a blink</h2><button class="btn" id="full">Watch full screen</button></div></section>
+
+<section id="real">
+  <h2>We hold on to it</h2>
+  <div class="wall"></div>
+</section>
+
+<section id="one">
+  <p>One planner.</p><p>One number.</p><p>One bill.</p>
+</section>
+
+<section id="talk">
+  <div class="say">
+    <div><h2>Tell us the date. We will hold it.</h2><div class="mine" aria-hidden="true"></div></div>
+    <form>
+      <p id="plan"></p>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Phone number<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Wedding month<input name="month" type="month"></label>
+      <button class="btn dark" type="submit">Send enquiry</button>
+      <p class="sent" role="status" hidden>This is a sample website, so nothing was sent. Want one like it for your business? <a href="https://wa.me/919829183843?text=Hi%20KAIRO%2C%20mujhe%20Gulmohar%20jaisi%20website%20chahiye">Message KAIRO on WhatsApp</a></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="giant" aria-hidden="true">Gulmohar</div><div class="row"></div>
+<p>Sample website by <a href="../../">KAIRO</a>. The business and prices are made up. Decor pictures are AI made. <a href="img/credits.json">Photo and film credits</a></p></footer>
+</body>
+</html>

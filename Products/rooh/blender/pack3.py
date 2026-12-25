@@ -57,9 +57,15 @@ if what=='mahal':
     for n,w,h,o,q in(('hall',3840,2160,'hall',84),('hallp',1440,2880,'m/hall',84),('door',3840,2160,'door',82),('doorp',1248,2700,'m/door',82)):
         f=f'{R}/{pre}{n}.png'
         if os.path.exists(f): i=cv2.imread(f); i=i[...,:3] if i.shape[1]==w else rs(i[...,:3],w,h); f=i.astype(np.float32)/255; f=f+.45*(f-cv2.GaussianBlur(f,(0,0),1.3)); g=grade(i,1.0).astype(np.float32)/255; W(o+'.webp',dither(np.clip(f*.78+g*.22,0,1)),q)
+def glow(i):
+    # collection cards: light pooled in the arch behind the bottle, soft bloom round the bright parts
+    h,w=i.shape[:2]; y,x=np.mgrid[0:h,0:w].astype(np.float32); r=np.exp(-(((x/w-.5)/.27)**2+((y/h-.5)/.36)**2))[...,None]
+    f=(i[...,:3].astype(np.float32)/255)**2.2*(.95+.75*r); f=np.clip(f/(1+.3*f),0,1)**(1/2.2)
+    g=grade(f*255,.95,.25).astype(np.float32)/255; s=cv2.resize(g,(w//8,h//8),interpolation=cv2.INTER_AREA); s=np.clip(s-.45,0,1); b=cv2.GaussianBlur(s,(0,0),w/8/90)*.18+cv2.GaussianBlur(s,(0,0),w/8/22)*.42
+    return dither(np.clip(1-(1-g)*(1-np.clip(cv2.resize(b,(w,h),interpolation=cv2.INTER_CUBIC),0,.8)),0,1))
 if what=='cards':
     for k,n in enumerate(('hero','oud','gulab','kesar','neel','mitti')):
         f=f'{R}/{pre}card{k}.png'
         if not os.path.exists(f): continue
-        i=grade(cv2.imread(f)); W(f'w-{n}.webp',rs(i,3840,2816),84); W(f'm/w-{n}.webp',rs(i,1600,1173),84); W(f't/w-{n}.webp',rs(i,440,323),84)
+        i=glow(cv2.imread(f)); W(f'w-{n}.webp',rs(i,3840,2816),84); W(f'm/w-{n}.webp',rs(i,1600,1173),84); W(f't/w-{n}.webp',rs(i,440,323),84)
 print('packed',what)

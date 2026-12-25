@@ -10,17 +10,13 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ## 1. Radhakrishnam: owner's review, then live
 
-**Where:** `wedding/radhakrishnam-event-planner/` on `dev`. An older version is still live on `main`. The animated courtyard story was rejected ("it does not make sense"). It is now a clear planner site in the order real planners use, with real photos. The one special moment is `curtain.js`: strings of real-looking flowers part to show the bride and sway when touched.
+**Where:** `wedding/radhakrishnam-event-planner/` on `dev`. An older version is still live on `main`. The animated courtyard story was rejected ("it does not make sense"). It is now a mix of the live version and a clear planner site, as the owner asked: `curtain.js` parts strings of flowers to show the bride, six functions each fill the screen in their own colour, then services, an arched gallery, fees in shagun envelopes, letters, cities, muhurat dates and a form.
 
 **Left to do:** the owner's review, a try on a real phone, then "To go live" in `CLAUDE.md` (the hub text and pictures are already changed on `dev`).
 
-## 2. BARAF: rebuild like Shubh
+## 2. BARAF: owner's review
 
-**Where:** `Products/baraf-website/` on `dev`. The owner said the 3D ice bars do not look real and asked for it to be made the way Shubh was: `wedding/shubh/js/stage.js`, one flavour per swipe, real-looking bars, fruit flying past. Then: fill a box with prices, how it is made, the cart for parties, visit.
-
-**Left to do**
-1. Make the 12 pictures: `tools/ai-images/make.py tools/ai-images/prompts/baraf.json`, then cut them out with `cut.py`.
-2. Build the page, check it, and delete the old 3D code and pictures.
+**Where:** `Products/baraf-website/` on `dev`. Rebuilt like Shubh: one flavour per swipe with a photo-real bar, then fill a box, how it is made, the cart, visit. Words and prices are in `config.js`. **Left to do:** the owner's review, a try on a real phone.
 
 ## 3. ROOH perfume site
 

@@ -13,6 +13,7 @@ Run it again any time: it skips what is already installed. `-NoImageAI` leaves o
 | Tool | What it does | Command |
 |---|---|---|
 | Image maker | Makes product-style pictures from text with Z-Image-Turbo (Apache 2.0), about 3 minutes each on a GTX 1650 | `tools\.venv\Scripts\python tools\ai-images\make.py tools\ai-images\prompts\shubh.json h-reception` |
+| Photo enlarger | Makes a real photo larger and sharper, still the same photo, about a minute for each 1024 px tile | `tools\.venv\Scripts\python tools\ai-images\enlarge.py in.webp out.webp 4096 "sharp photo of a brick hotel front"` |
 | Cut-out | Removes the background, saves WebP | `tools\.venv\Scripts\python tools\ai-images\cut.py hero tools\out\h-reception.png wedding\shubh\img\h-reception` |
 | Site checker | Opens a site at five sizes, reports script errors, missing files, sideways scroll and broken pictures, saves screenshots | `node tools\check\check.js wedding/shubh` |
 

@@ -7,7 +7,7 @@ const SITES = [
     tags: ['Snow-globe intro', 'Advent calendar', 'Christmas Express', 'Secret Santa', 'Midnight countdown', 'Song', 'RSVP'] },
   { name: 'Hotel Celebrations', full: 'Hotel Celebrations', cat: 'Hotel', where: 'Mandawa', url: 'hotel/celebrations-mandawa/', img: 'assets/thumbs/hotel-celebrations.jpg', img2: 'assets/thumbs/hotel-celebrations-2.jpg', c: '#f6a81c',
     sig: 'Walk through painted gates into the hotel',
-    desc: 'A design proposal for a seven-room hotel in Mandawa, the painted town of Rajasthan. Scrolling walks through an elephant gate to the hotel at dusk, where the windows light up under fireworks, then through a peacock gate into the courtyard and a golden gate onto the terrace at night. The rooms sit in painted window frames, wall paintings fill with colour, reels play in the page and guests send their dates on WhatsApp.',
+    desc: 'A design proposal for a seven-room hotel in Mandawa, the painted town of Rajasthan. Scrolling walks through an elephant gate to the hotel at dusk, where the windows light up under fireworks, then through a peacock gate into the hall and a golden gate onto the terrace at night. The rooms sit in painted window frames, wall paintings fill with colour, reels play in the page and guests send their dates on WhatsApp.',
     tags: ['Walk-in scroll film', 'Painted gates', 'Rooms', 'Instagram reels', 'Google rating', 'WhatsApp booking'] },
   { name: 'DJ Prashant', full: 'DJ Prashant · DJ PRK', cat: 'DJ portfolio', where: 'Jaipur', url: 'music/dj-prashant/', img: 'assets/thumbs/music-dj-prashant.jpg', img2: 'assets/thumbs/music-dj-prashant-2.jpg', c: '#e3131d',
     sig: 'Red chrome hero, his YouTube sets, poster tunnel, wedding radar',

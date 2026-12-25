@@ -56,9 +56,9 @@
   }).catch((e) => { console.warn(e); box.style.height = 'auto'; });
 
   const caps = [0, 1, 2, 3].map((i) => $('.c' + i));
-  film($('#cv'), $('#home'), { at: 0, pics: { a: `img/gate1${S}.webp`, b: `img/gate2${S}.webp`, court: 'img/haveli.webp' } }, (F, p, t, W, h, px, py) => {
+  film($('#cv'), $('#home'), { at: 0, pics: { a: `img/gate1${S}.webp`, b: `img/gate2${S}.webp`, court: 'img/hall.webp' } }, (F, p, t, W, h, px, py) => {
     const tall = W < h * .8, asp = W / h;
-    // 1: through the first gate to the front of the hotel, 2: night, 3: in at the door and through the second gate, 4: a haveli courtyard in the town
+    // 1: through the first gate to the front of the hotel, 2: night, 3: in at the door and through the second gate, 4: the hotel's hall
     const k1 = cl(p / .24), g1 = grow(1, past('a', F, W, h), sm(k1)), A = gate(F, 'a', W, h, g1, .5 - px * .012, mix(G.a.cy, .5, k1) - py * .008);
     const roof = h * (tall ? .25 : .34), S0 = Math.max(W / 1200, (h - roof) / (tall ? 900 : 845)), z0 = Math.max(A.open[2] * W * 1.2 / 1200 / g1, .1);
     const k = sm(p / .26), dive = cl((p - .46) / .20), zz = Math.max(grow(z0, S0 * 1.03, k), Math.min(1, A.open[2]) * W * 1.03 / 1200) * grow(1, 5.5, dive * dive * (3 - 2 * dive)), A1 = gate(F, 'a', W, h, 1, .5, G.a.cy).open, ground = Math.min(A1[1] + A1[3], tall ? .70 : .74);

@@ -48,14 +48,6 @@
   "changes": "resized, colours adjusted"
  },
  {
-  "file": "haveli.webp",
-  "title": "Mandawa-Havelî 307-Private courtyard-20131007.jpg",
-  "author": "Daniel VILLAFRUELA.",
-  "licence": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Mandawa-Havel%C3%AE_307-Private_courtyard-20131007.jpg",
-  "changes": "resized, colours adjusted"
- },
- {
   "file": "fort-night.webp",
   "title": "Colorful Castle (99115117).jpeg",
   "author": "Ravi Kumar",
@@ -108,5 +100,13 @@
   "author": "Hotel Celebrations, Mandawa",
   "source": "the hotel's own listing and Instagram",
   "licence": "belongs to the hotel, used with its permission only"
+ },
+ {
+  "file": "hall.webp",
+  "title": "Hall of Hotel Celebrations, from a reel",
+  "author": "jhunjhunuhamara (Instagram)",
+  "licence": "permission to be asked",
+  "source": "https://www.instagram.com/reel/Dg49iKqvngC/",
+  "changes": "video frames joined into one picture, sharpened, colours adjusted"
  }
 ]

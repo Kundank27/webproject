@@ -37,13 +37,16 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Where:** `hotel/celebrations-mandawa/` on `dev`. **The owner said: do not make it live.** Open `http://127.0.0.1:8471/hotel/celebrations-mandawa/`. A real hotel, so nothing is invented: the facts come from its Instagram (`hotelcelebrationsmandawa`), its flyer there and its Agoda page.
 
-**How it works:** `house.js` lights the hotel's own front photo as you scroll: evening falls, the windows and lights come on, the camera moves in. The owner likes this animation; only the blurry picture was the problem. So the photo is now 4096 px (`img/house-4k.webp`, phones get `img/house-m.webp`) and the zoom stops at about 2x. Never zoom it further. The front, terrace, Deluxe and Twin photos were enlarged with `tools/ai-images/enlarge.py` at strength 0.3. At 0.5 it invents a different terrace, so do not go higher. The terrace is that result mixed with 65% of the real photo to keep the leaves sharp. `main.js` runs the "Who is coming?" planner; `config.js` holds what the hotel may want to change. In the front photo the electric wires were removed and two closed doors were opened by photo editing.
+**How it works (new site, 25 December 2026):** the idea is Mandawa's painted gates. Scrolling walks through the elephant gate to the real hotel front (lights and fireworks), in at the door, through the peacock gate into the real courtyard; later the golden gate opens on the real terrace, which turns to night. `film.js` draws it (WebGL: gates, hotel light, fireworks, lanterns), `main.js` moves it. Where each gate's opening sits is in `G` in `main.js`; the numbers come from `tools/ai-images/gate.py`. The four celebration paintings and the procession fill with colour when reached (`linework.py` makes the uncoloured version). The paintings are made from `tools/ai-images/prompts/hotel.json` and the footer says they are illustrations. Hotel photos are real; never make fake ones, never enlarge above strength 0.3. `config.js` holds rooms, contacts, Google rating, reviews and reels.
+
+Reels play in Instagram's own player. Two of the hotel's own reels do not allow that: the 227K one is therefore a card that opens Instagram, the 21K one (`DfwutBCTXZw`) is left out. Captions keep an opacity between .004 and .99 on purpose: going to 0 or 1 stopped the scroll for half a second.
 
 **Left to do**
 1. The owner's review.
-2. The contact numbers. They are left out because this repo is public. The hotel shows them on its Instagram flyer. With the hotel's OK put them in `people` in `config.js`; the WhatsApp button and the phone list then use them. Until then WhatsApp opens with the message ready and the guest picks the contact.
-3. Ask the hotel: may its photos be used; is it 7 rooms (flyer, used on the site) or 4 bedrooms (Agoda); are Wi-Fi and the 11 am to 6 pm check-in (both from Agoda) right. Ask for the original photos of the Deluxe and Twin rooms: ours were about 530 px wide and are only enlarged and cleaned, so no real detail was added.
-4. Try it on a real phone.
+2. Google review texts. Google hides them without sign-in, so only the 4.7 rating with a link and two public quotes from Instagram creators are shown. Ask the owner or hotel for screenshots and put the exact words in `reviews` in `config.js`; they then show first.
+3. The contact numbers. They are left out because this repo is public. With the hotel's OK put them in `people` in `config.js`. Until then WhatsApp opens with the message ready and the guest picks the contact.
+4. Ask the hotel: may its photos and reels be used; is it 7 rooms (flyer, used on the site) or 4 bedrooms (Agoda); are Wi-Fi, staff languages and the check-in times (all from Agoda) right. Ask for the original Deluxe and Twin photos: ours were about 530 px wide and only enlarged.
+5. Try it on a real phone.
 
 **Check:** `node tools/check/check.js hotel/celebrations-mandawa`.
 

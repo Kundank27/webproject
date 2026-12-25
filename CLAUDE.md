@@ -40,6 +40,9 @@ KAIRO's portfolio: a hub page and demo websites used to win clients. Reply to th
 - Vertical scroll never moves things sideways. Sideways moves only by swipe, drag or arrows.
 - Prefer reveals tied to scroll over things that pop in. Plenty of flowers is good on wedding sites.
 - Invitations are cinematic (an object to open, music, a story), never a landing page.
+- A business site must first make sense: who they are, what they do, their work, prices, contact. For the wedding planner the owner rejected an animated story and asked for a normal, beautiful site with real photos.
+- Food must look like a real photo. The 3D ice bars of BARAF were rejected as not real.
+- An opening slider takes 3 to 4 seconds, smooth, and shows the visitor that they can swipe.
 - When fixing one screen size, leave the others as they are.
 - Lead with vegetarian food. The hub page is English only.
 - Delete old code, files and links when a feature goes.

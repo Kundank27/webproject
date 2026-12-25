@@ -10,13 +10,17 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ## 1. Radhakrishnam: owner's review, then live
 
-**Where:** `wedding/radhakrishnam-event-planner/` on `dev`. The old version is still live on `main`. New idea: one courtyard, one day. It opens on the finished mandap at night, goes back to an empty courtyard at 6 am, and the scroll builds the wedding again until night. Everything in the courtyard follows one number `s` in `js/main.js`; `OB` says where each thing stands and when it comes in. Pictures were made with `tools/ai-images/prompts/radhakrishnam.json`.
+**Where:** `wedding/radhakrishnam-event-planner/` on `dev`. An older version is still live on `main`. The animated courtyard story was rejected ("it does not make sense"). It is now a clear planner site in the order real planners use, with real photos and no 3D or heavy animation.
 
 **Left to do:** the owner's review, a try on a real phone, then "To go live" in `CLAUDE.md` (the hub text and pictures are already changed on `dev`).
 
-## 2. BARAF: owner's review
+## 2. BARAF: rebuild like Shubh
 
-**Where:** `Products/baraf-website/` on `dev`. If the 3D canvas cannot start it tries once more and then shows a flat page with pictures. "Mix one for me" fills the box. **Left to do:** the owner's review, a try on a real phone.
+**Where:** `Products/baraf-website/` on `dev`. The owner said the 3D ice bars do not look real and asked for it to be made the way Shubh was: `wedding/shubh/js/stage.js`, one flavour per swipe, real-looking bars, fruit flying past. Then: fill a box with prices, how it is made, the cart for parties, visit.
+
+**Left to do**
+1. Make the 12 pictures: `tools/ai-images/make.py tools/ai-images/prompts/baraf.json`, then cut them out with `cut.py`.
+2. Build the page, check it, and delete the old 3D code and pictures.
 
 ## 3. ROOH perfume site
 

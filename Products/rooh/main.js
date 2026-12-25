@@ -134,6 +134,8 @@ const ambience=(()=>{let ac=null,bus,wk=null,idle=0;const AC=window.AudioContext
  f.info=()=>({state:ac&&ac.state,tracks:Object.fromEntries(Object.entries(T).map(([k,d])=>[k,{ready:!!d.g,v:+d.v.toFixed(2),k:d.k&&+d.k.toFixed(2)}]))});return f})();
 const heard=(i,u,g)=>{const o={};if(g>=END)return o;const put=(s,k)=>{const n=s&&TRACK[s.k];if(n&&k>0)o[n]=k};put(SC[i],1-sm(u/.62));put(SC[i+1],sm((u-.38)/.62));return o};
 // ---------- run
+// the pictures after the story are opened one by one while the story still runs, so the scroll does not stop when they come into view
+{const E=$('#end'),io=new IntersectionObserver(async([e])=>{if(!e.isIntersecting)return;io.disconnect();for(const i of $$('img',E)){i.decoding='async';i.loading='eager';try{await i.decode()}catch{}await new Promise(y=>setTimeout(y,60))}},{rootMargin:'500% 0px'});io.observe(E)}
 const veil=$('#veil');let stage=null,cur=0,vel=0,px=0,py=0,mx_=0,my=0,time=0,last=0,slow=0,cnt=0,shown=-1,navk='';
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx_=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
 const step=dt=>{time+=dt;const g=scrollY/vh(),tg=Math.min(g,END);const p=cur;cur=still?tg:cur+(tg-cur)*(1-Math.exp(-dt*3.6));if(Math.abs(tg-cur)<1e-4)cur=tg;vel+=((cur-p)/Math.max(dt,.001)-vel)*Math.min(1,dt*6);px+=(mx_-px)*(1-Math.exp(-dt*3));py+=(my-py)*(1-Math.exp(-dt*3));

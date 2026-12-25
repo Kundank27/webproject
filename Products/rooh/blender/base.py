@@ -1,5 +1,5 @@
 # PEHAR: one arch, four times of day, four bottles. Cycles.
-import bpy, math, random, sys
+import bpy, math, os, random, sys
 from mathutils import Vector, noise, Matrix
 import numpy as np
 W='/home/claude/pehar/work/'
@@ -89,7 +89,7 @@ def rev(prof,seg=128,fl=0,amp=0,p=2.0):
 FN={}
 def text(s,size,m,loc,ext=.004,dev=False,space=1,bev=.0012,target=None,off=.004):
     k='d' if dev else 'l'
-    if k not in FN or FN[k] is None: FN[k]=D.fonts.load('serif.ttf')
+    if k not in FN or FN[k] is None: FN[k]=D.fonts.load(os.path.abspath('serif.ttf'))
     c=D.curves.new('t','FONT'); c.body=s; c.font=FN[k]; c.size=size; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=ext; c.bevel_depth=bev; c.space_character=space; c.resolution_u=6
     o=link(D.objects.new('t',c)); o.rotation_euler=(math.pi/2,0,0); o.location=loc; C.view_layer.update()
     me=D.meshes.new_from_object(o.evaluated_get(C.evaluated_depsgraph_get())); me.transform(o.matrix_world); D.objects.remove(o); o=link(D.objects.new('txt',me)); me.materials.clear(); me.materials.append(m)

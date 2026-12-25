@@ -1,7 +1,8 @@
 import sys; sys.path.insert(0,'.')
 from base import *
 import base
-R_='r/'
+import os
+R_=os.path.abspath('r')+'/'
 TAU=2*math.pi
 def grid(name,fn,nu,nv,m,closeu=False,smooth=True):
     v=[];f=[]

@@ -6,3 +6,4 @@ tools/out/
 __pycache__/
 .env
 *.local.*
+Products/rooh/blender/r/

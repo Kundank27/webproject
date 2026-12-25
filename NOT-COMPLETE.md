@@ -34,7 +34,7 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Where:** `hotel/celebrations-mandawa/` on `dev`. **The owner said: do not make it live.** Open `http://127.0.0.1:8471/hotel/celebrations-mandawa/`. A real hotel, so nothing is invented: the facts come from its Instagram (`hotelcelebrationsmandawa`), its flyer there and its Agoda page.
 
-**How it works:** the opening is three still pictures of the hotel's own front (`img/front-*`: evening, windows on, all lights on) that fade into each other. The owner rejected the moving 3D camera: it went up and down, and zooming made the photo blurry. `main.js` runs the "Who is coming?" planner; `config.js` holds what the hotel may want to change. In the front photo the electric wires were removed and two closed doors were opened by photo editing.
+**How it works:** `house.js` lights the hotel's own front photo as you scroll: evening falls, the windows and lights come on, the camera moves in. The owner likes this animation; only the blurry picture was the problem. So the photo is now 4096 px (`img/house-4k.webp`, phones get `img/house-m.webp`) and the zoom stops at about 2x. Never zoom it further. The front, terrace, Deluxe and Twin photos were enlarged with `tools/ai-images/enlarge.py` at strength 0.3. At 0.5 it invents a different terrace, so do not go higher. The terrace is that result mixed with 65% of the real photo to keep the leaves sharp. `main.js` runs the "Who is coming?" planner; `config.js` holds what the hotel may want to change. In the front photo the electric wires were removed and two closed doors were opened by photo editing.
 
 **Left to do**
 1. The owner's review.

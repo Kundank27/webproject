@@ -14,9 +14,13 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Left to do:** the owner's review. To go live again: its hub entry is in commit 2d2f0e1 (`assets/site.js`); its pictures are still in `assets/thumbs/wed-radhakrishnam*.jpg` and `assets/phones/` on `dev`.
 
-## 2. BARAF: try on a real phone
+## 2. BARAF: Scroll and Slide switch, waiting for the owner's OK
 
-**Where:** `Products/baraf-website/`, **live**. The page scroll changes the flavour (the owner did not want swiping): one bar leaves through the top and the next rises out of a crown of milk. `stage.js` turns the scroll into one number, `pos`; `milk.js` bends one AI photo (`img/milk.webp`, prompt `milk-crown` in `tools/ai-images/prompts/baraf.json`). **Left to do:** a try on a real phone.
+**Where:** `Products/baraf-website/`. The scroll version is **live**; the switch is on `dev` only. The owner asked for both ways of changing the flavour, with a choice at the side. **Scroll** (the start): the page scroll sends the bar out through the top. **Slide**: the stage is one screen high, bars go sideways by drag, arrows, dots, and by themselves every 4 s. A sideways drag also works in Scroll. In `stage.js`, `pos` is the flavour and `axis` the direction (0 up, 1 sideways); `setWay` switches. `milk.js` bends one AI photo (`img/milk.webp`, prompt `milk-crown` in `tools/ai-images/prompts/baraf.json`).
+
+**Left to do:** the owner's OK, then live; a try on a real phone.
+
+**Check:** `python tools/serve.py`, open `http://127.0.0.1:8471/Products/baraf-website/`, use both buttons; `node tools/check/check.js Products/baraf-website`.
 
 ## 3. ROOH perfume site
 

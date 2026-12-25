@@ -39,7 +39,7 @@ To carry on from any computer, open the repo in Claude Code and paste:
 **Left to do**
 1. The owner's review.
 2. The contact numbers. They are left out because this repo is public. The hotel shows them on its Instagram flyer. With the hotel's OK put them in `people` in `config.js`; the WhatsApp button and the phone list then use them. Until then WhatsApp opens with the message ready and the guest picks the contact.
-3. Ask the hotel: may its photos be used; is it 7 rooms (flyer, used on the site) or 4 bedrooms (Agoda); are Wi-Fi and the 11 am to 6 pm check-in (both from Agoda) right. Better photos of the Deluxe and Twin rooms would help, the present ones are only about 530 px wide.
+3. Ask the hotel: may its photos be used; is it 7 rooms (flyer, used on the site) or 4 bedrooms (Agoda); are Wi-Fi and the 11 am to 6 pm check-in (both from Agoda) right. Ask for the original photos of the Deluxe and Twin rooms: ours were about 530 px wide and are only enlarged and cleaned, so no real detail was added.
 4. Try it on a real phone. Measured only in a desktop browser: 58 fps, short stops up to 0.15 s near the town photos.
 
 **Check:** `node tools/check/check.js hotel/celebrations-mandawa`.

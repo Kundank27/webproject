@@ -24,11 +24,11 @@
   $('#occ').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; occ = b.textContent; $$('#occ button').forEach((x) => x.setAttribute('aria-pressed', x === b)); paint(); }); paint();
   $('#map').href = C.map; $('#mmt').href = C.book; $('#tel').innerHTML = C.people.map((p) => `<li><a href="tel:+${p.phone}">${p.name}<span>${p.phone.slice(2, 7)} ${p.phone.slice(7)}</span></a></li>`).join('');
 
-  /* reveals and the slow drift of the terrace */
-  $$('#house .txt,.tall,#rooms>*,.over,.cook>*,.wall h2,.lead div,.walk figure,#find>div').forEach((e) => e.classList.add('up'));
+  /* reveals, and the terrace: afternoon turns to night and the lanterns come on */
+  $$('#house .txt,.tall,#rooms>*,#days h2,#days li,.cook>*,.wall h2,.lead div,.walk figure,#find>div').forEach((e) => e.classList.add('up'));
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('see'); io.unobserve(e.target); } }), { threshold: .12 }); $$('.up').forEach((e) => io.observe(e));
-  const wide = $('.wide img'), top = $('#top'), home = $('#home'), pin = $('.pin');
-  const page = () => { top.classList.toggle('solid', scrollY > home.offsetHeight - innerHeight * .6); if (!still) { const r = wide.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) wide.style.transform = `translateY(${(cl(r.top / innerHeight, -1, 1) * 5 - 5).toFixed(2)}%)`; } }; addEventListener('scroll', page, { passive: true }); page();
+  const stay = $('.stay'), tv = $('.tv'), top = $('#top'), home = $('#home'), pin = $('.pin');
+  const page = () => { top.classList.toggle('solid', scrollY > home.offsetHeight - innerHeight * .6); if (!still) { const r = stay.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { const k = cl(-r.top / (r.height - innerHeight)); tv.style.setProperty('--k', sm(k * 1.15).toFixed(3)); tv.style.transform = `scale(${mix(1.12, 1, sm(k)).toFixed(4)})`; } } }; addEventListener('scroll', page, { passive: true }); page();
 
   /* the front of the house */
   const caps = [$('.c0'), $('.c1'), $('.c2')], glow = $('.glow'), foot = $('.foot');

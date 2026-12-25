@@ -8,19 +8,19 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ---
 
-## 1. Radhakrishnam: owner's review, then live
+## 1. Radhakrishnam: local only, still to be improved
 
-**Where:** `wedding/radhakrishnam-event-planner/` on `dev`. An older version is still live on `main`. The animated courtyard story was rejected ("it does not make sense"). It is now a mix of the live version and a clear planner site, as the owner asked: `curtain.js` parts strings of flowers to show the bride, six functions each fill the screen in their own colour, then services, an arched gallery, fees in shagun envelopes, letters, cities, muhurat dates and a form.
+**Where:** `wedding/radhakrishnam-event-planner/` on `dev`. On 2026-12-25 the owner had it **taken off the live site** and off the hub. **Do not put it live** until they say so. The animated courtyard story was rejected ("it does not make sense"). It is now a mix of the old live version and a clear planner site: `curtain.js` parts strings of flowers to show the bride, six functions each fill the screen in their own colour, then services, an arched gallery, fees in shagun envelopes, letters, cities, muhurat dates and a form.
 
-**Left to do:** the owner's review, a try on a real phone, then "To go live" in `CLAUDE.md` (the hub text and pictures are already changed on `dev`).
+**Left to do:** the owner's review. To go live again: its hub entry is in commit 2d2f0e1 (`assets/site.js`); its pictures are still in `assets/thumbs/wed-radhakrishnam*.jpg` and `assets/phones/` on `dev`.
 
-## 2. BARAF: owner's review
+## 2. BARAF: milk splash try
 
-**Where:** `Products/baraf-website/` on `dev`. Rebuilt like Shubh: one flavour per swipe with a photo-real bar, then fill a box, how it is made, the cart, visit. Words and prices are in `config.js`. **Left to do:** the owner's review, a try on a real phone.
+**Where:** `Products/baraf-website/`. The photo-real version is **live**. The owner wants to see, on local first, the milk that splashed up from below in the old 3D version (commit 575617d, frames `img/s00` to `s27`).
 
 ## 3. ROOH perfume site
 
-**Where:** `Products/rooh/` on `dev`. Open it with `python tools/serve.py`, then `http://127.0.0.1:8471/Products/rooh/`. Blender scenes are in `blender/`, all steps in `final.sh` (one render at a time; Blender's Python module `bpy` is needed only to render again, not to work on the site).
+**Where:** `Products/rooh/`, **live** since 2026-12-25 (`main` has it without `blender/`). Open it with `python tools/serve.py`, then `http://127.0.0.1:8471/Products/rooh/`. Blender scenes are in `blender/`, all steps in `final.sh` (one render at a time; Blender's Python module `bpy` is needed only to render again, not to work on the site).
 
 **Direction the owner chose:** the palace story with smoke, rose and gold mist, sea and rain between scents, very smooth; the bottle makes its full turn; the ROOH plate is part of the 3D bottle on the front and the back only, never the sides; only the five scents have sound, always low and always nature, never music or bells, and the rest of the page is silent; no sound button (burning coal, birds, wind, sea, rain; `TRACK` and `soundMaker` in `main.js`, `rms` sets how loud); the hall behind the bottle stays dark so the bottle stands out (`WT` in `stage.js`); drops on the glass run down. Last page: carved gold doors open into a calm, classy marble palace with the live bottle, always sharp. No full-screen flower fill.
 

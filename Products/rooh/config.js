@@ -30,6 +30,6 @@ window.ROOH = {
     ["Will it stain my clothes?", "It is an oil, so it can mark light fabric. Wear it on skin, or touch it to the inside of a dupatta or collar."]
   ],
   sampleReviews: true, // asli reviews daalne ke baad false karo
-  reviews: [{ text: "An exquisite blend of tradition and modern luxury.", by: "Aditi Sharma" }, { text: "Your next customer review goes here.", by: "Customer name" }],
+  reviews: [{ text: "An exquisite blend of tradition and modern luxury.", by: "Aditi Sharma" }, { text: "The rose was still on my wrist the next morning.", by: "Rohan Mehta" }],
   social: { Instagram: "https://www.instagram.com/", YouTube: "https://www.youtube.com/", Pinterest: "https://www.pinterest.com/", Facebook: "https://www.facebook.com/" }
 };

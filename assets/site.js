@@ -13,10 +13,14 @@ const SITES = [
     sig: '3D turntable you can scratch, laser stage, photo tunnel',
     desc: 'A DJ and producer who mixes melodic techno with Indian ragas. A 3D turntable spins on a festival stage under lasers that pulse to the beat, and visitors drag the record to scratch. The camera flies through a tunnel of ten gigs with their details, every release plays a loop built live from its raga, the tour reads like a CDJ playlist and the booking types sit on a 5-channel mixer.',
     tags: ['3D turntable', 'Scratch the record', 'Beat-synced lasers', 'Photo tunnel', 'Raga loops', 'CDJ tour list', 'Mixer booking'] },
-  { name: 'Radhakrishnam', full: 'Radhakrishnam Event Planner', cat: 'Wedding planner', where: 'Jaipur', url: 'wedding/radhakrishnam-event-planner/', img: 'assets/thumbs/wed-radhakrishnam.jpg', img2: 'assets/thumbs/wed-radhakrishnam-yatra.jpg', c: '#e8b04a',
-    sig: 'A curtain of real flowers parts to show the bride',
-    desc: 'A wedding and event planner in Jaipur. The page opens behind a curtain of marigold, rose and jasmine strings that parts to show the bride, and the strings sway when you touch them. Six functions then fill the screen one after another, each in its own colour, followed by services, a gallery of arched windows, fees inside shagun envelopes, letters from families and open muhurat dates.',
-    tags: ['Flower curtain', 'Six functions', 'Colour worlds', 'Arched gallery', 'Shagun envelopes', 'Letters', 'Muhurat dates'] },
+  { name: 'ROOH', full: 'ROOH Attar House', cat: 'Perfume brand', where: 'Jaipur', url: 'Products/rooh/', img: 'assets/thumbs/prod-rooh.jpg', img2: 'assets/thumbs/prod-rooh-2.jpg', c: '#e0a04a',
+    sig: 'A 3D attar bottle turns through five palace halls',
+    desc: 'A royal attar house. A cut-glass bottle with a gold filigree dome stays in the centre and turns as smoke, rose mist, sea and rain carry it from one hall to the next, one hall for each scent. Visitors take the bottle apart, blend two attars at a table, pick a scent by mood and fill a bag. At the end carved gold doors open into a marble palace.',
+    tags: ['3D bottle', 'Five scent worlds', 'Nature sounds', 'Blend table', '4K pictures', 'Shopping bag'] },
+  { name: 'BARAF', full: 'BARAF', cat: 'Ice bar brand', where: 'Jaipur', url: 'Products/baraf-website/', img: 'assets/thumbs/prod-baraf.jpg', img2: 'assets/thumbs/prod-baraf-2.jpg', c: '#f59a00',
+    sig: 'One flavour fills the screen, then fill a box of six',
+    desc: 'A handmade ice bar shop. Mango, pista, jamun, chocolate and strawberry each take the whole screen, with a frosty bar in the centre, a giant word behind it and fruit flying past as the colour changes. Then visitors fill a box of six, watch the price change and order it on WhatsApp.',
+    tags: ['Swipe stage', 'Colour-changing scenes', 'Box of six', 'Live price', 'WhatsApp order'] },
   { name: 'Shubh', full: 'Shubh', cat: 'Wedding planner', where: 'Rajasthan', url: 'wedding/shubh/', img: 'assets/thumbs/wed-shubh.jpg', img2: 'assets/thumbs/wed-shubh-2.jpg', c: '#f0a000',
     sig: 'Swipe through the functions, each fills the screen',
     desc: 'A wedding planner for Udaipur, Jaipur and Jodhpur. Haldi, mehendi, sangeet, baraat and pheras each take the whole screen, with one large object in the centre, a giant word behind it and small pieces flying past as the colour changes with every swipe. Couples then pick their functions and guest count and see a starting price at once.',
@@ -70,7 +74,7 @@ const SITES = [
     desc: 'A loud brutalist gym. Plates slam onto a barbell, the word GRAVITY falls with real physics so you can throw it, the timetable is a split-flap board and you hold a button to lift.',
     tags: ['Barbell loader', 'Physics hero', 'Split-flap', 'Hold to lift'] }
 ];
-const TYPES = [['invitations', 'Christmas & New Year'], ['wedding', 'Weddings & events'], ['real-estate', 'Real estate'], ['restaurant', 'Restaurants'], ['salon', 'Salons & spas'], ['clinic', 'Clinics'], ['gym', 'Gyms'], ['music', 'DJs & artists']];
+const TYPES = [['invitations', 'Christmas & New Year'], ['wedding', 'Weddings & events'], ['Products', 'Perfume & food brands'], ['real-estate', 'Real estate'], ['restaurant', 'Restaurants'], ['salon', 'Salons & spas'], ['clinic', 'Clinics'], ['gym', 'Gyms'], ['music', 'DJs & artists']];
 SITES.forEach((s, i) => { s.i = i; s.type = s.url.split('/')[0]; });
 const GROUPS = TYPES.map(([key, label]) => { const sites = SITES.filter(s => s.type === key); return { key, label, sites, c: sites[0].c }; }).filter(g => g.sites.length);
 const pad = n => String(n).padStart(2, '0');

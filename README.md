@@ -15,8 +15,9 @@
 | Gravity (gym) | [kairo-webs.github.io/gym/gravity](https://kairo-webs.github.io/gym/gravity/) |
 | FORMA (gym) | [kairo-webs.github.io/gym/forma](https://kairo-webs.github.io/gym/forma/) |
 | KINETIC (gym) | [kairo-webs.github.io/gym/kinetic](https://kairo-webs.github.io/gym/kinetic/) |
-| Radhakrishnam (wedding planner) | [kairo-webs.github.io/wedding/radhakrishnam-event-planner](https://kairo-webs.github.io/wedding/radhakrishnam-event-planner/) |
 | Shubh (wedding planner) | [kairo-webs.github.io/wedding/shubh](https://kairo-webs.github.io/wedding/shubh/) |
+| ROOH (perfume brand) | [kairo-webs.github.io/Products/rooh](https://kairo-webs.github.io/Products/rooh/) |
+| BARAF (ice bar brand) | [kairo-webs.github.io/Products/baraf-website](https://kairo-webs.github.io/Products/baraf-website/) |
 | Vishal & Shrashti (wedding invite) | [kairo-webs.github.io/wedding/vishal-shrashti](https://kairo-webs.github.io/wedding/vishal-shrashti/) |
 | Anaya & Rudra (wedding invite) | [kairo-webs.github.io/wedding/anaya-rudra](https://kairo-webs.github.io/wedding/anaya-rudra/) |
 | Meher & Aarav (wedding invite) | [kairo-webs.github.io/wedding/meher-aarav](https://kairo-webs.github.io/wedding/meher-aarav/) |
@@ -35,15 +36,15 @@ assets/thumbs/                               Screenshots used on the portfolio p
 invitations/
   christmas-new-year/                        Christmas & New Year party invite (snow-globe intro, advent doors, Christmas Express, Secret Santa, midnight countdown). Edit config.js
 wedding/
-  radhakrishnam-event-planner/               Wedding planner site
-    index.html, style.css, script.js         Main "Leela" site (diya + curtain intro, jharokha zoom, rasm yatra, rangoli, shagun envelopes)
-    assets/img/                              Its photos (credits.json lists the Wikimedia Commons ones)
   shubh/                                     Wedding planner site with a swipe stage (one scene per function, price planner, film). Text and prices in js/data.js
   vishal-shrashti/                           Bright pastel wedding invitation (envelope-opening film, scratch-to-reveal date, countdown, shloka invitation page, RSVP)
                                              Edit everything in config.js; image/video/song guide in IMAGE-PROMPTS.md
   anaya-rudra/                               3D lake palace wedding invitation (light the diya, function scenes, gallery, venue map, blessings, lantern RSVP)
   meher-aarav/                               Pop-up book wedding invitation (paper-cut lake palace, kirigami mandala, page-turn events, origami RSVP, paper baraat)
   saanvi-vivaan/                             Lavender wedding invitation (3D keepsake box intro, wax-sealed calendar, vellum lift, sunrise-to-night events, RSVP card)
+Products/
+  rooh/                                      ROOH attar house (WebGL bottle that turns through five scent halls, blend table, moods, bag, palace ending). Words and prices in config.js
+  baraf-website/                             BARAF ice bars (swipe stage, box of six, WhatsApp order). Flavours and prices in config.js
 real-estate/
   aurelle-estates/                           Luxury real estate landing page (GSAP, ScrollTrigger, Lenis)
 restaurant/

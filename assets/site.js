@@ -5,6 +5,10 @@ const SITES = [
     sig: 'Shake the snow globe, advent doors, Christmas Express',
     desc: 'A Christmas and New Year party invitation. Guests shake a snow globe and fly into a snowy village, open a card with a personal note, and open advent doors to find the details. The Christmas Express carries the evening from 7 PM to midnight, a Secret Santa tag rises out of a gift box, and the town clock strikes twelve under fireworks.',
     tags: ['Snow-globe intro', 'Advent calendar', 'Christmas Express', 'Secret Santa', 'Midnight countdown', 'Song', 'RSVP'] },
+  { name: 'Hotel Celebrations', full: 'Hotel Celebrations', cat: 'Hotel', where: 'Mandawa', url: 'hotel/celebrations-mandawa/', img: 'assets/thumbs/hotel-celebrations.jpg', img2: 'assets/thumbs/hotel-celebrations-2.jpg', c: '#f6a81c',
+    sig: 'Walk through painted gates into the hotel',
+    desc: 'A design proposal for a seven-room hotel in Mandawa, the painted town of Rajasthan. Scrolling walks through an elephant gate to the hotel at dusk, where the windows light up under fireworks, then through a peacock gate into the courtyard and a golden gate onto the terrace at night. The rooms sit in painted window frames, wall paintings fill with colour, reels play in the page and guests send their dates on WhatsApp.',
+    tags: ['Walk-in scroll film', 'Painted gates', 'Rooms', 'Instagram reels', 'Google rating', 'WhatsApp booking'] },
   { name: 'DJ Prashant', full: 'DJ Prashant · DJ PRK', cat: 'DJ portfolio', where: 'Jaipur', url: 'music/dj-prashant/', img: 'assets/thumbs/music-dj-prashant.jpg', img2: 'assets/thumbs/music-dj-prashant-2.jpg', c: '#e3131d',
     sig: 'Red chrome hero, his YouTube sets, poster tunnel, wedding radar',
     desc: 'A Jaipur DJ who takes a room from Bollywood into house and techno. He stands in a red room under chrome loops you can spin, his own YouTube sets and remixes play on a deck in the page while the lights pulse to the beat, and the camera flies through seventeen of his event posters. Nine club residencies read like a CDJ playlist, a radar maps 32 wedding venues from Jaipur to Hua Hin, and visitors call, WhatsApp or send a booking in one tap.',
@@ -74,7 +78,7 @@ const SITES = [
     desc: 'A loud brutalist gym. Plates slam onto a barbell, the word GRAVITY falls with real physics so you can throw it, the timetable is a split-flap board and you hold a button to lift.',
     tags: ['Barbell loader', 'Physics hero', 'Split-flap', 'Hold to lift'] }
 ];
-const TYPES = [['invitations', 'Christmas & New Year'], ['wedding', 'Weddings & events'], ['Products', 'Perfume & food brands'], ['real-estate', 'Real estate'], ['restaurant', 'Restaurants'], ['salon', 'Salons & spas'], ['clinic', 'Clinics'], ['gym', 'Gyms'], ['music', 'DJs & artists']];
+const TYPES = [['invitations', 'Christmas & New Year'], ['wedding', 'Weddings & events'], ['Products', 'Perfume & food brands'], ['hotel', 'Hotels'], ['real-estate', 'Real estate'], ['restaurant', 'Restaurants'], ['salon', 'Salons & spas'], ['clinic', 'Clinics'], ['gym', 'Gyms'], ['music', 'DJs & artists']];
 SITES.forEach((s, i) => { s.i = i; s.type = s.url.split('/')[0]; });
 const GROUPS = TYPES.map(([key, label]) => { const sites = SITES.filter(s => s.type === key); return { key, label, sites, c: sites[0].c }; }).filter(g => g.sites.length);
 const pad = n => String(n).padStart(2, '0');

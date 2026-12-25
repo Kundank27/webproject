@@ -23,7 +23,7 @@ const SITES = [
     tags: ['Swipe stage', 'Colour-changing scenes', 'Box of six', 'Live price', 'WhatsApp order'] },
   { name: 'Shubh', full: 'Shubh', cat: 'Wedding planner', where: 'Rajasthan', url: 'wedding/shubh/', img: 'assets/thumbs/wed-shubh.jpg', img2: 'assets/thumbs/wed-shubh-2.jpg', c: '#f0a000',
     sig: 'Swipe through the functions, each fills the screen',
-    desc: 'A wedding planner for Udaipur, Jaipur and Jodhpur. Haldi, mehendi, sangeet, baraat and pheras each take the whole screen, with one large object in the centre, a giant word behind it and small pieces flying past as the colour changes with every swipe. Couples then pick their functions and guest count and see a starting price at once.',
+    desc: 'A wedding planner for Udaipur, Jaipur and Jodhpur. Haldi, mehendi, sangeet, baraat, pheras and reception each take the whole screen, with one large object in the centre, a giant word behind it and small pieces flying past as the colour changes with every swipe. Couples then pick their functions and guest count and see a starting price at once.',
     tags: ['Swipe stage', 'Colour-changing scenes', 'Price planner', 'Wedding film', 'Enquiry form'] },
   { name: 'Anaya & Rudra', full: 'Anaya & Rudra', cat: 'Wedding invitation', where: 'Udaipur', url: 'wedding/anaya-rudra/', img: 'assets/thumbs/wed-anaya-rudra.jpg', img2: 'assets/thumbs/wed-anaya-rudra-2.jpg', c: '#f08a4b',
     sig: 'Light one diya, a 3D lake palace wakes up',

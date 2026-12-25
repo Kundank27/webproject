@@ -14,7 +14,7 @@ export async function createStage(root, bits) {
     const word = document.createElement('div'); word.className = 'word'; word.innerHTML = [...f.name].map((c) => `<span><i>${c}</i></span>`).join(''); words.append(word);
     const thing = document.createElement('div'); thing.className = 'thing'; thing.style.setProperty('--foot', f.foot + '%'); thing.innerHTML = `<img src="img/h-${f.id}.webp" alt="${i ? '' : 'Marigolds in a brass bowl'}" draggable="false">`; things.append(thing);
     const text = document.createElement('div'); text.innerHTML = `<div class="l"><h2>${f.head}</h2><p>${f.text}</p></div><ul>${f.does.map((d) => `<li>${d}</li>`).join('')}</ul>`; copy.append(text);
-    const dot = document.createElement('button'); dot.setAttribute('aria-label', f.name); dot.onclick = () => { touched = true; go(pos + near(i, pos)); }; names.append(dot);
+    const dot = document.createElement('button'); dot.setAttribute('aria-label', f.name); dot.onclick = () => { hand(); go(pos + near(i, pos)); }; names.append(dot);
     return { f, sky, word, letters: [...word.querySelectorAll('i')], thing, img: thing.firstChild, text, dot };
   });
 
@@ -39,6 +39,9 @@ export async function createStage(root, bits) {
   };
 
   let pos = 0, goal = 0, held = false, touched = false, dirty = true, on = true, px = 0, py = 0, tx = 0, ty = 0, now = -1, intro = still ? 1 : 0;
+  // it turns by itself, one function every 5 seconds. A visitor's own swipe starts the 5 seconds again
+  const CALM = 5, hand = () => { idle = 0; copy.setAttribute('aria-live', 'polite'); };
+  copy.setAttribute('aria-live', 'off');
   const go = (p) => { goal = Math.round(p); loadArt(mod(goal)); loadArt(mod(goal + 1)); loadArt(mod(goal - 1)); };
 
   function layout(t) {
@@ -83,7 +86,9 @@ export async function createStage(root, bits) {
     if (!on) return; const dt = Math.min(.05, (n - last) / 1000); last = n; const t = (n - t0) / 1000;
     if (intro < 1 && art[0].length) intro = Math.min(1, intro + dt / 1.5);
     if (!held) { const v = goal - pos; pos += v * (1 - Math.exp(-dt * (still ? 60 : 3.6))); if (Math.abs(v) < .0012) pos = goal; }
-    if (!touched && !still && intro === 1) { idle += dt; if (idle > 5.2) { idle = 0; go(goal + 1); } }
+    if (!touched && !held && !still && intro === 1) { 
+      idle += dt; if (idle > CALM) { idle = 0; go(goal + 1); }
+    }
     tx += (px - tx) * (1 - Math.exp(-dt * 5)); ty += (py - ty) * (1 - Math.exp(-dt * 5));
     const e = intro; intro = 1 - Math.pow(1 - e, 3); layout(t); draw(t); intro = e; requestAnimationFrame(frame);
   }
@@ -92,15 +97,15 @@ export async function createStage(root, bits) {
   root.addEventListener('pointerdown', (e) => { if (e.target.closest('button, a') || e.button) return; mode = '?'; sx = lx = e.clientX; sy = e.clientY; sp = pos; vx = 0; lt = e.timeStamp; });
   addEventListener('pointermove', (e) => {
     if (e.pointerType === 'mouse') { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; } if (!mode) return;
-    const dx = e.clientX - sx, dy = e.clientY - sy; if (mode === '?') { if (Math.hypot(dx, dy) < 7) return; if (Math.abs(dy) > Math.abs(dx) && e.pointerType !== 'mouse') { mode = ''; return; } mode = 'drag'; held = touched = true; root.classList.add('held'); loadArt(mod(Math.round(pos) + 1)); loadArt(mod(Math.round(pos) - 1)); }
+    const dx = e.clientX - sx, dy = e.clientY - sy; if (mode === '?') { if (Math.hypot(dx, dy) < 7) return; if (Math.abs(dy) > Math.abs(dx) && e.pointerType !== 'mouse') { mode = ''; return; } mode = 'drag'; held = true; hand(); root.classList.add('held'); loadArt(mod(Math.round(pos) + 1)); loadArt(mod(Math.round(pos) - 1)); }
     vx = mix(vx, (e.clientX - lx) / Math.max(4, e.timeStamp - lt), .5); lx = e.clientX; lt = e.timeStamp; pos = sp - dx / (W * (phone ? .8 : .5));
   }, { passive: true });
   const drop = () => { if (mode === 'drag') { const p = pos - vx * .5, a = Math.round(sp), most = Math.max(1, Math.round(Math.abs(pos - sp))); goal = clamp(Math.round(p + (p > sp ? .22 : -.22)), a - most, a + most); go(goal); } mode = ''; held = false; root.classList.remove('held'); };
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
-  root.querySelectorAll('[data-turn]').forEach((b) => { b.onclick = () => { touched = true; go(goal + +b.dataset.turn); }; });
-  addEventListener('keydown', (e) => { if (!on || /INPUT|SELECT/.test(document.activeElement.tagName)) return; const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { touched = true; go(goal + k); } });
+  root.querySelectorAll('[data-turn]').forEach((b) => { b.onclick = () => { hand(); go(goal + +b.dataset.turn); }; });
+  addEventListener('keydown', (e) => { if (!on || /INPUT|SELECT/.test(document.activeElement.tagName)) return; const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { hand(); go(goal + k); } });
   new ResizeObserver(size).observe(root); document.fonts.ready.then(() => { W = 0; size(); }); size();
   new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) { last = performance.now(); requestAnimationFrame(frame); } }).observe(root);
   loadArt(0).then(() => { loadArt(1); loadArt(N - 1); }); requestAnimationFrame(frame);
-  return { go: (p) => { touched = true; go(p); }, set: (p) => { touched = true; pos = goal = p; for (let i = 0; i < N; i++) loadArt(i); }, hold: (p) => { touched = held = true; pos = p; }, get pos() { return pos; } };
+  return { go: (p) => { hand(); go(p); }, set: (p) => { touched = true; pos = goal = p; for (let i = 0; i < N; i++) loadArt(i); }, hold: (p) => { touched = held = true; pos = p; }, get pos() { return pos; } };
 }

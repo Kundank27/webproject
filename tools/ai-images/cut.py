@@ -2,6 +2,7 @@
 
     python tools/ai-images/cut.py hero   in.png  site/img/h-name       one object -> h-name.webp (1100 px) and h-name-s.webp (520 px)
     python tools/ai-images/cut.py stand  in.png  site/img/h-name       the same, and also removes a pale stand under the object
+    python tools/ai-images/cut.py grid   in.png  site/img/s-name       nine things in rows of three, also pale ones on a pale background -> s-name-0.webp to -8
     python tools/ai-images/cut.py pieces in.png  site/img/s-name       many separate things on a plain background -> s-name-0.webp, -1 ...
 """
 import os, sys
@@ -54,7 +55,18 @@ def pieces(im, to):
     print('saved', min(len(out), 12), 'pieces')
 
 
+def grid(im, to):
+    w, h = im.width // 3, im.height // 3
+    for i in range(9):
+        x, y, e = i % 3 * w, i // 3 * h, w // 9; c = im.crop((max(0, x - e), max(0, y - e), min(im.width, x + w + e), min(im.height, y + h + e))); m = mask(c); lab, n = nd.label(m > .4)
+        if not n: continue
+        keep = lab == 1 + int(np.argmax(nd.sum(m, lab, range(1, n + 1)))); m = m * nd.binary_dilation(keep, iterations=3)
+        a = np.asarray(c, np.float32); bg = np.median(np.concatenate([a[:4].reshape(-1, 3), a[-4:].reshape(-1, 3)]), 0)
+        o = clean(c, m, bg).crop(Image.fromarray((m > .3).astype('uint8') * 255).getbbox()); o.thumbnail((260, 260)); o.save(f'{to}-{i}.webp', quality=86)
+    print('saved the grid')
+
+
 if __name__ == '__main__':
-    if len(sys.argv) != 4 or sys.argv[1] not in ('hero', 'stand', 'pieces'): sys.exit(__doc__)
+    if len(sys.argv) != 4 or sys.argv[1] not in ('hero', 'stand', 'grid', 'pieces'): sys.exit(__doc__)
     kind, src, to = sys.argv[1:]; im = Image.open(src).convert('RGB')
-    pieces(im, to) if kind == 'pieces' else hero(im, to, kind == 'stand')
+    {'pieces': pieces, 'grid': grid}[kind](im, to) if kind in ('pieces', 'grid') else hero(im, to, kind == 'stand')

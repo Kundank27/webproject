@@ -20,10 +20,10 @@ To look at a site: `python -m http.server 8471` in the repo folder, then open `h
 
 ## Good to know
 
-- **Memory:** on the first computer, every finished image run kept about 4.4 GB of memory until a restart. `make.py` stops by itself when less than 8 GB is free. Restart, run the same command, and it carries on.
+- **Memory:** `make.py` starts one image server and sends it every picture, because on the first computer each separate run kept about 4.4 GB until a restart. It needs 8 GB free. If it stops, run the same command again and it carries on. The server log is `tools/out/server.log`.
 - Close heavy programs before making pictures. Do not run two at once, and do not run Blender at the same time.
 - **Prompt that works for cut-outs:** describe one object, then add "high-end commercial product photography, seen from slightly above at a three-quarter angle, whole object fully inside the frame, isolated on a plain seamless light grey background, no text, no people".
-- Pale objects on a pale stand: use `cut.py stand` instead of `hero`.
+- Pale objects on a pale stand: use `cut.py stand` instead of `hero`. Nine small things in rows of three, also white ones: `cut.py grid`.
 - Hugging Face Spaces (Z-Image-Turbo, FLUX.1-schnell) make the same quality online, but only two or three pictures a day without an account.
 - Free video: none found that is free, has no watermark and allows business use. Mixkit clips marked "Free License" are fine; "Restricted" ones are not.
 - Higgsfield connects to Claude but needs a paid plan.

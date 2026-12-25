@@ -4,7 +4,7 @@
 
 Pictures go to tools/out/. A picture that already exists is skipped. With names, only those are made.
 """
-import ctypes, json, os, subprocess, sys, time
+import base64, ctypes, json, os, socket, subprocess, sys, time, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,17 +25,30 @@ def main():
     unknown = only - {j['n'] for j in jobs}
     if unknown: sys.exit(f'Not in the prompt file: {", ".join(sorted(unknown))}')
     OUT.mkdir(parents=True, exist_ok=True)
-    for j in jobs:
-        to = OUT / f"{j['n']}.png"
-        if to.exists() or (only and j['n'] not in only): continue
-        if free_gb() < NEED_GB:
-            sys.exit(f'Stopped before {j["n"]}: only {free_gb():.1f} GB of memory is free, {NEED_GB} is needed. Finished runs can keep holding memory on some PCs. Restart the PC and run this again; it carries on from here.')
-        t, size = time.time(), str(j.get('size', 896))
-        r = subprocess.run([str(STUDIO / 'sd/sd-cli.exe'), '--diffusion-model', 'models/z-q4.gguf', '--vae', 'models/ae.safetensors', '--llm', 'models/qwen.gguf', '-p', j['p'], '--cfg-scale', '1.0',
-                            '--offload-to-cpu', '--attn-type', 'off,diffusion=flash', '--vae-tiling', '-H', size, '-W', size, '--steps', str(j.get('steps', 8)), '--seed', str(j.get('seed', 11)), '-o', str(to)],
-                           cwd=STUDIO, capture_output=True, text=True, errors='replace')
-        if r.returncode or not to.exists(): sys.exit(f"{j['n']} failed ({r.returncode})\n{r.stderr[-900:]}")
-        print(f"{j['n']} made in {time.time() - t:.0f} s", flush=True)
+    todo = [j for j in jobs if not (OUT / f"{j['n']}.png").exists() and (not only or j['n'] in only)]
+    if not todo: return print('Nothing to make')
+    if free_gb() < NEED_GB:
+        sys.exit(f'Only {free_gb():.1f} GB of memory is free, {NEED_GB} is needed. Close heavy programs or restart the PC and run this again; it carries on from here.')
+    # one server makes every picture: a new process per picture can keep its memory after it ends
+    port = 8369
+    with open(OUT / 'server.log', 'w') as log:
+        server = subprocess.Popen([str(STUDIO / 'sd/sd-server.exe'), '--listen-port', str(port), '--diffusion-model', 'models/z-q4.gguf', '--vae', 'models/ae.safetensors', '--llm', 'models/qwen.gguf',
+                                   '--offload-to-cpu', '--attn-type', 'off,diffusion=flash', '--vae-tiling'], cwd=STUDIO, stdout=log, stderr=log)
+    try:
+        for _ in range(180):
+            if server.poll() is not None: sys.exit(f'The image server stopped. See {OUT / "server.log"}')
+            try: socket.create_connection(('127.0.0.1', port), 1).close(); break
+            except OSError: time.sleep(1)
+        else: sys.exit('The image server did not start in three minutes')
+        for j in todo:
+            t, size = time.time(), j.get('size', 896)
+            body = {'prompt': j['p'], 'width': j.get('w', size), 'height': j.get('h', size), 'steps': j.get('steps', 8), 'cfg_scale': 1.0, 'seed': j.get('seed', 11), 'batch_size': 1}
+            q = urllib.request.Request(f'http://127.0.0.1:{port}/sdapi/v1/txt2img', json.dumps(body).encode(), {'Content-Type': 'application/json'})
+            try: picture = json.load(urllib.request.urlopen(q, timeout=1500))['images'][0]
+            except (OSError, KeyError, IndexError) as e: sys.exit(f"{j['n']} failed: {e}. See {OUT / 'server.log'}")
+            (OUT / f"{j['n']}.png").write_bytes(base64.b64decode(picture.split(',')[-1]))
+            print(f"{j['n']} made in {time.time() - t:.0f} s", flush=True)
+    finally: server.terminate(); server.wait(30)
 
 
 if __name__ == '__main__': main()

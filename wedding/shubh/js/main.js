@@ -29,7 +29,7 @@ guests.oninput = () => total(false); total(false);
   $('#full').onclick = () => { if (!v.src) v.src = 'video/film.mp4'; v.muted = true; (v.requestFullscreen || v.webkitEnterFullscreen)?.call(v); v.play(); }; document.addEventListener('fullscreenchange', () => { v.controls = !!document.fullscreenElement; }); }
 
 /* ---------- photos, each with the thing we brought ---------- */
-[['haldi', 'Haldi, Jodhpur', '1 / 8', '3/2', '44%', '-9%'], ['mehendi', 'Mehendi, Jaipur', '9 / 13', '3/4', '62%', '-14%'], ['baraat', 'Baraat, Udaipur', '1 / 6', '4/5', '50%', '3%'], ['pheras', 'Pheras, Udaipur', '6 / 13', '3/2', '34%', '-2%'], ['reception', 'Reception, Jaipur', '3 / 11', '16/9', '', '']].forEach(([id, cap, g, r, w, x]) => {
+[['haldi', 'Haldi, Jodhpur', '1 / 8', '3/2', '44%', '-9%'], ['mehendi', 'Mehendi, Jaipur', '9 / 13', '3/4', '62%', '-14%'], ['baraat', 'Baraat, Udaipur', '1 / 6', '4/5', '50%', '3%'], ['pheras', 'Pheras, Udaipur', '6 / 13', '3/2', '34%', '-2%'], ['reception', 'Reception, Jaipur', '3 / 11', '16/9', '30%', '-8%']].forEach(([id, cap, g, r, w, x]) => {
   const el = document.createElement('figure'); el.style.cssText = `--g:${g};--r:${r};--w:${w};--x:${x}`; el.innerHTML = `<div class="ph"><img src="img/p-${id}.webp" alt="${cap}" loading="lazy"></div>${w ? `<img class="cut" src="img/h-${id}-s.webp" alt="" loading="lazy">` : ''}<figcaption>${cap}</figcaption>`; $('.wall').append(el);
   if (still) return; const st = { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true };
   gsap.fromTo($('.ph img', el), { yPercent: 0 }, { yPercent: -13.7, ease: 'none', scrollTrigger: st }); if (w) gsap.fromTo($('.cut', el), { y: 120, rotate: 10 }, { y: -70, rotate: -5, ease: 'none', scrollTrigger: st });

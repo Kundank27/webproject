@@ -8,20 +8,7 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ---
 
-## 1. Shubh: add Reception, the sixth function
-
-**Where:** `wedding/shubh/`. The site is live with five functions (not yet tried on a real phone). Add Reception on `dev`, then ask the owner before it goes to `main`. A wedding planner site with a swipe stage. Haldi, Mehendi, Sangeet, Baraat and Pheras work. Reception's text, colours and price are written, but its picture was never made because the computer ran out of memory. It needs a computer with 16 GB of RAM; the 8 GB laptop cannot do it.
-
-**Left to do**
-1. Make the pictures: `make.py tools\ai-images\prompts\shubh.json h-reception b-reception` (commands in `tools/README.md`).
-2. Cut them out: `cut.py hero tools\out\h-reception.png wedding\shubh\img\h-reception`, then `cut.py pieces tools\out\b-reception.png wedding\shubh\img\s-reception`. Look at each piece and delete the bad ones.
-3. In `wedding/shubh/img/bits.json` add `"reception": ["s-reception-0", ...]` with the good pieces.
-4. In `wedding/shubh/js/data.js` take `wait: true` off Reception, and remove the `wait` filter and its comment.
-5. In `wedding/shubh/js/main.js` the Reception photo in the "real weddings" list has empty strings for the cut-out's width and position. Give it values like the others (`'30%', '-8%'`).
-
-**Check:** six dots on the stage, the cake is not cut off on a phone, and the chooser shows six cards on one row on a computer.
-
-## 2. ROOH perfume site
+## 1. ROOH perfume site
 
 **Where:** `Products/rooh/` on `dev`. Open it with `python -m http.server 8471`, then `http://127.0.0.1:8471/Products/rooh/`. Blender scenes are in `blender/`, all steps in `final.sh` (one render at a time; Blender's Python module `bpy` is needed only to render again, not to work on the site).
 
@@ -33,7 +20,7 @@ To carry on from any computer, open the repo in Claude Code and paste:
 3. The owner's review. They still have to give the real WhatsApp number, prices and reviews (the reviews are marked samples).
 4. `Products/rooh-3d-landing/` and `Products/rooh-website/` are the two versions ROOH was merged from. Ask the owner before deleting them.
 
-## 3. Hotel Celebrations, Mandawa
+## 2. Hotel Celebrations, Mandawa
 
 **Where:** `hotel/celebrations-mandawa/` on `dev`. **The owner said: do not make it live.** Open `http://127.0.0.1:8471/hotel/celebrations-mandawa/`. A real hotel, so nothing is invented: the facts come from its Instagram (`hotelcelebrationsmandawa`), its flyer there and its Agoda page.
 
@@ -47,6 +34,7 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Check:** `node tools/check/check.js hotel/celebrations-mandawa`.
 
-## 4. Parked: start only when the owner asks
+## 3. Parked: start only when the owner asks
 
+- Shubh is live with five functions. Reception, the sixth, is finished on `dev` and waits for the owner's OK to go to `main`. Not yet tried on a real phone.
 - `product/vera/` and `product/rooh-3d/` on `wip/home`: older perfume tries, both rejected. The owner still wants two more perfume moods one day: quiet Paris luxury, and bold single colours.

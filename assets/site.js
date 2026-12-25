@@ -21,7 +21,7 @@ const SITES = [
     sig: 'Scroll, and each bar rises out of a splash of milk',
     desc: 'A handmade ice bar shop. Mango, pista, jamun, chocolate and strawberry each take the whole screen. As you scroll, one bar leaves through the top and the next comes up out of a splash of milk, with a giant word behind it and fruit flying past. Then visitors fill a box of six, watch the price change and order it on WhatsApp.',
     tags: ['Milk splash', 'Colour-changing scenes', 'Box of six', 'Live price', 'WhatsApp order'] },
-  { name: 'Shubh', full: 'Shubh', cat: 'Wedding planner', where: 'Rajasthan', url: 'wedding/shubh/', img: 'assets/thumbs/wed-shubh.jpg', img2: 'assets/thumbs/wed-shubh-2.jpg', c: '#f0a000',
+  { name: 'Gulmohar', full: 'Gulmohar', cat: 'Wedding planner', where: 'Rajasthan', url: 'wedding/gulmohar/', img: 'assets/thumbs/wed-gulmohar.jpg', img2: 'assets/thumbs/wed-gulmohar-2.jpg', c: '#f0a000',
     sig: 'Swipe through the functions, each fills the screen',
     desc: 'A wedding planner for Udaipur, Jaipur and Jodhpur. Haldi, mehendi, sangeet, baraat, pheras and reception each take the whole screen, with one large object in the centre, a giant word behind it and small pieces flying past as the colour changes with every swipe. Couples then pick their functions and guest count and see a starting price at once.',
     tags: ['Swipe stage', 'Colour-changing scenes', 'Price planner', 'Wedding film', 'Enquiry form'] },

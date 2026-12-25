@@ -32,7 +32,7 @@ KAIRO's portfolio: a hub page and demo websites used to win clients. Reply to th
 
 ## Taste rules (from the owner's feedback)
 
-- **The level to reach:** one hyper-real cut-out object in the centre, a giant word behind it, the whole screen changing colour with each swipe, small matching pieces flying past with depth blur. See `wedding/shubh/js/stage.js`. Start from strong pictures, then build.
+- **The level to reach:** one hyper-real cut-out object in the centre, a giant word behind it, the whole screen changing colour with each swipe, small matching pieces flying past with depth blur. See `wedding/gulmohar/js/stage.js`. Start from strong pictures, then build.
 - "User friendly" means easy **and** spectacular, never plain. Rich and royal beats minimal.
 - Every site needs its own structure and idea, not a new skin on an old one. Never use the same photo twice in one site.
 - An interactive part must have an obvious use for a visitor. A 3D "dress your mandap" configurator was rejected as pointless.

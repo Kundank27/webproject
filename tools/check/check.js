@@ -1,6 +1,6 @@
 // Opens a site at five screen sizes, scrolls through it and reports problems. Pictures go to tools/check/shots/.
-//   node tools/check/check.js wedding/shubh          all sizes
-//   node tools/check/check.js wedding/shubh phone    one size: desk, laptop, tablet, phone or calm (reduced motion)
+//   node tools/check/check.js wedding/gulmohar          all sizes
+//   node tools/check/check.js wedding/gulmohar phone    one size: desk, laptop, tablet, phone or calm (reduced motion)
 const http = require('http'), fs = require('fs'), path = require('path'), puppeteer = require('puppeteer-core');
 const ROOT = path.resolve(__dirname, '../..'), site = (process.argv[2] || '').replace(/^[\\/]+|[\\/]+$/g, ''), only = process.argv[3];
 const SIZES = { desk: [1440, 810], laptop: [1180, 680], tablet: [820, 1180], phone: [390, 844], calm: [1440, 810] };

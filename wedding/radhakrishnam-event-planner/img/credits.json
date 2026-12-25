@@ -83,12 +83,6 @@
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:S%C3%A9ance_de_photos_de_mariage_%C3%A0_Jaipur_(5).jpg"
  },
- "feather": {
-  "title": "Beautiful peacock feathers.jpg",
-  "artist": "Gausanchennai",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Beautiful_peacock_feathers.jpg"
- },
  "d-garlands": {
   "title": "VARMALA.jpg",
   "artist": "Aditya Shree",
@@ -160,5 +154,29 @@
   "artist": "Kritzolina",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Flower_decorations_at_a_wedding_in_India_02.jpg"
+ },
+ "mehendi2": {
+  "title": "Henna tattoo (Mehndi) at a wedding in India 03.jpg",
+  "artist": "Kritzolina",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Henna_tattoo_(Mehndi)_at_a_wedding_in_India_03.jpg"
+ },
+ "sangeet2": {
+  "title": "Dancing at Brother's Marriage.jpg",
+  "artist": "Satyam Kumar",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dancing_at_Brother%27s_Marriage.jpg"
+ },
+ "entry": {
+  "title": "EntryPassage Lighting.jpg",
+  "artist": "Dhimant12",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:EntryPassage_Lighting.jpg"
+ },
+ "diyas": {
+  "title": "Rows of diyas.jpg",
+  "artist": "Sneha G Gupta",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rows_of_diyas.jpg"
  }
 }

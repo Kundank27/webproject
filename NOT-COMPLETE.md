@@ -14,9 +14,9 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Left to do:** the owner's review. To go live again: its hub entry is in commit 2d2f0e1 (`assets/site.js`); its pictures are still in `assets/thumbs/wed-radhakrishnam*.jpg` and `assets/phones/` on `dev`.
 
-## 2. BARAF: owner's review of the milk splash, then live
+## 2. BARAF: owner's review of the scroll and milk version, then live
 
-**Where:** `Products/baraf-website/`. The version without milk is **live** on `main`. On `dev` each bar now stands in a crown of milk that shoots up when the flavour arrives and sinks before it leaves (`milk.js`, one AI photo `img/milk.webp` bent by a shader; colours are `milk` in `config.js`; the picture's prompt is `milk-crown` in `tools/ai-images/prompts/baraf.json`). The owner asked for this after liking the splash in the old 3D version (commit 575617d). **Left to do:** the owner's yes, new hub pictures (`assets/thumbs/prod-baraf.jpg`, `assets/phones/baraf-website.jpg`), then live. A try on a real phone.
+**Where:** `Products/baraf-website/`. The older swipe version without milk is **live** on `main`. On `dev`, as the owner asked, the page **scroll** changes the flavour (no swipe, no arrows, no auto turn): one bar leaves through the top and the next rises out of a crown of milk. `stage.js` turns the scroll into one number, `pos`; `milk.js` bends one AI photo (`img/milk.webp`, prompt `milk-crown` in `tools/ai-images/prompts/baraf.json`); milk colours are `milk` in `config.js`. **Left to do:** the owner's yes, new hub pictures (`assets/thumbs/prod-baraf*.jpg`, `assets/phones/baraf-website.jpg`; the hub text is already changed on `dev`), then live. A try on a real phone.
 
 ## 3. ROOH perfume site
 

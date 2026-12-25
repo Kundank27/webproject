@@ -44,7 +44,7 @@ wedding/
   saanvi-vivaan/                             Lavender wedding invitation (3D keepsake box intro, wax-sealed calendar, vellum lift, sunrise-to-night events, RSVP card)
 Products/
   rooh/                                      ROOH attar house (WebGL bottle that turns through five scent halls, blend table, moods, bag, palace ending). Words and prices in config.js
-  baraf-website/                             BARAF ice bars (swipe stage, box of six, WhatsApp order). Flavours and prices in config.js
+  baraf-website/                             BARAF ice bars (scroll story with milk splashes, box of six, WhatsApp order). Flavours and prices in config.js
 real-estate/
   aurelle-estates/                           Luxury real estate landing page (GSAP, ScrollTrigger, Lenis)
 restaurant/

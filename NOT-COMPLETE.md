@@ -46,11 +46,11 @@ Reels play in Instagram's own player. Two of the hotel's own reels do not allow 
 
 **Check:** `node tools/check/check.js hotel/celebrations-mandawa`.
 
-## 5. Sketchfab and Spline: waiting for the owner's sign-in
+## 5. Sketchfab and Spline: first real try
 
-**Where:** `tools/3d/sketchfab.js`, notes in `tools/README.md`. Search, the licence check and the compression are tested. **Left to do**
-1. The owner puts their Sketchfab token in `tools/3d/.env` (once on each computer). Then run `node tools/3d/sketchfab.js check` and one real `get`: the download itself is not tested yet, and Sketchfab's pages do not clearly promise that a personal token is enough for it.
-2. The owner signs in to Spline: `/mcp` in Claude Code, spline, Authenticate. Then try one small scene.
+**Where:** `tools/3d/sketchfab.js`, notes in `tools/README.md`. Search, the licence check and the compression are tested. Poly Haven (`tools/3d/polyhaven.js`) works without an account, so 3D work does not wait for this. **Left to do**
+1. The owner could not sign up with Google or email on 2026-12-26; users report only Epic Games works for new accounts. If they get in: the owner puts their Sketchfab token in `tools/3d/.env` (once on each computer). Then run `node tools/3d/sketchfab.js check` and one real `get`: the download itself is not tested yet, and Sketchfab's pages do not clearly promise that a personal token is enough for it.
+2. Spline is signed in on the office computer (26 December 2026). Its tools appear in a new chat: try one small scene there. On another computer sign in again: `/mcp` in Claude Code, spline, Authenticate.
 
 ## 6. Parked: start only when the owner asks
 

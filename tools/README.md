@@ -18,12 +18,15 @@ Run it again any time: it skips what is already installed. `-NoImageAI` leaves o
 | Unpainted version | Turns a painting into brown outlines on plaster, so a page can fill it with colour | `tools\.venv\Scripts\python tools\ai-images\linework.py in.png out-folder name 1200` |
 | Cut-out | Removes the background, saves WebP | `tools\.venv\Scripts\python tools\ai-images\cut.py hero tools\out\h-reception.png wedding\gulmohar\img\h-reception` |
 | Site checker | Opens a site at five sizes, reports script errors, missing files, sideways scroll and broken pictures, saves screenshots | `node tools\check\check.js wedding/gulmohar` |
+| 3D models, no account | Searches Poly Haven (about 520 photo-real models: vases, lamps, furniture, plants) with a numbered picture sheet in `tools/out/polyhaven` | `node tools/3d/polyhaven.js search "brass lantern"` |
+| 3D model, no account | Downloads one, makes it small for the web, notes the source in `CREDITS.md` | `node tools/3d/polyhaven.js get brass_diya_lantern wedding/name/models/diya.glb` |
 | 3D model finder | Searches Sketchfab for free models that allow business use, with a numbered picture sheet in `tools/out/sketchfab` | `node tools/3d/sketchfab.js search "perfume bottle"` |
 | 3D model download | Downloads one, makes it small for the web, writes the credit in `CREDITS.md` next to it | `node tools/3d/sketchfab.js get <uid> Products/rooh/models/bottle.glb` |
 
-## 3D: Sketchfab and Spline
+## 3D: Poly Haven, Sketchfab and Spline
 
-- **Sketchfab:** searching needs no account. Downloading needs a free account: copy the API token from https://sketchfab.com/settings/password into `tools/3d/.env` as `SKETCHFAB_TOKEN=...` (never committed), then run `node tools/3d/sketchfab.js check`. CC BY and CC BY-SA models need a visible credit on the page.
+- **Poly Haven:** try this first. No account, everything is CC0, credit is not needed.
+- **Sketchfab:** searching needs no account. Downloading needs a free account, and users report (December 2026) that new accounts can only be made with **Epic Games**, not with Google or email. Then copy the API token from https://sketchfab.com/settings/password into `tools/3d/.env` as `SKETCHFAB_TOKEN=...` (never committed), then run `node tools/3d/sketchfab.js check`. CC BY and CC BY-SA models need a visible credit on the page.
 - Models are compressed with meshopt and WebP. In three.js: `new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)`.
 - **Spline:** the official server, once per computer: `claude mcp add --transport http --scope user spline https://mcp.spline.design/mcp`, then `/mcp` in Claude Code, spline, Authenticate. The free plan (December 2026) puts a Spline logo on web exports and allows 20 calls a day; no logo and 100 calls from Hobby ($15 a month); code export from Pro.
 

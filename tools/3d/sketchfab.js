@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { addCredit, fileName, load, makeSheet, shrink } from './lib.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(here, '..', 'out', 'sketchfab');
@@ -15,19 +16,6 @@ const api = 'https://api.sketchfab.com/v3';
 const allowed = ['cc0', 'by', 'by-sa'];
 const envFile = path.join(here, '.env');
 if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
-
-// The connection sometimes drops, so a failed request is tried again. Returns [response, body].
-async function load(url, read, ms = 20000, headers = {}) {
-  for (let n = 1; ; n++) {
-    try {
-      const r = await fetch(url, { headers, signal: AbortSignal.timeout(ms) });
-      return [r, r.ok ? await r[read]() : null];
-    } catch (e) {
-      if (n === 4) throw new Error(`No connection to ${new URL(url).host} (${e.cause?.code || e.message}). Check the internet and run it again.`);
-      await new Promise(ok => setTimeout(ok, n * 1500));
-    }
-  }
-}
 
 async function call(url, auth) {
   const headers = {};
@@ -49,7 +37,6 @@ async function licences() {
 const licenceOf = (model, map) => map[model.license?.uid || (model.license?.uri || '').split('/').pop()] || model.license || {};
 
 async function search(q, maxFaces = '300000') {
-  const { default: sharp } = await import('sharp');
   const map = await licences();
   const pages = await Promise.all(allowed.map(license => call(`${api}/search?` + new URLSearchParams({
     type: 'models', q, downloadable: 'true', license, max_face_count: maxFaces, count: '12' }))));
@@ -57,17 +44,8 @@ async function search(q, maxFaces = '300000') {
   const list = pages.flatMap(p => p.results).filter(m => allowed.includes(licenceOf(m, map).slug) && !seen.has(m.uid) && seen.add(m.uid))
     .sort((a, b) => b.likeCount - a.likeCount).slice(0, 20);
   if (!list.length) return console.log('Nothing found.');
-  const W = 320, H = 200, cols = 5;
-  const tiles = await Promise.all(list.map(async (m, i) => {
-    const t = m.thumbnails.images.filter(x => x.width >= W).sort((a, b) => a.width - b.width)[0] || m.thumbnails.images[0];
-    const pic = await load(t.url, 'arrayBuffer').then(x => x[1]).catch(() => null);
-    const label = Buffer.from(`<svg width="${W}" height="${H}"><rect width="44" height="30"/><text x="22" y="21" fill="#fff" font-family="Arial" font-size="17" text-anchor="middle">${i + 1}</text></svg>`);
-    const base = pic ? sharp(Buffer.from(pic)).resize(W, H, { fit: 'cover' }) : sharp({ create: { width: W, height: H, channels: 3, background: '#555' } });
-    return { input: await base.composite([{ input: label }]).png().toBuffer(), left: (i % cols) * W, top: Math.floor(i / cols) * H };
-  }));
-  fs.mkdirSync(out, { recursive: true });
-  const sheet = path.join(out, q.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png');
-  await sharp({ create: { width: W * cols, height: H * Math.ceil(list.length / cols), channels: 3, background: '#222' } }).composite(tiles).png().toFile(sheet);
+  const sheet = await makeSheet(path.join(out, fileName(q)), list.map(m =>
+    (m.thumbnails.images.filter(x => x.width >= 320).sort((a, b) => a.width - b.width)[0] || m.thumbnails.images[0]).url));
   list.forEach((m, i) => console.log(`${i + 1}. ${m.uid}  ${licenceOf(m, map).slug}  ${m.faceCount} faces  ${m.likeCount} likes  ${m.name} (${m.user.displayName})`));
   console.log(`Pictures: ${sheet}`);
 }
@@ -93,21 +71,8 @@ async function get(ref, file, size = '2048') {
     raw = path.join(work, 'scene.gltf');
   }
   shrink(raw, file, size);
-  const credits = path.join(path.dirname(file), 'CREDITS.md');
-  const line = `- \`${path.basename(file)}\`: "${m.name}" by ${m.user.displayName} (${m.user.profileUrl}), ${m.viewerUrl}, ${licence.label} (${licence.url}), from Sketchfab. Changed: compressed for the web.\n`;
-  const old = fs.existsSync(credits) ? fs.readFileSync(credits, 'utf8') : '# 3D models\n\n';
-  if (!old.includes(line)) fs.writeFileSync(credits, old + line);
+  addCredit(file, `"${m.name}" by ${m.user.displayName} (${m.user.profileUrl}), ${m.viewerUrl}, ${licence.label} (${licence.url}), from Sketchfab.`);
   console.log(slug === 'cc0' ? 'Credit is optional.' : 'This licence needs a visible credit on the page: author, link and licence.');
-}
-
-function shrink(raw, file, size) {
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  // simplify, flatten, join and palette stay off: they change the shape or lose part names needed for animation
-  execFileSync(process.execPath, [path.join(here, 'node_modules', '@gltf-transform', 'cli', 'bin', 'cli.js'), 'optimize', raw, file,
-    '--compress', 'meshopt', '--texture-compress', 'webp', '--texture-size', size,
-    '--simplify', 'false', '--flatten', 'false', '--join', 'false', '--palette', 'false'], { stdio: ['ignore', 'ignore', 'inherit'] });
-  const mb = f => (fs.statSync(f).size / 1048576).toFixed(2) + ' MB';
-  console.log(`${file}: ${mb(raw)} -> ${mb(file)}`);
 }
 
 const [cmd, ...a] = process.argv.slice(2);

@@ -8,7 +8,7 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ---
 
-## 1. Tara & Kabir "Taaron ki Baraat": waiting for the owner's review
+## 1. Tara & Kabir "Taaron ki Baraat": PAUSED, the owner did not like it
 
 **Where:** `wedding/tara-kabir/` on `dev`, not live and not on the hub. Open `http://127.0.0.1:8471/wedding/tara-kabir/` after `python tools/serve.py`. Add `?to=Sharma%20Family` for a guest's name. The owner asked for a 3D invitation more beautiful than Ishani & Vihaan.
 
@@ -16,10 +16,7 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **How it works:** `src/world.js` moves the camera through photos with a depth picture (`img/<name>-d.webp`: red depth, green people, blue lights), `src/star.js` is the star (three.js, no model file), `src/main.js` ties all to the scroll. After a change in `src/`: `node tools/build/build.js wedding/tara-kabir`. A new client only needs `config.js`, the title and the three preview tags. Pictures: prompts in `tools/ai-images/prompts/tara.json`, then `tools/ai-images/depth.py`.
 
-**Left to do**
-1. The owner's review, then going live (hub entry, thumbnails, `README.md` row, see `CLAUDE.md`).
-2. A try on a real phone.
-3. A real song, if the owner has one (`song` in `config.js`); the built-in music plays until then.
+**Owner's review, 26 December 2026: not liked.** Named: the photos of the couple, the star, and the animation and transitions between scenes. They said "later, not now". **Do not work on it or put it live until they ask.** When they do, first agree on a new direction with them; do not just polish this one.
 
 ## 2. Radhakrishnam: local only, still to be improved
 

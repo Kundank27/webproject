@@ -1,30 +1,6 @@
 /* Every website shown on the KAIRO home page. To add one: add an entry here, a 1200x750 picture in assets/thumbs/
    and a 390x844 phone screenshot in assets/phones/<folder name>.jpg. A new industry also needs a line in TYPES. */
 const SITES = [
-  { name: 'Merry Christmas', full: 'Merry Christmas', cat: 'Office party invitation', where: 'New Delhi', url: 'invitations/christmas-new-year/', img: 'assets/thumbs/inv-christmas.jpg', img2: 'assets/thumbs/inv-christmas-2.jpg', c: '#e0434f',
-    sig: 'Shake the snow globe, advent doors, Christmas Express',
-    desc: 'A Christmas and New Year party invitation. Guests shake a snow globe and fly into a snowy village, open a card with a personal note, and open advent doors to find the details. The Christmas Express carries the evening from 7 PM to midnight, a Secret Santa tag rises out of a gift box, and the town clock strikes twelve under fireworks.',
-    tags: ['Snow-globe intro', 'Advent calendar', 'Christmas Express', 'Secret Santa', 'Midnight countdown', 'Song', 'RSVP'] },
-  { name: 'Hotel Celebrations', full: 'Hotel Celebrations', cat: 'Hotel', where: 'Mandawa', url: 'hotel/celebrations-mandawa/', img: 'assets/thumbs/hotel-celebrations.jpg', img2: 'assets/thumbs/hotel-celebrations-2.jpg', c: '#f6a81c',
-    sig: 'Walk through painted gates into the hotel',
-    desc: 'A design proposal for a seven-room hotel in Mandawa, the painted town of Rajasthan. Scrolling walks through an elephant gate to the hotel at dusk, where the windows light up under fireworks, then through a peacock gate into the courtyard and a golden gate onto the terrace at night. The rooms sit in painted window frames, wall paintings fill with colour, reels play in the page and guests send their dates on WhatsApp.',
-    tags: ['Walk-in scroll film', 'Painted gates', 'Rooms', 'Instagram reels', 'Google rating', 'WhatsApp booking'] },
-  { name: 'DJ Prashant', full: 'DJ Prashant · DJ PRK', cat: 'DJ portfolio', where: 'Jaipur', url: 'music/dj-prashant/', img: 'assets/thumbs/music-dj-prashant.jpg', img2: 'assets/thumbs/music-dj-prashant-2.jpg', c: '#e3131d',
-    sig: 'Red chrome hero, his YouTube sets, poster tunnel, wedding radar',
-    desc: 'A Jaipur DJ who takes a room from Bollywood into house and techno. He stands in a red room under chrome loops you can spin, his own YouTube sets and remixes play on a deck in the page while the lights pulse to the beat, and the camera flies through seventeen of his event posters. Nine club residencies read like a CDJ playlist, a radar maps 32 wedding venues from Jaipur to Hua Hin, and visitors call, WhatsApp or send a booking in one tap.',
-    tags: ['Chrome 3D hero', 'YouTube sets', 'Reels', 'Poster tunnel', 'Residency playlist', 'Wedding radar', 'WhatsApp booking'] },
-  { name: 'RAAG', full: 'RAAG · DJ & Producer', cat: 'DJ portfolio', where: 'Mumbai', url: 'music/raag/', img: 'assets/thumbs/music-raag.jpg', img2: 'assets/thumbs/music-raag-2.jpg', c: '#ff5a1f',
-    sig: '3D turntable you can scratch, laser stage, photo tunnel',
-    desc: 'A DJ and producer who mixes melodic techno with Indian ragas. A 3D turntable spins on a festival stage under lasers that pulse to the beat, and visitors drag the record to scratch. The camera flies through a tunnel of ten gigs with their details, every release plays a loop built live from its raga, the tour reads like a CDJ playlist and the booking types sit on a 5-channel mixer.',
-    tags: ['3D turntable', 'Scratch the record', 'Beat-synced lasers', 'Photo tunnel', 'Raga loops', 'CDJ tour list', 'Mixer booking'] },
-  { name: 'ROOH', full: 'ROOH Attar House', cat: 'Perfume brand', where: 'Jaipur', url: 'Products/rooh/', img: 'assets/thumbs/prod-rooh.jpg', img2: 'assets/thumbs/prod-rooh-2.jpg', c: '#e0a04a',
-    sig: 'A 3D attar bottle turns through five palace halls',
-    desc: 'A royal attar house. A cut-glass bottle with a gold filigree dome stays in the centre and turns as smoke, rose mist, sea and rain carry it from one hall to the next, one hall for each scent. Visitors take the bottle apart, blend two attars at a table, pick a scent by mood and fill a bag. At the end carved gold doors open into a marble palace.',
-    tags: ['3D bottle', 'Five scent worlds', 'Nature sounds', 'Blend table', '4K pictures', 'Shopping bag'] },
-  { name: 'BARAF', full: 'BARAF', cat: 'Ice bar brand', where: 'Jaipur', url: 'Products/baraf-website/', img: 'assets/thumbs/prod-baraf.jpg', img2: 'assets/thumbs/prod-baraf-2.jpg', c: '#f59a00',
-    sig: 'Scroll, and each bar rises out of a splash of milk',
-    desc: 'A handmade ice bar shop. Mango, pista, jamun, chocolate and strawberry each take the whole screen. As you scroll, one bar leaves through the top and the next comes up out of a splash of milk, with a giant word behind it and fruit flying past. Then visitors fill a box of six, watch the price change and order it on WhatsApp.',
-    tags: ['Milk splash', 'Colour-changing scenes', 'Box of six', 'Live price', 'WhatsApp order'] },
   { name: 'Gulmohar', full: 'Gulmohar', cat: 'Wedding planner', where: 'Rajasthan', url: 'wedding/gulmohar/', img: 'assets/thumbs/wed-gulmohar.jpg', img2: 'assets/thumbs/wed-gulmohar-2.jpg', c: '#f0a000',
     sig: 'Swipe through the functions, each fills the screen',
     desc: 'A wedding planner for Udaipur, Jaipur and Jodhpur. Haldi, mehendi, sangeet, baraat, pheras and reception each take the whole screen, with one large object in the centre, a giant word behind it and small pieces flying past as the colour changes with every swipe. Couples then pick their functions and guest count and see a starting price at once.',
@@ -49,6 +25,18 @@ const SITES = [
     sig: '3D keepsake box, wax-sealed calendar, vellum lift',
     desc: 'A lavender digital invitation. Untie the satin ribbon on a 3D keepsake box, the lid floats away and the card rises out. Wax seals press onto the dates, a vellum sheet lifts off the invitation as you scroll, and the celebrations run from sunrise to starlight.',
     tags: ['3D gift box', 'Wax-seal calendar', 'Vellum lift', 'Day-to-night events', 'RSVP card'] },
+  { name: 'ROOH', full: 'ROOH Attar House', cat: 'Perfume brand', where: 'Jaipur', url: 'Products/rooh/', img: 'assets/thumbs/prod-rooh.jpg', img2: 'assets/thumbs/prod-rooh-2.jpg', c: '#e0a04a',
+    sig: 'A 3D attar bottle turns through five palace halls',
+    desc: 'A royal attar house. A cut-glass bottle with a gold filigree dome stays in the centre and turns as smoke, rose mist, sea and rain carry it from one hall to the next, one hall for each scent. Visitors take the bottle apart, blend two attars at a table, pick a scent by mood and fill a bag. At the end carved gold doors open into a marble palace.',
+    tags: ['3D bottle', 'Five scent worlds', 'Nature sounds', 'Blend table', '4K pictures', 'Shopping bag'] },
+  { name: 'BARAF', full: 'BARAF', cat: 'Ice bar brand', where: 'Jaipur', url: 'Products/baraf-website/', img: 'assets/thumbs/prod-baraf.jpg', img2: 'assets/thumbs/prod-baraf-2.jpg', c: '#f59a00',
+    sig: 'Scroll, and each bar rises out of a splash of milk',
+    desc: 'A handmade ice bar shop. Mango, pista, jamun, chocolate and strawberry each take the whole screen. As you scroll, one bar leaves through the top and the next comes up out of a splash of milk, with a giant word behind it and fruit flying past. Then visitors fill a box of six, watch the price change and order it on WhatsApp.',
+    tags: ['Milk splash', 'Colour-changing scenes', 'Box of six', 'Live price', 'WhatsApp order'] },
+  { name: 'Hotel Celebrations', full: 'Hotel Celebrations', cat: 'Hotel', where: 'Mandawa', url: 'hotel/celebrations-mandawa/', img: 'assets/thumbs/hotel-celebrations.jpg', img2: 'assets/thumbs/hotel-celebrations-2.jpg', c: '#f6a81c',
+    sig: 'Walk through painted gates into the hotel',
+    desc: 'A design proposal for a seven-room hotel in Mandawa, the painted town of Rajasthan. Scrolling walks through an elephant gate to the hotel at dusk, where the windows light up under fireworks, then through a peacock gate into the courtyard and a golden gate onto the terrace at night. The rooms sit in painted window frames, wall paintings fill with colour, reels play in the page and guests send their dates on WhatsApp.',
+    tags: ['Walk-in scroll film', 'Painted gates', 'Rooms', 'Instagram reels', 'Google rating', 'WhatsApp booking'] },
   { name: 'Aurelle', full: 'Aurelle Estates', cat: 'Luxury real estate', where: 'Mumbai · Goa', url: 'real-estate/aurelle-estates/', img: 'assets/thumbs/re-aurelle.jpg', c: '#c8a978',
     sig: 'Masked reveals, pinned architecture scene',
     desc: 'An award-style landing page for a luxury property brand, with a page-load intro, masked text reveals, a pinned architecture scene and images that scale as you scroll.',
@@ -80,9 +68,21 @@ const SITES = [
   { name: 'Gravity', full: 'Gravity Club', cat: 'Gym & fitness', where: 'Bengaluru', url: 'gym/gravity/', img: 'assets/thumbs/gym-gravity.jpg', c: '#d4ff3a',
     sig: 'Barbell loader, physics hero, split-flap board',
     desc: 'A loud brutalist gym. Plates slam onto a barbell, the word GRAVITY falls with real physics so you can throw it, the timetable is a split-flap board and you hold a button to lift.',
-    tags: ['Barbell loader', 'Physics hero', 'Split-flap', 'Hold to lift'] }
+    tags: ['Barbell loader', 'Physics hero', 'Split-flap', 'Hold to lift'] },
+  { name: 'DJ Prashant', full: 'DJ Prashant · DJ PRK', cat: 'DJ portfolio', where: 'Jaipur', url: 'music/dj-prashant/', img: 'assets/thumbs/music-dj-prashant.jpg', img2: 'assets/thumbs/music-dj-prashant-2.jpg', c: '#e3131d',
+    sig: 'Red chrome hero, his YouTube sets, poster tunnel, wedding radar',
+    desc: 'A Jaipur DJ who takes a room from Bollywood into house and techno. He stands in a red room under chrome loops you can spin, his own YouTube sets and remixes play on a deck in the page while the lights pulse to the beat, and the camera flies through seventeen of his event posters. Nine club residencies read like a CDJ playlist, a radar maps 32 wedding venues from Jaipur to Hua Hin, and visitors call, WhatsApp or send a booking in one tap.',
+    tags: ['Chrome 3D hero', 'YouTube sets', 'Reels', 'Poster tunnel', 'Residency playlist', 'Wedding radar', 'WhatsApp booking'] },
+  { name: 'RAAG', full: 'RAAG · DJ & Producer', cat: 'DJ portfolio', where: 'Mumbai', url: 'music/raag/', img: 'assets/thumbs/music-raag.jpg', img2: 'assets/thumbs/music-raag-2.jpg', c: '#ff5a1f',
+    sig: '3D turntable you can scratch, laser stage, photo tunnel',
+    desc: 'A DJ and producer who mixes melodic techno with Indian ragas. A 3D turntable spins on a festival stage under lasers that pulse to the beat, and visitors drag the record to scratch. The camera flies through a tunnel of ten gigs with their details, every release plays a loop built live from its raga, the tour reads like a CDJ playlist and the booking types sit on a 5-channel mixer.',
+    tags: ['3D turntable', 'Scratch the record', 'Beat-synced lasers', 'Photo tunnel', 'Raga loops', 'CDJ tour list', 'Mixer booking'] },
+  { name: 'Merry Christmas', full: 'Merry Christmas', cat: 'Office party invitation', where: 'New Delhi', url: 'invitations/christmas-new-year/', img: 'assets/thumbs/inv-christmas.jpg', img2: 'assets/thumbs/inv-christmas-2.jpg', c: '#e0434f',
+    sig: 'Shake the snow globe, advent doors, Christmas Express',
+    desc: 'A Christmas and New Year party invitation. Guests shake a snow globe and fly into a snowy village, open a card with a personal note, and open advent doors to find the details. The Christmas Express carries the evening from 7 PM to midnight, a Secret Santa tag rises out of a gift box, and the town clock strikes twelve under fireworks.',
+    tags: ['Snow-globe intro', 'Advent calendar', 'Christmas Express', 'Secret Santa', 'Midnight countdown', 'Song', 'RSVP'] }
 ];
-const TYPES = [['invitations', 'Christmas & New Year'], ['wedding', 'Weddings & events'], ['Products', 'Perfume & food brands'], ['hotel', 'Hotels'], ['real-estate', 'Real estate'], ['restaurant', 'Restaurants'], ['salon', 'Salons & spas'], ['clinic', 'Clinics'], ['gym', 'Gyms'], ['music', 'DJs & artists']];
+const TYPES = [['wedding', 'Weddings & events'], ['Products', 'Brand products'], ['hotel', 'Hotels'], ['real-estate', 'Real estate'], ['restaurant', 'Restaurants'], ['salon', 'Salons & spas'], ['clinic', 'Clinics'], ['gym', 'Gyms'], ['music', 'DJs & artists'], ['invitations', 'Christmas & New Year']];
 SITES.forEach((s, i) => { s.i = i; s.type = s.url.split('/')[0]; });
 const GROUPS = TYPES.map(([key, label]) => { const sites = SITES.filter(s => s.type === key); return { key, label, sites, c: sites[0].c }; }).filter(g => g.sites.length);
 const pad = n => String(n).padStart(2, '0');

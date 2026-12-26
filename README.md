@@ -20,6 +20,7 @@
 | BARAF (ice bar brand) | [kairo-webs.github.io/Products/baraf-website](https://kairo-webs.github.io/Products/baraf-website/) |
 | Hotel Celebrations (hotel, design proposal) | [kairo-webs.github.io/hotel/celebrations-mandawa](https://kairo-webs.github.io/hotel/celebrations-mandawa/) |
 | Vishal & Shrashti (wedding invite) | [kairo-webs.github.io/wedding/vishal-shrashti](https://kairo-webs.github.io/wedding/vishal-shrashti/) |
+| Ishani & Vihaan (wedding invite) | [kairo-webs.github.io/wedding/ishani-vihaan](https://kairo-webs.github.io/wedding/ishani-vihaan/) |
 | Anaya & Rudra (wedding invite) | [kairo-webs.github.io/wedding/anaya-rudra](https://kairo-webs.github.io/wedding/anaya-rudra/) |
 | Meher & Aarav (wedding invite) | [kairo-webs.github.io/wedding/meher-aarav](https://kairo-webs.github.io/wedding/meher-aarav/) |
 | Saanvi & Vivaan (wedding invite) | [kairo-webs.github.io/wedding/saanvi-vivaan](https://kairo-webs.github.io/wedding/saanvi-vivaan/) |
@@ -40,6 +41,7 @@ wedding/
   gulmohar/                                  Wedding planner site with a swipe stage (one scene per function, price planner, film). Text and prices in js/data.js
   vishal-shrashti/                           Bright pastel wedding invitation (envelope-opening film, scratch-to-reveal date, countdown, shloka invitation page, RSVP)
                                              Edit everything in config.js; image/video/song guide in IMAGE-PROMPTS.md
+  ishani-vihaan/                             3D palace wedding invitation (knock, then walk through seven painted doors, a room per function, fireworks RSVP). Edit config.js; design in src.js, bundled to main.js
   anaya-rudra/                               3D lake palace wedding invitation (light the diya, function scenes, gallery, venue map, blessings, lantern RSVP)
   meher-aarav/                               Pop-up book wedding invitation (paper-cut lake palace, kirigami mandala, page-turn events, origami RSVP, paper baraat)
   saanvi-vivaan/                             Lavender wedding invitation (3D keepsake box intro, wax-sealed calendar, vellum lift, sunrise-to-night events, RSVP card)

@@ -1,0 +1,9 @@
+{
+  "name": "kairo-3d-tools",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "sharp": "^0.35.6"
+  }
+}

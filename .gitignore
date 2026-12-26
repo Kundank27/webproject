@@ -1,6 +1,7 @@
 # tools installed per computer
 tools/.venv/
 tools/check/node_modules/
+tools/3d/node_modules/
 tools/check/shots/
 tools/out/
 __pycache__/

@@ -1,6 +1,6 @@
 # Installs everything the tools need on a Windows PC. Safe to run again: it skips what is already there.
 #   powershell -ExecutionPolicy Bypass -File tools\setup.ps1            everything (about 7 GB)
-#   powershell -ExecutionPolicy Bypass -File tools\setup.ps1 -NoImageAI  only the cut-out tool and the site checker
+#   powershell -ExecutionPolicy Bypass -File tools\setup.ps1 -NoImageAI  only the cut-out tool, the site checker and the 3D model finder
 param([switch]$NoImageAI)
 $ErrorActionPreference = 'Stop'
 $tools = $PSScriptRoot
@@ -30,6 +30,8 @@ if (-not (Test-Path $py)) { python -m venv (Join-Path $tools '.venv'); if ($LAST
 "ok       python packages"
 Push-Location (Join-Path $tools 'check'); npm.cmd install --silent --no-audit --no-fund; $npm = $LASTEXITCODE; Pop-Location; if ($npm -ne 0) { throw 'npm failed' }
 "ok       site checker"
+Push-Location (Join-Path $tools '3d'); npm.cmd install --silent --no-audit --no-fund; $npm = $LASTEXITCODE; Pop-Location; if ($npm -ne 0) { throw 'npm failed' }
+"ok       3D model finder"
 
 New-Item -ItemType Directory -Force (Join-Path $studio 'models') | Out-Null
 $hf = 'https://huggingface.co'

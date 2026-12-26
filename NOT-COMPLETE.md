@@ -8,17 +8,30 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ---
 
-## 1. Radhakrishnam: local only, still to be improved
+## 1. Tara & Kabir "Taaron ki Baraat": waiting for the owner's review
+
+**Where:** `wedding/tara-kabir/` on `dev`, not live and not on the hub. Open `http://127.0.0.1:8471/wedding/tara-kabir/` after `python tools/serve.py`. Add `?to=Sharma%20Family` for a guest's name. The owner asked for a 3D invitation more beautiful than Ishani & Vihaan.
+
+**Idea:** Tara means star. A jewelled gold star hangs over the desert at night; the guest lights it, it opens and flies from scene to scene, and each new scene appears through a star-shaped opening. The function's name stands inside the photo, behind the couple. The guest's reply is written in stars.
+
+**How it works:** `src/world.js` moves the camera through photos with a depth picture (`img/<name>-d.webp`: red depth, green people, blue lights), `src/star.js` is the star (three.js, no model file), `src/main.js` ties all to the scroll. After a change in `src/`: `node tools/build/build.js wedding/tara-kabir`. A new client only needs `config.js`, the title and the three preview tags. Pictures: prompts in `tools/ai-images/prompts/tara.json`, then `tools/ai-images/depth.py`.
+
+**Left to do**
+1. The owner's review, then going live (hub entry, thumbnails, `README.md` row, see `CLAUDE.md`).
+2. A try on a real phone.
+3. A real song, if the owner has one (`song` in `config.js`); the built-in music plays until then.
+
+## 2. Radhakrishnam: local only, still to be improved
 
 **Where:** `wedding/radhakrishnam-event-planner/` on `dev`. On 2026-12-25 the owner had it **taken off the live site** and off the hub. **Do not put it live** until they say so. The animated courtyard story was rejected ("it does not make sense"). It is now a mix of the old live version and a clear planner site: `curtain.js` parts strings of flowers to show the bride, six functions each fill the screen in their own colour, then services, an arched gallery, fees in shagun envelopes, letters, cities, muhurat dates and a form.
 
 **Left to do:** the owner's review. To go live again: its hub entry is in commit 2d2f0e1 (`assets/site.js`); its pictures are still in `assets/thumbs/wed-radhakrishnam*.jpg` and `assets/phones/` on `dev`.
 
-## 2. BARAF: try on a real phone
+## 3. BARAF: try on a real phone
 
 **Where:** `Products/baraf-website/`, **live**. The page scroll changes the flavour (the owner did not want swiping; a Scroll and Slide switch was tried on 2026-12-25 and removed): one bar leaves through the top and the next rises out of a crown of milk. `stage.js` turns the scroll into one number, `pos`; `milk.js` bends one AI photo (`img/milk.webp`, prompt `milk-crown` in `tools/ai-images/prompts/baraf.json`). **Left to do:** a try on a real phone.
 
-## 3. ROOH perfume site
+## 4. ROOH perfume site
 
 **Where:** `Products/rooh/`, **live** since 2026-12-25 (`main` has it without `blender/`). Open it with `python tools/serve.py`, then `http://127.0.0.1:8471/Products/rooh/`. Blender scenes are in `blender/`, all steps in `final.sh` (one render at a time; Blender's Python module `bpy` is needed only to render again, not to work on the site).
 
@@ -29,7 +42,7 @@ To carry on from any computer, open the repo in Claude Code and paste:
 2. The owner's review. They still have to give the real WhatsApp number, prices and reviews (the reviews are marked samples).
 3. `Products/rooh-3d-landing/` and `Products/rooh-website/` are the two versions ROOH was merged from. Ask the owner before deleting them.
 
-## 4. Hotel Celebrations, Mandawa
+## 5. Hotel Celebrations, Mandawa
 
 **Where:** `hotel/celebrations-mandawa/` on `dev` and live since 25 December 2026 (the owner asked). Open `http://127.0.0.1:8471/hotel/celebrations-mandawa/`. A real hotel, so nothing is invented: the facts come from its Instagram (`hotelcelebrationsmandawa`), its flyer there and its Agoda page.
 
@@ -46,14 +59,14 @@ Reels play in Instagram's own player. Two of the hotel's own reels do not allow 
 
 **Check:** `node tools/check/check.js hotel/celebrations-mandawa`.
 
-## 5. Sketchfab and Spline: first real try
+## 6. Sketchfab and Spline: first real try
 
 **Where:** `tools/3d/sketchfab.js`, notes in `tools/README.md`. Search, the licence check and the compression are tested. Poly Haven (`tools/3d/polyhaven.js`) works without an account, so 3D work does not wait for this. **Left to do**
 1. The owner could not sign up with Google or email on 2026-12-26; users report only Epic Games works for new accounts. If they get in: the owner puts their Sketchfab token in `tools/3d/.env` (once on each computer). Then run `node tools/3d/sketchfab.js check` and one real `get`: the download itself is not tested yet, and Sketchfab's pages do not clearly promise that a personal token is enough for it.
 2. Spline is signed in on the office computer (26 December 2026). Its tools appear in a new chat: try one small scene there. On another computer sign in again: `/mcp` in Claude Code, spline, Authenticate.
 
-## 6. Parked: start only when the owner asks
+## 7. Parked: start only when the owner asks
 
-- `wedding/ishani-vihaan/` (Saat Dwar, seven doors) is live since 26 December 2026. Not yet tried on a real phone. `main.js` is built from `src.js` with esbuild and three; that build step is not in `tools/` yet. The music is the built-in one until a song is given.
+- `wedding/ishani-vihaan/` (Saat Dwar, seven doors) is live since 26 December 2026. Not yet tried on a real phone. `main.js` is built from `src.js` with esbuild and three (both are in `tools/build`). The music is the built-in one until a song is given.
 - Gulmohar (called Shubh until 2026-12-25; `wedding/shubh/` now only sends old links on) is live with all six functions. Not yet tried on a real phone.
 - `product/vera/` and `product/rooh-3d/` on `wip/home`: older perfume tries, both rejected. The owner still wants two more perfume moods one day: quiet Paris luxury, and bold single colours.

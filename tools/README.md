@@ -17,6 +17,8 @@ Run it again any time: it skips what is already installed. `-NoImageAI` leaves o
 | Gate cutter | Cuts the opening out of a painted gate or window, so a page can show something behind it | `tools\.venv\Scripts\python tools\ai-images\gate.py in.png out.webp 2560` |
 | Unpainted version | Turns a painting into brown outlines on plaster, so a page can fill it with colour | `tools\.venv\Scripts\python tools\ai-images\linework.py in.png out-folder name 1200` |
 | Cut-out | Removes the background, saves WebP | `tools\.venv\Scripts\python tools\ai-images\cut.py hero tools\out\h-reception.png wedding\gulmohar\img\h-reception` |
+| Depth for a photo | Finds how near everything in a picture is (Depth Anything V2 Small, Apache 2.0), so a page can move through it in 3D and put words behind people. Saves the picture, a phone version and the depth | `tools\.venv\Scripts\python tools\ai-images\depth.py tools\out\tk-haldi.png wedding\tara-kabir\img\haldi` |
+| Page builder | Joins a site's `src/main.js` and three.js into one `main.js` (esbuild) | `node tools/build/build.js wedding/tara-kabir` |
 | Site checker | Opens a site at five sizes, reports script errors, missing files, sideways scroll and broken pictures, saves screenshots | `node tools\check\check.js wedding/gulmohar` |
 | 3D models, no account | Searches Poly Haven (about 520 photo-real models: vases, lamps, furniture, plants) with a numbered picture sheet in `tools/out/polyhaven` | `node tools/3d/polyhaven.js search "brass lantern"` |
 | 3D model, no account | Downloads one, makes it small for the web, notes the source in `CREDITS.md` | `node tools/3d/polyhaven.js get brass_diya_lantern wedding/name/models/diya.glb` |

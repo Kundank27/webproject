@@ -32,10 +32,17 @@ Push-Location (Join-Path $tools 'check'); npm.cmd install --silent --no-audit --
 "ok       site checker"
 Push-Location (Join-Path $tools '3d'); npm.cmd install --silent --no-audit --no-fund; $npm = $LASTEXITCODE; Pop-Location; if ($npm -ne 0) { throw 'npm failed' }
 "ok       3D model finder"
+Push-Location (Join-Path $tools 'build'); npm.cmd install --silent --no-audit --no-fund; $npm = $LASTEXITCODE; Pop-Location; if ($npm -ne 0) { throw 'npm failed' }
+"ok       page builder"
 
 New-Item -ItemType Directory -Force (Join-Path $studio 'models') | Out-Null
 $hf = 'https://huggingface.co'
 Get-Model 'models\isnet.onnx' "$hf/tomjackson2023/rembg/resolve/main/isnet-general-use.onnx" 178648008
+Get-Model 'models\depth-anything-v2-small.onnx' "$hf/onnx-community/depth-anything-v2-small/resolve/main/onnx/model.onnx" 99060839
+if (Test-Path (Join-Path $studio 'realesrgan\realesrgan-ncnn-vulkan.exe')) { "ok       picture sharpener" } else {
+  Get-Model 'realesrgan.zip' 'https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-windows.zip' 0
+  Expand-Archive (Join-Path $studio 'realesrgan.zip') (Join-Path $studio 'realesrgan') -Force; "ok       picture sharpener"
+}
 if (-not $NoImageAI) {
   Get-Model 'models\ae.safetensors' "$hf/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors" 335304388
   Get-Model 'models\qwen.gguf' "$hf/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf" 2497281120

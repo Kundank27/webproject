@@ -48,5 +48,6 @@ Reels play in Instagram's own player. Two of the hotel's own reels do not allow 
 
 ## 5. Parked: start only when the owner asks
 
+- `wedding/ishani-vihaan/` (Saat Dwar, seven doors) is live since 26 December 2026. Not yet tried on a real phone. `main.js` is built from `src.js` with esbuild and three; that build step is not in `tools/` yet. The music is the built-in one until a song is given.
 - Gulmohar (called Shubh until 2026-12-25; `wedding/shubh/` now only sends old links on) is live with all six functions. Not yet tried on a real phone.
 - `product/vera/` and `product/rooh-3d/` on `wip/home`: older perfume tries, both rejected. The owner still wants two more perfume moods one day: quiet Paris luxury, and bold single colours.
